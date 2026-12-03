@@ -592,6 +592,8 @@ body.viewer #bMe{display:none!important}
 .teams::-webkit-scrollbar{display:none}
 .tm{flex:none;display:flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 9px;border-radius:16px;background:#f1f3f7;font:650 13px var(--ui);color:var(--ink);white-space:nowrap;transition:background .2s,color .2s,transform .15s}
 .tm i{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}
+.tm.haz i{box-shadow:inset 0 0 0 1.5px #2b2100}
+.tm[aria-pressed="true"].haz{color:#2b2100}.tm[aria-pressed="true"].haz i{background:#2b2100}
 .tm.all i{background:conic-gradient(#d6283a 0 25%,#1b4fd8 0 50%,#6b7480 0 75%,#2b8a3e 0)}
 .tm[aria-pressed="true"]{background:var(--c,#111418);color:#fff}.tm[aria-pressed="true"] i{background:#fff;box-shadow:none}
 .tm:active{transform:scale(.96)}
@@ -604,7 +606,7 @@ body.viewer #bMe{display:none!important}
 .tc .rib,.tc .rends{display:none}
 .tc.secopen .rib{display:block;flex:1 0 100%;animation:v11fade .25s ease backwards}
 .tc.secopen .rends{display:flex}
-#map.tm-act .lay-extract,#map.tm-act .lay-routes,#map.tm-hs .lay-extract,#map.tm-hs .lay-routes,#map.tm-logi .lay-extract,#map.tm-logi .lay-routes{display:none}
+#map.tm-haz .lay-extract,#map.tm-haz .lay-routes,#map.tm-act .lay-extract,#map.tm-act .lay-routes,#map.tm-hs .lay-extract,#map.tm-hs .lay-routes,#map.tm-logi .lay-extract,#map.tm-logi .lay-routes{display:none}
 .lay-routes .lline:not(.lhit){opacity:.45}
 #dock .tab[aria-pressed="true"]{background:var(--tc,var(--ink))}
 #dock .tray{transition:background .25s}
@@ -816,7 +818,7 @@ function pathFor(a,b){return catmull(P.slice(a,b+1))}
 var BX=-10,BY=40,BW=1340,BH=1080;
 
 /* ---------- Counters (tokens) ---------- */
-var FAM={race:{c:"#1b4fd8",name:"Activities",tab:"Activities",ic:"race"},safety:{c:"#6b7480",name:"H&S",tab:"H&S",ic:"safety"},hazard:{c:"#ffc300",name:"Hazards",tab:"Hazards",ic:"hazard"},logistics:{c:"#2b8a3e",name:"Logistics",tab:"Logistics",ic:"logistics"},point:{c:"#111418",name:"Waypoints",tab:"Waypoints",ic:"pinI"}};
+var FAM={race:{c:"#1b4fd8",name:"Activities",tab:"Activities",ic:"race"},safety:{c:"#6b7480",name:"H&S",tab:"H&S",ic:"safety"},hazard:{c:"#ffc300",name:"Hazards",tab:"Hazards",ic:"hazard"},logistics:{c:"#2b8a3e",name:"Logistics",tab:"Logistics",ic:"logistics"},point:{c:"#111418",name:"Waypoints",tab:"Waypoints",ic:"pinI"},rsx:{c:"#d6283a",name:"River safety",tab:"River safety",ic:"safety"}};
 var HC="#2b2100";
 var G={
  station:'<rect x="-6" y="-6" width="12" height="12" rx="3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="-2.6" cy="-2.6" r="1.4" fill="#fff"/><circle r="1.4" fill="#fff"/><circle cx="2.6" cy="2.6" r="1.4" fill="#fff"/>',
@@ -839,6 +841,8 @@ var G={
  check:'<path d="M-6.2.5L-2 4.7 6.6-4.5" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>',
  photo:'<rect x="-7.5" y="-4.2" width="15" height="11" rx="2" fill="#fff"/><path d="M-3-4.2L-1.8-6.8H1.8L3-4.2Z" fill="#fff"/><circle cy="1.3" r="3" fill="#111418"/>',
  radio:'<rect x="-4.6" y="-4" width="9.2" height="12" rx="2" fill="#fff"/><path d="M2.4-4V-8.6" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/><rect x="-2.6" y="-1.4" width="5.2" height="3" rx="1" fill="#111418"/>',
+ entry:'<path d="M-8 0H2M-2.5-4.5L2 0-2.5 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M6-7V7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>',
+ exit:'<path d="M-6-7V7" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M-2 0H8M3.5-4.5L8 0 3.5 4.5" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>',
  hazard:'<path d="M0-6V2" stroke="HC" stroke-width="2.6" stroke-linecap="round"/><circle cy="6" r="1.6" fill="HC"/>'
 };
 var TYPES=[
@@ -846,7 +850,7 @@ var TYPES=[
  {id:"tube",fam:"logistics",name:"River tube",short:"Tube"},{id:"flag",fam:"race",name:"Tribe flag",short:"Flag",color:"#d7263d"},
  {id:"station",fam:"race",name:"Game station",short:"Station"},{id:"stop",fam:"race",name:"Stop",short:"Stop"},{id:"boat",fam:"race",name:"Boat",short:"Boat",hide:1},{id:"truck",fam:"logistics",name:"Lorry",short:"Lorry"},
  {id:"ambulance",fam:"safety",name:"Ambulance",short:"Ambulance"},{id:"firstaid",fam:"safety",name:"First aid post",short:"First aid"},
- {id:"marshal",fam:"safety",name:"Lifeguard",short:"Lifeguard"},{id:"rope",fam:"safety",name:"Throw rope",short:"Rope"},
+ {id:"marshal",fam:"safety",name:"Lifeguard",short:"Lifeguard"},{id:"rope",fam:"safety",name:"Throw rope",short:"Rope"},{id:"entry",fam:"rsx",name:"Entry point",short:"Entry"},{id:"exit",fam:"rsx",name:"Exit point",short:"Exit"},
  {id:"strainer",fam:"hazard",name:"Strainer",short:"Strainer"},{id:"debris",fam:"hazard",name:"Debris",short:"Debris"},{id:"rocks",fam:"hazard",name:"Sharp rocks",short:"Rocks"},
  {id:"wires",fam:"hazard",name:"Wires",short:"Wires"},{id:"hazard",fam:"hazard",name:"Other hazard",short:"Other"},
  {id:"waypoint",fam:"point",name:"Waypoint",short:"Waypoint"},{id:"landmark",fam:"point",name:"Landmark",short:"Landmark"},{id:"rest",fam:"point",name:"Rest point",short:"Rest"},{id:"water",fam:"safety",name:"Drinking water",short:"Water"},
@@ -859,11 +863,11 @@ var teamView="all";try{var tv0=localStorage.getItem("geroh-team");if(tv0)teamVie
 var seenItem={},popReady=true,popN=0;
 /* v1.1: icon colour = team, shape = team (diamond River safety, square Activities, circle H&S, hexagon Logistics).
    Hazards are always a yellow triangle, whoever adds them. Purely visual: stored types and permissions are unchanged. */
-var TEAM_OF={marshal:"rs",rope:"rs",boat:"rs",stop:"rs",start:"act",finish:"act",flag:"act",station:"act",ambulance:"hs",firstaid:"hs",water:"hs",tube:"logi",truck:"logi",food:"logi"};
+var TEAM_OF={marshal:"rs",rope:"rs",entry:"rs",exit:"rs",boat:"rs",stop:"rs",start:"act",finish:"act",flag:"act",station:"act",ambulance:"hs",firstaid:"hs",water:"hs",tube:"logi",truck:"logi",food:"logi"};
 var TEAMC={rs:"#d6283a",act:"#1b4fd8",hs:"#6b7480",logi:"#2b8a3e",haz:"#ffc300"};
-var TEAMS=[["all","All"],["rs","River safety"],["act","Activities"],["hs","H&S"],["logi","Logistics"]];
-var GROUPS=[["rs","River safety"],["act","Activities"],["hs","H&S"],["logi","Logistics"],["point","Waypoints"]];
-function grp(t){return !t?null:t.fam==="point"?"point":t.fam==="hazard"?"rs":TEAM_OF[t.id]||null}
+var TEAMS=[["all","All"],["rs","River safety"],["haz","Hazards"],["act","Activities"],["hs","H&S"],["logi","Logistics"]];
+var GROUPS=[["rs","River safety"],["haz","Hazards"],["act","Activities"],["hs","H&S"],["logi","Logistics"],["point","Waypoints"]];
+function grp(t){return !t?null:t.fam==="point"?"point":t.fam==="hazard"?"haz":TEAM_OF[t.id]||null}
 function teamOf(t){return !t?null:t.fam==="hazard"?"haz":TEAM_OF[t.id]||null}
 function token(t,color){
   var g=G[t.id]||"",tm=teamOf(t),c=TEAMC[tm];
@@ -926,7 +930,7 @@ var nextMini=false,cardMini=false;
 var sel=null,tab="rs",tool=null,armed=null,inkColor="#111418",penSeen=false;
 var canWrite=true,db=null,drag=null,clusterK=0,forceLevel=0,spider=null;
 var KEY="geroh-race-map-v1",LKEY="geroh-layers-v3";
-var layerOn={live:true,race:true,safety:true,hazard:true,logistics:true,ink:true,wp:true,hideOld:true,sat:false,river:true};var satOp=0.8;try{var so=parseFloat(localStorage.getItem("geroh-sat-op"));if(so>=.2&&so<=1)satOp=so}catch(_){}
+var layerOn={live:true,rsx:true,race:true,safety:true,hazard:true,logistics:true,ink:true,wp:true,hideOld:true,sat:false,river:true};var satOp=0.8;try{var so=parseFloat(localStorage.getItem("geroh-sat-op"));if(so>=.2&&so<=1)satOp=so}catch(_){}
 LAYERS.forEach(function(L){layerOn[L.id]=L.on});
 try{var sv=JSON.parse(localStorage.getItem(LKEY)||"null");if(sv)for(var k in sv)if(k in layerOn)layerOn[k]=!!sv[k]}catch(_){}
 
@@ -1324,16 +1328,16 @@ function buildRibbon(){var tr=$("rtrack");tr.textContent="";var bt=document.quer
   b.addEventListener("pointerenter",function(e){if(e.pointerType!=="touch")hoverSec(s,true)});b.addEventListener("pointerleave",function(e){if(e.pointerType!=="touch")hoverSec(s,false)});tr.appendChild(b)})}
 buildRibbon();
 /* ---------- v1.1: team tabs, folded sections, Log in button, dock tint ---------- */
-function teamShows(t){return teamView==="all"||t.fam==="hazard"||teamOf(t)===teamView}
+function teamShows(t){return teamView==="all"||t.fam==="hazard"||grp(t)===teamView}
 function renderTeams(){var w=$("teams");if(!w)return;w.textContent="";
-  TEAMS.forEach(function(p){var b=h("button",{type:"button",className:"tm"+(p[0]==="all"?" all":""),"aria-pressed":String(teamView===p[0]),html:"<i></i><span></span>"});
+  TEAMS.forEach(function(p){var b=h("button",{type:"button",className:"tm"+(p[0]==="all"||p[0]==="haz"?" "+p[0]:""),"aria-pressed":String(teamView===p[0]),html:"<i></i><span></span>"});
     b.querySelector("span").textContent=p[1];if(TEAMC[p[0]])b.style.setProperty("--c",TEAMC[p[0]]);
     b.onclick=function(){if(teamView===p[0])return;teamView=p[0];try{localStorage.setItem("geroh-team",teamView)}catch(_){}applyTeam(true)};w.appendChild(b)})}
 function foldLabel(){var fb=$("bFold");if(!fb)return;var t=TEAMS.filter(function(p){return p[0]===teamView})[0]||TEAMS[0];fb.querySelector("span").textContent=t[0]==="all"?"All teams":t[1];
   fb.style.setProperty("--c",TEAMC[t[0]]||"#111418");fb.querySelector("i").style.background=t[0]==="all"?"conic-gradient(#d6283a 0 25%,#1b4fd8 0 50%,#6b7480 0 75%,#2b8a3e 0)":""}
-function applyTeam(anim){foldLabel();["rs","act","hs","logi"].forEach(function(k){svg.classList.toggle("tm-"+k,teamView===k)});renderTeams();
+function applyTeam(anim){foldLabel();["rs","haz","act","hs","logi"].forEach(function(k){svg.classList.toggle("tm-"+k,teamView===k)});renderTeams();
   if(anim){svg.classList.remove("tm-fade");void svg.getBoundingClientRect();svg.classList.add("tm-fade")}renderItems();schedDeclutter()}
-var GRPC={rs:"#d6283a",act:"#1b4fd8",hs:"#6b7480",logi:"#2b8a3e",point:"#111418",draw:"#111418"},GRPIC={rs:"hazard",act:"race",hs:"safety",logi:"logistics",point:"pinI",draw:"pen"};
+var GRPC={haz:"#a87c00",rs:"#d6283a",act:"#1b4fd8",hs:"#6b7480",logi:"#2b8a3e",point:"#111418",draw:"#111418"},GRPIC={haz:"hazard",rs:"river",act:"race",hs:"safety",logi:"logistics",point:"pinI",draw:"pen"};
 function tintDock(){var d=$("dock");if(!d)return;d.style.setProperty("--tc",GRPC[tab]||"#111418")}
 (function(){var tc=document.querySelector(".tc"),sb=$("bSecs");var open=false;try{open=localStorage.getItem("geroh-secs-open")==="1"}catch(_){}
   function setOpen(o){open=o;tc.classList.toggle("secopen",o);sb.setAttribute("aria-expanded",String(o));try{localStorage.setItem("geroh-secs-open",o?"1":"0")}catch(_){}}
@@ -1344,7 +1348,7 @@ function tintDock(){var d=$("dock");if(!d)return;d.style.setProperty("--tc",GRPC
   fb.onclick=function(){setMini(!mini)};setMini(mini);
   $("bWhole").onclick=function(){select(null);go(fitView())};
   $("bJoin").removeAttribute("hidden");$("bJoin").onclick=function(){joinSheet("editor")};
-  ["rs","act","hs","logi"].forEach(function(k){svg.classList.toggle("tm-"+k,teamView===k)});renderTeams();tintDock();
+  ["rs","haz","act","hs","logi"].forEach(function(k){svg.classList.toggle("tm-"+k,teamView===k)});renderTeams();tintDock();
   /* the river draws itself once on load */
   var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(!rm)document.querySelectorAll("#map .rv-water,#map .rv-edge").forEach(function(p){var L=0;try{L=p.getTotalLength()}catch(_){}if(!L)return;
@@ -2251,7 +2255,7 @@ var TOUR=[
  {ic:"layers",el:"#pLayers",art:6,t:"Layers",b:"Switch groups of markers on or off. “Satellite” puts real imagery under the river (website version). “Hide old 2014–2016 markers” keeps the old stations out of the way. The target button flies the map to a layer.",enter:function(){select(null);closePops();$("pLayers").hidden=false;$("bLayers").setAttribute("aria-expanded","true");renderLayers()}},
  {ic:"race",el:"#dock",art:7,t:"Activities",b:"Drag a counter from the dock onto the river. It settles on the nearest bank: river-left, mid-river or river-right. Counters that overlap stack into a numbered disc; tap it to split them.",enter:function(){closePops();setTab("act")}},
  {ic:"safety",el:"#dock",art:8,t:"H&S",b:"Ambulances, first aid posts and drinking water. Tap any counter on the map to label it, move it to the other bank, duplicate it or remove it. Anyone logged in can leave a comment on any icon; a purple bubble shows how many.",enter:function(){setTab("hs")}},
- {ic:"hazard",el:"#dock",art:9,t:"River safety",b:"Hazards (strainers, debris, sharp rocks, wires) are yellow diamonds, so they stand out from everything else. Stop bars, throw ropes and lifeguards are here too.",enter:function(){setTab("rs")}},
+ {ic:"hazard",el:"#dock",art:9,t:"River safety",b:"Stop bars, entry and exit signs, throw ropes and lifeguards. The next tab, Hazards, has strainers, debris, sharp rocks and wires as yellow diamonds, so they stand out from everything else.",enter:function(){setTab("rs")}},
  {ic:"pinI",el:"#dock",art:10,t:"Waypoints",b:"Drop a waypoint anywhere, name it and pick a colour. Then tap it and tap or drag icons onto it, like Rest, Food or a hazard. Drag a chip out of its card to take it off.",enter:function(){setTab("point")}},
  {ic:"pen",el:"#dock",art:11,t:"Draw on the map",b:"Apple Pencil or the mouse draws while your finger still moves the map. Choose pen, marker, arrow, text note or eraser in six colours. Tap ✕ or press Esc to stop drawing.",enter:function(){setTab("draw")}},
  {ic:"undo",el:".undo",art:12,t:"Undo",b:"Reverses your last change: a placed counter, a move, a drawing, an icon. Ctrl+Z works too.",enter:function(){setTool(null);setTab("act")}},

@@ -21,7 +21,7 @@ const L=await mk('logi');await L.click('#bJoin');await join(L,'Lia','Tan','Logis
 const H=await mk('hs');await H.click('#bJoin');await join(H,'Hana','Ali','H&S');
 async function place(p,tab,id,x,y){await p.locator('#tabs .tab',{hasText:tab}).click();const t=p.locator('#tk-'+id);const bb=await t.boundingBox();
   await p.mouse.move(bb.x+bb.width/2,bb.y+bb.height/2);await p.mouse.down();await p.mouse.move(x,y,{steps:8});await p.mouse.up();await p.waitForTimeout(900)}
-await place(L,'Logistics','truck',600,420);await place(H,'River safety','strainer',700,380);await V.waitForTimeout(1500);
+await place(L,'Logistics','truck',600,420);await place(H,'Hazards','strainer',700,380);await V.waitForTimeout(1500);
 const n=p=>p.evaluate(()=>document.querySelectorAll('#gItems .item, #gItems .cluster').length);
 console.log('6 viewer sees icons:',await n(V));
 await V.locator('.tm',{hasText:'Activities'}).click();await V.waitForTimeout(400);
