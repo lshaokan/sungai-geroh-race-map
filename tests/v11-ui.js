@@ -21,7 +21,7 @@ const L=await mk('logi');await L.click('#bJoin');await join(L,'Lia','Tan','Logis
 const H=await mk('hs');await H.click('#bJoin');await join(H,'Hana','Ali','H&S');
 async function place(p,tab,id,x,y){await p.locator('#tabs .tab',{hasText:tab}).click();const t=p.locator('#tk-'+id);const bb=await t.boundingBox();
   await p.mouse.move(bb.x+bb.width/2,bb.y+bb.height/2);await p.mouse.down();await p.mouse.move(x,y,{steps:8});await p.mouse.up();await p.waitForTimeout(900)}
-await place(L,'Logistics','truck',600,420);await place(H,'Hazards','strainer',700,380);await V.waitForTimeout(1500);
+await place(L,'Logistics','truck',600,420);await place(H,'River safety','strainer',700,380);await V.waitForTimeout(1500);
 const n=p=>p.evaluate(()=>document.querySelectorAll('#gItems .item, #gItems .cluster').length);
 console.log('6 viewer sees icons:',await n(V));
 await V.locator('.tm',{hasText:'Activities'}).click();await V.waitForTimeout(400);
@@ -30,4 +30,5 @@ console.log('7 Activities tab shows:',await types(V));
 await V.locator('.tm',{hasText:'Logistics'}).click();await V.waitForTimeout(400);console.log('8 Logistics tab shows:',await types(V));
 await V.locator('.tm',{hasText:'All'}).click();await V.waitForTimeout(400);console.log('9 All shows:',await n(V));
 await V.click('#bMenu');await V.waitForTimeout(300);console.log('10 menu rows:',await V.locator('#mpanel .mrow b').allTextContents());
+await V.evaluate(()=>{document.getElementById('mmodal').hidden=true});await V.click('#bFold');await V.waitForTimeout(300);console.log('11 top row folded:',!(await vis(V,'#teams')),'| label',await V.textContent('#bFold span'));
 console.log('errs',errs);await b.close()})();
