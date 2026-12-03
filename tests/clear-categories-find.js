@@ -7,10 +7,10 @@ const mk=async(n,opt)=>{const ctx=await b.newContext(opt||{viewport:{width:1280,
 const join=async(p,f,l,d)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.selectOption('#jDept',d);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800);await p.keyboard.press('Escape')};
 const E=await mk('E');await join(E,'Pat','Lee','Logistics');
 const tabs=await E.$$eval('.tab span',x=>x.map(e=>e.textContent));console.log('1 tabs:',tabs.join(', '));
-for(const t of ['Race','Logistics','Points']){await E.locator('.tab',{hasText:t}).click();await E.waitForTimeout(150);console.log('  ',t+':',(await E.$$eval('.tray .tk span',x=>x.map(e=>e.textContent))).join(', '))}
+for(const t of ['Logistics','Points']){await E.locator('.tab',{hasText:t}).click();await E.waitForTimeout(150);console.log('  ',t+':',(await E.$$eval('.tray .tk span',x=>x.map(e=>e.textContent))).join(', '))}
 const place=async(tab,t,x,y)=>{await E.locator('.tab',{hasText:tab}).click();await E.locator('#tk-'+t).click();await E.mouse.click(x,y);await E.waitForTimeout(700);const id=await E.evaluate(()=>{const s=document.querySelector('#gItems .item.sel');return s&&s.getAttribute('data-id')});await E.keyboard.press('Escape');return id};
-const a=await place('Logistics','tube',500,300),c=await place('Logistics','food',700,300),d=await place('Race','truck',900,300);
-const O=await mk('O');await join(O,'Ola','Ng','QM');await O.locator('.tab',{hasText:'Race'}).click();await O.locator('#tk-flag').click();await O.mouse.click(600,500);await O.waitForTimeout(700);const oid=await O.evaluate(()=>document.querySelector('#gItems .item.sel').getAttribute('data-id'));
+const a=await place('Logistics','tube',500,300),c=await place('Logistics','food',700,300),d=await place('Logistics','truck',900,300);
+const O=await mk('O');await join(O,'Ola','Ng','Activities');await O.locator('.tab',{hasText:'Race'}).click();await O.locator('#tk-flag').click();await O.mouse.click(600,500);await O.waitForTimeout(700);const oid=await O.evaluate(()=>document.querySelector('#gItems .item.sel').getAttribute('data-id'));
 await E.waitForTimeout(1200);
 // clear mode
 await E.locator('#bClear').click();await E.waitForTimeout(200);console.log('2 clear on:',await E.evaluate(()=>document.body.classList.contains('clearing')),'| bar:',await E.textContent('#clearbar'));

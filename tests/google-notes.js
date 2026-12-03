@@ -20,10 +20,10 @@ await D.locator('#card button',{hasText:'Save'}).click();await D.waitForTimeout(
 await D.screenshot({path:'t97-saved.png'});
 const V=await mk('V');console.log('3 viewer sees:',await openR3(V),'|',await noteArea(V));
 await V.locator('#card button',{hasText:'Edit note'}).click();await V.waitForTimeout(250);console.log('   viewer taps Edit note:',await denyTxt(V));
-const E=await mk('E','#join');await join(E,'Ben','Tan','Logistics');await E.keyboard.press('Escape');await openR3(E);
+const E=await mk('E','#join');await join(E,'Ben','Tan','H&S');await E.keyboard.press('Escape');await openR3(E);
 await E.locator('#card button',{hasText:'Edit note'}).click();await E.waitForTimeout(250);console.log('4 editor taps Edit note:',await denyTxt(E),'| editing?',await E.evaluate(()=>!!document.getElementById('gn-edit')));
 // editor attaching an icon to R3 must not wipe the note
-await E.locator('#card button',{hasText:'Edit note'}).isVisible();await E.locator('.tab').nth(1).click();await E.waitForTimeout(200);
+await E.locator('#card button',{hasText:'Edit note'}).isVisible();await E.locator('.tab',{hasText:'Safety'}).click();await E.waitForTimeout(200);
 await E.locator('#tk-marshal').click();await E.waitForTimeout(1200);console.log('5 editor attached lifeguard; admin still sees note:',(await noteArea(D)).includes('Briefed 20 Nov'),'| chips:',await D.$$eval('#card .chip',x=>x.map(e=>e.textContent)));
 // reload keeps it
 await V.reload();await V.waitForTimeout(3800);await openR3(V);console.log('6 viewer after reload:',(await noteArea(V)).slice(0,90));

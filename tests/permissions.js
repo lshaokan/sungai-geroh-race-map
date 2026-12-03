@@ -22,7 +22,7 @@ await V.locator('#deny').click();await V.waitForTimeout(300);console.log('3 tap 
 await V.locator('#jpanel button',{hasText:'Not now'}).click();
 // editor A
 const A=await mk('A');await A.click('#bMe');await A.waitForTimeout(300);console.log('4 sheet title:',await A.textContent('#jpanel h2'),'| button:',await A.textContent('#jpanel .btn.primary'),'| link:',await A.textContent('#jpanel .jlink'));
-await join(A,'Aisha','Rahman','River Safety');await drag(A,'truck',700,450);
+await join(A,'Aisha','Rahman','Logistics');await drag(A,'truck',700,450);
 const lorry=await A.evaluate(()=>document.querySelector('#gItems .item.sel').getAttribute('data-id'));await A.keyboard.press('Escape');
 // editor B
 const B=await mk('B','#join');await join(B,'Ben','Tan','Logistics');await B.waitForTimeout(800);

@@ -2,7 +2,7 @@ const {chromium,devices}=require('playwright');
 (async()=>{const b=await chromium.launch();const errs=[];const p=await (await b.newContext({...devices['iPhone 13']})).newPage();p.on('pageerror',e=>errs.push(e.message));
 await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){}});await p.goto('http://localhost:8765/#join');await p.waitForTimeout(4000);
 await p.addStyleTag({content:'.firebase-emulator-warning{display:none!important}'});
-await p.fill('#jFirst','Pat');await p.fill('#jLast','Lee');await p.selectOption('#jDept','QM');await p.locator('#jpanel .btn.primary').tap();await p.waitForTimeout(2000);await p.locator('#hint .x').tap().catch(()=>{});
+await p.fill('#jFirst','Pat');await p.fill('#jLast','Lee');await p.selectOption('#jDept','H&S');await p.locator('#jpanel .btn.primary').tap();await p.waitForTimeout(2000);await p.locator('#hint .x').tap().catch(()=>{});
 await p.locator('.rseg').first().tap();await p.waitForTimeout(1000);await p.locator('#card button[aria-label=Close]').tap().catch(()=>{});await p.waitForTimeout(300);
 const pt=await p.evaluate(()=>{const W=document.getElementById('world').getAttribute('transform'),m=/translate\(([-\d.e]+)[ ,]+([-\d.e]+)\)\s*scale\(([-\d.e]+)/.exec(W),r=document.getElementById('map').getBoundingClientRect();const g=document.querySelector('#gMarks .mark[data-mark="rapids:5"]');const t=/translate\(([-\d.e]+)[ ,]+([-\d.e]+)/.exec(g.getAttribute('transform'));return{x:r.left+(+m[1])+(+t[1])*(+m[3]),y:r.top+(+m[2])+(+t[2])*(+m[3])}});
 await p.touchscreen.tap(pt.x,pt.y);await p.waitForTimeout(500);

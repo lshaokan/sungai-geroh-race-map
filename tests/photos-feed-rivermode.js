@@ -4,7 +4,7 @@ const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localSto
 const gen=await (await b.newContext()).newPage();
 const img=async(w,h,c)=>Buffer.from((await gen.evaluate(([w,h,c])=>{const k=document.createElement('canvas');k.width=w;k.height=h;const g=k.getContext('2d');g.fillStyle=c;g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='120px sans-serif';g.fillText(c,40,200);return k.toDataURL('image/jpeg',.85).split(',')[1]},[w,h,c])),'base64');
 const E=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();E.on('pageerror',e=>errs.push('E '+e.message));E.on('dialog',d=>d.accept());await E.addInitScript(init);await E.goto('http://localhost:8765/#join');await E.waitForTimeout(3800);
-await E.fill('#jFirst','Pat');await E.fill('#jLast','Lee');await E.selectOption('#jDept','QM');await E.locator('#jpanel .btn.primary').click();await E.waitForTimeout(1800);await E.keyboard.press('Escape');
+await E.fill('#jFirst','Pat');await E.fill('#jLast','Lee');await E.selectOption('#jDept','Activities');await E.locator('#jpanel .btn.primary').click();await E.waitForTimeout(1800);await E.keyboard.press('Escape');
 console.log('0 feed button visible:',await E.isVisible('#bFeed'));
 await E.locator('#tk-station').click();await E.mouse.click(700,420);await E.waitForTimeout(900);const st=await E.evaluate(()=>document.querySelector('#gItems .item.sel').getAttribute('data-id'));
 await E.locator('#card button',{hasText:'Details'}).click();await E.waitForTimeout(400);

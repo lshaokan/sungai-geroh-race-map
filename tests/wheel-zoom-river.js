@@ -2,9 +2,9 @@ const {chromium}=require('playwright');
 const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){}};
 (async()=>{const b=await chromium.launch();const errs=[];
 const E=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();E.on('pageerror',e=>errs.push('E '+e.message));await E.addInitScript(init);await E.goto('http://localhost:8765/#join');await E.waitForTimeout(3800);
-await E.fill('#jFirst','Pat');await E.fill('#jLast','Lee');await E.selectOption('#jDept','QM');await E.locator('#jpanel .btn.primary').click();await E.waitForTimeout(1800);await E.keyboard.press('Escape');
+await E.fill('#jFirst','Pat');await E.fill('#jLast','Lee');await E.selectOption('#jDept','Activities');await E.locator('#jpanel .btn.primary').click();await E.waitForTimeout(1800);await E.keyboard.press('Escape');
 // drop 5 icons almost on one spot, plus two waypoints next to them
-for(const [t,dx] of [['station',0],['tube',3],['flag',-3],['boat',2],['truck',-2]]){await E.locator('#tk-'+t).click().catch(async()=>{});if(!(await E.isVisible('#tk-'+t))){const n=await E.locator('.tab').count();for(let i=0;i<n;i++){await E.locator('.tab').nth(i).click();if(await E.isVisible('#tk-'+t))break}await E.locator('#tk-'+t).click()}
+for(const [t,dx] of [['station',0],['start',3],['flag',-3],['finish',2],['stop',-2]]){await E.locator('#tk-'+t).click().catch(async()=>{});if(!(await E.isVisible('#tk-'+t))){const n=await E.locator('.tab').count();for(let i=0;i<n;i++){await E.locator('.tab').nth(i).click();if(await E.isVisible('#tk-'+t))break}await E.locator('#tk-'+t).click()}
   await E.mouse.click(1000+dx,560+dx);await E.waitForTimeout(500);await E.keyboard.press('Escape')}
 await E.locator('.tab',{hasText:'Points'}).click();for(const dx of [40,46]){await E.locator('#tk-waypoint').click();await E.mouse.click(1000+dx,520);await E.waitForTimeout(500);await E.keyboard.press('Escape')}
 await E.waitForTimeout(800);

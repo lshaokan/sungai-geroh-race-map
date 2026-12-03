@@ -34,6 +34,10 @@ pushing to `main` goes straight to the live site.
   `firebase/firestore.rules` (codes are placeholders `__ADMIN_CODE__`, `__LEAD_CODE__`; Marcus has
   the real ones). Rules are published by hand in the Firebase console → Firestore Database → Rules.
   **Never commit the real codes** (grep the diff for them before every commit).
+- **What each department may place** (`DEPT_CAN` in the app, `deptMay` in the rules): Activities = Race kit,
+  Logistics = Logistics, H&S = Safety + Hazards; those three also add Points/waypoints and draw.
+  Other departments place nothing (they can still comment). Admins place anything. The dock only shows
+  the tabs you may use; Kitchen etc. see no dock.
 - Admin pages, logs and visits are admin-only in the rules.
 
 ## Testing

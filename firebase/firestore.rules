@@ -23,6 +23,31 @@ service cloud.firestore {
     function cr() { return resource.data.get('cr', {}); }
     function mine() { return cr().get('uid', '') == request.auth.uid || (cr().get('pk', '') != '' && cr().get('pk', '') == myPk()); }
     function mayChange(col) { return !owned(col) || isAdmin() || mine() || leadOf(cr().get('dept', '')); }
+    // What each department may put on the map: Activities = Race kit, Logistics = Logistics,
+    // H&S = Safety + Hazards; those three may also add waypoints and drawings. Admins: anything.
+    function myDept() { return get(me()).data.get('dept', ''); }
+    function famOf(t) {
+      return t in ['start', 'finish', 'flag', 'station', 'stop', 'boat'] ? 'race'
+        : t in ['ambulance', 'firstaid', 'marshal', 'rope', 'water'] ? 'safety'
+        : t in ['strainer', 'debris', 'rocks', 'wires', 'hazard'] ? 'hazard'
+        : t in ['tube', 'truck', 'food'] ? 'logistics' : 'other';
+    }
+    function deptMay(f) {
+      return (myDept() == 'Activities' && f in ['race', 'point'])
+          || (myDept() == 'Logistics' && f in ['logistics', 'point'])
+          || (myDept() == 'H&S' && f in ['safety', 'hazard', 'point']);
+    }
+    function mayCreate(col) {
+      return isAdmin() || !(col in ['items', 'waypoints', 'ink'])
+          || (col == 'items' && deptMay(famOf(request.resource.data.get('type', ''))))
+          || (col != 'items' && deptMay('point'));
+    }
+    // Changing an icon into another kind needs the right to place the new kind.
+    function typeOk(col) {
+      return col != 'items' || isAdmin()
+          || request.resource.data.get('type', '') == resource.data.get('type', '')
+          || deptMay(famOf(request.resource.data.get('type', '')));
+    }
     // Comments: only the writer or an admin can change or delete one.
     function commentOk(col) { return col != 'comments' || isAdmin() || mine(); }
 
@@ -60,8 +85,8 @@ service cloud.firestore {
     // The plan itself. Locked things: only admins can move, delete or unlock them.
     match /{col}/{doc} {
       allow read: if signedIn() && !special(col);
-      allow create: if isEditor() && !special(col);
-      allow update: if isEditor() && !special(col) && mayChange(col) && commentOk(col)
+      allow create: if isEditor() && !special(col) && mayCreate(col);
+      allow update: if isEditor() && !special(col) && mayChange(col) && commentOk(col) && typeOk(col)
         && (!wasLocked() || isAdmin()
             || (request.resource.data.get('locked', false) == true && samePlace()));
       allow delete: if isEditor() && !special(col) && mayChange(col) && commentOk(col) && (!wasLocked() || isAdmin());

@@ -11,7 +11,7 @@ const mk=async(n,hash,vp)=>{const ctx=await b.newContext({viewport:vp||{width:11
   await p.addInitScript(init);await p.goto('http://localhost:8765/'+(hash||''));await p.waitForTimeout(3800);return p};
 const join=async(p,f,l,d)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.selectOption('#jDept',d);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800)};
 const open=async(p,id)=>{await p.evaluate(id=>{window.__sel&&0},id);const bb=await p.locator('#gItems .item[data-id="'+id+'"]').boundingBox();await p.mouse.click(bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(400);await p.locator('#card button',{hasText:'Details'}).click().catch(()=>{});await p.waitForTimeout(600)};
-const A=await mk('A','#join');await join(A,'Aisha','Rahman','River Safety');
+const A=await mk('A','#join');await join(A,'Aisha','Rahman','Logistics');
 await A.locator('#tk-truck').click();await A.mouse.click(640,430);await A.waitForTimeout(900);const lorry=await A.evaluate(()=>document.querySelector('#gItems .item.sel').getAttribute('data-id'));
 await A.locator('#card button',{hasText:'Details'}).click();await A.waitForTimeout(600);
 console.log('1 card has comments box:',await A.evaluate(()=>!!document.getElementById('cmBox')),'|',await A.textContent('#cmHead'),'|',await A.textContent('#cmList'));
