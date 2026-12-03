@@ -14,10 +14,11 @@ Playwright and Chromium must be available (`require('playwright')`).
 
 ## Each time
 
-1. Build the emulator rules with the real codes (ask Marcus; they are not in the repo):
+1. Build the emulator rules with an emergency admin code (any made-up code works locally; the real one is
+   not in the repo):
 
    ```bash
-   cd tests/emu && ADMIN_CODE=... LEAD_CODE=... ./make-rules.sh
+   cd tests/emu && ADMIN_CODE=... ./make-rules.sh
    ```
 
 2. Start the local database and a web server for the app (two terminals):
@@ -35,10 +36,15 @@ Playwright and Chromium must be available (`require('playwright')`).
 
    ```bash
    curl -X DELETE "http://127.0.0.1:8081/emulator/v1/projects/wwsc-river-map-7ab35/databases/(default)/documents"
+   node emu/seed-codes.js   # test access codes: TEST-ACTIVITIES, TEST-LOGISTICS, TEST-H-S, TEST-KITCHEN, TEST-LEAD-LOGISTICS, ...
    ```
 
+   Browser tests log in with `TEST-<DEPARTMENT>` (filled in by `window.__tc`) unless a code is already in the box.
+   If this machine can't reach www.gstatic.com, install the SDK once (`cd emu && npm install --no-save firebase@10.12.2`)
+   and run browser tests with `NODE_OPTIONS="--require ./emu/offline-sdk.js"`.
+
    ```bash
-   python3 rules-test.py "$ADMIN_CODE" "$LEAD_CODE"   # database rules: expect "85/85 passed"
+   python3 rules-test.py "$ADMIN_CODE"   # database rules: expect "145/145 passed"
    ```
 
    ```bash
@@ -46,7 +52,7 @@ Playwright and Chromium must be available (`require('playwright')`).
    ```
 
    ```bash
-   node permissions.js "$ADMIN_CODE"   # and leads.js / same-person.js / lead-code.js "$ADMIN_CODE" "$LEAD_CODE"
+   node permissions.js "$ADMIN_CODE"   # and leads.js / same-person.js / access-codes.js "$ADMIN_CODE"
    ```
 
 The app talks to the emulator because each test sets `window.__EMU` before the page loads.
@@ -54,10 +60,11 @@ Screenshots and PDFs the tests write land in `tests/` and are git-ignored.
 
 | Script | Checks |
 |---|---|
-| rules-test.py | Every database rule: viewers, editors, own things, same person on two devices, leads (code and admin-made), admin, locks, comments, logs |
+| rules-test.py | Every database rule: viewers, guests, access codes (paused, expired, deleted, wrong group), editors, own things, same person on two devices, leads (code and admin-made), admin, locks, comments, logs |
+| access-codes.js | Logging in with a code, comments-only guests, lead codes, invite links, admin Codes tab (make, pause, turn on, delete) and removing a person |
 | layout-audit.js | No overlaps or off-screen panels on laptops, iPads and phones in several states |
 | permissions.js | Viewer gets "Log in to edit"; editors can't change others' things; admin can |
-| leads.js, lead-code.js, same-person.js | Department leads, the lead code, one person on two devices |
+| leads.js, same-person.js | Department leads, one person on two devices |
 | comments.js, google-notes.js, text-notes.js | Comments, editable Google-map notes, note sizing with zoom |
 | photos-feed-rivermode.js, panorama-360.js | Several photos per thing, recent changes, River mode surviving reloads, panoramas/360° |
 | wheel-zoom-river.js, clear-categories-find.js, place-one.js | Fan-out wheel, zoom, blue river switch, clear mode, categories, find-next, one-at-a-time placing |

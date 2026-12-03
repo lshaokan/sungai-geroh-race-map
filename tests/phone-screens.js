@@ -1,9 +1,9 @@
 const {chromium,devices}=require('playwright');
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){}};
 (async()=>{const b=await chromium.launch();
 const ctx=await b.newContext({...devices['iPhone 13']});const p=await ctx.newPage();await p.addInitScript(init);
 await p.goto('http://localhost:8765/');await p.waitForTimeout(4000);await p.addStyleTag({content:'.firebase-emulator-warning{display:none!important}'});await p.screenshot({path:'p1-viewer.png'});
-await p.locator('#bMe').tap();await p.waitForTimeout(400);await p.fill('#jFirst','Pat');await p.fill('#jLast','Lee');await p.selectOption('#jDept','Activities');await p.locator('#jpanel .btn.primary').tap();await p.waitForTimeout(2000);
+await p.locator('#bMe').tap();await p.waitForTimeout(400);await p.fill('#jFirst','Pat');await p.fill('#jLast','Lee');await p.evaluate('window.__tc('+JSON.stringify('Activities')+')');await p.locator('#jpanel .btn.primary').tap();await p.waitForTimeout(2000);
 await p.screenshot({path:'p1-editor.png'});
 await p.locator('.tab').first().tap();await p.waitForTimeout(400);await p.screenshot({path:'p1-tray.png'});
 const tk=await p.locator('#tk-station').boundingBox();
