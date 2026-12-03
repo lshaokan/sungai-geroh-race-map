@@ -12,6 +12,6 @@ if(await p.evaluate(()=>document.getElementById('card').hidden)){const bs=await 
 console.log('card:',await p.evaluate(()=>!document.getElementById('card').hidden&&document.querySelector('#card h3').textContent),'| drag hint shown:',await p.isVisible('#card .dropzone'));
 await p.locator('#card button',{hasText:'Add an icon'}).tap();await p.waitForTimeout(400);console.log('picker:',await p.textContent('#mpanel h2'),'| icons:',await p.locator('#mpanel .ipk').count());
 await p.screenshot({path:'p4-picker.png'});
-await p.locator('#mpanel .ipk',{hasText:'Lifeguard'}).tap();await p.waitForTimeout(1000);
+await p.locator('#mpanel .ipk',{hasText:'First aid'}).tap();await p.waitForTimeout(1000);
 console.log('chips on card:',await p.$$eval('#card .chip',x=>x.map(e=>e.textContent)),'| hint:',await p.evaluate(()=>{const h=document.getElementById('hint');return h.classList.contains('fade')?'':h.innerText}));
 await p.screenshot({path:'p4-after.png'});console.log('errs',errs);await b.close()})();

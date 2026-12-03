@@ -42,7 +42,8 @@ pushing to `main` goes straight to the live site.
   the real one). Rules are published by hand in the Firebase console → Firestore Database → Rules.
   **Never commit the real codes** (grep the diff for them before every commit).
 - **What each person may place** comes from their code's `fams` ticks (`placeFams()` in the app, `deptMay` in the rules);
-  `point` = waypoints and drawing. A code with no ticks places nothing (can still comment). Admins place anything.
+  `rs` = River safety kit (stop bar, throw rope, lifeguard, river entry/exit signs); `safety` = ambulance, first aid, water;
+  hazards are their own group; `point` = waypoints and drawing. A code with no ticks places nothing (can still comment). Admins place anything.
   The dock only shows the tabs you may use; guests and codes with no ticks see no dock.
 - Admin pages, logs and visits are admin-only in the rules.
 

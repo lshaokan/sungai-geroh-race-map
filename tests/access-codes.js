@@ -43,8 +43,9 @@ await D.evaluate(()=>document.querySelector('#jmodal').hidden=true);await D.loca
 await D.locator('.atabs button',{hasText:'Codes'}).click();await D.waitForTimeout(300);
 const codes=await D.$$eval('.cdrow .cdcode',x=>x.map(e=>e.textContent));check('Codes tab lists the codes',codes.includes('TEST-ACTIVITIES'),codes.length+' codes');
 await D.locator('#apanel .btn.primary',{hasText:'New code'}).click();await D.waitForTimeout(200);
-const sel=D.locator('.cdform select').first();await sel.selectOption('H&S');
-const ticks=await D.$$eval('.cdfams input',x=>x.map(e=>e.checked));check('new H&S code starts with Safety + Points ticked',JSON.stringify(ticks)==='[false,true,false,false,true]',JSON.stringify(ticks));
+const sel=D.locator('.cdform select').first();await sel.selectOption('River Safety');const rsTicks=await D.$$eval('.cdfams input',x=>x.map(e=>e.checked));check('new River Safety code starts with River safety kit + Hazards + Points ticked',JSON.stringify(rsTicks)==='[false,true,false,true,false,true]',JSON.stringify(rsTicks));
+await sel.selectOption('H&S');
+const ticks=await D.$$eval('.cdfams input',x=>x.map(e=>e.checked));check('new H&S code starts with Safety + Points ticked',JSON.stringify(ticks)==='[false,false,true,false,false,true]',JSON.stringify(ticks));
 await D.fill('.cdform input[type=text]','Health and safety');const newCode=await D.inputValue('.cdform .jcode');
 await D.locator('.cdform .btn.primary').click();await D.waitForTimeout(1500);
 check('admin makes a code',(await D.$$eval('.cdrow .cdcode',x=>x.map(e=>e.textContent))).includes(newCode),newCode);

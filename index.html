@@ -504,7 +504,7 @@ html,body{overscroll-behavior:none}
 .tourbtn{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;border-radius:10px;padding:10px 12px;background:#111418;color:#fff;font-weight:600;margin:4px 0 6px}
 .tourbtn svg{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){#tourSpot,#tourCard{transition:none}}
-.off-race .fam-race,.off-safety .fam-safety,.off-hazard .fam-hazard,.off-logistics .fam-logistics,.off-ink #gInk,.off-ink #gNotes{display:none}
+.off-race .fam-race,.off-rs .fam-rs,.off-safety .fam-safety,.off-hazard .fam-hazard,.off-logistics .fam-logistics,.off-ink #gInk,.off-ink #gNotes{display:none}
 
 @media (max-width:999px) and (min-height:501px){
   #hud{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto auto}
@@ -753,7 +753,7 @@ function pathFor(a,b){return catmull(P.slice(a,b+1))}
 var BX=-10,BY=40,BW=1340,BH=1080;
 
 /* ---------- Counters (tokens) ---------- */
-var FAM={race:{c:"#1b4fd8",name:"Race kit",tab:"Race",ic:"race"},safety:{c:"#d7263d",name:"Safety",tab:"Safety",ic:"safety"},hazard:{c:"#ffc300",name:"Hazards",tab:"Hazards",ic:"hazard"},logistics:{c:"#0e8a6a",name:"Logistics",tab:"Logistics",ic:"logistics"},point:{c:"#111418",name:"Points",tab:"Points",ic:"pinI"}};
+var FAM={race:{c:"#1b4fd8",name:"Race kit",tab:"Race",ic:"race"},rs:{c:"#d7263d",name:"River safety kit",tab:"River",ic:"river"},safety:{c:"#d7263d",name:"Safety",tab:"Safety",ic:"safety"},hazard:{c:"#ffc300",name:"Hazards",tab:"Hazards",ic:"hazard"},logistics:{c:"#0e8a6a",name:"Logistics",tab:"Logistics",ic:"logistics"},point:{c:"#111418",name:"Points",tab:"Points",ic:"pinI"}};
 var HC="#2b2100";
 var G={
  station:'<rect x="-6" y="-6" width="12" height="12" rx="3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="-2.6" cy="-2.6" r="1.4" fill="#fff"/><circle r="1.4" fill="#fff"/><circle cx="2.6" cy="2.6" r="1.4" fill="#fff"/>',
@@ -765,6 +765,8 @@ var G={
  firstaid:'<path d="M-2.3-7.2H2.3V-2.3H7.2V2.3H2.3V7.2H-2.3V2.3H-7.2V-2.3H-2.3Z" fill="#fff"/>',
  marshal:'<circle cy="-4.6" r="2.9" fill="#fff"/><path d="M-6.6 7.6C-6.6 1.6-3.6-.6 0-.6S6.6 1.6 6.6 7.6Z" fill="#fff"/>',
  pole:'<path d="M-6.5 7.5L5-5" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><path d="M5-5C7.2-7.2 9.6-4 6.8-2.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+ entry:'<path d="M0-7.6V1.6M-3.8-2.2L0 1.6 3.8-2.2" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7.5 6.2Q-5.6 4.4-3.75 6.2T0 6.2T3.75 6.2T7.5 6.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+ exit:'<path d="M0 1.6V-7.6M-3.8-3.8L0-7.6 3.8-3.8" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7.5 6.2Q-5.6 4.4-3.75 6.2T0 6.2T3.75 6.2T7.5 6.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
  rope:'<rect x="-4.8" y="-7.4" width="9.6" height="11.4" rx="2.6" fill="#fff"/><path d="M0 4C0 8.2 6.2 8.2 6.2 4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
  strainer:'<path d="M-6.5 5.5L5.5-5.5M-2.5 1.8L-5.5-2.5M1.5-1.8L6 1M-4.3 3.8L-1.5 7" stroke="HC" stroke-width="1.9" stroke-linecap="round"/>',
  debris:'<rect x="-7" y="1" width="8" height="3.2" rx="1.6" transform="rotate(-18)" fill="HC"/><rect x="-1" y="2.5" width="8" height="3.2" rx="1.6" transform="rotate(22)" fill="HC"/><rect x="-4" y="-4.8" width="8" height="3.2" rx="1.6" fill="HC"/>',
@@ -781,9 +783,9 @@ var G={
 var TYPES=[
  {id:"start",fam:"race",name:"Start",short:"Start"},{id:"finish",fam:"race",name:"Finish",short:"Finish"},
  {id:"tube",fam:"logistics",name:"River tube",short:"Tube"},{id:"flag",fam:"race",name:"Tribe flag",short:"Flag",color:"#d7263d"},
- {id:"station",fam:"race",name:"Game station",short:"Station"},{id:"stop",fam:"race",name:"Stop",short:"Stop"},{id:"boat",fam:"race",name:"Boat",short:"Boat",hide:1},{id:"truck",fam:"logistics",name:"Lorry",short:"Lorry"},
+ {id:"station",fam:"race",name:"Game station",short:"Station"},{id:"stop",fam:"rs",name:"Stop",short:"Stop"},{id:"boat",fam:"race",name:"Boat",short:"Boat",hide:1},{id:"truck",fam:"logistics",name:"Lorry",short:"Lorry"},
  {id:"ambulance",fam:"safety",name:"Ambulance",short:"Ambulance"},{id:"firstaid",fam:"safety",name:"First aid post",short:"First aid"},
- {id:"marshal",fam:"safety",name:"Lifeguard",short:"Lifeguard"},{id:"rope",fam:"safety",name:"Throw rope",short:"Rope"},
+ {id:"marshal",fam:"rs",name:"Lifeguard",short:"Lifeguard"},{id:"rope",fam:"rs",name:"Throw rope",short:"Rope"},{id:"entry",fam:"rs",name:"Entry point",short:"Entry"},{id:"exit",fam:"rs",name:"Exit point",short:"Exit"},
  {id:"strainer",fam:"hazard",name:"Strainer",short:"Strainer"},{id:"debris",fam:"hazard",name:"Debris",short:"Debris"},{id:"rocks",fam:"hazard",name:"Sharp rocks",short:"Rocks"},
  {id:"wires",fam:"hazard",name:"Wires",short:"Wires"},{id:"hazard",fam:"hazard",name:"Other hazard",short:"Other"},
  {id:"waypoint",fam:"point",name:"Waypoint",short:"Waypoint"},{id:"landmark",fam:"point",name:"Landmark",short:"Landmark"},{id:"rest",fam:"point",name:"Rest point",short:"Rest"},{id:"water",fam:"safety",name:"Drinking water",short:"Water"},
@@ -846,7 +848,7 @@ var nextMini=false,cardMini=false;
 var sel=null,tab="race",tool=null,armed=null,inkColor="#111418",penSeen=false;
 var canWrite=true,db=null,drag=null,clusterK=0,forceLevel=0,spider=null;
 var KEY="geroh-race-map-v1",LKEY="geroh-layers-v3";
-var layerOn={live:true,race:true,safety:true,hazard:true,logistics:true,ink:true,wp:true,hideOld:true,sat:false,river:true};var satOp=0.8;try{var so=parseFloat(localStorage.getItem("geroh-sat-op"));if(so>=.2&&so<=1)satOp=so}catch(_){}
+var layerOn={live:true,race:true,rs:true,safety:true,hazard:true,logistics:true,ink:true,wp:true,hideOld:true,sat:false,river:true};var satOp=0.8;try{var so=parseFloat(localStorage.getItem("geroh-sat-op"));if(so>=.2&&so<=1)satOp=so}catch(_){}
 LAYERS.forEach(function(L){layerOn[L.id]=L.on});
 try{var sv=JSON.parse(localStorage.getItem(LKEY)||"null");if(sv)for(var k in sv)if(k in layerOn)layerOn[k]=!!sv[k]}catch(_){}
 
@@ -1182,7 +1184,7 @@ function updUndo(){$("bUndo").disabled=!undoStack.length||!canWrite;var uw=$("bU
 
 /* ---------- Dock ---------- */
 function renderTabs(){var tb=$("tabs");tb.textContent="";
-  var TABS=[["race","Race"],["safety","Safety"],["hazard","Hazards"],["logistics","Logistics"],["point","Points"],["draw","Draw"]].filter(function(p){return tabAllowed(p[0])});
+  var TABS=[["race","Race"],["rs","River"],["safety","Safety"],["hazard","Hazards"],["logistics","Logistics"],["point","Points"],["draw","Draw"]].filter(function(p){return tabAllowed(p[0])});
   if(TABS.length&&!TABS.some(function(p){return p[0]===tab})){tab=TABS[0][0];setTimeout(renderTray,0)}$("dock").hidden=!!(fbFs&&canWrite&&!TABS.length);
   TABS.forEach(function(p){
     var b=h("button",{type:"button",className:"tab",role:"tab","aria-pressed":String(tab===p[0]&&!(isPhone()&&dockShut)),html:svgI(p[0]==="draw"?IC.pen:IC[FAM[p[0]].ic])+"<span></span>"});
@@ -1565,7 +1567,7 @@ try{PHONE.addEventListener("change",function(){dockState();renderTabs()})}catch(
 function iconPicker(tg){var o=getPin(tg),w=tg.kind==="mark"?whyNot():whyNot(o);if(w){deny(w);return}var m=$("mmodal"),p=$("mpanel");m.hidden=false;p.textContent="";
   var mk=tg.kind==="mark"?markById(tg.id):null,nm=mk?(mk.base||mk.n):((o&&o.name)||"this waypoint");
   p.appendChild(h("h2",{text:"Add an icon to "+nm}));
-  [["race","Race"],["safety","Safety"],["hazard","Hazards"],["logistics","Logistics"],["point","Points"]].forEach(function(f){var ts=TYPES.filter(function(t){return t.fam===f[0]&&!isPinType(t.id)&&!t.hide&&canPlace(t.id)});if(!ts.length)return;
+  [["race","Race"],["rs","River"],["safety","Safety"],["hazard","Hazards"],["logistics","Logistics"],["point","Points"]].forEach(function(f){var ts=TYPES.filter(function(t){return t.fam===f[0]&&!isPinType(t.id)&&!t.hide&&canPlace(t.id)});if(!ts.length)return;
     p.appendChild(h("div",{className:"lbl-s",style:"margin-bottom:-4px",text:f[1]}));var g=h("div",{className:"ipick"});
     ts.forEach(function(t){var b=h("button",{type:"button",className:"ipk",html:tokSvg(t,null,40)+"<span></span>"});b.lastChild.textContent=t.short||t.name;
       b.onclick=function(){m.hidden=true;attach(tg,t.id);showHint(tokSvg(t,null,22),t.name+" added to "+nm,false)};g.appendChild(b)});p.appendChild(g)});
@@ -1574,7 +1576,7 @@ function iconPicker(tg){var o=getPin(tg),w=tg.kind==="mark"?whyNot():whyNot(o);i
 function typeOfWp(o){if(o.st==="dot")return"landmark";var f=o.icons&&o.icons[0];return f&&TYPE[f]&&TYPE[f].fam==="point"&&!isPinType(f)?f:"waypoint"}
 function changePicker(kind,id){var o=kind==="item"?items.get(id):wps.get(id);if(!o)return;var w=whyNot(o);if(w){deny(w);return}if(o.locked){lockedMsg();return}
   var cur=kind==="item"?o.type:typeOfWp(o),m=$("mmodal"),p=$("mpanel");m.hidden=false;p.textContent="";p.appendChild(h("h2",{text:"Change to…"}));
-  [["race","Race kit"],["safety","Safety"],["hazard","Hazards"],["logistics","Logistics"],["point","Points"]].forEach(function(f){var ts=TYPES.filter(function(t){return t.fam===f[0]&&!t.hide&&t.id!==cur&&canPlace(t.id)});if(!ts.length)return;
+  [["race","Race kit"],["rs","River safety kit"],["safety","Safety"],["hazard","Hazards"],["logistics","Logistics"],["point","Points"]].forEach(function(f){var ts=TYPES.filter(function(t){return t.fam===f[0]&&!t.hide&&t.id!==cur&&canPlace(t.id)});if(!ts.length)return;
     p.appendChild(h("div",{className:"lbl-s",style:"margin-bottom:-4px",text:f[1]}));var g=h("div",{className:"ipick"});
     ts.forEach(function(t){var b=h("button",{type:"button",className:"ipk",html:tokSvg(t,null,40)+"<span></span>"});b.lastChild.textContent=t.short||t.name;b.onclick=function(){m.hidden=true;changeType(kind,id,t.id)};g.appendChild(b)});p.appendChild(g)});
   p.appendChild(h("div",{className:"xfoot"},[h("span",{className:"xmsg"}),h("button",{type:"button",className:"btn big",text:"Cancel",onclick:function(){m.hidden=true}})]))}
@@ -1619,8 +1621,8 @@ function lrow(key,glyph,name,count,locate){var id="ly-"+key,cb=h("input",{type:"
   kids.push(cb);return h("div",{className:"lrow"},kids)}
 function renderLayers(){var p=$("pLayers");p.textContent="";p.appendChild(popDone());
   p.appendChild(h("h4",{text:"Your plan"}));
-  var SAMPLE={race:"flag",safety:"ambulance",hazard:"strainer",logistics:"truck"};
-  ["race","safety","hazard","logistics"].forEach(function(f){var n=0;items.forEach(function(it){if(TYPE[it.type]&&TYPE[it.type].fam===f)n++});
+  var SAMPLE={race:"flag",rs:"rope",safety:"ambulance",hazard:"strainer",logistics:"truck"};
+  ["race","rs","safety","hazard","logistics"].forEach(function(f){var n=0;items.forEach(function(it){if(TYPE[it.type]&&TYPE[it.type].fam===f)n++});
     p.appendChild(lrow(f,'<svg viewBox="-17 -17 34 34">'+token(TYPE[SAMPLE[f]])+'</svg>',FAM[f].name,n+" placed",n?function(){findNext(f)}:null))});
   p.appendChild(lrow("wp",'<svg viewBox="-17 -17 34 34">'+token(TYPE.waypoint)+'</svg>',"Waypoints",wps.size+" placed",wps.size?function(){findNext("wp")}:null));
   p.appendChild(lrow("ink",svgI(IC.pen),"Drawings and notes",ink.size+" on map",ink.size?function(){findNext("ink")}:null));
@@ -1993,13 +1995,15 @@ function slugPart(t){return String(t||"").toLowerCase().normalize("NFKD").replac
 function personKey(first,last,dept){var a=slugPart(first),b=slugPart(last),c=slugPart(dept);return a&&b&&c?(a+"_"+b+"_"+c).slice(0,120):""}
 function pkOfMember(v){if(!v)return"";if(typeof v.pk==="string"&&v.pk)return v.pk;var f=v.first,l=v.last;if(!f||!l){var sp=String(v.name||"").trim().split(/\s+/);f=f||sp[0];l=l||sp.slice(1).join(" ")}return personKey(f,l,v.dept)}/* department this person leads (set by an admin), or "" */
 /* ---------- Access codes: codes/{CODE} = {name, dept, role: editor|lead|admin, fams:[...], off, until, by, at} ----------
+   Icon groups (fams): race = start, finish, flag, station, boat; rs = River safety kit: stop bar, throw rope, lifeguard, river entry and exit signs;
+   safety = ambulance, first aid, water; hazard; logistics; point = waypoints and drawing.
    An editor logs in with name + code; the code gives their group (department), role and what they may place.
    Guests log in without a code and may only comment. Admins make, pause and delete codes in Admin → Codes. */
 var myCode="",myFams=null,myRescue=false,heldRole="",codeOff=null,codeT=0;
-var FAM_NAMES={race:"Race kit",safety:"Safety",hazard:"Hazards",logistics:"Logistics",point:"Points and drawing"};
+var FAM_NAMES={race:"Race kit",rs:"River safety kit",safety:"Safety",hazard:"Hazards",logistics:"Logistics",point:"Points and drawing"};
 var GROUPS=["River Safety","H&S","Activities","Logistics"];
 /* starting ticks for a new code, by group (each code's ticks can be changed in Admin → Codes) */
-var GROUP_FAMS={"River Safety":["hazard","point"],"H&S":["safety","point"],"Activities":["race","point"],"Logistics":["logistics","point"]};
+var GROUP_FAMS={"River Safety":["rs","hazard","point"],"H&S":["safety","point"],"Activities":["race","point"],"Logistics":["logistics","point"]};
 function normCode(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9-]/g,"")}
 function codeState(v){if(!v)return"gone";if(v.off===true)return"paused";if(+v.until&&Date.now()>=+v.until)return"expired";return"ok"}
 function newCodeText(){var A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=new Uint32Array(8),o="";crypto.getRandomValues(r);for(var i=0;i<8;i++){o+=A[r[i]%A.length];if(i===3)o+="-"}return o}
@@ -2321,7 +2325,7 @@ async function doExport(opts){opts=opts&&opts.snap?opts:{};if(exporting)return;
     var W0=1340,H0=Math.round(1340*(200-56)/CW);setXmsg("Drawing the whole river…");
     var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;P.forEach(function(q){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])});
     var fvAll=rotFrame(P,W0,H0,60),img=await raster(snapshot(fvAll,W0,H0,1),W0,H0);doc.setDrawColor(214,220,229);doc.setLineWidth(.3);doc.addImage(img,"JPEG",M,56,CW,CW*H0/W0);doc.rect(M,56,CW,CW*H0/W0);northArrow(doc,M+CW-12,56+12,fvAll.rot);
-    var tot={race:0,safety:0,hazard:0,logistics:0};items.forEach(function(it){var t=TYPE[it.type];if(t&&tot[t.fam]!=null)tot[t.fam]++});
+    var tot={race:0,safety:0,hazard:0,logistics:0};items.forEach(function(it){var t=TYPE[it.type];if(t){var tf=t.fam==="rs"?"safety":t.fam;if(tot[tf]!=null)tot[tf]++}});
     doc.setFontSize(8.5);doc.setFont("helvetica","normal");doc.setTextColor(91,101,115);
     doc.text(pdfText("Whole run, "+curRiver.up+" to "+curRiver.down+", about "+(TOTAL*MPU/1000).toFixed(1)+" km. On the map: "+tot.race+" race kit, "+tot.safety+" safety, "+tot.hazard+" hazard counters, "+wps.size+" waypoints, "+ink.size+" drawings and notes."),M,204);
     /* section pages */
@@ -2361,7 +2365,7 @@ async function doExport(opts){opts=opts&&opts.snap?opts:{};if(exporting)return;
         if(P2.notes){doc.setTextColor(17,20,24);doc.text(doc.splitTextToSize(pdfText(P2.notes),pcw).slice(0,3),cx,yy+0.6)}}}
     var np=doc.getNumberOfPages();for(var pg=1;pg<=np;pg++){doc.setPage(pg);doc.setFontSize(8);doc.setTextColor(152,162,176);doc.text("Page "+pg+" of "+np+"  |  Sungai Geroh race map  |  For planning, not navigation",PW-M,207,{align:"right"})}
     var blob=doc.output("blob"),fname=curRiver.title.replace(/ /g,"-")+"-briefing-"+now.toISOString().slice(0,10)+".pdf";window.__lastPdf=blob;
-    if(!opts.snap){var tot2={race:0,safety:0,hazard:0};items.forEach(function(it){var t=TYPE[it.type];if(t&&tot2[t.fam]!=null)tot2[t.fam]++});
+    if(!opts.snap){var tot2={race:0,safety:0,hazard:0};items.forEach(function(it){var t=TYPE[it.type];if(t){var tf2=t.fam==="rs"?"safety":t.fam;if(tot2[tf2]!=null)tot2[tf2]++}});
       saveReport({at:now.getTime(),by:byName,brief:Object.assign({},brief),counts:{race:tot2.race,safety:tot2.safety,hazard:hazCount(),wps:wps.size,ink:ink.size,photos:photoCount()},snap:makeSnap()})}
     if(!dl&&window.matchMedia&&matchMedia("(pointer:coarse)").matches){pdfReady(blob,fname);setXmsg("PDF ready");return}
     if(!dl){try{var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);setXmsg("Downloaded "+fname)}
@@ -2421,7 +2425,7 @@ function renderLatest(){var pnl=$("lpanel");pnl.textContent="";var r=reports[lSe
 /* full scrollable report inside the Latest screen, built from the saved copy */
 var repImg={},repTok=0;
 function reportData(r){var restore=useSnap(r.snap,r.brief);try{var out=[];
-  SECS.forEach(function(s){var f=sectionFacts(s),fam={race:0,safety:0,hazard:0},ph=[];for(var t in f.counts){var tt=TYPE[t];if(tt&&fam[tt.fam]!=null)fam[tt.fam]+=f.counts[t]}
+  SECS.forEach(function(s){var f=sectionFacts(s),fam={race:0,safety:0,hazard:0},ph=[];for(var t in f.counts){var tt=TYPE[t];if(tt){var tf3=tt.fam==="rs"?"safety":tt.fam;if(fam[tf3]!=null)fam[tf3]+=f.counts[t]}}
     items.forEach(function(it){var tt=TYPE[it.type];if(!pics(it).length||!tt||!layerOn[tt.fam])return;var rr=onRiver(it.x,it.y);if(rr.d<=300&&secOfIdx(rr.i)===s)pics(it).forEach(function(pd){ph.push([pd,it.label||tt.name])})});
     f.wps.forEach(function(w){pics(w).forEach(function(pd){ph.push([pd,w.name||"Waypoint"])})});
     for(var mk in mo){if(!pics(mo[mk]).length)continue;var mm=markById(mk);if(!mm)continue;var rr2=onRiver(mm.x,mm.y);if(rr2.d<=150&&secOfIdx(rr2.i)===s)pics(mo[mk]).forEach(function(pd){ph.push([pd,mm.base||mm.n])})}

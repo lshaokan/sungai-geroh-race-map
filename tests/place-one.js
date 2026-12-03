@@ -6,7 +6,7 @@ const st=p=>p.evaluate(()=>{const g=document.getElementById('ghost');return{arme
 const p=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();p.on('pageerror',e=>errs.push(e.message));await p.addInitScript(init);await p.goto('http://localhost:8765/#join');await p.waitForTimeout(3500);
 await p.fill('#jFirst','Mouse');await p.fill('#jLast','User');await p.evaluate('window.__tc('+JSON.stringify('Activities')+')');await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800);await p.keyboard.press('Escape');
 const n0=await count(p);
-await p.locator('#tk-stop').click();await p.waitForTimeout(200);console.log('1 after tapping Boat:',JSON.stringify(await st(p)));
+await p.locator('#tk-flag').click();await p.waitForTimeout(200);console.log('1 after tapping Boat:',JSON.stringify(await st(p)));
 await p.mouse.move(700,400,{steps:5});await p.waitForTimeout(100);console.log('2 hovering map:',JSON.stringify(await st(p)),'ghost at',await p.evaluate(()=>[ghost.style.left,ghost.style.top]));
 await p.screenshot({path:'t94-hover.png',clip:{x:560,y:300,width:300,height:200}});
 await p.mouse.click(700,400);await p.waitForTimeout(800);console.log('3 after click: items',n0,'->',await count(p),JSON.stringify(await st(p)));

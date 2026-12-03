@@ -35,7 +35,7 @@ def seed(code, dept, role="editor", fams=(), **extra):
     return req("PATCH", f"{BASE}/codes/{code}", d, "owner")[0]
 def tc(dept): return "TEST-" + re.sub(r"[^A-Z0-9]+", "-", dept.upper())
 for dept, fams in [("Activities", ["race", "point"]), ("Logistics", ["logistics", "point"]), ("H&S", ["safety", "hazard", "point"]),
-                   ("QM", []), ("Kitchen", [])]:
+                   ("QM", []), ("Kitchen", []), ("River Safety", ["rs", "hazard", "point"])]:
     seed(tc(dept), dept, "editor", fams)
 seed("TEST-LEAD-LOGISTICS", "Logistics", "lead", ["logistics", "point"])
 seed("TEST-ADMIN-CODE", "River Safety", "admin", [])
@@ -159,7 +159,20 @@ check("Kitchen draws", setd("ink/d10", {"kind": "pen"}, dK), False)
 check("Kitchen comments", setd("comments/d11", {"on": "item:d1", "text": "hi", "cr": {"uid": uK}}, dK), True)
 check("Activities adds a waypoint", setd("waypoints/d12", {"name": "x", "x": 1, "y": 1, "cr": CA}, dA), True)
 check("Activities changes its flag into a lorry", setd("items/d1", {"type": "truck", "x": 1, "y": 1, "cr": CA}, dA), False)
-check("Activities changes its flag into a stop bar", setd("items/d1", {"type": "stop", "x": 1, "y": 1, "cr": CA}, dA), True)
+check("Activities changes its flag into a stop bar", setd("items/d1", {"type": "stop", "x": 1, "y": 1, "cr": CA}, dA), False)
+check("Activities changes its flag into a start", setd("items/d1", {"type": "start", "x": 1, "y": 1, "cr": CA}, dA), True)
+dR, uR = user(); setd(f"members/{uR}", {"name": "Rio Rs", "dept": "River Safety", "role": "editor", "code": "TEST-RIVER-SAFETY", "pk": "rio_rs_river-safety"}, dR)
+check("River Safety places a stop bar", setd("items/r1", {"type": "stop", "x": 1, "y": 1}, dR), True)
+check("River Safety places a throw rope", setd("items/r2", {"type": "rope", "x": 1, "y": 1}, dR), True)
+check("River Safety places a lifeguard", setd("items/r3", {"type": "marshal", "x": 1, "y": 1}, dR), True)
+check("River Safety places a river entry sign", setd("items/r9", {"type": "entry", "x": 1, "y": 1}, dR), True)
+check("River Safety places a river exit sign", setd("items/r10", {"type": "exit", "x": 1, "y": 1}, dR), True)
+check("Activities places a river exit sign", setd("items/r11", {"type": "exit", "x": 1, "y": 1}, dA), False)
+check("River Safety places a strainer", setd("items/r4", {"type": "wires", "x": 1, "y": 1}, dR), True)
+check("River Safety places an ambulance", setd("items/r5", {"type": "ambulance", "x": 1, "y": 1}, dR), False)
+check("River Safety places first aid", setd("items/r6", {"type": "firstaid", "x": 1, "y": 1}, dR), False)
+check("H&S places a throw rope", setd("items/r7", {"type": "rope", "x": 1, "y": 1}, dH), False)
+check("H&S places first aid", setd("items/r8", {"type": "firstaid", "x": 1, "y": 1}, dH), True)
 check("admin places anything", setd("items/d13", {"type": "truck", "x": 1, "y": 1}, ad), True)
 # live locations
 check("Kitchen shares own location", setd(f"live/{uK}", {"name": "Kit", "x": 1, "y": 2, "at": 1}, dK), True)
