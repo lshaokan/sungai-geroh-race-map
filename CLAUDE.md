@@ -59,9 +59,15 @@ See `tests/README.md`. Always run the relevant tests plus `layout-audit.js` befo
    names by hand. Shared live for everyone like the rest of the plan (Firestore), changes logged.
    Open questions for Marcus: who may change assignments (admins/leads only?), should assigned staff
    show on the map next to each tribe's flag, should it go in the PDF.
-2. **Geruntum map**: on hold until Marcus has time (details below).
+2. Done: Stop icon (Race kit), Change button, department placing, live GPS (`live`), Geruntum river + Geroh/Geruntum switch.
 
-## Geruntum map (on hold)
+## Geruntum map (built: one section, Lunch Spot 1 -> Gathering Point)
+
+`RIVERS` holds both rivers; `useRiver(k)` swaps the globals `P`, `SECS`, `CUM`, `TOTAL` and the fit box; `switchRiver(k)`
+rebuilds the strip. Both rivers are always drawn. River mode switches to the river you're standing on.
+Still to do if Marcus wants: more Geruntum sections once he names stops.
+
+Original brief:
 
 Marcus wants a second map for **Sg Geruntum**, switchable with Geroh (a Geroh / Geruntum switch),
 with the same tools: sections, section strip, icons, comments, photos, River mode, PDF.

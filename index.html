@@ -540,10 +540,13 @@ html,body{overscroll-behavior:none}
 .ipick{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}.ipk{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border-radius:12px;background:#f3f5f8;font:600 12px var(--ui);color:var(--ink)}
 .gmhead{display:flex;align-items:center;justify-content:space-between;width:100%;margin:10px 0 2px;padding:8px 6px;border-radius:8px;font:600 11px var(--ui);text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}.gmhead svg{width:16px;height:16px;transition:transform .2s}.gmhead[aria-expanded="true"] svg{transform:rotate(90deg)}
 .findring{position:absolute;z-index:39;width:60px;height:60px;margin:-30px 0 0 -30px;border-radius:50%;box-shadow:0 0 0 3px #1b4fd8;background:rgba(27,79,216,.14);pointer-events:none;animation:zap .7s ease-out 2}
+.tcrow{display:flex;align-items:flex-end;gap:8px}.tcrow .rib{flex:1;min-width:0}
+.rivsw{flex:none;display:flex;border-radius:9px;background:#eef1f6;padding:2px;margin-bottom:1px}.rivsw button{height:26px;padding:0 9px;border-radius:7px;font:650 12px var(--ui);color:var(--muted)}.rivsw button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(17,20,24,.18)}
 .sheetgrab{display:none}.popdone{display:none}
 @media (max-width:599px) and (min-height:501px){
   #hud{gap:6px;padding-block:6px;grid-template-rows:auto auto minmax(0,1fr) auto auto}
-  .tl{flex-wrap:nowrap;gap:4px;padding:4px 4px 4px 12px;align-items:center}.tl::after{display:none}
+  .tl{flex-wrap:nowrap;gap:4px;padding:4px 4px 4px 12px;align-items:center;justify-self:stretch;min-width:0}.tl::after{display:none}
+  #hint{white-space:normal;width:max-content;max-width:calc(100vw - 24px);box-sizing:border-box}.tab{min-width:0}.bsg{display:none}.tl .mebtn,.tl .rbtn{flex:none}
   .tl #bLayers,.tl #bHelp,.tl #bFeed,.tl #bExport,.tl .latest{display:none}
   .brand{flex:1 1 auto;min-width:0;max-width:none;margin-right:4px}.brand b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
   .tl .rbtn,.tl .mebtn{order:0;margin:0}.tl .mebtn{width:auto;min-width:40px;padding:0 10px 0 6px}.tl .mebtn span{display:inline;max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -596,7 +599,7 @@ html,body{overscroll-behavior:none}
       <div class="pop plate" id="pHelp" hidden></div>
     </div>
     <div class="tc plate" aria-label="River sections">
-      <div class="rib"><div class="rtop" id="rtop"></div><div class="rtrack" id="rtrack"></div><div class="rbot" id="rbot"></div></div>
+      <div class="tcrow"><div class="rivsw" role="group" aria-label="River"><button type="button" data-r="geroh" aria-pressed="true">Geroh</button><button type="button" data-r="geruntum" aria-pressed="false">Geruntum</button></div><div class="rib"><div class="rtop" id="rtop"></div><div class="rtrack" id="rtrack"></div><div class="rbot" id="rbot"></div></div></div>
       <div class="rends"><span>Rapid 0 · upstream</span><span>Hussein Bridge · downstream</span></div>
     </div>
     <div class="tr">
@@ -704,6 +707,20 @@ function ico(n){return svgI(IC[n])}
 /* ---------- Geometry ---------- */
 var CUM=[0];for(var i=1;i<P.length;i++)CUM.push(CUM[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
 var TOTAL=CUM[CUM.length-1];
+/* Two rivers share one map. The active one drives sections, the section strip, snapping, fit-to-view and the PDF. */
+var RIVERS={geroh:{key:"geroh",name:"Geroh",title:"Sungai Geroh",P:P,SECS:SECS,CUM:CUM,TOTAL:TOTAL,up:"Rapid 0",down:"Hussein Bridge",box:[-10,40,1340,1080]}};
+(function(){var L=LAYERS.filter(function(z){return z.id==="rivers"})[0],ln=L&&L.lns.filter(function(l){return /Geruntum/.test(l.n)})[0];if(!ln)return;
+  function near(x,y){var bi=0,bd=1e9;ln.pts.forEach(function(q,i){var d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;bi=i}});return bi}
+  var a=near(1941.3,-373.8),b=near(2024.4,-141.3),pts=a<=b?ln.pts.slice(a,b+1):ln.pts.slice(b,a+1).reverse();
+  var out=[pts[0]];for(var i=1;i<pts.length;i++){var p=out[out.length-1],q=pts[i],d=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.ceil(d/14);for(var j=1;j<=n;j++)out.push([p[0]+(q[0]-p[0])*j/n,p[1]+(q[1]-p[1])*j/n])}
+  var cum=[0];for(var k=1;k<out.length;k++)cum.push(cum[k-1]+Math.hypot(out[k][0]-out[k-1][0],out[k][1]-out[k-1][1]));var tot=cum[cum.length-1];
+  var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;out.forEach(function(q){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])});
+  var sec={id:"g1",n:1,name:"Sg Geruntum",frm:"Lunch Spot 1",to:"Geruntum Gathering Point",a:0,b:out.length-1,c:"#0BA9CC",mid:Math.floor(out.length/2),l:[16,1,"start"],len:Math.round(tot*MPU)};
+  RIVERS.geruntum={key:"geruntum",name:"Geruntum",title:"Sungai Geruntum",P:out,SECS:[sec],CUM:cum,TOTAL:tot,up:"Lunch Spot 1",down:"Gathering Point",box:[x0-40,y0-40,x1-x0+80,y1-y0+80]}})();
+var RIVER_KEYS=Object.keys(RIVERS),activeRiver="geroh",curRiver=RIVERS.geroh;try{var ar0=localStorage.getItem("geroh-active-river");if(RIVERS[ar0])activeRiver=ar0}catch(_){}
+function useRiver(k){var Rv=RIVERS[k];P=Rv.P;SECS=Rv.SECS;CUM=Rv.CUM;TOTAL=Rv.TOTAL;BX=Rv.box[0];BY=Rv.box[1];BW=Rv.box[2];BH=Rv.box[3];curRiver=Rv}
+function riverOfSec(id){for(var k in RIVERS)if(RIVERS[k].SECS.some(function(x){return x.id===id}))return k;return activeRiver}
+function distToRiver(Rv,x,y){var best=1e9,p=Rv.P;for(var i=0;i<p.length-1;i+=2){best=Math.min(best,Math.hypot(p[i][0]-x,p[i][1]-y))}return best}
 /* a Stop bar lies across the river where it is placed */
 function stopRot(it){var r=onRiver(it.x,it.y);return r&&r.d<80?' transform="rotate('+Math.round(Math.atan2(r.ly,r.lx)*180/Math.PI)+')"':""}
 function onRiver(x,y){var best=Infinity,r=null;for(var i=0;i<P.length-1;i++){var a=P[i],b=P[i+1],dx=b[0]-a[0],dy=b[1]-a[1],L2=dx*dx+dy*dy||1e-9,
@@ -712,7 +729,7 @@ function onRiver(x,y){var best=Infinity,r=null;for(var i=0;i<P.length-1;i++){var
   r.off=(x-r.px)*r.lx+(y-r.py)*r.ly;return r}
 function secOfIdx(i){for(var j=0;j<SECS.length;j++)if(i>=SECS[j].a&&i<SECS[j].b)return SECS[j];return SECS[SECS.length-1]}
 function secAt(x,y){return secOfIdx(onRiver(x,y).i)}
-function byId(id){for(var i=0;i<SECS.length;i++)if(SECS[i].id===id)return SECS[i]}
+function byId(id){for(var k in RIVERS){var L=RIVERS[k].SECS;for(var i=0;i<L.length;i++)if(L[i].id===id)return L[i]}}
 var BANK=8,SIDE={L:"River left",M:"Mid-river",R:"River right"};
 function sideOf(r){return Math.abs(r.off)<BANK*0.45?"M":r.off>0?"L":"R"}
 function onSide(r,side){var o=side==="L"?BANK:side==="R"?-BANK:0;return{x:r1(r.px+r.lx*o),y:r1(r.py+r.ly*o)}}
@@ -844,7 +861,8 @@ function pl(r){return r.map(function(p){return p.join(",")}).join(" ")}
     L.lns.forEach(function(ln,ix){var isRiver=L.id==="rivers";
       ln.el=el("polyline",{class:"lline","data-line":L.id+":"+ix,points:pl(ln.pts),stroke:isRiver?"var(--water)":ln.c,"stroke-width":isRiver?5:3,"stroke-dasharray":isRiver||L.id==="routes"?"":"7 5",opacity:isRiver?1:.85},g);
       ln.hit=el("polyline",{class:"lline lhit","data-line":L.id+":"+ix,points:pl(ln.pts),stroke:"rgba(0,0,0,0)","stroke-width":20},g)})});
-  /* river */
+  /* rivers: each one drawn once (both always blue) */
+  function drawRiverGfx(){
   SECS.forEach(function(s){var g=el("g",{class:"sec","data-sec":s.id},gV),d=pathFor(s.a,s.b);
     waterEls.push({el:el("path",{class:"glow",d:d},g),kind:"glow"});el("path",{class:"hit",d:d},g);s.g=g;
     g.addEventListener("pointerenter",function(e){if(e.pointerType!=="touch"&&!gest)hoverSec(s,true)});g.addEventListener("pointerleave",function(e){if(e.pointerType!=="touch")hoverSec(s,false)})});
@@ -867,7 +885,8 @@ function pl(r){return r.map(function(p){return p.join(",")}).join(" ")}
     s.badge=g;
     function hv(on){return function(e){if(e.pointerType==="touch")return;hoverSec(s,on)}}
     g.addEventListener("pointerenter",hv(true));g.addEventListener("pointerleave",hv(false));
-  });
+  });}
+  RIVER_KEYS.forEach(function(k){useRiver(k);drawRiverGfx()});useRiver(activeRiver);
   /* KML markers */
   LAYERS.forEach(function(L){var lg=el("g",{class:"lay-"+L.id},gM);L.mg=lg;
     L.pts.forEach(function(m,ix){m.layer=L.id;m.ix=ix;
@@ -879,7 +898,7 @@ function pl(r){return r.map(function(p){return p.join(",")}).join(" ")}
       var off=m.k==="camp"?1.25:m.k==="pin"?0.75:1;
       label(g,markText(m),Math.round(m.l[0]*off),m.l[1],m.l[2],cls,pri);m.fg=el("g",{},g)})});
 })();
-function hoverSec(s,on){s.g.classList.toggle("hov",on);if(s.badge)s.badge.classList.toggle("hov",on);if(s.rb)s.rb.classList.toggle("hov",on)}
+function hoverSec(s,on){if(!s||!s.g)return;s.g.classList.toggle("hov",on);if(s.badge)s.badge.classList.toggle("hov",on);if(s.rb)s.rb.classList.toggle("hov",on)}
 function applyLayers(){if(typeof renderLive==="function")setTimeout(renderLive,0);
   svg.classList.toggle("sat-on",!!layerOn.sat);svg.classList.toggle("noriver",!layerOn.river);$("satattr").hidden=!layerOn.sat;updSat();["race","safety","hazard","logistics","ink","wp"].forEach(function(k){svg.classList.toggle("off-"+k,!layerOn[k])});
   LAYERS.forEach(function(L){L.pts.forEach(function(m){m.g.style.display=(layerOn.hideOld&&m.isOld)||hidden["m:"+L.id+":"+m.ix]?"none":""});
@@ -1146,7 +1165,7 @@ function dp(pts,eps){var n=pts.length/3;if(n<3)return pts;var keep=new Uint8Arra
 var undoStack=[];
 function pushUndo(fn){undoStack.push(fn);if(undoStack.length>80)undoStack.shift();updUndo()}
 function undo(){var f=undoStack.pop();if(f)f();updUndo()}
-function updUndo(){$("bUndo").disabled=!undoStack.length||!canWrite}
+function updUndo(){$("bUndo").disabled=!undoStack.length||!canWrite;var uw=$("bUndo").parentNode;if(uw)uw.hidden=!!(fbFs&&!canWrite)}
 
 /* ---------- Dock ---------- */
 function renderTabs(){var tb=$("tabs");tb.textContent="";
@@ -1205,9 +1224,14 @@ function trayDown(e,t,b){if(!canWrite)return;var sx=e.clientX,sy=e.clientY,gh=$(
   b.addEventListener("pointermove",mv);b.addEventListener("pointerup",up);b.addEventListener("pointercancel",cn)}
 
 /* ---------- Ribbon ---------- */
-(function(){var tr=$("rtrack");SECS.forEach(function(s){var b=h("button",{type:"button",className:"rseg",title:s.n+" · "+s.name,"aria-label":"Section "+s.n+", "+s.name,text:String(s.n)});
+function buildRibbon(){var tr=$("rtrack");tr.textContent="";var bt=document.querySelector(".brand b");if(bt)bt.innerHTML='<span class="bsg">Sungai </span>'+curRiver.name;var en=document.querySelectorAll(".rends span");if(en.length===2){en[0].textContent=curRiver.up+" · upstream";en[1].textContent=curRiver.down+" · downstream"}
+  document.querySelectorAll(".rivsw button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.r===activeRiver))});SECS.forEach(function(s){var b=h("button",{type:"button",className:"rseg",title:s.n+" · "+s.name,"aria-label":"Section "+s.n+", "+s.name,text:String(s.n)});
   b.style.flexGrow=CUM[s.b]-CUM[s.a];b.onclick=function(){select({kind:"sec",id:s.id});zoomToSec(s)};s.rb=b;
-  b.addEventListener("pointerenter",function(e){if(e.pointerType!=="touch")hoverSec(s,true)});b.addEventListener("pointerleave",function(e){if(e.pointerType!=="touch")hoverSec(s,false)});tr.appendChild(b)})})();
+  b.addEventListener("pointerenter",function(e){if(e.pointerType!=="touch")hoverSec(s,true)});b.addEventListener("pointerleave",function(e){if(e.pointerType!=="touch")hoverSec(s,false)});tr.appendChild(b)})}
+buildRibbon();
+function switchRiver(k,quiet){if(!RIVERS[k]||k===activeRiver)return;activeRiver=k;try{localStorage.setItem("geroh-active-river",k)}catch(_){}useRiver(k);buildRibbon();select(null);renderPips();renderItems();go(fitView());
+  if(!quiet)showHint(ico("river"),"Showing "+curRiver.title+": "+curRiver.up+" to "+curRiver.down,false)}
+document.querySelectorAll(".rivsw button").forEach(function(b){b.onclick=function(){switchRiver(b.dataset.r)}});
 function pct(s){return (s/TOTAL*100).toFixed(2)+"%"}
 function renderPips(){var top=$("rtop"),bot=$("rbot");top.textContent="";bot.textContent="";
   function pip(par,html,s,title){var p=h("span",{className:"pip",html:html,title:title});p.style.left=pct(s);par.appendChild(p)}
@@ -1434,12 +1458,12 @@ function endPtr(e,cancel){if(gest&&gest.holdT){clearTimeout(gest.holdT);gest.hol
     if(g.wp){select({kind:"wp",id:g.wp});return}
     if(c=tg.closest(".ink")){var id=c.getAttribute("data-ink");if(id&&ink.has(id)){select({kind:"ink",id:id});return}}
     if(riverOn&&(c=tg.closest(".mark"))){rvMarkSheet(c.getAttribute("data-mark"));return}
-    if(c=tg.closest(".sbadge")){var sb=byId(c.getAttribute("data-sec"));hoverSec(sb,false);select({kind:"sec",id:sb.id});zoomToSec(sb);return}
+    if(c=tg.closest(".sbadge")){switchRiver(riverOfSec(c.getAttribute("data-sec")),true);var sb=byId(c.getAttribute("data-sec"));hoverSec(sb,false);select({kind:"sec",id:sb.id});zoomToSec(sb);return}
     if((c=tg.closest(".mark"))&&c.classList.contains("spun")){hideTip();select({kind:"mark",id:c.getAttribute("data-mark")});return}
     if((c=tg.closest(".mark"))&&!riverOn){var cm=markById(c.getAttribute("data-mark"));if(cm){var crm=crowdAt(cm.x,cm.y,18/view.k);if(crm.length>1){hideTip();var mx2=0,my2=0;crm.forEach(function(k){var p2=spotOf(k);mx2+=p2.x;my2+=p2.y});openSpider(crm,mx2/crm.length,my2/crm.length);return}}}
     if(c=tg.closest(".mark")){var mid=c.getAttribute("data-mark");if(tip&&tip.kind==="mark"&&tip.id===mid&&!tip.hover){hideTip();select({kind:"mark",id:mid})}else{if(sel)select(null);showTip("mark",mid)}return}
     if(c=tg.closest(".lline")){var lid=c.getAttribute("data-line"),lw=toWorld(e.clientX,e.clientY);if(tip&&tip.kind==="line"&&tip.id===lid&&!tip.hover){hideTip();select({kind:"line",id:lid})}else{if(sel)select(null);showTip("line",lid,lw.x,lw.y)}return}
-    if(c=tg.closest(".sec")){var s=byId(c.getAttribute("data-sec"));select({kind:"sec",id:s.id});if(level===1)zoomToSec(s);return}
+    if(c=tg.closest(".sec")){switchRiver(riverOfSec(c.getAttribute("data-sec")),true);var s=byId(c.getAttribute("data-sec"));select({kind:"sec",id:s.id});if(level===1)zoomToSec(s);return}
   }
   hideTip();select(null)}
 svg.addEventListener("pointerup",function(e){endPtr(e,false)});
@@ -2021,7 +2045,7 @@ function gpsStatus(cls,text){var g=rvEl("rvGps");if(!g)return;g.className="rv-gp
 function startGeo(){if(!navigator.geolocation){gpsStatus("bad","This device has no location");return}
   gpsStatus("","Finding you… allow location if asked");
   geoWatch=navigator.geolocation.watchPosition(function(p){var c=p.coords,w=ll2w(c.latitude,c.longitude);
-      gps={x:w.x,y:w.y,acc:c.accuracy||0,heading:(c.heading!=null&&!isNaN(c.heading)&&c.speed>0.5)?c.heading:null,t:Date.now()};liveTick();
+      gps={x:w.x,y:w.y,acc:c.accuracy||0,heading:(c.heading!=null&&!isNaN(c.heading)&&c.speed>0.5)?c.heading:null,t:Date.now()};liveTick();if(riverOn){var dA=distToRiver(curRiver,gps.x,gps.y);RIVER_KEYS.forEach(function(k){if(k!==activeRiver&&distToRiver(RIVERS[k],gps.x,gps.y)<dA-60)switchRiver(k,true)})}
       var r=onRiver(gps.x,gps.y),dm=r.d*MPU,acc=Math.round(gps.acc);
       if(dm>1500)gpsStatus("warn","You're "+(dm/1000).toFixed(1)+" km from the river · ±"+acc+" m");
       else gpsStatus(acc<=20?"ok":"warn","GPS ±"+acc+" m · section "+secOfIdx(r.i).n+" · km "+(r.s*MPU/1000).toFixed(2));
@@ -2266,7 +2290,7 @@ async function doExport(opts){opts=opts&&opts.snap?opts:{};if(exporting)return;
       doc.setTextColor.apply(doc,rgb(fg));doc.setFont("helvetica","bold");doc.setFontSize(8);doc.text(label.toUpperCase(),x+4,y+6.5);
       doc.setFontSize(val.length>12?14:18);doc.text(pdfText(val),x+4,y+17);if(extra){doc.setFont("helvetica","normal");doc.setFontSize(8);doc.text(doc.splitTextToSize(pdfText(extra),w-8).slice(0,2),x+4,y+23)}doc.setTextColor(17,20,24)}
     /* page 1 */
-    head("Sungai Geroh river briefing","Exported "+dstr+", "+tstr+"  |  Reported by "+byName);
+    head(curRiver.title+" river briefing","Exported "+dstr+", "+tstr+"  |  Reported by "+byName);
     var bw=(CW-4*4)/5,by=21,bh=29,ro=optOf(RIVER,brief.river),ho=optOf(HAZ,brief.hazards),fo=optOf(FLOOD,brief.flood),hc=hazCount();
     box(M,by,bw,bh,"Export date",now.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}),"#111418","#ffffff",now.toLocaleDateString("en-GB",{weekday:"long"})+", "+tstr);
     box(M+(bw+4),by,bw,bh,"River level",ro?ro[1]:"Not set",ro?ro[2]:"#ffffff",ro?ro[3]:"#5b6573");
@@ -2278,7 +2302,7 @@ async function doExport(opts){opts=opts&&opts.snap?opts:{};if(exporting)return;
     var fvAll=rotFrame(P,W0,H0,60),img=await raster(snapshot(fvAll,W0,H0,1),W0,H0);doc.setDrawColor(214,220,229);doc.setLineWidth(.3);doc.addImage(img,"JPEG",M,56,CW,CW*H0/W0);doc.rect(M,56,CW,CW*H0/W0);northArrow(doc,M+CW-12,56+12,fvAll.rot);
     var tot={race:0,safety:0,hazard:0,logistics:0};items.forEach(function(it){var t=TYPE[it.type];if(t&&tot[t.fam]!=null)tot[t.fam]++});
     doc.setFontSize(8.5);doc.setFont("helvetica","normal");doc.setTextColor(91,101,115);
-    doc.text(pdfText("Whole run, Rapid 0 to Hussein Bridge, about "+(TOTAL*MPU/1000).toFixed(1)+" km. On the map: "+tot.race+" race kit, "+tot.safety+" safety, "+tot.hazard+" hazard counters, "+wps.size+" waypoints, "+ink.size+" drawings and notes."),M,204);
+    doc.text(pdfText("Whole run, "+curRiver.up+" to "+curRiver.down+", about "+(TOTAL*MPU/1000).toFixed(1)+" km. On the map: "+tot.race+" race kit, "+tot.safety+" safety, "+tot.hazard+" hazard counters, "+wps.size+" waypoints, "+ink.size+" drawings and notes."),M,204);
     /* section pages */
     var ICP={};setXmsg("Preparing icons…");for(var ti=0;ti<TYPES.length;ti++)ICP[TYPES[ti].id]=await iconPng(TYPES[ti]);
     for(var si=0;si<SECS.length;si++){var s=SECS[si];setXmsg("Drawing section "+s.n+" of "+SECS.length+"…");doc.addPage();
@@ -2315,7 +2339,7 @@ async function doExport(opts){opts=opts&&opts.snap?opts:{};if(exporting)return;
         var yy=ty+4.2;lines.forEach(function(l){doc.text(pdfText(l),cx,yy);yy+=3.8});
         if(P2.notes){doc.setTextColor(17,20,24);doc.text(doc.splitTextToSize(pdfText(P2.notes),pcw).slice(0,3),cx,yy+0.6)}}}
     var np=doc.getNumberOfPages();for(var pg=1;pg<=np;pg++){doc.setPage(pg);doc.setFontSize(8);doc.setTextColor(152,162,176);doc.text("Page "+pg+" of "+np+"  |  Sungai Geroh race map  |  For planning, not navigation",PW-M,207,{align:"right"})}
-    var blob=doc.output("blob"),fname="Sungai-Geroh-briefing-"+now.toISOString().slice(0,10)+".pdf";window.__lastPdf=blob;
+    var blob=doc.output("blob"),fname=curRiver.title.replace(/ /g,"-")+"-briefing-"+now.toISOString().slice(0,10)+".pdf";window.__lastPdf=blob;
     if(!opts.snap){var tot2={race:0,safety:0,hazard:0};items.forEach(function(it){var t=TYPE[it.type];if(t&&tot2[t.fam]!=null)tot2[t.fam]++});
       saveReport({at:now.getTime(),by:byName,brief:Object.assign({},brief),counts:{race:tot2.race,safety:tot2.safety,hazard:hazCount(),wps:wps.size,ink:ink.size,photos:photoCount()},snap:makeSnap()})}
     if(!dl&&window.matchMedia&&matchMedia("(pointer:coarse)").matches){pdfReady(blob,fname);setXmsg("PDF ready");return}
