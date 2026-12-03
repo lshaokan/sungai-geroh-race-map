@@ -2496,11 +2496,12 @@ function backfillDept(){if(!fbFs||myRole!=="admin")return;fbFs.collection("membe
   [["items",items],["waypoints",wps],["ink",ink]].forEach(function(p){p[1].forEach(function(o,id){var c=o&&o.cr;if(!c||!c.uid||n>=300)return;var up={};if(!c.dept&&dep[c.uid]){up["cr.dept"]=dep[c.uid];c.dept=dep[c.uid]}if(!c.pk&&pks[c.uid]){up["cr.pk"]=pks[c.uid];c.pk=pks[c.uid]}
     if(!Object.keys(up).length)return;n++;fbFs.doc(p[0]+"/"+id).update(up).catch(function(){})})})},function(){})}
 /* ---------- Live locations: people in River mode can share where they are; everyone with the link sees them ----------
-   live/{uid} = {name,dept,x,y,acc,at}. Sent at most once a minute, or every 10 s while moving more than ~25 m. */
-var sharing=false,liveLast=null,liveMap=new Map(),liveOff=null,LIVE_MAX=30*60e3;
+   live/{uid} = {name,dept,x,y,acc,at}. Sent once a minute (also while standing still), or every 10 s while moving more than ~25 m. */
+var sharing=false,liveHb=null,liveLast=null,liveMap=new Map(),liveOff=null,LIVE_MAX=30*60e3;
 function setShare(on,quiet){if(on){if(!fbFs){rvToast("Sharing needs the shared plan",false);return}if(!canWrite){joinSheet("editor");return}}
   sharing=!!on;try{localStorage.setItem("geroh-share",sharing?"1":"0")}catch(_){}var b=rvEl("rvShare");if(b)b.setAttribute("aria-pressed",String(sharing));
-  if(sharing){liveLast=null;liveTick();if(!quiet)rvToast("Sharing your location with the team. Keep this screen on: phones stop sending when locked.",false)}
+  clearInterval(liveHb);liveHb=null;
+  if(sharing){liveLast=null;liveTick();liveHb=setInterval(liveTick,20e3);/* phones send no GPS update while you stand still: keep saying "still here" once a minute */if(!quiet)rvToast("Sharing your location with the team. Keep this screen on: phones stop sending when locked.",false)}
   else{if(fbFs&&fbUid)fbFs.doc("live/"+fbUid).delete().catch(function(){});if(!quiet)rvToast("Stopped sharing your location",false)}}
 function liveTick(){if(!sharing||!gps||!fbFs||!fbUid)return;var now=Date.now(),moved=liveLast?Math.hypot(gps.x-liveLast.x,gps.y-liveLast.y):1e9;
   if(liveLast&&!(now-liveLast.at>60e3||(moved>11&&now-liveLast.at>10e3)))return;liveLast={x:gps.x,y:gps.y,at:now};
