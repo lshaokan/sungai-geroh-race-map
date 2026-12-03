@@ -712,11 +712,17 @@ var RIVERS={geroh:{key:"geroh",name:"Geroh",title:"Sungai Geroh",P:P,SECS:SECS,C
 (function(){var L=LAYERS.filter(function(z){return z.id==="rivers"})[0],ln=L&&L.lns.filter(function(l){return /Geruntum/.test(l.n)})[0];if(!ln)return;
   function near(x,y){var bi=0,bd=1e9;ln.pts.forEach(function(q,i){var d=Math.hypot(q[0]-x,q[1]-y);if(d<bd){bd=d;bi=i}});return bi}
   var a=near(1941.3,-373.8),b=near(2024.4,-141.3),pts=a<=b?ln.pts.slice(a,b+1):ln.pts.slice(b,a+1).reverse();
-  var out=[pts[0]];for(var i=1;i<pts.length;i++){var p=out[out.length-1],q=pts[i],d=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.ceil(d/14);for(var j=1;j<=n;j++)out.push([p[0]+(q[0]-p[0])*j/n,p[1]+(q[1]-p[1])*j/n])}
+  var out=[pts[0]];for(var i=1;i<pts.length;i++){var p=out[out.length-1],q=pts[i],d=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.ceil(d/2);for(var j=1;j<=n;j++)out.push([p[0]+(q[0]-p[0])*j/n,p[1]+(q[1]-p[1])*j/n])}
   var cum=[0];for(var k=1;k<out.length;k++)cum.push(cum[k-1]+Math.hypot(out[k][0]-out[k-1][0],out[k][1]-out[k-1][1]));var tot=cum[cum.length-1];
   var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;out.forEach(function(q){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])});
-  var sec={id:"g1",n:1,name:"Sg Geruntum",frm:"Lunch Spot 1",to:"Geruntum Gathering Point",a:0,b:out.length-1,c:"#0BA9CC",mid:Math.floor(out.length/2),l:[16,1,"start"],len:Math.round(tot*MPU)};
-  RIVERS.geruntum={key:"geruntum",name:"Geruntum",title:"Sungai Geruntum",P:out,SECS:[sec],CUM:cum,TOTAL:tot,up:"Lunch Spot 1",down:"Gathering Point",box:[x0-40,y0-40,x1-x0+80,y1-y0+80]}})();
+  /* four stretches (Marcus): 20 m start buffer below Lunch Spot 1, the middle split in half, 70 m finish buffer above the mouth */
+  function at(m){var t=m/MPU,k=0;while(k<cum.length-1&&cum[k]<t)k++;return k}var c1=at(20),c3=at(tot*MPU-70),c2=at((cum[c1]+cum[c3])/2*MPU);
+  function mk(id,n,name,frm,to,a,b,c,l){return{id:id,n:n,name:name,frm:frm,to:to,a:a,b:b,c:c,mid:Math.floor((a+b)/2),l:l,len:Math.round((cum[b]-cum[a])*MPU)}}
+  var secs=[mk("g1",1,"Start buffer","Lunch Spot 1","20 m below Lunch Spot 1",0,c1,"#0BA9CC",[16,1,"start"]),
+    mk("g2",2,"Upper Geruntum","20 m below Lunch Spot 1","Halfway",c1,c2,"#A61B4A",[16,1,"start"]),
+    mk("g3",3,"Lower Geruntum","Halfway","70 m above the river mouth",c2,c3,"#F8971B",[16,1,"start"]),
+    mk("g4",4,"Finish buffer","70 m above the river mouth","River mouth, Gathering Point",c3,out.length-1,"#795046",[16,1,"start"])];
+  RIVERS.geruntum={key:"geruntum",name:"Geruntum",title:"Sungai Geruntum",P:out,SECS:secs,CUM:cum,TOTAL:tot,up:"Lunch Spot 1",down:"Gathering Point",box:[x0-40,y0-40,x1-x0+80,y1-y0+80]}})();
 var RIVER_KEYS=Object.keys(RIVERS),activeRiver="geroh",curRiver=RIVERS.geroh;try{var ar0=localStorage.getItem("geroh-active-river");if(RIVERS[ar0])activeRiver=ar0}catch(_){}
 function useRiver(k){var Rv=RIVERS[k];P=Rv.P;SECS=Rv.SECS;CUM=Rv.CUM;TOTAL=Rv.TOTAL;BX=Rv.box[0];BY=Rv.box[1];BW=Rv.box[2];BH=Rv.box[3];curRiver=Rv}
 function riverOfSec(id){for(var k in RIVERS)if(RIVERS[k].SECS.some(function(x){return x.id===id}))return k;return activeRiver}
@@ -1226,7 +1232,7 @@ function trayDown(e,t,b){if(!canWrite)return;var sx=e.clientX,sy=e.clientY,gh=$(
 /* ---------- Ribbon ---------- */
 function buildRibbon(){var tr=$("rtrack");tr.textContent="";var bt=document.querySelector(".brand b");if(bt)bt.innerHTML='<span class="bsg">Sungai </span>'+curRiver.name;var en=document.querySelectorAll(".rends span");if(en.length===2){en[0].textContent=curRiver.up+" · upstream";en[1].textContent=curRiver.down+" · downstream"}
   document.querySelectorAll(".rivsw button").forEach(function(b){b.setAttribute("aria-pressed",String(b.dataset.r===activeRiver))});SECS.forEach(function(s){var b=h("button",{type:"button",className:"rseg",title:s.n+" · "+s.name,"aria-label":"Section "+s.n+", "+s.name,text:String(s.n)});
-  b.style.flexGrow=CUM[s.b]-CUM[s.a];b.onclick=function(){select({kind:"sec",id:s.id});zoomToSec(s)};s.rb=b;
+  b.style.flexGrow=Math.max(CUM[s.b]-CUM[s.a],TOTAL/SECS.length*0.6);/* short stretches stay tappable */b.onclick=function(){select({kind:"sec",id:s.id});zoomToSec(s)};s.rb=b;
   b.addEventListener("pointerenter",function(e){if(e.pointerType!=="touch")hoverSec(s,true)});b.addEventListener("pointerleave",function(e){if(e.pointerType!=="touch")hoverSec(s,false)});tr.appendChild(b)})}
 buildRibbon();
 function switchRiver(k,quiet){if(!RIVERS[k]||k===activeRiver)return;activeRiver=k;try{localStorage.setItem("geroh-active-river",k)}catch(_){}useRiver(k);buildRibbon();select(null);renderPips();renderItems();go(fitView());
