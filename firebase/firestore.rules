@@ -48,6 +48,8 @@ service cloud.firestore {
           || request.resource.data.get('type', '') == resource.data.get('type', '')
           || deptMay(famOf(request.resource.data.get('type', '')));
     }
+    // Live locations: you can only send or remove your own.
+    function liveOk(col, doc) { return col != 'live' || doc == request.auth.uid; }
     // Comments: only the writer or an admin can change or delete one.
     function commentOk(col) { return col != 'comments' || isAdmin() || mine(); }
 
@@ -85,11 +87,11 @@ service cloud.firestore {
     // The plan itself. Locked things: only admins can move, delete or unlock them.
     match /{col}/{doc} {
       allow read: if signedIn() && !special(col);
-      allow create: if isEditor() && !special(col) && mayCreate(col);
-      allow update: if isEditor() && !special(col) && mayChange(col) && commentOk(col) && typeOk(col)
+      allow create: if isEditor() && !special(col) && mayCreate(col) && liveOk(col, doc);
+      allow update: if isEditor() && !special(col) && mayChange(col) && commentOk(col) && typeOk(col) && liveOk(col, doc)
         && (!wasLocked() || isAdmin()
             || (request.resource.data.get('locked', false) == true && samePlace()));
-      allow delete: if isEditor() && !special(col) && mayChange(col) && commentOk(col) && (!wasLocked() || isAdmin());
+      allow delete: if isEditor() && !special(col) && mayChange(col) && commentOk(col) && liveOk(col, doc) && (!wasLocked() || isAdmin());
     }
   }
 }

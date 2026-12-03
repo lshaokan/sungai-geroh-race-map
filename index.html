@@ -368,6 +368,9 @@ textarea.inp{min-height:80px;resize:vertical;line-height:1.4}
 .rv-gps i{width:13px;height:13px;border-radius:50%;background:#98a2b0;flex:none}
 .rv-gps.ok i{background:#1a9a4b}.rv-gps.warn i{background:#ffc300}.rv-gps.bad i{background:#d7263d}
 .rv-help{width:58px;height:58px;border-radius:16px;background:#fff;color:var(--ink);display:grid;place-items:center;flex:none;box-shadow:0 8px 20px -10px rgba(0,0,0,.4)}.rv-help svg{width:28px;height:28px}
+.rv-share[aria-pressed="true"]{background:#1a9a4b;color:#fff}
+@media (max-width:400px){.rv-exit span{display:none}.rv-exit{padding:0 16px}.rv-top .rv-help{width:50px}.rv-top{gap:6px}}
+.livedot text{paint-order:stroke;stroke:#fff;stroke-width:3px}
 .rv-rec{width:58px;height:58px;border-radius:16px;background:#1b4fd8;color:#fff;display:grid;place-items:center;flex:none}
 .rv-rec svg{width:28px;height:28px}
 .rv-cross{position:absolute;width:40px;height:40px;pointer-events:none!important}
@@ -575,7 +578,7 @@ html,body{overscroll-behavior:none}
       <filter id="selglow" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feFlood flood-color="#ffc300"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
     <rect width="100%" height="100%" fill="url(#dots)"/>
-    <g id="world"><g id="gSat" style="display:none"></g><g id="gRoads"></g><g id="gLines"></g><g id="gRiver"></g><g id="gDeck"></g><g id="gInk"></g><g id="gMarks"></g><g id="gWp"></g><g id="gItems"></g><g id="gNotes"></g><g id="gMe"></g></g>
+    <g id="world"><g id="gSat" style="display:none"></g><g id="gRoads"></g><g id="gLines"></g><g id="gRiver"></g><g id="gDeck"></g><g id="gInk"></g><g id="gMarks"></g><g id="gWp"></g><g id="gItems"></g><g id="gNotes"></g><g id="gLive"></g><g id="gMe"></g></g>
   </svg>
 
   <div id="hud">
@@ -813,7 +816,7 @@ var nextMini=false,cardMini=false;
 var sel=null,tab="race",tool=null,armed=null,inkColor="#111418",penSeen=false;
 var canWrite=true,db=null,drag=null,clusterK=0,forceLevel=0,spider=null;
 var KEY="geroh-race-map-v1",LKEY="geroh-layers-v3";
-var layerOn={race:true,safety:true,hazard:true,logistics:true,ink:true,wp:true,hideOld:true,sat:false,river:true};var satOp=0.8;try{var so=parseFloat(localStorage.getItem("geroh-sat-op"));if(so>=.2&&so<=1)satOp=so}catch(_){}
+var layerOn={live:true,race:true,safety:true,hazard:true,logistics:true,ink:true,wp:true,hideOld:true,sat:false,river:true};var satOp=0.8;try{var so=parseFloat(localStorage.getItem("geroh-sat-op"));if(so>=.2&&so<=1)satOp=so}catch(_){}
 LAYERS.forEach(function(L){layerOn[L.id]=L.on});
 try{var sv=JSON.parse(localStorage.getItem(LKEY)||"null");if(sv)for(var k in sv)if(k in layerOn)layerOn[k]=!!sv[k]}catch(_){}
 
@@ -877,7 +880,7 @@ function pl(r){return r.map(function(p){return p.join(",")}).join(" ")}
       label(g,markText(m),Math.round(m.l[0]*off),m.l[1],m.l[2],cls,pri);m.fg=el("g",{},g)})});
 })();
 function hoverSec(s,on){s.g.classList.toggle("hov",on);if(s.badge)s.badge.classList.toggle("hov",on);if(s.rb)s.rb.classList.toggle("hov",on)}
-function applyLayers(){
+function applyLayers(){if(typeof renderLive==="function")setTimeout(renderLive,0);
   svg.classList.toggle("sat-on",!!layerOn.sat);svg.classList.toggle("noriver",!layerOn.river);$("satattr").hidden=!layerOn.sat;updSat();["race","safety","hazard","logistics","ink","wp"].forEach(function(k){svg.classList.toggle("off-"+k,!layerOn[k])});
   LAYERS.forEach(function(L){L.pts.forEach(function(m){m.g.style.display=(layerOn.hideOld&&m.isOld)||hidden["m:"+L.id+":"+m.ix]?"none":""});
     L.lns.forEach(function(ln,ix){var d=hidden["l:"+L.id+":"+ix]?"none":"";if(ln.el)ln.el.style.display=d;if(ln.hit)ln.hit.style.display=d});if(L.mg)L.mg.style.display=layerOn[L.id]?"":"none";if(L.g)L.g.style.display=layerOn[L.id]?"":"none"});
@@ -1584,6 +1587,7 @@ function renderLayers(){var p=$("pLayers");p.textContent="";p.appendChild(popDon
     p.appendChild(lrow(f,'<svg viewBox="-17 -17 34 34">'+token(TYPE[SAMPLE[f]])+'</svg>',FAM[f].name,n+" placed",n?function(){findNext(f)}:null))});
   p.appendChild(lrow("wp",'<svg viewBox="-17 -17 34 34">'+token(TYPE.waypoint)+'</svg>',"Waypoints",wps.size+" placed",wps.size?function(){findNext("wp")}:null));
   p.appendChild(lrow("ink",svgI(IC.pen),"Drawings and notes",ink.size+" on map",ink.size?function(){findNext("ink")}:null));
+  if(fbFs){var nl=liveNow().length;p.appendChild(lrow("live",'<svg viewBox="-12 -12 24 24"><circle r="9" fill="#ff7a00" stroke="#fff" stroke-width="2.5"/><circle r="3" fill="#fff"/></svg>',"Live locations",nl?nl+" sharing now":"Nobody sharing",nl?function(){findNext("live")}:null))}
   if(fbFs&&canWrite){var rb2=h("button",{type:"button",className:"btn",html:ico("undo")+"<span>Recently deleted</span>"});rb2.onclick=function(){closePops();binSheet()};p.appendChild(h("div",{className:"lrow hidrow"},[h("span",{text:"Deleted things stay here for 7 days"}),rb2]))}
   p.appendChild(h("h4",{text:"Background"}));
   p.appendChild(lrow("sat",'<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#2f5d3a"/><path d="M2 15c5-1 6-6 11-6s6 4 9 3v5a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="#4f7d4f"/><path d="M3 18c4-3 7-2 9-6s5-5 9-5" fill="none" stroke="#9fd3ff" stroke-width="2"/></svg>',"Satellite photo","Esri World Imagery, about 0.6 m per pixel"));
@@ -1606,6 +1610,7 @@ var findIx={};
 function findList(key){var out=[];
   if(FAM[key]&&key!=="point"){items.forEach(function(it){var t=TYPE[it.type];if(t&&t.fam===key)out.push({x:it.x,y:it.y,name:it.label||t.name})});return out}
   if(key==="wp"){wps.forEach(function(o){out.push({x:o.x,y:o.y,name:o.name||(o.st==="dot"?"Landmark":"Waypoint")})});return out}
+  if(key==="live"){liveNow().forEach(function(v){out.push({x:v.x,y:v.y,name:v.name+" · "+agoTxt(v.at)})});return out}
   if(key==="ink"){ink.forEach(function(d){var x=d.x,y=d.y;if(x==null&&d.pts&&d.pts.length>1){x=d.pts[0];y=d.pts[1]}if(x!=null)out.push({x:x,y:y,name:d.kind==="text"?"Note “"+d.text+"”":"Drawing"})});return out}
   var L=LAYERS.filter(function(z){return z.id===key})[0];if(!L)return out;
   L.pts.forEach(function(m){if(!(layerOn.hideOld&&m.isOld)&&!hidden["m:"+L.id+":"+m.ix])out.push({x:m.x,y:m.y,name:m.base||m.n})});
@@ -1992,6 +1997,7 @@ function rvEl(id){return document.getElementById(id)}
 function buildRiver(){var r=rvEl("river");r.innerHTML=
   '<div class="rv-top"><button type="button" class="rv-exit" id="rvExit">'+svgI(IC.close)+'<span>Exit</span></button>'+
   '<div class="rv-gps" id="rvGps" role="status"><i></i><span>Starting GPS…</span></div>'+
+  '<button type="button" class="rv-help rv-share" id="rvShare" aria-pressed="false" aria-label="Share my location" title="Share my location with the team">'+svgI('<circle cx="12" cy="12" r="2.4" fill="currentColor"/><path d="M8 8a5.6 5.6 0 0 0 0 8M16 8a5.6 5.6 0 0 1 0 8M5 5a9.9 9.9 0 0 0 0 14M19 5a9.9 9.9 0 0 1 0 14" '+S+'/>')+'</button>'+
   '<button type="button" class="rv-help" id="rvHelp" aria-label="River mode guide" title="River mode guide">'+svgI(IC.help)+'</button>'+
   '<button type="button" class="rv-rec" id="rvRec" hidden aria-label="Back to my position" title="Back to my position">'+svgI('<circle cx="12" cy="12" r="4" fill="currentColor"/><circle cx="12" cy="12" r="8.5" '+S+'/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3" '+S+'/>')+'</button></div>'+
   '<div class="rv-cross" id="rvCross" hidden>'+svgI('<path d="M12 2v7M12 15v7M2 12h7M15 12h7" stroke="#111418" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="12" r="2" fill="#d7263d"/>')+'</div>'+
@@ -2000,7 +2006,7 @@ function buildRiver(){var r=rvEl("river");r.innerHTML=
   '<div class="rv-sheet" id="rvSheet" hidden></div>';
   var g=rvEl("rvGrid");RV_BTNS.forEach(function(bt){var b=h("button",{type:"button",className:"rv-btn "+bt[2],html:tokSvg(TYPE[bt[0]],null,48)+"<span></span>"});b.querySelector("span").textContent=bt[1];
     b.onclick=function(){if(bt[1]==="Hazard")pickTypes("What's the hazard?",HAZ_TYPES,"haz");else if(bt[1]==="External")pickTypes("External",EXT_TYPES,"");else if(bt[1]==="Waypoint")rvWaypoint();else rvPlace(bt[0])};g.appendChild(b)});
-  rvEl("rvExit").onclick=exitRiver;rvEl("rvHelp").onclick=function(){rvEl("rvSheet").hidden=true;riverTour()};rvEl("rvRec").onclick=function(){following=true;rvEl("rvRec").hidden=true;rvEl("rvCross").hidden=true;if(gps)rvFollow(true)}}
+  rvEl("rvExit").onclick=exitRiver;rvEl("rvShare").onclick=function(){setShare(!sharing)};rvEl("rvHelp").onclick=function(){rvEl("rvSheet").hidden=true;riverTour()};rvEl("rvRec").onclick=function(){following=true;rvEl("rvRec").hidden=true;rvEl("rvCross").hidden=true;if(gps)rvFollow(true)}}
 function rvFree(){var r=svg.getBoundingClientRect(),t=rvEl("river").querySelector(".rv-top").getBoundingClientRect(),g=rvEl("rvGrid").getBoundingClientRect();
   return{t:t.bottom-r.top+8,b:r.bottom-g.top+8,l:12,r:12,w:r.width,h:r.height}}
 function placeCross(){var f=rvFree(),c=rvEl("rvCross");c.style.left=(f.w/2-20)+"px";c.style.top=(f.t+(f.h-f.t-f.b)/2-20)+"px"}
@@ -2008,14 +2014,14 @@ function rvCentreWorld(){var f=rvFree(),r=svg.getBoundingClientRect();return toW
 function enterRiver(){if(riverOn)return;riverOn=true;try{localStorage.setItem("geroh-river",String(Date.now()))}catch(_){}closePops();closeExport();select(null);setArmed(null);setTool(null);document.body.classList.add("rivermode");
   if(!rvEl("river").firstChild)buildRiver();rvEl("river").hidden=false;following=true;rvEl("rvRec").hidden=true;placeCross();
   if(!myName){nameSheet(function(){startGeo();maybeRiverTour()})}else{startGeo();maybeRiverTour()}}
-function exitRiver(){riverOn=false;try{localStorage.removeItem("geroh-river")}catch(_){}document.body.classList.remove("rivermode");rvEl("river").hidden=true;rvEl("rvSheet").hidden=true;
+function exitRiver(){if(sharing)setShare(false,true);riverOn=false;try{localStorage.removeItem("geroh-river")}catch(_){}document.body.classList.remove("rivermode");rvEl("river").hidden=true;rvEl("rvSheet").hidden=true;
   if(geoWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(geoWatch);geoWatch=null}
   renderMe();go(fitView())}
 function gpsStatus(cls,text){var g=rvEl("rvGps");if(!g)return;g.className="rv-gps "+cls;g.lastChild.textContent=text}
 function startGeo(){if(!navigator.geolocation){gpsStatus("bad","This device has no location");return}
   gpsStatus("","Finding you… allow location if asked");
   geoWatch=navigator.geolocation.watchPosition(function(p){var c=p.coords,w=ll2w(c.latitude,c.longitude);
-      gps={x:w.x,y:w.y,acc:c.accuracy||0,heading:(c.heading!=null&&!isNaN(c.heading)&&c.speed>0.5)?c.heading:null,t:Date.now()};
+      gps={x:w.x,y:w.y,acc:c.accuracy||0,heading:(c.heading!=null&&!isNaN(c.heading)&&c.speed>0.5)?c.heading:null,t:Date.now()};liveTick();
       var r=onRiver(gps.x,gps.y),dm=r.d*MPU,acc=Math.round(gps.acc);
       if(dm>1500)gpsStatus("warn","You're "+(dm/1000).toFixed(1)+" km from the river · ±"+acc+" m");
       else gpsStatus(acc<=20?"ok":"warn","GPS ±"+acc+" m · section "+secOfIdx(r.i).n+" · km "+(r.s*MPU/1000).toFixed(2));
@@ -2459,6 +2465,25 @@ function watchLead(){if(leadOff){leadOff();leadOff=null}if(myRole==="lead"&&myLe
 function backfillDept(){if(!fbFs||myRole!=="admin")return;fbFs.collection("members").get().then(function(sn){var dep={},pks={};sn.forEach(function(d){var v=d.data()||{};if(v.dept)dep[d.id]=v.dept;var k=pkOfMember(v);if(k)pks[d.id]=k});var n=0;
   [["items",items],["waypoints",wps],["ink",ink]].forEach(function(p){p[1].forEach(function(o,id){var c=o&&o.cr;if(!c||!c.uid||n>=300)return;var up={};if(!c.dept&&dep[c.uid]){up["cr.dept"]=dep[c.uid];c.dept=dep[c.uid]}if(!c.pk&&pks[c.uid]){up["cr.pk"]=pks[c.uid];c.pk=pks[c.uid]}
     if(!Object.keys(up).length)return;n++;fbFs.doc(p[0]+"/"+id).update(up).catch(function(){})})})},function(){})}
+/* ---------- Live locations: people in River mode can share where they are; everyone with the link sees them ----------
+   live/{uid} = {name,dept,x,y,acc,at}. Sent at most once a minute, or every 10 s while moving more than ~25 m. */
+var sharing=false,liveLast=null,liveMap=new Map(),liveOff=null,LIVE_MAX=30*60e3;
+function setShare(on,quiet){if(on){if(!fbFs){rvToast("Sharing needs the shared plan",false);return}if(!canWrite){joinSheet("editor");return}}
+  sharing=!!on;try{localStorage.setItem("geroh-share",sharing?"1":"0")}catch(_){}var b=rvEl("rvShare");if(b)b.setAttribute("aria-pressed",String(sharing));
+  if(sharing){liveLast=null;liveTick();if(!quiet)rvToast("Sharing your location with the team. Keep this screen on: phones stop sending when locked.",false)}
+  else{if(fbFs&&fbUid)fbFs.doc("live/"+fbUid).delete().catch(function(){});if(!quiet)rvToast("Stopped sharing your location",false)}}
+function liveTick(){if(!sharing||!gps||!fbFs||!fbUid)return;var now=Date.now(),moved=liveLast?Math.hypot(gps.x-liveLast.x,gps.y-liveLast.y):1e9;
+  if(liveLast&&!(now-liveLast.at>60e3||(moved>11&&now-liveLast.at>10e3)))return;liveLast={x:gps.x,y:gps.y,at:now};
+  fbFs.doc("live/"+fbUid).set({name:myName||"Someone",dept:myDept||"",x:Math.round(gps.x*10)/10,y:Math.round(gps.y*10)/10,acc:Math.round(gps.acc||0),at:now}).catch(function(){})}
+function liveNow(){var cut=Date.now()-LIVE_MAX,out=[];liveMap.forEach(function(v,id){if(v.at>=cut&&id!==fbUid)out.push(v)});return out}
+function startLive(){if(!fbFs)return;if(liveOff)liveOff();liveOff=fbFs.collection("live").where("at",">=",Date.now()-LIVE_MAX).onSnapshot(function(sn){
+    sn.docChanges().forEach(function(c){if(c.type==="removed")liveMap.delete(c.doc.id);else{var v=c.doc.data()||{};if(typeof v.x==="number"&&typeof v.y==="number")liveMap.set(c.doc.id,{id:c.doc.id,name:String(v.name||"Someone").slice(0,40),dept:String(v.dept||""),x:v.x,y:v.y,acc:+v.acc||0,at:+v.at||0})}});renderLive()},function(){});
+  setInterval(renderLive,30e3);try{if(localStorage.getItem("geroh-share")==="1"&&riverOn)setShare(true,true)}catch(_){}}
+function renderLive(){var g=$("gLive");if(!g)return;g.textContent="";posEls=posEls.filter(function(p){return p.kind!=="live"});if(!layerOn.live)return;var now=Date.now();
+  liveNow().forEach(function(v){var old=now-v.at>5*60e3,el=document.createElementNS(NS,"g");el.setAttribute("class","livedot");el.setAttribute("opacity",old?.45:1);
+    el.innerHTML='<circle r="10" fill="#ff7a00" stroke="#fff" stroke-width="3"/><circle r="3.4" fill="#fff"/><text x="14" y="4" style="font:700 12px var(--map)" fill="#111418"></text>';
+    var t=el.querySelector("text");t.textContent=v.name.split(/\s+/)[0]+" · "+agoTxt(v.at).replace(" ago","");var ti=document.createElementNS(NS,"title");ti.textContent=v.name+(v.dept?" ("+v.dept+")":"")+", last seen "+agoTxt(v.at);el.appendChild(ti);
+    g.appendChild(el);var pe={el:el,x:v.x,y:v.y,kind:"live"};posEls.push(pe);el.setAttribute("transform","translate("+v.x+","+v.y+") scale("+1/view.k+")")})}
 function startComments(){if(!fbFs)return;fbFs.collection("ccount").doc("all").onSnapshot(function(d){var n=(d.exists&&d.data().n)||{};var ch=JSON.stringify(n)!==JSON.stringify(cmCount);cmCount=n;if(ch){renderItems();renderPins();cmPaint()}},function(){})}
 function cmBump(key,v){if(!fbFs)return;var o={};o[key]=v;fbFs.collection("ccount").doc("all").set({n:o},{merge:true}).catch(function(){})}
 function cmWatch(key){if(cmSub&&cmSub.key===key)return cmSub;cmStop();var me=cmSub={key:key,list:null,off:null};
@@ -2619,7 +2644,7 @@ async function startFirebase(){var B="https://www.gstatic.com/firebasejs/10.12.2
     var mem=null;try{mem=await fbFs.doc("members/"+fbUid).get()}catch(_){}
     if(mem&&mem.exists){var md=mem.data()||{};myRole=md.role==="admin"?"admin":md.role==="lead"?"lead":"editor";if(typeof md.name==="string"&&md.name)myName=md.name.slice(0,40);if(typeof md.dept==="string")myDept=md.dept.slice(0,40);
       myPk=pkOfMember(md);if(myPk&&md.pk!==myPk)fbFs.doc("members/"+fbUid).update({pk:myPk}).catch(function(){})}else myRole="viewer";
-    setWrite(myRole!=="viewer");startShared(fbFs);startComments();startFeed();watchLead();if(myRole==="admin")setTimeout(backfillDept,6000);logVisit();handleInvite();
+    setWrite(myRole!=="viewer");startShared(fbFs);startComments();startFeed();startLive();watchLead();if(myRole==="admin")setTimeout(backfillDept,6000);logVisit();handleInvite();
   }catch(e){setStatus("Offline · on this device","warn")}}
 function setWrite(ok){canWrite=ok;if(!ok){setArmed(null);setTool(null)}renderTabs();renderTray();updUndo();renderCard();setStatus(ok?"Live":"View only",ok?"ok":"warn");renderAcct()}
 /* ---------- Joining: view only → editor (name + department) → admin (+ admin code) ---------- */

@@ -146,6 +146,13 @@ check("Activities adds a waypoint", setd("waypoints/d12", {"name": "x", "x": 1, 
 check("Activities changes its flag into a lorry", setd("items/d1", {"type": "truck", "x": 1, "y": 1, "cr": CA}, dA), False)
 check("Activities changes its flag into a stop bar", setd("items/d1", {"type": "stop", "x": 1, "y": 1, "cr": CA}, dA), True)
 check("admin places anything", setd("items/d13", {"type": "truck", "x": 1, "y": 1}, ad), True)
+# live locations
+check("Kitchen shares own location", setd(f"live/{uK}", {"name": "Kit", "x": 1, "y": 2, "at": 1}, dK), True)
+check("someone writes another person's location", setd(f"live/{uK}", {"name": "Fake", "x": 9, "y": 9, "at": 2}, dA), False)
+check("viewer (not logged in) reads live locations", lst("live", viewer), True)
+check("viewer shares a location", setd(f"live/{vu}", {"name": "V", "x": 1, "y": 1, "at": 1}, viewer), False)
+check("someone deletes another person's location", dele(f"live/{uK}", dA), False)
+check("person stops sharing (deletes own)", dele(f"live/{uK}", dK), True)
 check("editor logs out (deletes own member doc)", dele(f"members/{eu}", ed), True)
 check("logged-out editor adds item", setd("items/i2", {"type": "tube", "x": 1, "y": 1}, ed), False)
 check("logged-out editor still reads plan", lst("items", ed), True)

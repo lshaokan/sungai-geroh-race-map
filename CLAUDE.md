@@ -16,7 +16,7 @@ pushing to `main` goes straight to the live site.
   Collections: `items` (dock icons), `waypoints`, `ink` (drawings + text notes), `markx`
   (extras on Google-map markers), `notes` (section notes), `brief`, `reports`, `photos`
   (chunked over 900 kB as `id~0..n`), `comments`, `ccount`, `feed` (recent changes, 16 h),
-  `bin` (recently deleted), `members`, `leads`, `log`, `visits`.
+  `bin` (recently deleted), `live` (shared GPS, own doc only), `members`, `leads`, `log`, `visits`.
 - Without Firebase the app falls back to localStorage on the device.
 
 ## Who can do what (the important part)
