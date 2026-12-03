@@ -10,6 +10,7 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "firebase": "^10.12.2",
     "firebase-tools": "^13.29.1",
     "jspdf": "^2.5.1"
   }
