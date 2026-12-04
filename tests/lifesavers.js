@@ -91,6 +91,19 @@ for(let i=1;i<=10;i++){await tp('touchMove',c.x+14+(t.x+60-c.x-14)*i/10,c.y+c.he
 await tp('touchEnd');await P.waitForTimeout(1200);
 ok('nothing left lifted',(await P.locator('#lsv .lifted').count())===0);
 ok('finger drag to Downstream',(await where(P,fname))==='staff:pos:down',fname+' '+await where(P,fname));
+// 5 iPad portrait: finger drags straight away, no hold
+const I=await mk('ipad',{width:820,height:1180},true);await joinCode(I,'Luke','Chiang','River Safety',LEAD);await openB(I);
+await I.locator('#lsv [data-day="2"]').click();await I.waitForTimeout(600);
+const ic=I.locator('#lsv .lpool .lchip').first();const iname=await ic.getAttribute('data-id');const ib=await ic.boundingBox();const it=await I.locator('#lsv .tribe[data-drop="staff:Celts"]').boundingBox();
+const icdp=await I.context().newCDPSession(I);const itp=(type,x,y)=>icdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
+await itp('touchStart',ib.x+14,ib.y+ib.height/2);
+for(let i=1;i<=12;i++){await itp('touchMove',ib.x+14+(it.x+60-ib.x-14)*i/12,ib.y+ib.height/2+(it.y+50-ib.y-ib.height/2)*i/12);await I.waitForTimeout(16)}
+await itp('touchEnd');await I.waitForTimeout(1200);
+ok('iPad finger drag, no hold',(await where(I,iname))==='staff:Celts',iname+' '+await where(I,iname));
+await I.locator('#lsv [data-tab="gear"]').click();await I.waitForTimeout(400);
+const gb=await I.locator('#lsv .ltray .gitem').first().boundingBox();const gid=await I.locator('#lsv .ltray .gitem').first().getAttribute('data-id');const sb=await I.locator('#lsv .slot').first().boundingBox();const sname=(await I.locator('#lsv .slot').first().getAttribute('data-drop')).slice(5);
+await itp('touchStart',gb.x+20,gb.y+20);for(let i=1;i<=12;i++){await itp('touchMove',gb.x+20+(sb.x+40-gb.x-20)*i/12,gb.y+20+(sb.y+25-gb.y-20)*i/12);await I.waitForTimeout(16)}await itp('touchEnd');await I.waitForTimeout(1200);
+ok('iPad finger drag of a throw bag',(await I.$$eval('#lsv .slot .gitem',x=>x.map(e=>e.dataset.id))).includes(gid),gid+' -> '+sname);
 await P.screenshot({path:'lsv-phone.png'});await L.screenshot({path:'lsv-ipad.png'});
 console.log(errs.length?'ERRORS '+errs.join(' | '):'no page errors');
 console.log(pass+'/'+(pass+fail)+' passed');await b.close();process.exit(fail||errs.length?1:0)})();

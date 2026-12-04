@@ -80,6 +80,7 @@
 #lsv .lchip.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
 #lsv .lifted{opacity:.35}
 #lsv .lchip[data-off]{opacity:.45;cursor:not-allowed}
+@media (min-width:600px) and (min-height:600px){#lsv .lchip,#lsv .gitem{touch-action:none}}
 #lsv .lchip:focus-visible,#lsv .gitem:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lsv .x{border:0;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;padding:0 0 0 2px;cursor:pointer}
 #lsv.lview .x{display:none}
@@ -3314,7 +3315,7 @@ function wire(){
     if(e.key==="Enter"&&e.target.matches&&e.target.matches('[data-el="nn"]'))addName();
     if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute&&e.target.getAttribute("role")==="button"&&e.target.matches(".lchip,.gitem")){e.preventDefault();e.target.click()}});
   root.addEventListener("pointerdown",function(e){if(!canEdit())return;var c=e.target.closest("[data-drag]");if(!c||c.dataset.off||e.target.closest("[data-remove]")||e.button)return;
-    drag={kind:c.dataset.drag,id:c.dataset.id,src:c,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType==="touch",pid:e.pointerId};
+    drag={kind:c.dataset.drag,id:c.dataset.id,src:c,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType==="touch"&&!bigTouch(),pid:e.pointerId};
     if(drag.touch)holdT=setTimeout(function(){if(drag&&!drag.on)startDrag()},220)});
   document.addEventListener("pointermove",function(e){if(!drag||e.pointerId!==drag.pid)return;
     if(!drag.on){var m=Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0);if(drag.touch){if(m>8){clearTimeout(holdT);drag=null}return}if(m<=6)return;drag.x=e.clientX;drag.y=e.clientY;startDrag()}
@@ -3324,6 +3325,8 @@ function wire(){
   document.addEventListener("touchend",function(){if(drag&&drag.on)endDrag()});
   document.addEventListener("pointercancel",function(){if(drag&&drag.on)return;clearTimeout(holdT);drag=null});
   root.addEventListener("contextmenu",function(e){if(e.target.closest("[data-drag]"))e.preventDefault()})}
+/* iPad and bigger: a finger drags names and kit straight away (like the map's dock); phones hold briefly first so the lists still scroll */
+function bigTouch(){return Math.min(innerWidth,innerHeight)>=600}
 function todayIdx(){var i=Math.floor((Date.now()-DAY0)/864e5);return i>=0&&i<6?i:null}
 var opened=false;
 function open(){if(!root)build();if(!opened){opened=true;var t=todayIdx();day=t==null?1:t}
