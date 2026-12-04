@@ -91,6 +91,14 @@ for(let i=1;i<=10;i++){await tp('touchMove',c.x+14+(t.x+60-c.x-14)*i/10,c.y+c.he
 await tp('touchEnd');await P.waitForTimeout(1200);
 ok('nothing left lifted',(await P.locator('#lsv .lifted').count())===0);
 ok('finger drag to Downstream',(await where(P,fname))==='staff:pos:down',fname+' '+await where(P,fname));
+// phone drawer: pull up, tap to close
+const dh=()=>P.evaluate(()=>Math.round(document.querySelector('#lsv .ltray').getBoundingClientRect().height));
+const h0=await dh();const gb0=await P.locator('#lsv .lgrip').boundingBox();
+const pc=await P.context().newCDPSession(P);const ptp=(type,x,y)=>pc.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
+await ptp('touchStart',195,gb0.y+20);for(let i=1;i<=8;i++){await ptp('touchMove',195,gb0.y+20-40*i);await P.waitForTimeout(16)}await ptp('touchEnd');await P.waitForTimeout(500);
+const h1=await dh();ok('drawer pulls up and settles tall',h1>h0+150,h0+' -> '+h1);
+await P.locator('#lsv .lgrip').tap();await P.waitForTimeout(500);const h2=await dh();ok('tap handle closes drawer',h2<70,String(h2));
+await P.locator('#lsv .lgrip').tap();await P.waitForTimeout(500);ok('tap handle opens to half',Math.abs((await dh())-Math.round(844*0.42))<4,String(await dh()));
 // phone taps (real touch taps): viewer gets a message, lead places by tap-tap
 const PV=await mk('phone-viewer',{width:390,height:844},true);await openB(PV);
 await PV.locator('#lsv .lpool .lchip').first().tap();await PV.waitForTimeout(300);

@@ -55,6 +55,7 @@ See `tests/README.md`. Always run the relevant tests plus `layout-audit.js` befo
 
 Red **Lifesavers** button in the header opens a full-screen board (`#lsv`, code block `var lsv=(function(){...`).
 Also opens from `#lifesavers` in the URL.
+- On phones the list is a drawer (pull the handle up/down, tap it to open/close; it shrinks while you place someone).
 - Personnel tab: drag lifesavers onto river positions (Upstream, Last man, Downstream) and the 23 tribes, per camp day
   (Day 1 to Day 6 = Mon 14 to Sat 19 Dec 2026). Tap a name, then tap a box, also works (phones).
 - Equipment tab: 9 throw bags (TB1..TB9) and 2 Klymits (K1, K2, `img/klymit.png`) dragged onto lifesavers.

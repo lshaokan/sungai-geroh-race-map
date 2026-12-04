@@ -80,4 +80,4 @@ Screenshots and PDFs the tests write land in `tests/` and are git-ignored.
 | view-everyone.js, view-everyone-rules.py | View everyone mode (opened the link, not logged in): sees every department's things on both rivers, comments, notes, recent changes, live dots, can switch river / layers / River mode / download the PDF, and nothing they do reaches the database. Rules side: reads everything in the plan, writes nothing, no admin data |
 | pdf-export.js, phone-*.js | PDF export (rotated maps), phone layout, phone PDF sheet, phone "Add an icon" |
 
-**Lifesavers board:** `NODE_OPTIONS="--require ./cdn-shim.js" node lifesavers.js "$ADMIN_CODE" "$LEAD_CODE"` (expect "33/33 passed").
+**Lifesavers board:** `NODE_OPTIONS="--require ./cdn-shim.js" node lifesavers.js "$ADMIN_CODE" "$LEAD_CODE"` (expect "36/36 passed").
