@@ -801,13 +801,14 @@ var RIVERS={geroh:{key:"geroh",name:"Geroh",title:"Sungai Geroh",P:P,SECS:SECS,C
   var out=[pts[0]];for(var i=1;i<pts.length;i++){var p=out[out.length-1],q=pts[i],d=Math.hypot(q[0]-p[0],q[1]-p[1]),n=Math.ceil(d/2);for(var j=1;j<=n;j++)out.push([p[0]+(q[0]-p[0])*j/n,p[1]+(q[1]-p[1])*j/n])}
   var cum=[0];for(var k=1;k<out.length;k++)cum.push(cum[k-1]+Math.hypot(out[k][0]-out[k-1][0],out[k][1]-out[k-1][1]));var tot=cum[cum.length-1];
   var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;out.forEach(function(q){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])});
-  /* four stretches (Marcus): 20 m start buffer below Lunch Spot 1, the middle split in half, 70 m finish buffer above the mouth */
+  /* numbered from the bottom up (Marcus, 4 Dec): 1 at the river mouth, 4 below Lunch Spot 1. Ids g1..g4 stay so saved notes keep their stretch.
+     four stretches (Marcus): 20 m start buffer below Lunch Spot 1, the middle split in half, 70 m finish buffer above the mouth */
   function at(m){var t=m/MPU,k=0;while(k<cum.length-1&&cum[k]<t)k++;return k}var c1=at(20),c3=at(tot*MPU-70),c2=at((cum[c1]+cum[c3])/2*MPU);
   function mk(id,n,name,frm,to,a,b,c,l){return{id:id,n:n,name:name,frm:frm,to:to,a:a,b:b,c:c,mid:Math.floor((a+b)/2),l:l,len:Math.round((cum[b]-cum[a])*MPU)}}
-  var secs=[mk("g1",1,"Start buffer","Lunch Spot 1","20 m below Lunch Spot 1",0,c1,"#0BA9CC",[16,1,"start"]),
-    mk("g2",2,"Upper Geruntum","20 m below Lunch Spot 1","Halfway",c1,c2,"#A61B4A",[16,1,"start"]),
-    mk("g3",3,"Lower Geruntum","Halfway","70 m above the river mouth",c2,c3,"#F8971B",[16,1,"start"]),
-    mk("g4",4,"Finish buffer","70 m above the river mouth","River mouth, Gathering Point",c3,out.length-1,"#795046",[16,1,"start"])];
+  var secs=[mk("g1",4,"Start buffer","Lunch Spot 1","20 m below Lunch Spot 1",0,c1,"#0BA9CC",[16,1,"start"]),
+    mk("g2",3,"Upper Geruntum","20 m below Lunch Spot 1","Halfway",c1,c2,"#A61B4A",[16,1,"start"]),
+    mk("g3",2,"Lower Geruntum","Halfway","70 m above the river mouth",c2,c3,"#F8971B",[16,1,"start"]),
+    mk("g4",1,"Finish buffer","70 m above the river mouth","River mouth, Gathering Point",c3,out.length-1,"#795046",[16,1,"start"])];
   RIVERS.geruntum={key:"geruntum",name:"Geruntum",title:"Sungai Geruntum",P:out,SECS:secs,CUM:cum,TOTAL:tot,up:"Lunch Spot 1",down:"Gathering Point",box:[x0-40,y0-40,x1-x0+80,y1-y0+80]}})();
 var RIVER_KEYS=Object.keys(RIVERS),activeRiver="geroh",curRiver=RIVERS.geroh;try{var ar0=localStorage.getItem("geroh-active-river");if(RIVERS[ar0])activeRiver=ar0}catch(_){}
 function useRiver(k){var Rv=RIVERS[k];P=Rv.P;SECS=Rv.SECS;CUM=Rv.CUM;TOTAL=Rv.TOTAL;BX=Rv.box[0];BY=Rv.box[1];BW=Rv.box[2];BH=Rv.box[3];curRiver=Rv}
