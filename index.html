@@ -2397,7 +2397,7 @@ function useSnap(sn,br){var bk={items:items,wps:wps,ink:ink,notes:notes,mo:mo,br
   if(br)brief=cleanBrief(br);if(sn.layers)for(var k2 in sn.layers)if(k2 in layerOn)layerOn[k2]=!!sn.layers[k2];
   applyLayers();renderItems();renderPins();renderInk();
   return function(){items=bk.items;wps=bk.wps;ink=bk.ink;notes=bk.notes;mo=bk.mo;brief=bk.brief;for(var k3 in bk.layers)layerOn[k3]=bk.layers[k3];applyLayers();renderItems();renderPins();renderInk();renderCard()}}
-function saveReport(r){r.id="r"+r.at;reports=[r].concat(reports.filter(function(x){return x.id!==r.id})).slice(0,6);
+function saveReport(r){if(fbFs&&!canWrite)return;/* viewers get their PDF, but it isn't the team's latest briefing */r.id="r"+r.at;reports=[r].concat(reports.filter(function(x){return x.id!==r.id})).slice(0,6);
   if(db)store("reports",r.id,{at:r.at,by:r.by,brief:r.brief,counts:r.counts,snap:r.snap});else saveReportsLocal();renderLatestBar()}
 function saveReportsLocal(){try{localStorage.setItem("geroh-reports",JSON.stringify(reports))}catch(_){try{localStorage.setItem("geroh-reports",JSON.stringify(reports.slice(0,1)))}catch(__){}}}
 function fmtWhen(ms,long){var d=new Date(ms);return d.toLocaleDateString("en-GB",long?{weekday:"short",day:"numeric",month:"short",year:"numeric"}:{day:"numeric",month:"short"})+", "+d.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"})}
@@ -2518,11 +2518,12 @@ function backfillDept(){if(!fbFs||myRole!=="admin")return;fbFs.collection("membe
   [["items",items],["waypoints",wps],["ink",ink]].forEach(function(p){p[1].forEach(function(o,id){var c=o&&o.cr;if(!c||!c.uid||n>=300)return;var up={};if(!c.dept&&dep[c.uid]){up["cr.dept"]=dep[c.uid];c.dept=dep[c.uid]}if(!c.pk&&pks[c.uid]){up["cr.pk"]=pks[c.uid];c.pk=pks[c.uid]}
     if(!Object.keys(up).length)return;n++;fbFs.doc(p[0]+"/"+id).update(up).catch(function(){})})})},function(){})}
 /* ---------- Live locations: people in River mode can share where they are; everyone with the link sees them ----------
-   live/{uid} = {name,dept,x,y,acc,at}. Sent at most once a minute, or every 10 s while moving more than ~25 m. */
-var sharing=false,liveLast=null,liveMap=new Map(),liveOff=null,LIVE_MAX=30*60e3;
+   live/{uid} = {name,dept,x,y,acc,at}. Sent once a minute (also while standing still), or every 10 s while moving more than ~25 m. */
+var sharing=false,liveHb=null,liveLast=null,liveMap=new Map(),liveOff=null,LIVE_MAX=30*60e3;
 function setShare(on,quiet){if(on){if(!fbFs){rvToast("Sharing needs the shared plan",false);return}if(!canWrite&&myRole!=="guest"){joinSheet("code");return}}
   sharing=!!on;try{localStorage.setItem("geroh-share",sharing?"1":"0")}catch(_){}var b=rvEl("rvShare");if(b)b.setAttribute("aria-pressed",String(sharing));
-  if(sharing){liveLast=null;liveTick();if(!quiet)rvToast("Sharing your location with the team. Keep this screen on: phones stop sending when locked.",false)}
+  clearInterval(liveHb);liveHb=null;
+  if(sharing){liveLast=null;liveTick();liveHb=setInterval(liveTick,20e3);/* phones send no GPS update while you stand still: keep saying "still here" once a minute */if(!quiet)rvToast("Sharing your location with the team. Keep this screen on: phones stop sending when locked.",false)}
   else{if(fbFs&&fbUid)fbFs.doc("live/"+fbUid).delete().catch(function(){});if(!quiet)rvToast("Stopped sharing your location",false)}}
 function liveTick(){if(!sharing||!gps||!fbFs||!fbUid)return;var now=Date.now(),moved=liveLast?Math.hypot(gps.x-liveLast.x,gps.y-liveLast.y):1e9;
   if(liveLast&&!(now-liveLast.at>60e3||(moved>11&&now-liveLast.at>10e3)))return;liveLast={x:gps.x,y:gps.y,at:now};
