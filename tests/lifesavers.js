@@ -91,6 +91,15 @@ for(let i=1;i<=10;i++){await tp('touchMove',c.x+14+(t.x+60-c.x-14)*i/10,c.y+c.he
 await tp('touchEnd');await P.waitForTimeout(1200);
 ok('nothing left lifted',(await P.locator('#lsv .lifted').count())===0);
 ok('finger drag to Downstream',(await where(P,fname))==='staff:pos:down',fname+' '+await where(P,fname));
+// phone taps (real touch taps): viewer gets a message, lead places by tap-tap
+const PV=await mk('phone-viewer',{width:390,height:844},true);await openB(PV);
+await PV.locator('#lsv .lpool .lchip').first().tap();await PV.waitForTimeout(300);
+ok('phone viewer tap says why',await PV.locator('#lsv .lhint').isVisible(),await PV.locator('#lsv .lhint').textContent());
+const tn=await P.locator('#lsv .lpool .lchip').first().getAttribute('data-id');
+await P.locator('#lsv .lpool .lchip').first().tap();await P.waitForTimeout(300);
+await P.evaluate(()=>{const lv=document.getElementById('lsv');lv.scrollTop+=document.querySelector('#lsv .tribe[data-drop="staff:Aizu"]').getBoundingClientRect().top-150});await P.waitForTimeout(300);
+await P.locator('#lsv .tribe[data-drop="staff:Aizu"]').tap();await P.waitForTimeout(1200);
+ok('phone tap-tap places on Aizu',(await where(P,tn))==='staff:Aizu',tn+' '+await where(P,tn));
 // 5 iPad portrait: finger drags straight away, no hold
 const I=await mk('ipad',{width:820,height:1180},true);await joinCode(I,'Luke','Chiang','River Safety',LEAD);await openB(I);
 await I.locator('#lsv [data-day="2"]').click();await I.waitForTimeout(600);

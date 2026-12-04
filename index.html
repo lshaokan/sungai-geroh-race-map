@@ -81,6 +81,10 @@
 #lsv .lifted{opacity:.35}
 #lsv .lchip[data-off]{opacity:.45;cursor:not-allowed}
 @media (min-width:600px) and (min-height:600px){#lsv .lchip,#lsv .gitem{touch-action:none}}
+/* iPhone Safari only sends taps to a page-wide listener when the element looks clickable */
+#lsv,#lsv .lchip,#lsv .gitem,#lsv [data-drop]{cursor:pointer}
+#lsv .lchip,#lsv .gitem{cursor:grab}
+@media (hover:none){#lsv .lchip,#lsv .gitem{cursor:pointer}}
 #lsv .lchip:focus-visible,#lsv .gitem:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 #lsv .x{border:0;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;padding:0 0 0 2px;cursor:pointer}
 #lsv.lview .x{display:none}
@@ -3301,12 +3305,12 @@ function endDrag(){clearTimeout(holdT);if(!drag)return;var d0=drag;drag=null;
 function wire(){
   root.addEventListener("click",function(e){var t=e.target;
     if(t.closest("[data-act=close]")){close();return}
-    if(t.closest("[data-act=login]")){close();joinSheet("editor");return}
+    if(t.closest("[data-act=login]")){close();reopen=true;joinSheet("admin");return}
     var dy=t.closest("[data-day]");if(dy){day=+dy.dataset.day;selected=null;render();return}
     var tb=t.closest("[data-tab]");if(tb){tab=tb.dataset.tab;selected=null;render();return}
     if(t.closest("[data-act=copy]")){copyPrev();return}if(t.closest("[data-act=clear]")){clearDay();return}if(t.closest("[data-act=add]")){addName();return}
     if(justDragged){justDragged=false;return}
-    if(!canEdit())return;
+    if(!canEdit()){if(t.closest("[data-drag],[data-drop]"))roNote();return}
     var rm=t.closest("[data-remove]");if(rm){drop(rm.dataset.remove,rm.dataset.id,"pool");return}
     var dg=t.closest("[data-drag]");if(dg&&!dg.dataset.off){var k=dg.dataset.drag,id=dg.dataset.id;selected=isSel(k,id)?null:{kind:k,id:id};render();return}
     var dp=t.closest("[data-drop]");if(dp&&selected){var sp=split(dp.dataset.drop);if(sp[0]===selected.kind){drop(sp[0],selected.id,sp[1]);return}}
@@ -3327,13 +3331,17 @@ function wire(){
   root.addEventListener("contextmenu",function(e){if(e.target.closest("[data-drag]"))e.preventDefault()})}
 /* iPad and bigger: a finger drags names and kit straight away (like the map's dock); phones hold briefly first so the lists still scroll */
 function bigTouch(){return Math.min(innerWidth,innerHeight)>=600}
+/* tapping while view only: say why instead of doing nothing */
+var roT=0;function roNote(){var hn=el2("hint");hn.hidden=false;hn.textContent=fbFs&&canWrite&&fbUid?"View only: River Safety leads and admins can change this":"View only: log in as a River Safety lead or admin to change this";
+  clearTimeout(roT);roT=setTimeout(function(){if(!selected)hn.hidden=true},2600);try{if(navigator.vibrate)navigator.vibrate([30,40,30])}catch(_){}}
 function todayIdx(){var i=Math.floor((Date.now()-DAY0)/864e5);return i>=0&&i<6?i:null}
 var opened=false;
 function open(){if(!root)build();if(!opened){opened=true;var t=todayIdx();day=t==null?1:t}
   if(!fbFs){loadLocal();setSt("Saved on this device only","warn")}else listen();
   root.hidden=false;selected=null;render();try{root.querySelector(".lclose").focus({preventScroll:true})}catch(_){}}
 function close(){if(!root)return;root.hidden=true;selected=null;if(off){off();off=null}try{$("bLife").focus({preventScroll:true})}catch(_){}}
-function refresh(){if(root&&!root.hidden){if(fbFs&&!off)listen();render()}}
+var reopen=false;
+function refresh(){if(reopen&&root&&root.hidden&&canEdit()){reopen=false;setTimeout(open,400);return}if(root&&!root.hidden){if(fbFs&&!off)listen();render()}}
 return{open:open,close:close,refresh:refresh};
 })();
 $("bLife").innerHTML=svgI('<circle cx="12" cy="12" r="8.5" '+S+' stroke-width="2.2"/><circle cx="12" cy="12" r="3.6" '+S+' stroke-width="2.2"/><path d="M5.9 5.9l3.5 3.5M18.1 5.9l-3.5 3.5M5.9 18.1l3.5-3.5M18.1 18.1l-3.5-3.5" '+S+' stroke-width="2.2"/>')+"<span>Lifesavers</span>";
