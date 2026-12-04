@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 const ADMIN=process.argv[2]||'';
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v2','1')}catch(_){}};
 const denyTxt=p=>p.evaluate(()=>{const d=document.getElementById('deny');return d&&!d.classList.contains('fade')?d.innerText.split('\n')[0]:'(none)'});
 const hideDeny=p=>p.evaluate(()=>{const d=document.getElementById('deny');if(d)d.classList.add('fade')});
 (async()=>{const b=await chromium.launch();const errs=[];

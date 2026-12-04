@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 const ADMIN=process.argv[2]||'';
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v2','1')}catch(_){}};
 const denyTxt=p=>p.evaluate(()=>{const d=document.getElementById('deny');return d&&!d.classList.contains('fade')?d.innerText.replace(/\n/g,' / '):'(none)'});
 const comments=p=>p.$$eval('#cmList .cm',x=>x.map(e=>e.innerText.replace(/\n/g,' | ')+(e.querySelector('.cmx')?' [x]':'')));
 const badge=(p,id)=>p.evaluate(id=>{const e=document.querySelector('#gItems .item[data-id="'+id+'"] .cmb');return e?e.textContent:'none'},id);

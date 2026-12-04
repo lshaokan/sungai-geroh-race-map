@@ -69,6 +69,7 @@ Screenshots and PDFs the tests write land in `tests/` and are git-ignored.
 | Script | Checks |
 |---|---|
 | rules-test.py | Every database rule: viewers, editors, own things, same person on two devices, leads (code and admin-made), admin, locks, comments, logs |
+| tour.js | Guided tour: 6 steps, step 4 fitted to viewer / team member / Kitchen-type team / admin; first visit only; screenshots of every step |
 | v11-ui.js | 1.1 layout: viewers get one Log in button and no dock, team tabs filter icons (hazards always show), sections fold away |
 | layout-audit.js | No overlaps or off-screen panels on laptops, iPads and phones in several states |
 | permissions.js | Viewer gets "Log in to edit"; editors can't change others' things; admin can |

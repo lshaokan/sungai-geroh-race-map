@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 const PNL='emu/node_modules/pannellum/build/pannellum.';
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v2','1')}catch(_){}};
 // JPEG with an XMP packet saying "equirectangular", like a 360 camera writes
 function withXmp(buf){const xml='<x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description xmlns:GPano="http://ns.google.com/photos/1.0/panorama/" GPano:ProjectionType="equirectangular" GPano:FullPanoWidthPixels="5760"/></rdf:RDF></x:xmpmeta>';
   const hdr=Buffer.from('http://ns.adobe.com/xap/1.0/\0','binary'),body=Buffer.concat([hdr,Buffer.from(xml)]),len=body.length+2;
