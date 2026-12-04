@@ -7,7 +7,149 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Geroh Map">
 <meta name="theme-color" content="#f2f4f7">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}/* ---------- Lifesavers: River Safety board (people on positions and tribes, throw bags and Klymits) ---------- */
+.lbtn{background:var(--safety)}
+@media (hover:hover){.lbtn:hover{background:#b51d31}}
+#lsv{position:fixed;inset:0;z-index:70;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;
+  --l-bg:#f2f4f7;--l-panel:#fff;--l-water:#92cdf3;--l-deep:#2a6fdb;--l-wsoft:#e3f1fc;--l-goSoft:#ddf3e5;--l-sSoft:#fde4e7;
+  --l-jr:#0f8a83;--l-yg:#1b4fd8;--l-od:#7a3fc4;
+  background:var(--l-bg);color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.35}
+#lsv *{box-sizing:border-box}
+#lsv .lw{max-width:1280px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px))}
+#lsv .lhd{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
+#lsv .ltitle{display:flex;align-items:center;gap:10px;min-width:0}
+#lsv .lclose{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--l-panel);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
+#lsv .lclose svg{width:22px;height:22px}
+#lsv .lbadge{background:var(--safety);color:#fff;font-family:var(--map);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px}
+#lsv h1{font-family:var(--map);font-size:26px;margin:0;line-height:1.05}
+#lsv .lst{font-size:12px;color:var(--muted);font-weight:600}
+#lsv .lst.warn{color:var(--safety)}
+#lsv .ltabs{display:flex;gap:4px;background:var(--l-panel);border:1px solid var(--line);border-radius:12px;padding:4px;margin:12px 0 10px;width:max-content;max-width:100%}
+#lsv .ltab{font:700 16px var(--map);border:0;background:none;color:var(--muted);padding:8px 16px;border-radius:9px;cursor:pointer;display:flex;align-items:center;gap:8px;min-height:40px}
+#lsv .ltab svg{width:20px;height:20px}
+#lsv .ltab[aria-selected="true"]{background:var(--ink);color:#fff}
+#lsv .ldays{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;max-width:100%}
+#lsv .lday{border:1px solid var(--line);background:var(--l-panel);color:var(--ink);border-radius:10px;padding:6px 10px 5px;font:inherit;cursor:pointer;text-align:center;min-width:66px;line-height:1.1;flex:0 0 auto}
+#lsv .lday b{display:block;font-family:var(--map);font-size:15px}
+#lsv .lday small{color:var(--muted);font-size:12px}
+#lsv .lday .w{display:block;height:8px;width:40px;margin:3px auto 0}
+#lsv .lday[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+#lsv .lday[aria-pressed="true"] small{color:inherit;opacity:.75}
+#lsv .lday[aria-pressed="true"] .w path{stroke:#92cdf3}
+#lsv .lruns{background:linear-gradient(180deg,var(--l-wsoft),var(--l-panel));border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+#lsv .lruns h2{display:flex;align-items:center;gap:8px;font-family:var(--map);font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--l-deep);margin:0 0 8px}
+#lsv .lruns h2 small{font-family:var(--ui);letter-spacing:0;text-transform:none;color:var(--muted);font-weight:500}
+#lsv .lrunl{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px}
+#lsv .lrun{flex:0 0 auto;display:flex;gap:9px;align-items:center;background:var(--l-panel);border:1px solid var(--l-water);border-left:5px solid var(--l-deep);border-radius:10px;padding:7px 11px 7px 9px;min-width:190px}
+#lsv .lrun.maybe{border-style:dashed;border-left-style:solid;opacity:.85}
+#lsv .lrun time{font-family:var(--map);font-weight:700;font-size:15px;font-variant-numeric:tabular-nums;white-space:nowrap}
+#lsv .lrun .rn{font-weight:700;font-size:14px}
+#lsv .lrun .rp{font-size:12px;color:var(--muted)}
+#lsv .ltag{display:inline-block;font-size:11px;font-weight:700;padding:1px 6px;border-radius:5px;color:#fff;vertical-align:1px;margin-left:4px}
+#lsv .ltag.jy{background:var(--l-jr)} #lsv .ltag.ol{background:var(--l-od)} #lsv .ltag.all{background:var(--muted)}
+#lsv .lnorun{color:var(--muted);font-size:14px;padding:4px 2px}
+#lsv .lsum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px;align-items:center}
+#lsv .lpill{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;font-weight:600;font-size:14px;background:var(--l-panel);border:1px solid var(--line)}
+#lsv .lpill.ok{background:var(--l-goSoft);color:var(--go);border-color:transparent}
+#lsv .lpill.bad{background:var(--l-sSoft);color:var(--safety);border-color:transparent}
+#lsv .ltools{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+#lsv .lbtn2{font:600 14px var(--ui);border:1px solid var(--line);background:var(--l-panel);color:var(--ink);border-radius:8px;padding:0 12px;min-height:40px;cursor:pointer}
+#lsv .lbtn2:hover{background:var(--hover)}
+#lsv .lbtn2.pri{background:var(--ink);color:#fff;border-color:var(--ink)}
+#lsv button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#lsv .lro{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:var(--l-sSoft);color:var(--safety);font-weight:600;font-size:14px;border-radius:10px;padding:8px 12px;margin-bottom:12px}
+#lsv .lboard{display:grid;grid-template-columns:280px minmax(0,1fr);gap:16px;align-items:start}
+#lsv .ltray{position:sticky;top:12px;background:var(--l-panel);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:0 1px 2px rgba(17,20,24,.08),0 4px 14px rgba(17,20,24,.06);max-height:calc(100vh - 24px);overflow:auto}
+#lsv .lsh{font-family:var(--map);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;display:flex;justify-content:space-between;gap:8px;font-weight:700}
+#lsv .lsh span{font-weight:600;text-transform:none;letter-spacing:0}
+#lsv .lpool{display:flex;flex-wrap:wrap;gap:6px;min-height:44px;padding:6px;border:2px dashed transparent;border-radius:10px}
+#lsv .over{border-color:var(--accent)!important;background:var(--accent-soft)!important}
+#lsv .target{outline:2px dashed var(--accent);outline-offset:-2px;cursor:pointer}
+#lsv .laway{margin-top:12px;padding-top:10px;border-top:1px solid var(--line)}
+#lsv .ladd{display:flex;gap:6px;margin-top:12px}
+#lsv .ladd input{flex:1;min-width:0;font:inherit;border:1px solid var(--line);background:var(--l-bg);color:var(--ink);border-radius:8px;padding:6px 8px;min-height:40px}
+#lsv .lchip{display:inline-flex;align-items:center;gap:7px;background:var(--l-bg);border:1px solid var(--line);border-radius:999px;padding:3px 10px 3px 3px;font:600 14px var(--ui);color:var(--ink);cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;max-width:100%;text-align:left;min-height:40px}
+#lsv.lview .lchip,#lsv.lview .gitem{cursor:default}
+#lsv .av{flex:0 0 auto;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font:700 12px var(--map);letter-spacing:.02em}
+#lsv .av.hod{box-shadow:0 0 0 2px #fff,0 0 0 4px var(--safety)}
+#lsv .lchip .nm2{min-width:0;overflow-wrap:anywhere;display:flex;flex-direction:column;gap:1px;line-height:1.15}
+#lsv .lchip .lsub{display:block;font-size:11px;font-weight:600;color:var(--faint);line-height:1}
+#lsv .lchip .gear{display:inline-flex;gap:2px;align-items:center}
+#lsv .lchip .gear svg{width:12px;height:16px}
+#lsv .lchip .gear img{width:24px;height:15px;object-fit:contain}
+#lsv .lchip.sel{background:var(--ink);color:#fff;border-color:var(--ink)}
+#lsv .lifted{opacity:.35}
+#lsv .lchip[data-off]{opacity:.45;cursor:not-allowed}
+#lsv .lchip:focus-visible,#lsv .gitem:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+#lsv .x{border:0;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;padding:0 0 0 2px;cursor:pointer}
+#lsv.lview .x{display:none}
+.lghost{position:fixed;z-index:90;pointer-events:none;transform:translate(-50%,-60%) rotate(-3deg);box-shadow:0 8px 24px rgba(0,0,0,.25);font-family:var(--ui)}
+#lsv .lpos{position:relative;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--l-panel);margin-bottom:16px}
+#lsv .lpos svg.rbg{position:absolute;inset:0;width:100%;height:100%}
+#lsv .lpg{position:relative;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px;padding:34px 12px 12px}
+#lsv .lpl{position:absolute;left:12px;top:9px;font:700 13px var(--map);letter-spacing:.08em;text-transform:uppercase;color:var(--l-deep);display:flex;gap:8px;align-items:center}
+#lsv .lpl small{font-family:var(--ui);text-transform:none;letter-spacing:0;color:var(--muted);font-weight:500}
+#lsv .pos{background:rgba(255,255,255,.9);border:2px solid var(--l-deep);border-radius:12px;padding:8px 10px 10px;min-height:110px;display:flex;flex-direction:column;gap:6px;min-width:0}
+#lsv .pos .hd,#lsv .tribe .hd{display:flex;align-items:center;gap:8px}
+#lsv .pos .ic{width:34px;height:34px;border-radius:9px;background:var(--l-deep);color:#fff;display:grid;place-items:center;flex:0 0 auto}
+#lsv .pos .ic svg{width:22px;height:22px}
+#lsv .pos .nm{font:700 18px var(--map);line-height:1}
+#lsv .pos .ds{font-size:12px;color:var(--muted)}
+#lsv .pos.empty{border-style:dashed;border-color:var(--safety)}
+#lsv .pos.empty .ic{background:var(--safety)}
+#lsv .list{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
+#lsv .none{color:var(--safety);font-size:13px;font-weight:600;border:1.5px dashed var(--safety);border-radius:8px;padding:6px 8px;text-align:center;opacity:.85;width:100%}
+#lsv .camps{display:grid;gap:16px}
+#lsv .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+#lsv .tribe{background:var(--l-panel);border:1px solid var(--line);border-radius:12px;padding:9px 10px 10px;min-height:100px;display:flex;flex-direction:column;gap:7px;min-width:0}
+#lsv .crest{width:30px;height:34px;flex:0 0 auto}
+#lsv .tribe .nm{font:700 18px var(--map);line-height:1.05;flex:1;min-width:0}
+#lsv .tribe .ct{font-size:13px;font-weight:700;color:var(--go)}
+#lsv .tribe.empty{border-color:#eeb3bb}
+#lsv .tribe.empty .ct{color:var(--safety)}
+#lsv .gsec{margin-bottom:16px}
+#lsv .grow{display:flex;flex-wrap:wrap;gap:8px;min-height:60px;padding:6px;border:2px dashed transparent;border-radius:10px}
+#lsv .gitem{position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;background:var(--l-bg);border:1px solid var(--line);border-radius:10px;padding:6px 6px 4px;cursor:grab;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:manipulation;font:inherit;color:var(--ink);min-width:54px}
+#lsv .gitem svg{width:30px;height:38px}
+#lsv .gitem img{width:62px;height:39px;object-fit:contain;pointer-events:none}
+#lsv .gitem b{font:700 13px var(--map)}
+#lsv .gitem.sel{background:var(--ink);color:#fff}
+#lsv .slot .gitem{padding-right:18px}
+#lsv .slot .gitem .x{position:absolute;top:1px;right:3px;font-size:16px}
+#lsv .people{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+#lsv .pcard{background:var(--l-panel);border:1px solid var(--line);border-radius:12px;padding:10px;display:flex;flex-direction:column;gap:8px;min-width:0}
+#lsv .pcard .ltop{display:flex;gap:9px;align-items:center}
+#lsv .pcard .av{width:38px;height:38px;font-size:14px}
+#lsv .pcard .lwho{min-width:0}
+#lsv .pcard .lwho b{display:block;font-size:15px;overflow-wrap:anywhere}
+#lsv .pcard .lwho small{color:var(--muted);font-size:12px;font-weight:600}
+#lsv .pcard.free{opacity:.7}
+#lsv .slot{display:flex;flex-wrap:wrap;gap:6px;min-height:56px;padding:6px;border:2px dashed var(--line);border-radius:10px;align-items:center}
+#lsv .slot .hintt{color:var(--faint);font-size:12px}
+#lsv .lhint{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom,0px));background:var(--ink);color:#fff;padding:8px 14px;border-radius:999px;font-weight:600;font-size:14px;z-index:80;max-width:calc(100% - 32px);text-align:center}
+#lsv .llog{margin-top:16px;background:var(--l-panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;color:var(--muted)}
+#lsv .llog ol{margin:0;padding-left:18px;display:grid;gap:2px}
+#lsv .llog time{font-variant-numeric:tabular-nums;color:var(--faint)}
+#lsv .flow{animation:lflow 6s linear infinite}
+@keyframes lflow{to{stroke-dashoffset:-80}}
+@media (prefers-reduced-motion:reduce){#lsv .flow{animation:none}}
+@media (max-width:760px){
+  #lsv .lboard{grid-template-columns:minmax(0,1fr)}
+  #lsv .ltray{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:75;border-radius:14px 14px 0 0;max-height:34vh;padding:10px max(14px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px))}
+  #lsv .lw{padding-bottom:38vh}
+  #lsv.lview .ltray{position:static;max-height:none;border-radius:14px}
+  #lsv.lview .lw{padding-bottom:28px}
+  #lsv .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #lsv .lpg{grid-template-columns:minmax(0,1fr)}
+  #lsv .pos{min-height:0}
+  #lsv .people{grid-template-columns:minmax(0,1fr)}
+  #lsv .ltools{margin-left:0}
+  #lsv .lhint{bottom:calc(35vh + 8px)}
+  #lsv h1{font-size:22px}
+  #lsv .tribe .nm{font-size:16px}
+  #lsv .lruns h2 small{display:none}
+}
+</style>
 </head>
 <body>
 <title>Sungai Geroh Race Map</title>
@@ -667,6 +809,7 @@ body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoi
       <button class="ib" id="bFeed" type="button" aria-label="Recent changes" title="Recent changes: the last 16 hours" hidden></button>
       <button class="xbtn" id="bExport" type="button" title="Export a PDF briefing"></button>
       <button class="xbtn rbtn" id="bRiver" type="button" title="River mode: report from the water with GPS"></button>
+      <button class="xbtn lbtn" id="bLife" type="button" title="Lifesavers: who is on which tribe and position, and who has the throw bags"></button>
       <button class="xbtn mebtn" id="bMe" type="button" hidden></button>
       <button class="ib" id="bMenu" type="button" aria-label="More: layers, recent changes, export, help" title="More"></button>
       <button class="latest" id="bLatest" type="button" title="Latest briefing"></button>
@@ -2582,7 +2725,7 @@ $("bLatest").onclick=openLatest;$("lback").onclick=closeLatest;
 /* ---------- Saving: shared plan when available, this device otherwise ---------- */
 function setStatus(text,cls){var s=$("status");if(fbFs&&!canWrite&&/^(Live|Live · saved)$/.test(text))text="View only";s.className="status "+(cls||"");s.lastChild.textContent=text}
 /* Header account button: "Log in" when viewing, your initial + name once joined */
-function renderAcct(){var b=$("bMe");if(!b)return;document.body.classList.toggle("viewer",!!(fbFs&&!canWrite));if(!fbFs){b.hidden=true;return}b.hidden=false;b.textContent="";
+function renderAcct(){if(lsv)lsv.refresh();var b=$("bMe");if(!b)return;document.body.classList.toggle("viewer",!!(fbFs&&!canWrite));if(!fbFs){b.hidden=true;return}b.hidden=false;b.textContent="";
   if(!canWrite){b.className="xbtn mebtn";b.innerHTML=ico("pen")+"<span>Log in</span>";b.title="Log in to add or change things";b.setAttribute("aria-label","Log in to add or change things");return}
   var nm=(myName||"You").trim(),av=h("i",{className:"av",text:(nm.charAt(0)||"?").toUpperCase()});
   b.className="xbtn mebtn on"+(myRole==="admin"?" admin":"");b.appendChild(av);b.appendChild(h("span",{text:nm.split(/\s+/)[0].slice(0,14)+(myRole==="admin"?" · admin":myLead?" · lead":"")}));
@@ -2949,6 +3092,251 @@ else if(window.claude&&window.claude.use){
     var p=user&&user.can?Promise.resolve(user.can("data.write")).catch(function(){return null}):Promise.resolve(null);
     p.then(function(ok){if(ok===false){canWrite=false;setArmed(null);setTool(null);renderTray();updUndo()}startShared(st)})}).catch(function(){});
 }
+/* ---------- Lifesavers: River Safety's daily board ----------
+   Personnel tab: drag lifesavers onto river positions (Upstream / Last man / Downstream) and onto tribes.
+   Equipment tab: drag the 9 throw rope bags and 2 Klymits onto lifesavers.
+   Shared live in Firestore: lifesavers/d1..d6 = {a:{name:target}, g:{gearId:name}, log:[{t,m}], at, by}; lifesavers/roster = {extra:[{n,g}]}.
+   Only River Safety leads and admins can change it (the rules enforce the same); everyone signed in can look. */
+var lsv=(function(){
+var DAYS=[["Day 1","Mon 14"],["Day 2","Tue 15"],["Day 3","Wed 16"],["Day 4","Thu 17"],["Day 5","Fri 18"],["Day 6","Sat 19"]];
+/* camp dates, to open on today's day during camp */
+var DAY0=Date.UTC(2026,11,14)-8*3600e3;
+/* the blue (river) rows of "2026 WWSC Schedule", Draft 3 (1 Dec): [time, what, where, camp, until, river optional] */
+var RUNS=[[],
+ [["7:30","Polar Bear Dip","Murni + Nomad riverside","all"],["10:30","River briefing + River test","Murni riverside","jy","till 12:30"],["10:30","River briefing + River test","Razila","ol","till 12:30"],["1:30","Lower Geroh Race","Lower Geroh","jy","1:30–2:30, 4:30–5:30"],["1:30","Geruntum River Race","Sg Geruntum (sumo, hike up, float down)","ol","till 4:00"]],
+ [["6:30","Polar Bear Dip","Murni + Nomad riverside","all"],["1:30","Middle Geroh Race","Middle Geroh","jy","till 5:00"]],
+ [["6:30","Polar Bear Dip","Murni + Nomad riverside","all"],["11:00","Swim Meet","Hussin Bridge","ol","till 1:00"],["2:30","Championship (river open)","Nomad","ol","till 4:30",1]],
+ [["6:30","Polar Bear Dip","Riverside","all"],["1:30","Championship (river open)","Nomad","ol","till 4:00",1]],
+ []];
+var CAMPS=[{k:"jr",name:"Junior",tribes:["Athens","Sparta","Sioux","Mongols","Amazon","Cheyenne","Celts","Aizu"]},
+  {k:"yg",name:"Youngies",tribes:["Vikings (M)","Vikings (F)","Anglo","Gauls","Romans","Scots","Han","Korean"]},
+  {k:"od",name:"Oldies",tribes:["Guardian","Consular","Sentinel","Bounty Hunter","Or-tel-quessir","High Elves","Dark Elves"]}];
+var CAMPCOL={jr:"#0f8a83",yg:"#1b4fd8",od:"#7a3fc4"};
+var POS=[["pos:up","Upstream","Top of the run, watches who goes in","up"],["pos:last","Last man","Goes down behind the last tuber","last"],["pos:down","Downstream","Waits at the bottom, ready to catch","down"]];
+var POSNAME={};POS.forEach(function(p){POSNAME[p[0]]=p[1]});
+var GEAR=[];for(var gi=1;gi<=9;gi++)GEAR.push({id:"TB"+gi,kind:"bag",label:"Throw bag "+gi,short:String(gi)});
+GEAR.push({id:"K1",kind:"kly",label:"Klymit 1",short:"K1"},{id:"K2",kind:"kly",label:"Klymit 2",short:"K2"});
+/* River Safety people from the All Staff RSVP (camp sheet). away = camp days they said No (1 = Day 1). */
+var BASE=[["Luke Chiang","M",[],"hod"],["Barnabas Liew","M",[]],["Brittany Tan","F",[]],["Edenius Woon","M",[]],["Emil Kong","M",[]],
+ ["Glenn Lim","M",[]],["Isaac Ng","M",[]],["Janice Ling","F",[4,5,6]],["Jeremiah Tay","M",[1,5,6]],["Joshua Tay","M",[4,5,6]],
+ ["Joo Xian Lim","F",[]],["Julius Ho","M",[]],["Katya Yong","F",[]],["Kianna Teo","F",[]],["Kok Khai Tan","M",[]],
+ ["Marcus Lim","M",[]],["Muna Geraji","F",[]],["Rainier William","M",[]],["Tory Yew","M",[1,2,3,4,5]],["Yennie Lee","F",[3,4,5,6]],
+ ["Yong Shiuan","M",[1,5,6]],["Wei Wei Yeoh","F",[],"extra"],["Ian Chung","M",[1],"extra"],["Eunice Yong","F",[],"extra"]];
+var PAL=["#2a6fdb","#0f8a83","#7a3fc4","#c2410c","#be185d","#4d7c0f","#0369a1","#9333ea","#b45309","#0e7490"];
+var BAG='<path d="M8 6 Q15 1 22 6" fill="none" stroke="#c9d1dc" stroke-width="2.4" stroke-linecap="round"/><rect x="5" y="6" width="20" height="31" rx="6" fill="#d7263d"/><rect x="5" y="6" width="20" height="5" rx="2.5" fill="#9e1426"/><rect x="5" y="22" width="20" height="3.2" fill="#f4f6f9"/><circle cx="15" cy="3.6" r="2.6" fill="none" stroke="#c9d1dc" stroke-width="2"/><path d="M10 14v5M20 14v5" stroke="#9e1426" stroke-width="1.4" stroke-linecap="round"/>';
+var PIC={
+ up:'<path d="M12 3v14M6 9l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ down:'<path d="M12 3v12M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 20c2-1.5 4-1.5 6 0s4 1.5 6 0 4-1.5 6 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>',
+ last:'<circle cx="8" cy="7" r="3" fill="currentColor"/><path d="M3 19c0-4 2.5-6.5 5-6.5S13 15 13 19z" fill="currentColor"/><path d="M15 8h6M18 5l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 20c1.5-1 3-1 4.5 0s3 1 4.5 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
+ people:'<circle cx="9" cy="8" r="3.4" fill="currentColor"/><path d="M2.5 20c0-4 3-6.5 6.5-6.5s6.5 2.5 6.5 6.5z" fill="currentColor"/><circle cx="17.5" cy="9" r="2.6" fill="currentColor" opacity=".6"/><path d="M16 13.6c3 0 5.5 2 5.5 5.6h-4.3" fill="currentColor" opacity=".6"/>',
+ close:'<path d="M6.5 6.5l11 11M17.5 6.5l-11 11" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+ wave:'<path d="M1 5c3-3 6-3 9 0s6 3 9 0 6-3 9 0 6 3 9 0" fill="none" stroke="#2a6fdb" stroke-width="2.4" stroke-linecap="round"/>'};
+var LKEY="geroh-lifesavers";
+var root=null,day=0,tab="people",selected=null,off=null,status=["",""],extra=[],pending=false;
+var A=DAYS.map(function(){return{}}),G=DAYS.map(function(){return{}}),LOG=DAYS.map(function(){return[]});
+function staff(){var out=BASE.map(function(r){return{n:r[0],g:r[1],away:r[2],t:r[3]||""}});
+  extra.forEach(function(x){if(x&&x.n&&!out.some(function(s){return s.n.toLowerCase()===String(x.n).toLowerCase()}))out.push({n:String(x.n).slice(0,40),g:x.g==="M"||x.g==="F"?x.g:"",away:[],t:"added"})});return out}
+function canEdit(){if(!fbFs)return true;if(!canWrite||!fbUid)return false;return myRole==="admin"||myLead==="River Safety"}
+function E(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function svgE(vb,inner,cls){var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox",vb);s.setAttribute("aria-hidden","true");if(cls)s.setAttribute("class",cls);s.innerHTML=inner;return s}
+function hue(s){var x=0;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))>>>0;return PAL[x%PAL.length]}
+function ini(n){return n.split(/\s+/).filter(Boolean).map(function(w){return w[0]}).slice(0,2).join("").toUpperCase()}
+function away(s){return s.away.indexOf(day+1)>=0}
+function lbl(t){return POSNAME[t]||t}
+function gearOf(n){return GEAR.filter(function(g){return G[day][g.id]===n})}
+function isSel(k,id){return !!selected&&selected.kind===k&&selected.id===id}
+function hm(t){var d=new Date(t);return String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0")}
+function gearIcon(g,small){if(g.kind==="kly"){var i=E("img");i.src="img/klymit.png";i.alt="";return i}return svgE("0 0 30 40",BAG)}
+function avatar(s){var a=E("span","av"+(s.t==="hod"?" hod":""),ini(s.n));a.style.background=hue(s.n);return a}
+function lchip(s,removable){var c=E("div","lchip");c.setAttribute("role","button");c.tabIndex=0;c.dataset.drag="staff";c.dataset.id=s.n;if(isSel("staff",s.n))c.classList.add("sel");
+  c.appendChild(avatar(s));var t=E("span","nm2");t.appendChild(document.createTextNode(s.n));
+  var sub=[s.g==="M"?"Male":s.g==="F"?"Female":"",s.t==="hod"?"HOD":"",s.t==="extra"?"2nd dept":""].filter(Boolean).join(" · ");if(sub)t.appendChild(E("span","lsub",sub));c.appendChild(t);
+  var gs=gearOf(s.n);if(gs.length){var w=E("span","gear");gs.forEach(function(g){w.appendChild(gearIcon(g,1))});w.title=gs.map(function(g){return g.label}).join(", ");c.appendChild(w)}
+  if(removable){var x=E("span","x","×");x.dataset.remove="staff";x.dataset.id=s.n;x.setAttribute("role","button");x.setAttribute("aria-label","Take "+s.n+" off");c.appendChild(x)}
+  c.setAttribute("aria-label",s.n+(A[day][s.n]?", on "+lbl(A[day][s.n]):", free"));return c}
+function gitem(g,removable){var b=E("div","gitem");b.setAttribute("role","button");b.tabIndex=0;b.dataset.drag="gear";b.dataset.id=g.id;if(isSel("gear",g.id))b.classList.add("sel");
+  b.appendChild(gearIcon(g));b.appendChild(E("b","",g.short));b.title=g.label;b.setAttribute("aria-label",g.label);
+  if(removable){var x=E("span","x","×");x.dataset.remove="gear";x.dataset.id=g.id;x.setAttribute("role","button");x.setAttribute("aria-label","Return "+g.label);b.appendChild(x)}return b}
+function crest(k,name){var col=CAMPCOL[k];var tx=name.replace(/[^A-Za-z]/g,"").slice(0,2);tx=tx.charAt(0).toUpperCase()+tx.slice(1).toLowerCase();
+  return svgE("0 0 30 34",'<path d="M15 1L28 5V16C28 25 21 31 15 33C9 31 2 25 2 16V5Z" fill="'+col+'"/><path d="M15 4L25 7V16C25 23 20 28 15 30Z" fill="#fff" opacity=".18"/><text x="15" y="21" text-anchor="middle" font-family="Barlow Semi Condensed,Barlow,sans-serif" font-weight="700" font-size="13" fill="#fff">'+tx+'</text>',"crest")}
+function sh(title,right){var h2=E("div","lsh");h2.appendChild(document.createTextNode(title));if(right!=null)h2.appendChild(E("span","",right));return h2}
+
+function build(){root=document.createElement("div");root.id="lsv";root.hidden=true;root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Lifesavers");
+  root.innerHTML='<div class="lw"><div class="lhd"><div class="ltitle"><button class="lclose" type="button" data-act="close" aria-label="Back to the map" title="Back to the map"></button><div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="lbadge">River Safety</span><h1>Lifesavers</h1></div><div class="lst" data-el="st"></div></div></div><div class="ldays" data-el="days" role="group" aria-label="Camp day"></div></div>'
+   +'<div class="ltabs" role="tablist"><button class="ltab" role="tab" type="button" data-tab="people"></button><button class="ltab" role="tab" type="button" data-tab="gear"></button></div>'
+   +'<div data-el="ro"></div><section class="lruns" aria-label="River runs"><h2><svg width="26" height="8" viewBox="0 0 40 8" aria-hidden="true">'+PIC.wave+'</svg><span data-el="rt">On the river</span> <small>from the camp schedule (blue rows)</small></h2><div class="lrunl" data-el="runs"></div></section>'
+   +'<div class="lsum" data-el="sum"></div><div class="lboard"><aside class="ltray" data-el="tray" aria-label="Lifesavers and equipment"></aside><main data-el="main"></main></div>'
+   +'<section class="llog" aria-label="Changes"><div class="lsh">Changes on this day</div><ol data-el="log"></ol></section></div><div class="lhint" data-el="hint" hidden></div>';
+  q("[data-act=close]").appendChild(svgE("0 0 24 24",PIC.close));
+  var tp=root.querySelector("[data-tab=people]"),tg=root.querySelector("[data-tab=gear]");tp.appendChild(svgE("0 0 24 24",PIC.people));tp.appendChild(document.createTextNode("Personnel"));
+  tg.appendChild(svgE("0 0 30 40",BAG));tg.appendChild(document.createTextNode("Equipment"));
+  $("app").appendChild(root);wire()}
+function q(sel){return root.querySelector(sel)}
+function el2(n){return root.querySelector('[data-el="'+n+'"]')}
+
+function renderTop(){var days=el2("days");days.textContent="";
+  DAYS.forEach(function(d,i){var b=E("button","lday");b.type="button";b.setAttribute("aria-pressed",String(i===day));b.innerHTML="<b>"+d[0]+"</b><small>"+d[1]+"</small>";
+    if(RUNS[i].length)b.appendChild(svgE("0 0 40 8",PIC.wave,"w"));else b.appendChild(E("span","w"));b.title=RUNS[i].length?RUNS[i].length+" river runs":"No river runs";b.dataset.day=i;days.appendChild(b)});
+  root.querySelectorAll(".ltab").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.tab===tab))});
+  var st=el2("st");st.textContent=status[0];st.className="lst "+(status[1]||"");
+  var ro=el2("ro");ro.textContent="";root.classList.toggle("lview",!canEdit());
+  if(!canEdit()){var bx=E("div","lro");bx.appendChild(E("span","",fbFs&&canWrite&&fbUid?"View only. River Safety leads and admins can change this board.":"View only. Log in as a River Safety lead or an admin to change this board."));
+    if(fbFs&&(!canWrite||myRole==="viewer")){var lb=E("button","lbtn2 pri","Log in");lb.type="button";lb.dataset.act="login";bx.appendChild(lb)}ro.appendChild(bx)}
+  el2("rt").textContent="On the river · "+DAYS[day][0];
+  var r=el2("runs");r.textContent="";var list=RUNS[day];
+  if(!list.length)r.appendChild(E("div","lnorun","No river runs on "+DAYS[day][0]+"."));
+  list.forEach(function(x){var d=E("div","lrun"+(x[5]?" maybe":""));d.appendChild(E("time","",x[0]));var w=E("div");var nm=E("div","rn",x[1]);
+    nm.appendChild(E("span","ltag "+x[3],x[3]==="jy"?"JuYO":x[3]==="ol"?"Oldies":"All"));w.appendChild(nm);w.appendChild(E("div","rp",x[2]+(x[4]?" · "+x[4]:"")+(x[5]?" · river optional":"")));d.appendChild(w);r.appendChild(d)})}
+function tools(clearLabel){var t=E("div","ltools");if(!canEdit())return t;
+  var c=E("button","lbtn2","Copy yesterday");c.type="button";c.dataset.act="copy";c.disabled=!day;var x=E("button","lbtn2",clearLabel);x.type="button";x.dataset.act="clear";t.appendChild(c);t.appendChild(x);return t}
+function renderPeople(){var a=A[day],S=staff(),tray=el2("tray"),main=el2("main");tray.textContent="";main.textContent="";
+  var free=S.filter(function(s){return !away(s)&&!a[s.n]}),aw=S.filter(away);
+  tray.appendChild(sh("Free lifesavers",String(free.length)));
+  var pool=E("div","lpool");pool.dataset.drop="staff:pool";free.forEach(function(s){pool.appendChild(lchip(s))});if(!free.length)pool.appendChild(E("span","lsub","Everyone is placed"));tray.appendChild(pool);
+  if(canEdit()){var ad=E("div","ladd");ad.innerHTML='<input data-el="nn" placeholder="Add a name" aria-label="Add a lifesaver by name" autocomplete="off" maxlength="40"><button class="lbtn2" type="button" data-act="add">Add</button>';tray.appendChild(ad)}
+  var aws=E("div","laway");aws.appendChild(sh("Not at camp today",String(aw.length)));var ap=E("div","lpool");
+  aw.forEach(function(s){var c=lchip(s);c.dataset.off="1";c.setAttribute("aria-disabled","true");c.tabIndex=-1;c.title="Said no for this day in the RSVP";ap.appendChild(c)});if(!aw.length)ap.appendChild(E("span","lsub","Everyone is in"));aws.appendChild(ap);tray.appendChild(aws);
+  var pb=E("section","lpos");
+  pb.innerHTML='<svg class="rbg" viewBox="0 0 900 200" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 120C150 60 300 170 450 110S750 60 920 120L920 200L-20 200Z" fill="#92cdf3" opacity=".55"/><path class="flow" d="M-20 140C150 80 300 190 450 130S750 80 920 140" fill="none" stroke="#2a6fdb" stroke-width="3" stroke-dasharray="14 26" opacity=".7"/></svg><div class="lpl">River positions <small>flow →</small></div>';
+  var pg=E("div","lpg");
+  POS.forEach(function(p){var ppl=S.filter(function(s){return a[s.n]===p[0]});var box=E("div","pos"+(ppl.length?"":" empty"));box.dataset.drop="staff:"+p[0];
+    var hd=E("div","hd"),ic=E("span","ic");ic.appendChild(svgE("0 0 24 24",PIC[p[3]]));var tx=E("div");tx.appendChild(E("div","nm",p[1]));tx.appendChild(E("div","ds",p[2]));hd.appendChild(ic);hd.appendChild(tx);box.appendChild(hd);
+    var l=E("div","list");if(ppl.length)ppl.forEach(function(s){l.appendChild(lchip(s,true))});else l.appendChild(E("div","none","Nobody here yet"));box.appendChild(l);pg.appendChild(box)});
+  pb.appendChild(pg);main.appendChild(pb);
+  var camps=E("div","camps"),cov=0,tot=0;
+  CAMPS.forEach(function(c){var sec=E("section"),per=c.tribes.map(function(t){return S.filter(function(s){return a[s.n]===t})});var done=per.filter(function(x){return x.length}).length;
+    sec.appendChild(sh(c.name+" tribes",done+" of "+c.tribes.length+" covered"));var g=E("div","grid");
+    c.tribes.forEach(function(t,i){tot++;if(per[i].length)cov++;var box=E("div","tribe"+(per[i].length?"":" empty"));box.dataset.drop="staff:"+t;
+      var hd=E("div","hd");hd.appendChild(crest(c.k,t));hd.appendChild(E("span","nm",t));hd.appendChild(E("span","ct",per[i].length?per[i].length+" on":"0"));box.appendChild(hd);
+      var l=E("div","list");if(per[i].length)per[i].forEach(function(s){l.appendChild(lchip(s,true))});else l.appendChild(E("div","none","No lifesaver yet"));box.appendChild(l);g.appendChild(box)});
+    sec.appendChild(g);camps.appendChild(sec)});
+  main.appendChild(camps);
+  var pm=POS.filter(function(p){return !S.some(function(s){return a[s.n]===p[0]})}).length,sm=el2("sum");sm.textContent="";
+  sm.appendChild(E("span","lpill "+(cov===tot?"ok":"bad"),cov+" of "+tot+" tribes covered"));
+  sm.appendChild(E("span","lpill "+(pm?"bad":"ok"),pm?pm+" position"+(pm>1?"s":"")+" empty":"All positions filled"));
+  sm.appendChild(E("span","lpill",free.length+" free"));sm.appendChild(E("span","lpill",aw.length+" not at camp"));sm.appendChild(tools("Clear day"))}
+function renderGear(){var g=G[day],S=staff(),tray=el2("tray"),main=el2("main");tray.textContent="";main.textContent="";
+  var bags=GEAR.filter(function(x){return x.kind==="bag"}),kl=GEAR.filter(function(x){return x.kind==="kly"});
+  function sec(title,items){var left=items.filter(function(x){return !g[x.id]});var w=E("div","gsec");w.appendChild(sh(title,left.length+" of "+items.length+" in store"));
+    var row=E("div","grow");row.dataset.drop="gear:pool";left.forEach(function(x){row.appendChild(gitem(x))});if(!left.length)row.appendChild(E("span","lsub","All handed out"));w.appendChild(row);return w}
+  tray.appendChild(sec("Throw rope bags",bags));tray.appendChild(sec("Klymits",kl));
+  var here=S.filter(function(s){return !away(s)}),placed=here.filter(function(s){return A[day][s.n]}),un=here.filter(function(s){return !A[day][s.n]});
+  placed.sort(function(x,y){return (A[day][x.n].indexOf("pos:")===0?0:1)-(A[day][y.n].indexOf("pos:")===0?0:1)});
+  function block(title,list,cls){var w=E("section","gsec");w.appendChild(sh(title,String(list.length)));var grid=E("div","people");
+    list.forEach(function(s){var c=E("div","pcard"+(cls?" "+cls:"")),top=E("div","ltop");top.appendChild(avatar(s));var who=E("div","lwho");who.appendChild(E("b","",s.n));who.appendChild(E("small","",A[day][s.n]?lbl(A[day][s.n]):"Not placed"));top.appendChild(who);c.appendChild(top);
+      var slot=E("div","slot");slot.dataset.drop="gear:"+s.n;var gs=gearOf(s.n);if(gs.length)gs.forEach(function(x){slot.appendChild(gitem(x,true))});else slot.appendChild(E("span","hintt",canEdit()?"Drop a throw bag or Klymit here":"No equipment"));c.appendChild(slot);grid.appendChild(c)});
+    w.appendChild(grid);return w}
+  main.appendChild(block("Placed today",placed));if(un.length)main.appendChild(block("Not placed yet",un,"free"));
+  var bo=bags.filter(function(x){return g[x.id]}).length,ko=kl.filter(function(x){return g[x.id]}).length,sm=el2("sum");sm.textContent="";
+  sm.appendChild(E("span","lpill "+(bo===bags.length?"ok":""),bo+" of "+bags.length+" throw bags out"));sm.appendChild(E("span","lpill "+(ko===kl.length?"ok":""),ko+" of "+kl.length+" Klymits out"));
+  var nb=placed.filter(function(s){return !gearOf(s.n).some(function(x){return x.kind==="bag"})}).length;if(nb)sm.appendChild(E("span","lpill bad",nb+" placed without a throw bag"));
+  sm.appendChild(tools("Return all"))}
+function render(){if(!root||root.hidden)return;if(drag&&drag.on){pending=true;return}pending=false;
+  renderTop();if(tab==="people")renderPeople();else renderGear();
+  var lg=el2("log");lg.textContent="";LOG[day].slice(-40).reverse().forEach(function(x){var li=E("li");li.appendChild(E("time","",hm(x.t)));li.appendChild(document.createTextNode(" "+x.m));lg.appendChild(li)});
+  if(!LOG[day].length)lg.appendChild(E("li","","No changes yet for "+DAYS[day][0]+"."));
+  if(selected&&canEdit()){var pre=selected.kind+":";root.querySelectorAll("[data-drop]").forEach(function(d){if(d.dataset.drop.indexOf(pre)===0)d.classList.add("target")})}
+  var hint=el2("hint");if(selected&&canEdit()){var nm=selected.kind==="staff"?selected.id:GEAR.filter(function(g){return g.id===selected.id})[0].label;hint.hidden=false;hint.textContent=(selected.kind==="staff"?"Tap a position or tribe for ":"Tap a lifesaver for ")+nm}else hint.hidden=true}
+
+/* ---- saving ---- */
+function setSt(t,c){status=[t,c||""];var st=root&&el2("st");if(st){st.textContent=t;st.className="lst "+(c||"")}}
+function dref(d){return fbFs.collection("lifesavers").doc("d"+(d+1))}
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify({A:A,G:G,LOG:LOG,extra:extra}))}catch(_){}}
+function loadLocal(){try{var o=JSON.parse(localStorage.getItem(LKEY)||"null");if(o&&o.A){A=o.A;G=o.G||G;LOG=o.LOG||LOG;extra=o.extra||[]}}catch(_){}}
+function adminLog(m){if(!fbFs||!fbUid)return;fbFs.collection("log").add({uid:fbUid,name:myName||"Someone",dept:myDept||"",role:myRole,at:Date.now(),act:"lifesavers",what:m.slice(0,90),where:DAYS[day][0]}).catch(function(){})}
+function failed(e){setSt(e&&e.code==="permission-denied"?"Not saved: only River Safety leads and admins can change this":"Not saved · check signal","warn")}
+function who(){return (myName||"Someone").split(/\s+/)[0]}
+/* one field change: kind "a" (people) or "g" (gear); val null = take off */
+function save(kind,key,val,msg){var now=Date.now(),ent={t:now,m:who()+" "+msg};
+  if(val==null)delete (kind==="a"?A:G)[day][key];else (kind==="a"?A:G)[day][key]=val;LOG[day].push(ent);
+  if(!fbFs){saveLocal();render();return}
+  var FV=firebase.firestore.FieldValue,o={at:now,by:myName||"",log:FV.arrayUnion(ent)},m={};m[key]=val==null?FV.delete():val;o[kind]=m;
+  setSt("Saving…");dref(day).set(o,{merge:true}).then(function(){setSt("Live · saved","")},failed);adminLog(msg);render()}
+function saveAll(msg){var now=Date.now(),ent={t:now,m:who()+" "+msg};LOG[day].push(ent);
+  if(!fbFs){saveLocal();render();return}
+  var FV=firebase.firestore.FieldValue;setSt("Saving…");
+  dref(day).set({a:A[day],g:G[day],at:now,by:myName||"",log:FV.arrayUnion(ent)},{mergeFields:["a","g","at","by","log"]}).then(function(){setSt("Live · saved","")},failed);adminLog(msg);render()}
+function drop(kind,id,target){if(!canEdit())return;
+  if(kind==="staff"){var was=A[day][id]||null;
+    if(target==="pool"){if(!was)return;save("a",id,null,"took "+id+" off "+lbl(was))}
+    else{if(was===target)return;save("a",id,target,was?"moved "+id+" from "+lbl(was)+" to "+lbl(target):"put "+id+" on "+lbl(target))}}
+  else{var gw=G[day][id]||null,gl=GEAR.filter(function(x){return x.id===id})[0].label;
+    if(target==="pool"){if(!gw)return;save("g",id,null,"returned "+gl+" from "+gw)}
+    else{if(gw===target)return;save("g",id,target,"gave "+gl+" to "+target+(gw?" (was with "+gw+")":""))}}
+  selected=null;render()}
+function copyPrev(){if(!day||!canEdit())return;var p=day-1,S=staff(),inn={};S.forEach(function(s){if(!away(s))inn[s.n]=1});
+  if(tab==="people"){var na={};Object.keys(A[p]).forEach(function(k){if(inn[k])na[k]=A[p][k]});A[day]=na}
+  else{var ng={};Object.keys(G[p]).forEach(function(k){if(inn[G[p][k]])ng[k]=G[p][k]});G[day]=ng}
+  saveAll("copied "+(tab==="people"?"people":"equipment")+" from "+DAYS[p][0])}
+function clearDay(){if(!canEdit())return;if(tab==="people"){if(!Object.keys(A[day]).length)return;A[day]={};saveAll("cleared "+DAYS[day][0])}else{if(!Object.keys(G[day]).length)return;G[day]={};saveAll("returned all equipment")}}
+function addName(){var i=el2("nn");if(!i)return;var n=i.value.trim().replace(/\s+/g," ").slice(0,40);if(!n||staff().some(function(s){return s.n.toLowerCase()===n.toLowerCase()}))return;
+  var rec={n:n,g:""};extra=extra.concat([rec]);i.value="";var ent={t:Date.now(),m:who()+" added "+n};LOG[day].push(ent);
+  if(!fbFs){saveLocal();render();return}var FV=firebase.firestore.FieldValue;
+  fbFs.collection("lifesavers").doc("roster").set({extra:FV.arrayUnion(rec),at:Date.now()},{merge:true}).catch(failed);dref(day).set({log:FV.arrayUnion(ent)},{merge:true}).catch(function(){});adminLog("added "+n+" to the lifesavers");render()}
+function listen(){if(off||!fbFs||!fbUid)return;setSt("Loading…");
+  off=fbFs.collection("lifesavers").onSnapshot(function(sn){sn.docs.forEach(function(d){var v=d.data()||{};
+      if(d.id==="roster"){extra=Array.isArray(v.extra)?v.extra.filter(function(x){return x&&typeof x.n==="string"}):[];return}
+      var m=/^d([1-6])$/.exec(d.id);if(!m)return;var i=+m[1]-1;A[i]=clean(v.a,1);G[i]=clean(v.g,0);LOG[i]=Array.isArray(v.log)?v.log.filter(function(x){return x&&typeof x.m==="string"}).sort(function(x,y){return x.t-y.t}):[]});
+    if(status[1]!=="warn"||!sn.metadata.hasPendingWrites)setSt(canEdit()?"Live":"Live · view only","");render()},
+    function(e){off=null;setSt(e&&e.code==="permission-denied"?"Log in to see the board":"Couldn't load · check signal","warn");render()})}
+function clean(o,people){var out={};if(!o||typeof o!=="object")return out;Object.keys(o).forEach(function(k){var v=o[k];if(typeof v!=="string")return;
+  if(people){if(POSNAME[v]||CAMPS.some(function(c){return c.tribes.indexOf(v)>=0}))out[k]=v}else if(GEAR.some(function(g){return g.id===k}))out[k]=v});return out}
+
+/* ---- tap and drag ---- */
+var drag=null,holdT=0,over=null,scrollV=0,raf=0,justDragged=false;
+function split(s){var i=s.indexOf(":");return[s.slice(0,i),s.slice(i+1)]}
+function targetAt(x,y,kind){var t=document.elementFromPoint(x,y);while(t&&t!==root){if(t.dataset&&t.dataset.drop&&t.dataset.drop.indexOf(kind+":")===0)return t;t=t.parentElement}return null}
+function startDrag(){drag.on=true;drag.src.classList.add("lifted");var g=drag.src.cloneNode(true);g.classList.add("lghost");g.classList.remove("lifted","sel");
+  g.querySelectorAll(".x").forEach(function(x){x.remove()});root.appendChild(g);drag.ghost=g;moveDrag(drag.x,drag.y);try{if(navigator.vibrate)navigator.vibrate(10)}catch(_){}}
+function moveDrag(x,y){drag.x=x;drag.y=y;drag.ghost.style.left=x+"px";drag.ghost.style.ltop=y+"px";
+  var d=targetAt(x,y,drag.kind);if(over!==d){if(over)over.classList.remove("over");over=d;if(over)over.classList.add("over")}
+  var H=innerHeight,narrow=innerWidth<=760,trayTop=narrow?H*0.66:H,want=y<80?-12:(y>trayTop-50&&y<trayTop)?12:(!narrow&&y>H-60)?12:0;
+  /* scroll only once the finger has rested near an edge for a moment, so passing through on the way up does not scroll */
+  if(want!==drag.edge){drag.edge=want;drag.edgeT=Date.now();scrollV=0;if(want)setTimeout(function(){if(drag&&drag.on&&drag.edge===want)moveDrag(drag.x,drag.y)},300)}else scrollV=want&&Date.now()-drag.edgeT>=280?want:0;
+  if(scrollV&&!raf){var tick=function(){if(!scrollV||!drag){raf=0;return}root.scrollTop+=scrollV;raf=requestAnimationFrame(tick)};raf=requestAnimationFrame(tick)}}
+function endDrag(){clearTimeout(holdT);if(!drag)return;var d0=drag;drag=null;
+  if(d0.on){var t=targetAt(d0.x,d0.y,d0.kind);if(d0.ghost)d0.ghost.remove();if(over)over.classList.remove("over");over=null;scrollV=0;justDragged=true;setTimeout(function(){justDragged=false},350);
+    if(t)drop(d0.kind,d0.id,split(t.dataset.drop)[1]);else render()}else if(pending)render()}
+function wire(){
+  root.addEventListener("click",function(e){var t=e.target;
+    if(t.closest("[data-act=close]")){close();return}
+    if(t.closest("[data-act=login]")){close();joinSheet("editor");return}
+    var dy=t.closest("[data-day]");if(dy){day=+dy.dataset.day;selected=null;render();return}
+    var tb=t.closest("[data-tab]");if(tb){tab=tb.dataset.tab;selected=null;render();return}
+    if(t.closest("[data-act=copy]")){copyPrev();return}if(t.closest("[data-act=clear]")){clearDay();return}if(t.closest("[data-act=add]")){addName();return}
+    if(justDragged){justDragged=false;return}
+    if(!canEdit())return;
+    var rm=t.closest("[data-remove]");if(rm){drop(rm.dataset.remove,rm.dataset.id,"pool");return}
+    var dg=t.closest("[data-drag]");if(dg&&!dg.dataset.off){var k=dg.dataset.drag,id=dg.dataset.id;selected=isSel(k,id)?null:{kind:k,id:id};render();return}
+    var dp=t.closest("[data-drop]");if(dp&&selected){var sp=split(dp.dataset.drop);if(sp[0]===selected.kind){drop(sp[0],selected.id,sp[1]);return}}
+    if(selected&&!t.closest(".ltray")){selected=null;render()}});
+  root.addEventListener("keydown",function(e){if(e.key==="Escape"){if(selected){selected=null;render()}else close()}
+    if(e.key==="Enter"&&e.target.matches&&e.target.matches('[data-el="nn"]'))addName();
+    if((e.key==="Enter"||e.key===" ")&&e.target.getAttribute&&e.target.getAttribute("role")==="button"&&e.target.matches(".lchip,.gitem")){e.preventDefault();e.target.click()}});
+  root.addEventListener("pointerdown",function(e){if(!canEdit())return;var c=e.target.closest("[data-drag]");if(!c||c.dataset.off||e.target.closest("[data-remove]")||e.button)return;
+    drag={kind:c.dataset.drag,id:c.dataset.id,src:c,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,on:false,touch:e.pointerType==="touch",pid:e.pointerId};
+    if(drag.touch)holdT=setTimeout(function(){if(drag&&!drag.on)startDrag()},220)});
+  document.addEventListener("pointermove",function(e){if(!drag||e.pointerId!==drag.pid)return;
+    if(!drag.on){var m=Math.hypot(e.clientX-drag.x0,e.clientY-drag.y0);if(drag.touch){if(m>8){clearTimeout(holdT);drag=null}return}if(m<=6)return;drag.x=e.clientX;drag.y=e.clientY;startDrag()}
+    moveDrag(e.clientX,e.clientY)});
+  document.addEventListener("touchmove",function(e){if(drag&&drag.on){e.preventDefault();var t=e.touches[0];moveDrag(t.clientX,t.clientY)}},{passive:false});
+  document.addEventListener("pointerup",function(){if(drag)endDrag()});
+  document.addEventListener("touchend",function(){if(drag&&drag.on)endDrag()});
+  document.addEventListener("pointercancel",function(){if(drag&&drag.on)return;clearTimeout(holdT);drag=null});
+  root.addEventListener("contextmenu",function(e){if(e.target.closest("[data-drag]"))e.preventDefault()})}
+function todayIdx(){var i=Math.floor((Date.now()-DAY0)/864e5);return i>=0&&i<6?i:null}
+var opened=false;
+function open(){if(!root)build();if(!opened){opened=true;var t=todayIdx();day=t==null?1:t}
+  if(!fbFs){loadLocal();setSt("Saved on this device only","warn")}else listen();
+  root.hidden=false;selected=null;render();try{root.querySelector(".lclose").focus({preventScroll:true})}catch(_){}}
+function close(){if(!root)return;root.hidden=true;selected=null;if(off){off();off=null}try{$("bLife").focus({preventScroll:true})}catch(_){}}
+function refresh(){if(root&&!root.hidden){if(fbFs&&!off)listen();render()}}
+return{open:open,close:close,refresh:refresh};
+})();
+$("bLife").innerHTML=svgI('<circle cx="12" cy="12" r="8.5" '+S+' stroke-width="2.2"/><circle cx="12" cy="12" r="3.6" '+S+' stroke-width="2.2"/><path d="M5.9 5.9l3.5 3.5M18.1 5.9l-3.5 3.5M5.9 18.1l3.5-3.5M18.1 18.1l-3.5-3.5" '+S+' stroke-width="2.2"/>')+"<span>Lifesavers</span>";
+$("bLife").onclick=lsv.open;
+if(location.hash==="#lifesavers")setTimeout(lsv.open,600);
+
 })();
 </script>
 

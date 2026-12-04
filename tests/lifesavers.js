@@ -1,0 +1,96 @@
+// Lifesavers board: who may change it, live sharing, drag with mouse and finger, tap-to-place, equipment, phone layout.
+//   node lifesavers.js "$ADMIN_CODE" "$LEAD_CODE"     (emulator + http.server running, see README)
+const {chromium}=require('playwright');
+const ADMIN=process.argv[2]||'',LEAD=process.argv[3]||'';
+(async()=>{const b=await chromium.launch();const errs=[];let pass=0,fail=0;
+const ok=(name,cond,extra)=>{cond?pass++:fail++;console.log((cond?'PASS ':'FAIL ')+name+(extra!=null?' | '+extra:''))};
+const mk=async(n,vp,touch)=>{const ctx=await b.newContext({viewport:vp||{width:1180,height:820},hasTouch:!!touch,isMobile:!!touch});
+  await ctx.route(/^https:\/\/(firestore|identitytoolkit|securetoken)\.googleapis\.com/,r=>{errs.push(n+' tried real Firebase');r.abort()});
+  const p=await ctx.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));
+  await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){};document.addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.firebase-emulator-warning{display:none!important}';document.head.appendChild(st)})});
+  await p.goto('http://localhost:8765/');await p.waitForTimeout(3500);return p};
+const fill=async(p,f,l,d,code)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.selectOption('#jDept',d);if(code!=null)await p.fill('#jCode',code);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(2500);await p.keyboard.press('Escape')};
+const joinCode=async(p,f,l,d,code)=>{await p.locator('#bJoin').click();await p.waitForTimeout(200);await p.locator('#jpanel .jlink').click();await p.waitForTimeout(200);await fill(p,f,l,d,code)};
+const openB=async p=>{await p.locator('#bLife').click();await p.waitForTimeout(1200)};
+const where=(p,n)=>p.evaluate(n=>{const c=[...document.querySelectorAll('#lsv .lchip')].find(x=>x.dataset.id===n&&!x.dataset.off);if(!c)return null;const d=c.closest('[data-drop]');return d?d.dataset.drop:null},n);
+const dragTo=async(p,sel,target)=>{const a=await p.locator(sel).first().boundingBox(),t=await p.locator(target).first().boundingBox();
+  await p.mouse.move(a.x+12,a.y+a.height/2);await p.mouse.down();await p.mouse.move(a.x+40,a.y+30,{steps:4});await p.mouse.move(t.x+t.width/2,t.y+t.height/2,{steps:10});await p.mouse.up();await p.waitForTimeout(900)};
+
+// 1 viewer: board opens read-only
+const V=await mk('viewer');
+ok('button in header',await V.locator('#bLife').isVisible(),await V.textContent('#bLife'));
+await openB(V);
+ok('viewer sees board',await V.locator('#lsv').isVisible());
+ok('viewer sees view-only note',(await V.locator('#lsv .lro').count())===1,await V.locator('#lsv .lro').textContent().catch(()=>''));
+ok('23 tribe boxes',(await V.locator('#lsv .tribe').count())===23);
+ok('3 positions',(await V.locator('#lsv .pos').count())===3);
+
+// 2 River Safety editor (not a lead): view only, and the database refuses a direct write
+const E=await mk('editor');await E.locator('#bJoin').click();await fill(E,'Edd','Woo','River Safety');await openB(E);
+ok('RS editor is view only',(await E.locator('#lsv .lro').count())===1);
+const denied=await E.evaluate(()=>firebase.firestore().collection('lifesavers').doc('d2').set({a:{"Emil Kong":"Athens"}},{merge:true}).then(()=>'saved',e=>e.code));
+ok('rules refuse RS editor',denied==='permission-denied',denied);
+// someone from another department, same
+const K=await mk('kitchen');await K.locator('#bJoin').click();await fill(K,'Kim','Lo','Kitchen');
+const denied2=await K.evaluate(()=>firebase.firestore().collection('lifesavers').doc('d2').set({a:{"Emil Kong":"Athens"}},{merge:true}).then(()=>'saved',e=>e.code));
+ok('rules refuse Kitchen editor',denied2==='permission-denied',denied2);
+
+// 3 River Safety lead edits; admin sees it live
+const L=await mk('lead');await joinCode(L,'Luke','Chiang','River Safety',LEAD);await openB(L);
+ok('lead can edit',(await L.locator('#lsv .lro').count())===0);
+await L.locator('#lsv [data-day="1"]').click();await L.waitForTimeout(300);
+await dragTo(L,'#lsv .lpool .lchip[data-id="Emil Kong"]','#lsv .tribe[data-drop="staff:Athens"]');
+ok('mouse drag to Athens',(await where(L,'Emil Kong'))==='staff:Athens');
+const A=await mk('admin');await joinCode(A,'Ada','Min','River Safety',ADMIN);await openB(A);await A.locator('#lsv [data-day="1"]').click();await A.waitForTimeout(1200);
+ok('admin sees it live',(await where(A,'Emil Kong'))==='staff:Athens');
+// tap to place: tap name, tap Upstream
+await A.locator('#lsv .lpool .lchip[data-id="Barnabas Liew"]').click();await A.waitForTimeout(200);
+ok('tap shows hint',await A.locator('#lsv .lhint').isVisible(),await A.textContent('#lsv .lhint'));
+await A.locator('#lsv .pos[data-drop="staff:pos:up"]').click();await A.waitForTimeout(1200);
+ok('tap-to-place on Upstream',(await where(A,'Barnabas Liew'))==='staff:pos:up');
+ok('lead sees Upstream live',(await where(L,'Barnabas Liew'))==='staff:pos:up');
+// move between tribes, then take off
+await dragTo(L,'#lsv .tribe[data-drop="staff:Athens"] .lchip','#lsv .tribe[data-drop="staff:Sparta"]');
+ok('move Athens -> Sparta',(await where(L,'Emil Kong'))==='staff:Sparta');
+await L.locator('#lsv .tribe[data-drop="staff:Sparta"] .lchip .x').click();await L.waitForTimeout(900);
+ok('take off back to free',(await where(L,'Emil Kong'))==='staff:pool');
+// away people are greyed and not draggable (Tory Yew is away on Day 2)
+ok('away person disabled',await L.locator('#lsv .laway .lchip[data-id="Tory Yew"]').getAttribute("aria-disabled")==="true");
+// equipment
+await L.locator('#lsv [data-tab="gear"]').click();await L.waitForTimeout(300);
+await dragTo(L,'#lsv .ltray .gitem[data-id="TB1"]','#lsv .slot[data-drop="gear:Barnabas Liew"]');
+await L.locator('#lsv .ltray .gitem[data-id="K1"]').click();await L.locator('#lsv .slot[data-drop="gear:Barnabas Liew"]').click();await L.waitForTimeout(1200);
+const held=await L.$$eval('#lsv .slot[data-drop="gear:Barnabas Liew"] .gitem',x=>x.map(e=>e.dataset.id).join(','));
+ok('bag + Klymit given',held==='TB1,K1',held);
+ok('9 bags + 2 Klymits exist',(await L.locator('#lsv .gitem').count())===11);
+await A.locator('#lsv [data-tab="people"]').click();await A.waitForTimeout(800);
+ok('gear icons next to name for admin',(await A.locator('#lsv .lchip[data-id="Barnabas Liew"] .gear > *').count())===2);
+// copy yesterday onto Day 3 (Yennie Lee away on Day 3)
+await L.locator('#lsv [data-tab="people"]').click();await dragTo(L,'#lsv .lpool .lchip[data-id="Yennie Lee"]','#lsv .tribe[data-drop="staff:Guardian"]');
+await L.locator('#lsv [data-day="2"]').click();await L.waitForTimeout(300);await L.locator('#lsv [data-act="copy"]').click();await L.waitForTimeout(1200);
+ok('copy yesterday keeps Barnabas',(await where(L,'Barnabas Liew'))==='staff:pos:up');
+ok('copy yesterday drops away Yennie',(await where(L,'Yennie Lee'))===null);
+const log=await L.$$eval('#lsv .llog li',x=>x.map(e=>e.textContent));ok('change log shows copy',log.some(t=>/copied people from Day 2/.test(t)),log[0]);
+// admin log has entries
+const al=await A.evaluate(()=>firebase.firestore().collection('log').where('act','==','lifesavers').get().then(s=>s.size,e=>e.code));
+ok('admin log has entries',al>=5,al);
+// hand-added name appears for others
+await L.fill('#lsv [data-el="nn"]','Test Person');await L.locator('#lsv [data-act="add"]').click();await A.waitForTimeout(1500);
+ok('added name shared',(await A.locator('#lsv .lchip[data-id="Test Person"]').count())===1);
+ok('Escape closes',await (async()=>{await A.keyboard.press('Escape');await A.waitForTimeout(200);return await A.locator('#lsv').isHidden()})());
+
+// 4 phone: finger drag (hold, then drag) and no sideways scroll
+const P=await mk('phone',{width:390,height:844},true);await joinCode(P,'Luke','Chiang','River Safety',LEAD);await openB(P);
+await P.locator('#lsv [data-day="1"]').click();await P.waitForTimeout(600);
+ok('phone no sideways scroll',await P.evaluate(()=>document.getElementById('lsv').scrollWidth<=innerWidth+1));
+await P.evaluate(()=>{const lv=document.getElementById('lsv');lv.scrollTop+=document.querySelector('#lsv .pos[data-drop="staff:pos:down"]').getBoundingClientRect().top-120});await P.waitForTimeout(300);
+const fc=P.locator('#lsv .lpool .lchip').first();const fname=await fc.getAttribute('data-id');const c=await fc.boundingBox();const t=await P.locator('#lsv .pos[data-drop="staff:pos:down"]').boundingBox();
+const cdp=await P.context().newCDPSession(P);const tp=(type,x,y)=>cdp.send('Input.dispatchTouchEvent',{type,touchPoints:type==='touchEnd'?[]:[{x,y}]});
+await tp('touchStart',c.x+14,c.y+c.height/2);await P.waitForTimeout(350);
+for(let i=1;i<=10;i++){await tp('touchMove',c.x+14+(t.x+60-c.x-14)*i/10,c.y+c.height/2+(t.y+40-c.y-c.height/2)*i/10);await P.waitForTimeout(25)}
+await tp('touchEnd');await P.waitForTimeout(1200);
+ok('nothing left lifted',(await P.locator('#lsv .lifted').count())===0);
+ok('finger drag to Downstream',(await where(P,fname))==='staff:pos:down',fname+' '+await where(P,fname));
+await P.screenshot({path:'lsv-phone.png'});await L.screenshot({path:'lsv-ipad.png'});
+console.log(errs.length?'ERRORS '+errs.join(' | '):'no page errors');
+console.log(pass+'/'+(pass+fail)+' passed');await b.close();process.exit(fail||errs.length?1:0)})();
