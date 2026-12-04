@@ -36,6 +36,8 @@ pushing to `main` goes straight to the live site.
   department match it, so pausing or deleting a code takes effect straight away. Admin → People → Remove logs a person out everywhere.
   Members with no working code (old logins, paused codes) drop to comments only. Groups: River Safety, H&S, Activities,
   Logistics (`GROUPS` / `GROUP_FAMS` set the starting ticks for a new code; each code's ticks are what counts).
+  A code doc with no `fams` list (typed into the Firebase console by hand) gets its group's starting ticks (`codeFams` in the app,
+  `groupFams` in the rules); its role is read in small letters (`codeRole`). The emergency admin code ignores capitals.
 - A **person** = first + last name + department (`personKey`, stored as `pk`); the same person on
   another device can edit their own things. Each placed thing records `cr:{by,at,uid,dept,pk}`.
 - The app checks permissions in `whyNot(o)` / `deny()`; the **database rules enforce the same**:

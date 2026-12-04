@@ -2289,6 +2289,9 @@ var FAM_NAMES={race:"Race kit",rs:"River safety kit",safety:"H&S kit",hazard:"Ha
 var CODE_GROUPS=["River Safety","H&S","Activities","Logistics"];
 /* starting ticks for a new code, by group (each code's ticks can be changed in Admin → Codes) */
 var GROUP_FAMS={"River Safety":["rs","hazard","point"],"H&S":["safety","point"],"Activities":["race","point"],"Logistics":["logistics","point"]};
+/* a code's ticks; a code with no ticks list at all (typed into the Firebase console by hand) gets its group's starting ticks, as in the rules */
+function codeFams(v){if(v&&Array.isArray(v.fams))return v.fams.slice();var d=String(v&&v.dept||"").toLowerCase(),k=Object.keys(GROUP_FAMS).filter(function(g){return g.toLowerCase()===d})[0];return k?GROUP_FAMS[k].slice():[]}
+function codeRole(v){var r=String(v&&v.role||"").toLowerCase();return["editor","lead","admin"].indexOf(r)>=0?r:"editor"}
 function normCode(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9-]/g,"")}
 function codeState(v){if(!v)return"gone";if(v.off===true)return"paused";if(+v.until&&Date.now()>=+v.until)return"expired";return"ok"}
 function newCodeText(){var A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=new Uint32Array(8),o="";crypto.getRandomValues(r);for(var i=0;i<8;i++){o+=A[r[i]%A.length];if(i===3)o+="-"}return o}
@@ -2297,7 +2300,7 @@ function canPlace(type){var t=TYPE[type];if(!t)return false;var f=placeFams();re
 function canDraw(){var f=placeFams();return !f||f.length>0}
 function tabAllowed(k){if(fbFs&&myRole==="guest")return false;if(!fbFs||!canWrite)return true;var f=placeFams();if(!f)return true;return k==="draw"?f.length>0:TYPES.some(function(t){return grp(t)===k&&!t.hide&&canPlace(t.id)})}
 function deptMsg(){var f=placeFams()||[],nm=FAM_NAMES;
-  return f.length?(myDept+" can place "+f.map(function(x){return nm[x]}).join(", ").replace(/, ([^,]*)$/," and $1")+"."):(myDept?myDept+" doesn't place things on the map.":"Your department doesn't place things on the map.")}
+  return f.length?(myDept+" can place "+f.map(function(x){return nm[x]}).join(", ").replace(/, ([^,]*)$/," and $1")+"."):(myCode?"Your code has nothing ticked to place yet. An admin can tick what "+(myDept||"your group")+" may place in Admin → Codes.":myDept?myDept+" doesn't place things on the map.":"Your department doesn't place things on the map.")}
 function denyPlace(pt){var t=$("deny");DENY.dept=["Not for your department",deptMsg()+" Ask an admin if this is wrong."];deny("dept",null,pt)}
 function whyNot(o){if(!fbFs)return null;if(!canWrite)return"view";if(o===undefined||myRole==="admin")return null;var u=ownerUid(o);if(u&&u===fbUid)return null;if(myPk&&o&&o.cr&&o.cr.pk===myPk)return null;
   if(myLead&&o&&o.cr&&o.cr.dept===myLead)return null;return"own"}
@@ -3016,7 +3019,7 @@ async function startFirebase(){var B="https://www.gstatic.com/firebasejs/10.12.2
 async function checkMyCode(){if(myRole==="admin"&&myRescue){myFams=null;return""}
   if(!myCode){heldRole="";myRole="guest";return"none"}
   var v=null;try{var d=await fbFs.doc("codes/"+myCode).get();v=d.exists?d.data()||{}:null}catch(_){return""}
-  var st=codeState(v);if(st==="ok"){myFams=Array.isArray(v.fams)?v.fams.slice():[];return""}
+  var st=codeState(v);if(st==="ok"){myFams=codeFams(v);return""}
   heldRole=myRole;myRole="guest";return st}
 function codeHint(st){showHint(ico("lock"),st==="none"?"Editing now needs your group's code. Tap Log in and enter it. You can still comment.":
   st==="paused"?"Your group's code has been paused, so you can only comment for now.":st==="expired"?"Your group's code has expired, so you can only comment for now. Ask an admin for a new one.":
@@ -3024,7 +3027,7 @@ function codeHint(st){showHint(ico("lock"),st==="none"?"Editing now needs your g
 function watchCode(){if(codeOff){codeOff();codeOff=null}clearTimeout(codeT);if(!fbFs||!myCode||myRescue)return;
   if(myRole==="guest"&&!heldRole)return;
   codeOff=fbFs.doc("codes/"+myCode).onSnapshot(function(d){var v=d.exists?d.data()||{}:null,st=codeState(v);clearTimeout(codeT);
-    if(st==="ok"){myFams=Array.isArray(v.fams)?v.fams.slice():[];if(heldRole){myRole=heldRole;heldRole="";setWrite(true);showHint(ico("ok"),"Your group's code works again. You can edit.",false)}else{renderTabs();renderTray()}
+    if(st==="ok"){myFams=codeFams(v);if(heldRole){myRole=heldRole;heldRole="";setWrite(true);showHint(ico("ok"),"Your group's code works again. You can edit.",false)}else{renderTabs();renderTray()}
       if(+v.until){var left=+v.until-Date.now();if(left>0&&left<20*864e5)codeT=setTimeout(function(){if(myRole!=="guest"){heldRole=myRole;myRole="guest";setWrite(false);codeHint("expired")}},left+500)}return}
     if(myRole!=="guest"){heldRole=myRole;myRole="guest";setWrite(false);codeHint(st)}},function(){})}
 function setWrite(ok){canWrite=ok;if(!ok){setArmed(null);setTool(null)}renderTabs();renderTray();updUndo();renderCard();setStatus(ok?"Live":"View only",ok?"ok":"warn");renderAcct()}
@@ -3068,11 +3071,18 @@ function joinSheet(mode,code){if(!fbFs)return;mode=mode==="guest"?"guest":"code"
       else{var c=normCode(cd.value),cv=null;
         if(c.length>=6){try{var cs=await fbFs.doc("codes/"+c).get({source:"server"});if(cs.exists)cv=cs.data()||{}}catch(e0){if(!e0||(e0.code!=="permission-denied"&&e0.code!=="invalid-argument"))throw e0}}
         if(cv){var st=codeState(cv);if(st!=="ok"){fail(st==="paused"?"That code is paused. Ask an admin to turn it back on.":"That code has expired. Ask an admin for a new one.");return}
-          data.role=["editor","lead","admin"].indexOf(cv.role)>=0?cv.role:"editor";data.dept=String(cv.dept||"").slice(0,40);data.code=c;fams=Array.isArray(cv.fams)?cv.fams.slice():[];got=data.role}
-        /* not in the list: it may be the emergency admin code kept in the database rules */
-        else{data.role="admin";data.dept=jDraft.d||keepD||"Admin";data.code=String(cd.value).trim();data.rescue=true;got="admin"}}
-      var pk=personKey(f1,l1,data.dept);if(pk)data.pk=pk;
-      await fbFs.doc("members/"+fbUid).set(data);
+          data.role=codeRole(cv);data.dept=String(cv.dept||"").slice(0,40);data.code=c;fams=codeFams(cv);got=data.role}
+      }
+      /* what to try, in order: the code from the list; then the emergency admin code kept in the database rules
+         (as typed, in capitals, without spaces, in small letters: older rules compare it letter for letter) */
+      var tries=[];if(mode==="guest"||cv)tries.push(data);
+      if(mode!=="guest"){var raw=String(cd.value).trim(),seen={};[raw,raw.toUpperCase(),normCode(raw),raw.toLowerCase()].forEach(function(v){if(!v||seen[v])return;seen[v]=1;
+        var r={};for(var k in data)r[k]=data[k];r.role="admin";r.dept=jDraft.d||keepD||"Admin";r.code=v;r.rescue=true;tries.push(r)})}
+      var pk="",err=null;
+      for(var ti=0;ti<tries.length;ti++){var t=tries[ti];pk=personKey(f1,l1,t.dept);if(pk)t.pk=pk;
+        try{await fbFs.doc("members/"+fbUid).set(t);data=t;got=t.role;if(t.rescue)fams=null;err=null;break}
+        catch(e1){err=e1;if(!e1||e1.code!=="permission-denied")throw e1}}
+      if(err)throw err;
       var was=myRole;heldRole="";myRole=got;myName=n;myDept=data.dept;myPk=pk;myCode=data.code||"";myRescue=!!data.rescue;myFams=fams;watchLead();watchCode();
       try{localStorage.setItem("geroh-name",n);localStorage.setItem("geroh-dept",data.dept)}catch(_){}
       m.hidden=true;setWrite(got!=="guest");

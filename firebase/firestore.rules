@@ -11,7 +11,8 @@ service cloud.firestore {
       && get(codePath(c)).data.get('off', false) != true
       && (get(codePath(c)).data.get('until', 0) == 0 || request.time.toMillis() < get(codePath(c)).data.get('until', 0)); }
     // The one emergency admin code stays here (filled in by hand when the rules are published), so an admin can never be locked out.
-    function rescue(c) { return c == '__ADMIN_CODE__'; }
+    // Capitals don't matter, so the code works however a phone keyboard types it.
+    function rescue(c) { return c is string && c.upper() == '__ADMIN_CODE__'.upper(); }
     function myCodeStr() { return get(me()).data.get('code', ''); }
     function myRole() { return get(me()).data.get('role', 'guest'); }
     // Editors, leads and admins logged in with a code that still works. Guests (no code) may only comment.
@@ -45,7 +46,12 @@ service cloud.firestore {
         : t in ['strainer', 'debris', 'rocks', 'wires', 'hazard'] ? 'hazard'
         : t in ['tube', 'truck', 'food'] ? 'logistics' : 'other';
     }
-    function deptMay(f) { return f in get(codePath(myCodeStr())).data.get('fams', []); }
+    // A code with no ticks list at all (for example one typed into the Firebase console by hand) gets its group's starting ticks.
+    function groupFams(d) { return {'river safety': ['rs', 'hazard', 'point'], 'h&s': ['safety', 'point'],
+        'activities': ['race', 'point'], 'logistics': ['logistics', 'point']}.get(d is string ? d.lower() : '', []); }
+    function codeFams(c) { return get(codePath(c)).data.get('fams', null) is list ? get(codePath(c)).data.fams
+        : groupFams(get(codePath(c)).data.get('dept', '')); }
+    function deptMay(f) { return f in codeFams(myCodeStr()); }
     function mayCreate(col) {
       return isAdmin() || !(col in ['items', 'waypoints', 'ink'])
           || (col == 'items' && deptMay(famOf(request.resource.data.get('type', ''))))
@@ -72,8 +78,11 @@ service cloud.firestore {
     function goodName() { return request.resource.data.name is string
         && request.resource.data.name.size() > 0 && request.resource.data.name.size() <= 40; }
     function newCode() { return request.resource.data.get('code', ''); }
+    // The code's role in small letters ("Admin" typed by hand counts as admin); anything else counts as editor.
+    function codeRole(c) { return get(codePath(c)).data.get('role', 'editor') is string
+        && get(codePath(c)).data.get('role', 'editor').lower() in ['editor', 'lead', 'admin'] ? get(codePath(c)).data.get('role', 'editor').lower() : 'editor'; }
     function codeFits() { return codeLive(newCode())
-        && request.resource.data.get('role', '') == get(codePath(newCode())).data.get('role', 'editor')
+        && request.resource.data.get('role', '') == codeRole(newCode())
         && request.resource.data.get('dept', '') == get(codePath(newCode())).data.get('dept', ''); }
     match /members/{uid} {
       allow get: if signedIn() && (request.auth.uid == uid || isAdmin());
