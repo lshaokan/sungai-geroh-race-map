@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 const ADMIN=process.argv[2]||'',LEAD=process.argv[3]||'';
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
 const hint=p=>p.evaluate(()=>{const h=document.getElementById('hint');return h.classList.contains('fade')?'':h.innerText});
 (async()=>{const b=await chromium.launch();const errs=[];
 const mk=async(n)=>{const p=await (await b.newContext({viewport:{width:1280,height:800}})).newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));await p.addInitScript(init);await p.goto('http://localhost:8765/');await p.waitForTimeout(3800);return p};

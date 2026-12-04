@@ -1,7 +1,7 @@
 // Change: turn a waypoint into a dock icon and back, keeping name, comments and owner; undo works.
 const {chromium}=require('playwright');
 (async()=>{const b=await chromium.launch();const errs=[];const p=await (await b.newContext({viewport:{width:1280,height:800}})).newPage();p.on('pageerror',e=>errs.push(e.message));
-await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){}});await p.goto('http://localhost:8765/#join');await p.waitForTimeout(3800);
+await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}});await p.goto('http://localhost:8765/#join');await p.waitForTimeout(3800);
 await p.fill('#jFirst','Pat');await p.fill('#jLast','Lee');await p.selectOption('#jDept','H&S');await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800);await p.keyboard.press('Escape');
 await p.locator('.tab',{hasText:'Points'}).click();await p.locator('#tk-waypoint').click();await p.mouse.click(700,420);await p.waitForTimeout(800);
 await p.fill('#wp-name','Bank post');await p.press('#wp-name','Enter');await p.locator('#card button',{hasText:'Details'}).click().catch(()=>{});await p.waitForTimeout(500);

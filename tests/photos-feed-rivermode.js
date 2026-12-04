@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1');localStorage.setItem('geroh-river-tour-done-v1','1');localStorage.setItem('geroh-name','Pat Lee')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1');localStorage.setItem('geroh-river-tour-done-v2','1');localStorage.setItem('geroh-name','Pat Lee')}catch(_){}};
 (async()=>{const b=await chromium.launch();const errs=[];
 const gen=await (await b.newContext()).newPage();
 const img=async(w,h,c)=>Buffer.from((await gen.evaluate(([w,h,c])=>{const k=document.createElement('canvas');k.width=w;k.height=h;const g=k.getContext('2d');g.fillStyle=c;g.fillRect(0,0,w,h);g.fillStyle='#fff';g.font='120px sans-serif';g.fillText(c,40,200);return k.toDataURL('image/jpeg',.85).split(',')[1]},[w,h,c])),'base64');
