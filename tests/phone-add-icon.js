@@ -1,6 +1,6 @@
 const {chromium,devices}=require('playwright');
 (async()=>{const b=await chromium.launch();const errs=[];const p=await (await b.newContext({...devices['iPhone 13']})).newPage();p.on('pageerror',e=>errs.push(e.message));
-await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){}});await p.goto('http://localhost:8765/#join');await p.waitForTimeout(4000);
+await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}});await p.goto('http://localhost:8765/#join');await p.waitForTimeout(4000);
 await p.addStyleTag({content:'.firebase-emulator-warning{display:none!important}'});
 await p.fill('#jFirst','Pat');await p.fill('#jLast','Lee');await p.evaluate('window.__tc('+JSON.stringify('H&S')+')');await p.locator('#jpanel .btn.primary').tap();await p.waitForTimeout(2000);await p.locator('#hint .x').tap().catch(()=>{});
 await p.locator('.rseg').first().tap();await p.waitForTimeout(1000);await p.locator('#card button[aria-label=Close]').tap().catch(()=>{});await p.waitForTimeout(300);

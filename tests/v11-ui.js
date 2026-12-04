@@ -6,7 +6,7 @@ const mk=async(n,vp)=>{const ctx=await b.newContext({viewport:vp||{width:1180,he
   if(SDK)await ctx.route(/gstatic\.com\/firebasejs\/10\.12\.2\/(.*\.js)/,r=>{const f=r.request().url().split('/').pop();r.fulfill({body:fs.readFileSync(SDK+'/'+f),contentType:'application/javascript'})});
   await ctx.route(/^https:\/\/(firestore|identitytoolkit|securetoken)\.googleapis\.com/,r=>{errs.push(n+' tried real Firebase');r.abort()});
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));
-  await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){}});
+  await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}});
   await p.goto('http://localhost:8765/');await p.waitForTimeout(4000);return p};
 const join=async(p,f,l,d)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.evaluate(d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')},d);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800)};
 const vis=(p,s)=>p.isVisible(s);

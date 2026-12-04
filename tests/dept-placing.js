@@ -1,7 +1,7 @@
 // Department placing: each department sees and places only its own categories; admins everything.
 const {chromium}=require('playwright');
 const ADMIN=process.argv[2]||'';
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
 (async()=>{const b=await chromium.launch();const errs=[];
 const mk=async(dept,code)=>{const p=await (await b.newContext({viewport:{width:1280,height:800}})).newPage();p.on('pageerror',e=>errs.push(dept+': '+e.message));await p.addInitScript(init);await p.goto('http://localhost:8765/'+(code?'#admin='+encodeURIComponent(code):'#join'));await p.waitForTimeout(3800);
   await p.fill('#jFirst','Test');await p.fill('#jLast',dept.replace(/\W/g,'')||'X');await p.evaluate('window.__tc('+JSON.stringify(dept)+')');await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(2000);await p.keyboard.press('Escape');return p};

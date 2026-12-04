@@ -3,7 +3,7 @@
 //   node access-codes.js "$ADMIN_CODE"
 const {chromium}=require('playwright');
 const ADMIN=process.argv[2]||'';
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
 const hint=p=>p.evaluate(()=>{const h=document.getElementById('hint');return h.classList.contains('fade')?'':h.innerText});
 const res=[];const check=(n,ok,extra)=>{res.push(!!ok);console.log((ok?'PASS ':'FAIL ')+n+(extra!=null?'  ('+extra+')':''))};
 (async()=>{const b=await chromium.launch();const errs=[];
