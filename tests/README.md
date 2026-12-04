@@ -12,6 +12,9 @@ npm install pannellum@2.5.6 --no-save  # 360° viewer, served locally to panoram
 
 Playwright and Chromium must be available (`require('playwright')`).
 
+If the machine can't reach `www.gstatic.com` (cloud sessions block it), load the Firebase SDK from
+`emu/node_modules` instead by putting `NODE_OPTIONS="--require ./cdn-shim.js"` in front of any browser test.
+
 ## Each time
 
 1. Build the emulator rules with the real codes (ask Marcus; they are not in the repo):
@@ -61,4 +64,6 @@ Screenshots and PDFs the tests write land in `tests/` and are git-ignored.
 | comments.js, google-notes.js, text-notes.js | Comments, editable Google-map notes, note sizing with zoom |
 | photos-feed-rivermode.js, panorama-360.js | Several photos per thing, recent changes, River mode surviving reloads, panoramas/360° |
 | wheel-zoom-river.js, clear-categories-find.js, place-one.js | Fan-out wheel, zoom, blue river switch, clear mode, categories, find-next, one-at-a-time placing |
+| live-river.js | Live GPS on the river (~2 min): three people share from River mode (one drifting downstream, one standing still, one on Geruntum); a laptop and a phone not logged in see named dots that follow them; standing still stays live; old dots fade (5 min) and vanish (30 min); leaving River mode removes your dot |
+| view-everyone.js, view-everyone-rules.py | View everyone mode (opened the link, not logged in): sees every department's things on both rivers, comments, notes, recent changes, live dots, can switch river / layers / River mode / download the PDF, and nothing they do reaches the database. Rules side: reads everything in the plan, writes nothing, no admin data |
 | pdf-export.js, phone-*.js | PDF export (rotated maps), phone layout, phone PDF sheet, phone "Add an icon" |
