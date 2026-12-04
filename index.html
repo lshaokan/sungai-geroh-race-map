@@ -2297,9 +2297,9 @@ var TOUR=[];
 function buildTour(){var inn=fbFs&&canWrite;
   return [
   {el:"#bJoin",art:"login",t:"Log in to add things",b:inn?"You’re logged in. On another phone or laptop, use the same first name, last name and department to change your own things.":"Anyone can look. To add things, tap Log in and type your first name, last name and department.",enter:function(){select(null);closePops();go(fitView())}},
-  {el:"#dock",art:"drag",t:"Drag icons onto the river",b:"Pick an icon from the bar at the bottom and drag it onto the river. It snaps to the nearest bank. Tap it later to change it.",enter:function(){select(null)}},
-  {el:"#bRiver",art:99,t:"River mode",b:"On the water, River mode gives you big buttons and follows your GPS. Report a hazard in two taps.",enter:function(){closePops()}},
   {art:"gps",t:"See everyone on the river",b:"In River mode, tap Share and the team sees your dot move down the river. You see theirs too."},
+  {el:"#dock",art:"drag",t:"Drag icons onto the river",b:"Pick an icon from the bar at the bottom and drag it onto the river. It snaps to the nearest bank. Changes show for everyone in real time.",enter:function(){select(null)}},
+  {el:"#bRiver",art:99,t:"River mode",b:"On the water, River mode gives you big buttons and follows your GPS. Report a hazard in two taps.",enter:function(){closePops()}},
   {el:"#bMenu",art:13,t:"Briefing PDF",b:"Before race day, open the menu ☰ and tap Export a briefing: the whole river, then one page per section.",enter:function(){closeExport()}}]}
 var RKEY="geroh-river-tour-done-v2";
 var RTOUR=[
