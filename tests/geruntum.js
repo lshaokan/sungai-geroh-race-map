@@ -9,9 +9,9 @@ console.log('1 start:',JSON.stringify(await st()));
 await p.locator('.rivsw button',{hasText:'Geruntum'}).click();await p.waitForTimeout(1200);console.log('2 Geruntum:',JSON.stringify(await st()),'| hint:',await p.evaluate(()=>document.getElementById('hint').innerText));
 await p.screenshot({path:'geruntum.png'});
 const c=await p.evaluate(()=>{const g=document.querySelector('.sbadge[data-sec="g1"]').getBoundingClientRect();return{x:g.x+g.width/2,y:g.y+g.height/2}});
-await p.locator('.tab',{hasText:'Race'}).click();await p.locator('#tk-flag').click();await p.mouse.click(c.x+6,c.y+40);await p.waitForTimeout(800);
+await p.locator('.tab',{hasText:'Activities'}).click();await p.locator('#tk-flag').click();await p.mouse.click(c.x+6,c.y+40);await p.waitForTimeout(800);
 console.log('3 flag dropped near Geruntum:',await p.textContent('#card .sub'));await p.keyboard.press('Escape');
-await p.locator('.rseg').first().click();await p.waitForTimeout(800);console.log('4 section card:',await p.evaluate(()=>[...document.querySelectorAll('#card h3,#card .sub')].map(e=>e.textContent).join(' | ')));
+if(!(await p.locator('.rseg').first().isVisible()))await p.locator('#bSecs').click();await p.waitForTimeout(400);await p.locator('.rseg').first().click();await p.waitForTimeout(800);console.log('4 section card:',await p.evaluate(()=>[...document.querySelectorAll('#card h3,#card .sub')].map(e=>e.textContent).join(' | ')));
 await p.locator('#card button[aria-label=Close]').click();await p.reload();await p.waitForTimeout(4000);console.log('5 after reload remembers:',JSON.stringify(await st()));
 await p.locator('.rivsw button',{hasText:'Geroh'}).click();await p.waitForTimeout(800);console.log('6 back to Geroh:',JSON.stringify(await st()));
 // river mode on Geroh while standing on Geruntum switches by itself
