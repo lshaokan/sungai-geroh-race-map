@@ -52,12 +52,24 @@ If the machine can't reach `www.gstatic.com` (cloud sessions block it), load the
    node permissions.js "$ADMIN_CODE"   # and leads.js / same-person.js / lead-code.js "$ADMIN_CODE" "$LEAD_CODE"
    ```
 
+**Version 1.1 (`v1.1` branch):** the header, zoom levels, bin and viewer dock moved, so the older tests
+click buttons that are now hidden. Run them with the compatibility preload, which shows those buttons again
+while the same app logic runs, and run `v11-ui.js` for the new layout:
+
+```bash
+node -r ./v10-compat.js permissions.js "$ADMIN_CODE"
+node v11-ui.js
+```
+
+If `gstatic.com` is blocked, set `FIREBASE_SDK_DIR` to a folder holding the Firebase 10.12.2 compat files.
+
 The app talks to the emulator because each test sets `window.__EMU` before the page loads.
 Screenshots and PDFs the tests write land in `tests/` and are git-ignored.
 
 | Script | Checks |
 |---|---|
 | rules-test.py | Every database rule: viewers, editors, own things, same person on two devices, leads (code and admin-made), admin, locks, comments, logs |
+| v11-ui.js | 1.1 layout: viewers get one Log in button and no dock, team tabs filter icons (hazards always show), sections fold away |
 | layout-audit.js | No overlaps or off-screen panels on laptops, iPads and phones in several states |
 | permissions.js | Viewer gets "Log in to edit"; editors can't change others' things; admin can |
 | leads.js, lead-code.js, same-person.js | Department leads, the lead code, one person on two devices |

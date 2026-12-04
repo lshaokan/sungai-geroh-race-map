@@ -8,7 +8,7 @@ const mk=async(dept,code)=>{const p=await (await b.newContext({viewport:{width:1
 for(const d of ['Activities','Logistics','H&S','Kitchen','River Safety']){const p=await mk(d);
   const tabs=await p.evaluate(()=>document.getElementById('dock').hidden?'(no dock)':[...document.querySelectorAll('.tab span')].map(e=>e.textContent).join(', '));
   console.log(d.padEnd(12),'tabs:',tabs)}
-const A=await mk('Activities');await A.locator('.tab',{hasText:'Race'}).click();await A.locator('#tk-flag').click();await A.mouse.click(700,420);await A.waitForTimeout(800);
+const A=await mk('Activities');await A.locator('.tab',{hasText:'Activities'}).click();await A.locator('#tk-flag').click();await A.mouse.click(700,420);await A.waitForTimeout(800);
 await A.locator('#card button',{hasText:'Details'}).click().catch(()=>{});await A.waitForTimeout(300);await A.locator('#card button',{hasText:'Change'}).click();await A.waitForTimeout(300);
 console.log('Activities Change picker offers:',(await A.$$eval('#mpanel .lbl-s',x=>x.map(e=>e.textContent))).join(', '));await A.locator('#mpanel button',{hasText:'Cancel'}).click();
 const D=await mk('River Safety',ADMIN);console.log('Admin tabs:',await D.evaluate(()=>[...document.querySelectorAll('.tab span')].map(e=>e.textContent).join(', ')));
