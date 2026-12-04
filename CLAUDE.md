@@ -25,13 +25,13 @@ pushing to `main` goes straight to the live site.
 | Role | How | Can change |
 |---|---|---|
 | Viewer | opens the link | nothing (tries show a red "Log in to edit" bubble) |
-| Guest | Log in → "No code? Log in to comment": name + department | comments only (and share own live GPS) |
-| Editor | Log in: first + last name + **access code** (the code gives the department) | what they put down, shared notes, comments |
+| Guest | Log in (the normal login): name + department | comments only (and share own live GPS) |
+| Editor | Log in → "I have an access code": first + last name + **access code** (the code gives the department) | what they put down, shared notes, comments |
 | Lead | a code with role Lead (or admin taps "Make lead" in Admin → People) | everything their department put down |
 | Admin | a code with role Admin, or the **emergency admin code** in the rules | everything, unlock, logs, admin page, codes |
 
 - **Access codes** live in Firestore `codes/{CODE}` = `{name, dept, role: editor|lead|admin, fams:[race,safety,hazard,logistics,point], off, until, by, at}`.
-  Admins manage them in Admin → Codes (new, copy invite link `#join=CODE`, change, pause/turn on, delete). The rules check
+  Admins find them under their name button → Access codes, or ☰ → Access codes (`openAdmin("Codes")`). Admins manage them in Admin → Codes (new, copy invite link `#join=CODE`, change, pause/turn on, delete). The rules check
   on every write that your member doc's `code` still works (exists, not `off`, not past `until`) and that your role and
   department match it, so pausing or deleting a code takes effect straight away. Admin → People → Remove logs a person out everywhere.
   Members with no working code (old logins, paused codes) drop to comments only. Groups: River Safety, H&S, Activities,

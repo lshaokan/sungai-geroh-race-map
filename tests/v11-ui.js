@@ -8,7 +8,7 @@ const mk=async(n,vp)=>{const ctx=await b.newContext({viewport:vp||{width:1180,he
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));
   await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}});
   await p.goto('http://localhost:8765/');await p.waitForTimeout(4000);return p};
-const join=async(p,f,l,d)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.evaluate(d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')},d);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800)};
+const join=async(p,f,l,d)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.evaluate(d=>{let c=document.getElementById('jCode');if(!c){const l=document.querySelector('#jpanel .jhave');if(l)l.click();c=document.getElementById('jCode')}if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')},d);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800)};
 const vis=(p,s)=>p.isVisible(s);
 const V=await mk('viewer',{width:390,height:844});
 console.log('1 viewer: dock',await vis(V,'#dock'),'| log in button',await vis(V,'#bJoin'),'| header Layers',await vis(V,'#bLayers'),'| bin',await vis(V,'#bClear'));

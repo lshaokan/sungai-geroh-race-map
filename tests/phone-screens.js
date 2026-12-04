@@ -1,5 +1,5 @@
 const {chromium,devices}=require('playwright');
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{let c=document.getElementById('jCode');if(!c){const l=document.querySelector('#jpanel .jhave');if(l)l.click();c=document.getElementById('jCode')}if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
 (async()=>{const b=await chromium.launch();
 const ctx=await b.newContext({...devices['iPhone 13']});const p=await ctx.newPage();await p.addInitScript(init);
 await p.goto('http://localhost:8765/');await p.waitForTimeout(4000);await p.addStyleTag({content:'.firebase-emulator-warning{display:none!important}'});await p.screenshot({path:'p1-viewer.png'});

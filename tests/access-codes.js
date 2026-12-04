@@ -8,20 +8,20 @@ const hint=p=>p.evaluate(()=>{const h=document.getElementById('hint');return h.c
 const res=[];const check=(n,ok,extra)=>{res.push(!!ok);console.log((ok?'PASS ':'FAIL ')+n+(extra!=null?'  ('+extra+')':''))};
 (async()=>{const b=await chromium.launch();const errs=[];
 const mk=async(n,hash,vp)=>{const p=await (await b.newContext({viewport:vp||{width:1280,height:800}})).newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));p.on('dialog',d=>d.accept());await p.addInitScript(init);await p.goto('http://localhost:8765/'+(hash||''));await p.waitForTimeout(3800);return p};
-const login=async(p,f,l,code)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);if(code!=null)await p.fill('#jCode',code);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(2500)};
+const login=async(p,f,l,code)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);if(code!=null){await p.evaluate(()=>{if(!document.getElementById('jCode')){const l=document.querySelector('#jpanel .jhave');if(l)l.click()}});await p.fill('#jCode',code)}await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(2500)};
 const tabs=p=>p.$$eval('.tab',x=>x.filter(e=>e.offsetParent).map(e=>e.textContent.trim()));
 // 1. the login sheet asks for a code, not a department
 const A=await mk('A');await A.locator('#bMe:visible, #bJoin:visible').first().click();await A.waitForTimeout(300);
-check('login sheet has a code box and no department list',await A.$('#jCode')&&!(await A.$('#jDept')));
+check('normal login asks for name and department, no code box',await A.$('#jDept')&&!(await A.$('#jCode')));await A.locator('#jpanel .jhave').click();await A.waitForTimeout(200);check('"I have an access code" shows the code box',await A.$('#jCode')&&!(await A.$('#jDept')));
 await login(A,'Ann','Act','WRONG-CODE');check('wrong code is refused',/isn't right/.test(await A.textContent('#jpanel .xmsg')),await A.textContent('#jpanel .xmsg'));
-await A.fill('#jCode','test-activities');await A.locator('#jpanel .btn.primary').click();await A.waitForTimeout(2500);
+await A.evaluate(()=>{if(!document.getElementById('jCode')){const l=document.querySelector('#jpanel .jhave');if(l)l.click()}});await A.fill('#jCode','test-activities');await A.locator('#jpanel .btn.primary').click();await A.waitForTimeout(2500);
 check('Activities code logs in (typed in small letters)',await A.$eval('#jmodal',m=>m.hidden),await hint(A));
 check('Activities sees only its tabs',(await tabs(A)).join('|')==='Activities|Waypoints|Draw',(await tabs(A)).join('|'));
 await A.keyboard.press('Escape');
 await A.locator('.tab',{hasText:'Activities'}).click();await A.locator('#tk-flag').click();await A.mouse.click(700,420);await A.waitForTimeout(800);
 const flag=await A.evaluate(()=>{const e=document.querySelector('#gItems .item.sel');return e&&e.getAttribute('data-id')});check('Activities places a flag',!!flag);await A.keyboard.press('Escape');
 // 2. no code: comments only
-const G=await mk('G');await G.locator('#bMe:visible, #bJoin:visible').first().click();await G.waitForTimeout(300);await G.locator('#jpanel .jlink',{hasText:'No code'}).click();await G.waitForTimeout(200);
+const G=await mk('G');await G.locator('#bMe:visible, #bJoin:visible').first().click();await G.waitForTimeout(300);
 check('guest form has a department list and no code box',await G.$('#jDept')&&!(await G.$('#jCode')));
 await G.fill('#jFirst','Gus');await G.fill('#jLast','Guest');await G.selectOption('#jDept','Kitchen');await G.locator('#jpanel .btn.primary').click();await G.waitForTimeout(2500);
 check('guest is logged in',await G.$eval('#jmodal',m=>m.hidden),await G.textContent('#bMe'));

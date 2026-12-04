@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{let c=document.getElementById('jCode');if(!c){const l=document.querySelector('#jpanel .jhave');if(l)l.click();c=document.getElementById('jCode')}if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
 const count=p=>p.evaluate(()=>document.querySelectorAll('#gItems .item,#gItems .cluster').length);
 const st=p=>p.evaluate(()=>{const g=document.getElementById('ghost');return{armed:document.getElementById('map').classList.contains('armed'),ghost:!g.hidden,pressed:[...document.querySelectorAll('.tk[aria-pressed=true]')].map(b=>b.id),cursor:getComputedStyle(document.getElementById('map')).cursor,hint:document.getElementById('hint').classList.contains('fade')?'':document.getElementById('hint').innerText}});
 (async()=>{const b=await chromium.launch();const errs=[];
