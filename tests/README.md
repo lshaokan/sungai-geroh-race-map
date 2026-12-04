@@ -17,10 +17,11 @@ If the machine can't reach `www.gstatic.com` (cloud sessions block it), load the
 
 ## Each time
 
-1. Build the emulator rules with the real codes (ask Marcus; they are not in the repo):
+1. Build the emulator rules with an emergency admin code (any made-up code works locally; the real one is
+   not in the repo):
 
    ```bash
-   cd tests/emu && ADMIN_CODE=... LEAD_CODE=... ./make-rules.sh
+   cd tests/emu && ADMIN_CODE=... ./make-rules.sh
    ```
 
 2. Start the local database and a web server for the app (two terminals):
@@ -38,10 +39,13 @@ If the machine can't reach `www.gstatic.com` (cloud sessions block it), load the
 
    ```bash
    curl -X DELETE "http://127.0.0.1:8081/emulator/v1/projects/wwsc-river-map-7ab35/databases/(default)/documents"
+   node emu/seed-codes.js   # test access codes: TEST-ACTIVITIES, TEST-LOGISTICS, TEST-H-S, TEST-KITCHEN, TEST-LEAD-LOGISTICS, ...
    ```
 
+   Browser tests log in with `TEST-<DEPARTMENT>` (filled in by `window.__tc`) unless a code is already in the box.
+
    ```bash
-   python3 rules-test.py "$ADMIN_CODE" "$LEAD_CODE"   # database rules: expect "85/85 passed"
+   python3 rules-test.py "$ADMIN_CODE"   # database rules: expect "145/145 passed"
    ```
 
    ```bash
@@ -49,7 +53,7 @@ If the machine can't reach `www.gstatic.com` (cloud sessions block it), load the
    ```
 
    ```bash
-   node permissions.js "$ADMIN_CODE"   # and leads.js / same-person.js / lead-code.js "$ADMIN_CODE" "$LEAD_CODE"
+   node permissions.js "$ADMIN_CODE"   # and leads.js / same-person.js / access-codes.js "$ADMIN_CODE"
    ```
 
 **Version 1.1 (`v1.1` branch):** the header, zoom levels, bin and viewer dock moved, so the older tests
@@ -68,13 +72,14 @@ Screenshots and PDFs the tests write land in `tests/` and are git-ignored.
 
 | Script | Checks |
 |---|---|
-| rules-test.py | Every database rule: viewers, editors, own things, same person on two devices, leads (code and admin-made), admin, locks, comments, logs |
+| rules-test.py | Every database rule: viewers, guests, access codes (paused, expired, deleted, wrong group), editors, own things, same person on two devices, leads (code and admin-made), admin, locks, comments, logs |
+| access-codes.js | Logging in with a code, comments-only guests, lead codes, invite links, admin Codes tab (make, pause, turn on, delete) and removing a person |
 | tour.js | Guided tour: the same 5 steps for everyone (log in, drag icons, River mode, live GPS, briefing), on phone and laptop, card on screen; first visit only; screenshots of every step |
 | river-share-default.js | River mode shares location by default; Off sticks through a reload; re-entering turns it on; viewers aren't asked to log in |
 | v11-ui.js | 1.1 layout: viewers get one Log in button and no dock, team tabs filter icons (hazards always show), sections fold away |
 | layout-audit.js | No overlaps or off-screen panels on laptops, iPads and phones in several states |
 | permissions.js | Viewer gets "Log in to edit"; editors can't change others' things; admin can |
-| leads.js, lead-code.js, same-person.js | Department leads, the lead code, one person on two devices |
+| leads.js, same-person.js | Department leads, one person on two devices |
 | comments.js, google-notes.js, text-notes.js | Comments, editable Google-map notes, note sizing with zoom |
 | photos-feed-rivermode.js, panorama-360.js | Several photos per thing, recent changes, River mode surviving reloads, panoramas/360° |
 | wheel-zoom-river.js, clear-categories-find.js, place-one.js | Fan-out wheel, zoom, blue river switch, clear mode, categories, find-next, one-at-a-time placing |

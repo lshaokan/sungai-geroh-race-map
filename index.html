@@ -357,6 +357,13 @@ button:disabled{cursor:default}
 .atabs{display:flex;gap:6px;flex-wrap:wrap}.atabs button{border:0;border-radius:999px;padding:8px 14px;background:#f1f3f7;font:600 13.5px var(--map);cursor:pointer}.atabs button[aria-pressed="true"]{background:#111418;color:#fff}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}.tile{background:#f4f6f9;border-radius:12px;padding:10px 12px}.tile b{display:block;font:700 24px var(--map);font-variant-numeric:tabular-nums}.tile small{color:var(--muted);font-size:12px}
 .atable{width:100%;border-collapse:collapse;font-size:13px}.atable th{text-align:left;font:700 11px var(--map);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:6px 8px;border-bottom:1px solid #e3e8ef}.atable td{padding:7px 8px;border-bottom:1px solid #eef1f6;vertical-align:top}.atable td.n{text-align:right;font-variant-numeric:tabular-nums}.atable .mut{color:var(--muted)}
+.jcode{text-transform:uppercase;letter-spacing:.08em;font-variant-numeric:tabular-nums}
+.cdrow{border:1px solid #e3e8ef;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}.cdrow.off{background:#f7f8fa}.cdrow.off .cdcode{color:var(--muted);text-decoration:line-through}
+.cdtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.cdcode{font:700 16px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.06em}.cdrow small{color:var(--muted);font-size:12.5px}
+.cdpill{font:700 11px var(--map);text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:#e3f6e8;color:#11632b}.cdpill.off{background:#fde8e8;color:#9b1c1c}
+.cdbtns{display:flex;gap:6px;flex-wrap:wrap}.cdbtns .btn{height:34px;padding:0 10px;font-size:13px}
+.cdform{display:flex;flex-direction:column;gap:10px;border:1px solid #e3e8ef;border-radius:12px;padding:12px}.cdform label{display:flex;flex-direction:column;gap:4px;font:600 13px var(--map)}
+.cdfams{display:flex;flex-wrap:wrap;gap:6px 14px}.cdfams label{flex-direction:row;align-items:center;gap:6px;font-weight:500}
 .binrow{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #eef1f6}.binrow .bt{flex:1;min-width:0}.binrow .bt b{display:block;font-size:14px}.binrow .bt small{color:var(--muted);font-size:12px}
 .item.lift,.wp.lift{filter:drop-shadow(0 6px 6px rgba(0,0,0,.35))}
 .crfoot{color:var(--muted);font-size:11.5px;border-top:1px solid #e3e8ef;padding-top:8px;margin-top:2px;display:flex;gap:6px;flex-wrap:wrap}.crfoot b{color:var(--ink,#111418);font-weight:650}
@@ -651,7 +658,7 @@ html,body{overscroll-behavior:none}
 .tourbtn{display:flex;align-items:center;gap:8px;width:100%;box-sizing:border-box;border-radius:10px;padding:10px 12px;background:#111418;color:#fff;font-weight:600;margin:4px 0 6px}
 .tourbtn svg{width:20px;height:20px}
 @media (prefers-reduced-motion:reduce){#tourSpot,#tourCard{transition:none}}
-.off-race .fam-race,.off-safety .fam-safety,.off-hazard .fam-hazard,.off-logistics .fam-logistics,.off-ink #gInk,.off-ink #gNotes{display:none}
+.off-race .fam-race,.off-rs .fam-rs,.off-safety .fam-safety,.off-hazard .fam-hazard,.off-logistics .fam-logistics,.off-ink #gInk,.off-ink #gNotes{display:none}
 
 @media (max-width:999px) and (min-height:501px){
   #hud{grid-template-columns:minmax(0,1fr) auto;grid-template-rows:auto auto minmax(0,1fr) auto auto}
@@ -979,7 +986,7 @@ function pathFor(a,b){return catmull(P.slice(a,b+1))}
 var BX=-10,BY=40,BW=1340,BH=1080;
 
 /* ---------- Counters (tokens) ---------- */
-var FAM={race:{c:"#1b4fd8",name:"Activities",tab:"Activities",ic:"race"},safety:{c:"#6b7480",name:"H&S",tab:"H&S",ic:"safety"},hazard:{c:"#ffc300",name:"Hazards",tab:"Hazards",ic:"hazard"},logistics:{c:"#8a5a2b",name:"Logistics",tab:"Logistics",ic:"logistics"},point:{c:"#111418",name:"Waypoints",tab:"Waypoints",ic:"pinI"},rsx:{c:"#d6283a",name:"River safety",tab:"River safety",ic:"safety"}};
+var FAM={race:{c:"#1b4fd8",name:"Activities",tab:"Activities",ic:"race"},safety:{c:"#6b7480",name:"H&S",tab:"H&S",ic:"safety"},hazard:{c:"#ffc300",name:"Hazards",tab:"Hazards",ic:"hazard"},logistics:{c:"#8a5a2b",name:"Logistics",tab:"Logistics",ic:"logistics"},point:{c:"#111418",name:"Waypoints",tab:"Waypoints",ic:"pinI"},rs:{c:"#d6283a",name:"River safety",tab:"River safety",ic:"safety"}};
 var HC="#2b2100";
 var G={
  station:'<rect x="-6" y="-6" width="12" height="12" rx="3" fill="none" stroke="#fff" stroke-width="1.9"/><circle cx="-2.6" cy="-2.6" r="1.4" fill="#fff"/><circle r="1.4" fill="#fff"/><circle cx="2.6" cy="2.6" r="1.4" fill="#fff"/>',
@@ -991,6 +998,8 @@ var G={
  firstaid:'<path d="M-2.3-7.2H2.3V-2.3H7.2V2.3H2.3V7.2H-2.3V2.3H-7.2V-2.3H-2.3Z" fill="#fff"/>',
  marshal:'<circle cy="-4.6" r="2.9" fill="#fff"/><path d="M-6.6 7.6C-6.6 1.6-3.6-.6 0-.6S6.6 1.6 6.6 7.6Z" fill="#fff"/>',
  pole:'<path d="M-6.5 7.5L5-5" stroke="#fff" stroke-width="2.1" stroke-linecap="round"/><path d="M5-5C7.2-7.2 9.6-4 6.8-2.4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>',
+ entry:'<path d="M0-7.6V1.6M-3.8-2.2L0 1.6 3.8-2.2" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7.5 6.2Q-5.6 4.4-3.75 6.2T0 6.2T3.75 6.2T7.5 6.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
+ exit:'<path d="M0 1.6V-7.6M-3.8-3.8L0-7.6 3.8-3.8" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><path d="M-7.5 6.2Q-5.6 4.4-3.75 6.2T0 6.2T3.75 6.2T7.5 6.2" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"/>',
  rope:'<rect x="-4.8" y="-7.4" width="9.6" height="11.4" rx="2.6" fill="#fff"/><path d="M0 4C0 8.2 6.2 8.2 6.2 4" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>',
  strainer:'<path d="M-6.5 5.5L5.5-5.5M-2.5 1.8L-5.5-2.5M1.5-1.8L6 1M-4.3 3.8L-1.5 7" stroke="HC" stroke-width="1.9" stroke-linecap="round"/>',
  debris:'<rect x="-7" y="1" width="8" height="3.2" rx="1.6" transform="rotate(-18)" fill="HC"/><rect x="-1" y="2.5" width="8" height="3.2" rx="1.6" transform="rotate(22)" fill="HC"/><rect x="-4" y="-4.8" width="8" height="3.2" rx="1.6" fill="HC"/>',
@@ -1009,9 +1018,9 @@ var G={
 var TYPES=[
  {id:"start",fam:"race",name:"Start",short:"Start"},{id:"finish",fam:"race",name:"Finish",short:"Finish"},
  {id:"tube",fam:"logistics",name:"River tube",short:"Tube"},{id:"flag",fam:"race",name:"Tribe flag",short:"Flag",color:"#d7263d"},
- {id:"station",fam:"race",name:"Game station",short:"Station"},{id:"stop",fam:"race",name:"Stop",short:"Stop"},{id:"boat",fam:"race",name:"Boat",short:"Boat",hide:1},{id:"truck",fam:"logistics",name:"Lorry",short:"Lorry"},
+ {id:"station",fam:"race",name:"Game station",short:"Station"},{id:"stop",fam:"rs",name:"Stop",short:"Stop"},{id:"boat",fam:"race",name:"Boat",short:"Boat",hide:1},{id:"truck",fam:"logistics",name:"Lorry",short:"Lorry"},
  {id:"ambulance",fam:"safety",name:"Ambulance",short:"Ambulance"},{id:"firstaid",fam:"safety",name:"First aid post",short:"First aid"},
- {id:"marshal",fam:"safety",name:"Lifeguard",short:"Lifeguard"},{id:"rope",fam:"safety",name:"Throw rope",short:"Rope"},{id:"entry",fam:"rsx",name:"Entry point",short:"Entry"},{id:"exit",fam:"rsx",name:"Exit point",short:"Exit"},
+ {id:"marshal",fam:"rs",name:"Lifeguard",short:"Lifeguard"},{id:"rope",fam:"rs",name:"Throw rope",short:"Rope"},{id:"entry",fam:"rs",name:"Entry point",short:"Entry"},{id:"exit",fam:"rs",name:"Exit point",short:"Exit"},
  {id:"strainer",fam:"hazard",name:"Strainer",short:"Strainer"},{id:"debris",fam:"hazard",name:"Debris",short:"Debris"},{id:"rocks",fam:"hazard",name:"Sharp rocks",short:"Rocks"},
  {id:"wires",fam:"hazard",name:"Wires",short:"Wires"},{id:"hazard",fam:"hazard",name:"Other hazard",short:"Other"},
  {id:"waypoint",fam:"point",name:"Waypoint",short:"Waypoint"},{id:"landmark",fam:"point",name:"Landmark",short:"Landmark"},{id:"rest",fam:"point",name:"Rest point",short:"Rest"},{id:"water",fam:"safety",name:"Drinking water",short:"Water"},
@@ -1094,7 +1103,7 @@ var nextMini=false,cardMini=false;
 var sel=null,tab="rs",tool=null,armed=null,inkColor="#111418",penSeen=false;
 var canWrite=true,db=null,drag=null,clusterK=0,forceLevel=0,spider=null;
 var KEY="geroh-race-map-v1",LKEY="geroh-layers-v3";
-var layerOn={live:true,rsx:true,race:true,safety:true,hazard:true,logistics:true,ink:true,wp:true,hideOld:true,sat:false,river:true};var satOp=0.8;try{var so=parseFloat(localStorage.getItem("geroh-sat-op"));if(so>=.2&&so<=1)satOp=so}catch(_){}
+var layerOn={live:true,rs:true,race:true,safety:true,hazard:true,logistics:true,ink:true,wp:true,hideOld:true,sat:false,river:true};var satOp=0.8;try{var so=parseFloat(localStorage.getItem("geroh-sat-op"));if(so>=.2&&so<=1)satOp=so}catch(_){}
 LAYERS.forEach(function(L){layerOn[L.id]=L.on});
 try{var sv=JSON.parse(localStorage.getItem(LKEY)||"null");if(sv)for(var k in sv)if(k in layerOn)layerOn[k]=!!sv[k]}catch(_){}
 
@@ -1511,7 +1520,7 @@ function tintDock(){var d=$("dock");if(!d)return;d.style.setProperty("--tc",GRPC
     try{localStorage.setItem("geroh-top-min",m?"1":"0")}catch(_){}}
   fb.onclick=function(){setMini(!mini)};setMini(mini);
   $("bWhole").onclick=function(){select(null);go(fitView())};
-  $("bJoin").removeAttribute("hidden");$("bJoin").onclick=function(){joinSheet("editor")};
+  $("bJoin").removeAttribute("hidden");$("bJoin").onclick=function(){joinSheet("code")};
   ["rs","haz","act","hs","logi"].forEach(function(k){svg.classList.toggle("tm-"+k,teamView===k)});renderTeams();tintDock();
   /* the river draws itself once on load */
   var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion:reduce)").matches;
@@ -1885,7 +1894,7 @@ function menuSheet(){var m=$("mmodal"),p=$("mpanel");m.hidden=false;p.textConten
   if(fbFs&&canWrite)r.appendChild(row(ico("trash"),"Clear several things","Tap things to pick them, then delete them together",startClear));
   p.appendChild(r);p.appendChild(h("div",{className:"xfoot"},[h("span",{className:"xmsg"}),h("button",{type:"button",className:"btn big",text:"Close",onclick:function(){m.hidden=true}})]))}
 $("bMenu").innerHTML=svgI('<path d="M4 7h16M4 12h16M4 17h16" '+S+'/>')+'<b class="fdot" hidden></b>';$("bMenu").onclick=menuSheet;
-$("bMe").onclick=function(){if(!fbFs)return;if(!canWrite)joinSheet("editor");else accountSheet()};$("bLayers").innerHTML=ico("layers");$("bHelp").innerHTML=ico("help");$("bClear").innerHTML=ico("trash");$("bClear").onclick=startClear;$("bFeed").innerHTML=svgI('<path d="M3.6 12a8.4 8.4 0 1 0 2.5-6" '+S+'/><path d="M3 3.8V8h4.2" '+S+'/><path d="M12 7.6V12l3 2" '+S+'/>')+'<b class="fdot" hidden></b>';$("bFeed").onclick=function(){openFeed()};
+$("bMe").onclick=function(){if(!fbFs)return;if(!canWrite)joinSheet("code");else accountSheet()};$("bLayers").innerHTML=ico("layers");$("bHelp").innerHTML=ico("help");$("bClear").innerHTML=ico("trash");$("bClear").onclick=startClear;$("bFeed").innerHTML=svgI('<path d="M3.6 12a8.4 8.4 0 1 0 2.5-6" '+S+'/><path d="M3 3.8V8h4.2" '+S+'/><path d="M12 7.6V12l3 2" '+S+'/>')+'<b class="fdot" hidden></b>';$("bFeed").onclick=function(){openFeed()};
 $("bLayers").onclick=function(e){e.stopPropagation();togglePop("pLayers","bLayers")};
 $("bHelp").onclick=function(e){e.stopPropagation();togglePop("pHelp","bHelp")};
 document.addEventListener("pointerdown",function(e){if(!e.target.closest(".tl"))closePops()});
@@ -1896,8 +1905,8 @@ function lrow(key,glyph,name,count,locate){var id="ly-"+key,cb=h("input",{type:"
   kids.push(cb);return h("div",{className:"lrow"},kids)}
 function renderLayers(){var p=$("pLayers");p.textContent="";p.appendChild(popDone());
   p.appendChild(h("h4",{text:"Your plan"}));
-  var SAMPLE={race:"flag",safety:"ambulance",hazard:"strainer",logistics:"truck"};
-  ["race","safety","hazard","logistics"].forEach(function(f){var n=0;items.forEach(function(it){if(TYPE[it.type]&&TYPE[it.type].fam===f)n++});
+  var SAMPLE={race:"flag",rs:"rope",safety:"ambulance",hazard:"strainer",logistics:"truck"};
+  ["race","rs","safety","hazard","logistics"].forEach(function(f){var n=0;items.forEach(function(it){if(TYPE[it.type]&&TYPE[it.type].fam===f)n++});
     p.appendChild(lrow(f,'<svg viewBox="-17 -17 34 34">'+token(TYPE[SAMPLE[f]])+'</svg>',FAM[f].name,n+" placed",n?function(){findNext(f)}:null))});
   p.appendChild(lrow("wp",'<svg viewBox="-17 -17 34 34">'+token(TYPE.waypoint)+'</svg>',"Waypoints",wps.size+" placed",wps.size?function(){findNext("wp")}:null));
   p.appendChild(lrow("ink",svgI(IC.pen),"Drawings and notes",ink.size+" on map",ink.size?function(){findNext("ink")}:null));
@@ -2269,23 +2278,33 @@ var myLead="",myPk="";
 function slugPart(t){return String(t||"").toLowerCase().normalize("NFKD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")}
 function personKey(first,last,dept){var a=slugPart(first),b=slugPart(last),c=slugPart(dept);return a&&b&&c?(a+"_"+b+"_"+c).slice(0,120):""}
 function pkOfMember(v){if(!v)return"";if(typeof v.pk==="string"&&v.pk)return v.pk;var f=v.first,l=v.last;if(!f||!l){var sp=String(v.name||"").trim().split(/\s+/);f=f||sp[0];l=l||sp.slice(1).join(" ")}return personKey(f,l,v.dept)}/* department this person leads (set by an admin), or "" */
-/* which department places what: Activities = Race kit, Logistics = Logistics, H&S = Safety + Hazards.
-   Those three also drop waypoints/points and draw. Other departments place nothing. Admins place anything. */
-var DEPT_CAN={"Activities":["race","point"],"Logistics":["logistics","point"],"H&S":["safety","hazard","point"]};
-function placeFams(){if(!fbFs||myRole==="admin")return null;return DEPT_CAN[myDept]||[]}
+/* ---------- Access codes: codes/{CODE} = {name, dept, role: editor|lead|admin, fams:[...], off, until, by, at} ----------
+   Icon groups (fams): race = start, finish, flag, station, boat; rs = River safety kit: stop bar, throw rope, lifeguard, river entry and exit signs;
+   safety = ambulance, first aid, water; hazard; logistics; point = waypoints and drawing.
+   An editor logs in with name + code; the code gives their group (department), role and what they may place.
+   Guests log in without a code and may only comment. Admins make, pause and delete codes in Admin → Codes. */
+var myCode="",myFams=null,myRescue=false,heldRole="",codeOff=null,codeT=0;
+var FAM_NAMES={race:"Race kit",rs:"River safety kit",safety:"H&S kit",hazard:"Hazards",logistics:"Logistics",point:"Waypoints and drawing"};
+var CODE_GROUPS=["River Safety","H&S","Activities","Logistics"];
+/* starting ticks for a new code, by group (each code's ticks can be changed in Admin → Codes) */
+var GROUP_FAMS={"River Safety":["rs","hazard","point"],"H&S":["safety","point"],"Activities":["race","point"],"Logistics":["logistics","point"]};
+function normCode(v){return String(v||"").toUpperCase().replace(/[^A-Z0-9-]/g,"")}
+function codeState(v){if(!v)return"gone";if(v.off===true)return"paused";if(+v.until&&Date.now()>=+v.until)return"expired";return"ok"}
+function newCodeText(){var A="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",r=new Uint32Array(8),o="";crypto.getRandomValues(r);for(var i=0;i<8;i++){o+=A[r[i]%A.length];if(i===3)o+="-"}return o}
+function placeFams(){if(!fbFs||myRole==="admin")return null;return myFams||[]}
 function canPlace(type){var t=TYPE[type];if(!t)return false;var f=placeFams();return !f||f.indexOf(t.fam)>=0}
 function canDraw(){var f=placeFams();return !f||f.length>0}
-function tabAllowed(k){if(!fbFs||!canWrite)return true;var f=placeFams();if(!f)return true;return k==="draw"?f.length>0:TYPES.some(function(t){return grp(t)===k&&!t.hide&&canPlace(t.id)})}
-function deptMsg(){var f=placeFams()||[],nm={race:"Race kit",safety:"H&S",hazard:"Hazards",logistics:"Logistics",point:"Waypoints"};
+function tabAllowed(k){if(fbFs&&myRole==="guest")return false;if(!fbFs||!canWrite)return true;var f=placeFams();if(!f)return true;return k==="draw"?f.length>0:TYPES.some(function(t){return grp(t)===k&&!t.hide&&canPlace(t.id)})}
+function deptMsg(){var f=placeFams()||[],nm=FAM_NAMES;
   return f.length?(myDept+" can place "+f.map(function(x){return nm[x]}).join(", ").replace(/, ([^,]*)$/," and $1")+"."):(myDept?myDept+" doesn't place things on the map.":"Your department doesn't place things on the map.")}
 function denyPlace(pt){var t=$("deny");DENY.dept=["Not for your department",deptMsg()+" Ask an admin if this is wrong."];deny("dept",null,pt)}
 function whyNot(o){if(!fbFs)return null;if(!canWrite)return"view";if(o===undefined||myRole==="admin")return null;var u=ownerUid(o);if(u&&u===fbUid)return null;if(myPk&&o&&o.cr&&o.cr.pk===myPk)return null;
   if(myLead&&o&&o.cr&&o.cr.dept===myLead)return null;return"own"}
-var DENY={dept:["Not for your department",""],view:["Log in to edit",""],own:["You can only edit what you put down","For full edit access, log in as an admin."],ownL:["You can edit what you or your department put down","This was put down by someone in another department. For full edit access, log in as an admin."],unlock:["Only admins can unlock this","For full edit access, log in as an admin."],locked:["This is locked","Only admins can unlock it."],lockedA:["This is locked","Unlock it from its card to move or remove it."]};
+var DENY={dept:["Not for your department",""],view:["Log in to edit",""],guest:["You can only comment","To add or change things, log in with your group's code."],own:["You can only edit what you put down","For full edit access, log in as an admin."],ownL:["You can edit what you or your department put down","This was put down by someone in another department. For full edit access, log in as an admin."],unlock:["Only admins can unlock this","For full edit access, log in as an admin."],locked:["This is locked","Only admins can unlock it."],lockedA:["This is locked","Unlock it from its card to move or remove it."]};
 var denyT=0,pingT=0,lastPt=null;
 function ro(el,why){if(why&&el){el.setAttribute("data-deny",why);el.classList.add("ro");if(el.tagName==="INPUT"||el.tagName==="TEXTAREA")el.readOnly=true}return el}
-function deny(why,el,pt){if(why==="locked"&&isAdminMe())why="lockedA";if(why==="own"&&myLead)why="ownL";var d=DENY[why]||DENY.view;try{if(navigator.vibrate)navigator.vibrate([40,40,40])}catch(_){}
-  if(riverOn){if(why==="view")joinSheet("editor");else rvToast(d[0]+". "+d[1],false);return}
+function deny(why,el,pt){if(why==="locked"&&isAdminMe())why="lockedA";if(why==="view"&&myRole==="guest")why="guest";if(why==="own"&&myLead)why="ownL";var d=DENY[why]||DENY.view;try{if(navigator.vibrate)navigator.vibrate([40,40,40])}catch(_){}
+  if(riverOn){if(why==="view"||why==="guest")joinSheet("code");else rvToast(d[0]+". "+d[1],false);return}
   var app=$("app"),a=app.getBoundingClientRect(),r=null;
   if(el&&el instanceof SVGElement){var se=el,n=0;clearInterval(se._nf);clearInterval(se._sh);if(se._t0!=null&&(se.getAttribute("transform")||"").indexOf(se._t0)===0)se.setAttribute("transform",se._t0);
     var t0=se._t0=se.getAttribute("transform")||"",dx=[-4,7,-8,8,-8,7,-5,3,0],j=0;se._sh=setInterval(function(){var cur=se.getAttribute("transform")||"";if(cur.indexOf(t0)!==0){clearInterval(se._sh);return}se.setAttribute("transform",t0+(dx[j]?" translate("+dx[j]+",0)":""));if(++j>=dx.length){clearInterval(se._sh);se._t0=null}},45);
@@ -2295,7 +2314,7 @@ function deny(why,el,pt){if(why==="locked"&&isAdminMe())why="lockedA";if(why==="
   if(!r){var c=$("card");r=!c.hidden?c.getBoundingClientRect():{left:a.left+a.width/2,right:a.left+a.width/2,top:a.top+a.height/2,bottom:a.top+a.height/2}}
   var t=$("deny");if(!t){t=h("div",{id:"deny",role:"alert"});app.appendChild(t)}
   t.textContent="";t.appendChild(document.createTextNode(d[0]));if(d[1])t.appendChild(h("small",{text:d[1]}));
-  t.onclick=function(){t.classList.add("fade");if(why!=="lockedA")joinSheet(why==="view"?"editor":"admin")};
+  t.onclick=function(){t.classList.add("fade");if(why!=="lockedA")joinSheet("code")};
   t.classList.remove("fade");t.style.left="0px";t.style.top="0px";var tw=t.offsetWidth,th=t.offsetHeight,cx=(r.left+r.right)/2-a.left,y=r.top-a.top-th-10;
   if(y<8)y=r.bottom-a.top+10;t.style.left=Math.max(8,Math.min(a.width-tw-8,cx-tw/2))+"px";t.style.top=Math.max(8,Math.min(a.height-th-8,y))+"px";
   clearTimeout(denyT);denyT=setTimeout(function(){t.classList.add("fade")},3400);
@@ -2329,7 +2348,7 @@ function enterRiver(){if(riverOn)return;riverOn=true;try{localStorage.setItem("g
   if(!rvEl("river").firstChild)buildRiver();rvEl("river").hidden=false;following=true;rvEl("rvRec").hidden=true;placeCross();
   if(!myName){nameSheet(function(){startGeo();rvAutoShare();maybeRiverTour()})}else{startGeo();rvAutoShare();maybeRiverTour()}}
 /* River mode shares your location by default (logged-in people); the button turns it off */
-function rvAutoShare(){try{if(localStorage.getItem("geroh-share-off"))return}catch(_){}if(fbFs&&canWrite&&!sharing)setShare(true)}
+function rvAutoShare(){try{if(localStorage.getItem("geroh-share-off"))return}catch(_){}if(fbFs&&(canWrite||myRole==="guest")&&!sharing)setShare(true)}
 function exitRiver(){if(sharing)setShare(false,true);try{localStorage.removeItem("geroh-share-off")}catch(_){}riverOn=false;try{localStorage.removeItem("geroh-river")}catch(_){}document.body.classList.remove("rivermode");rvEl("river").hidden=true;rvEl("rvSheet").hidden=true;
   if(geoWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(geoWatch);geoWatch=null}
   renderMe();go(fitView())}
@@ -2354,7 +2373,7 @@ function renderMe(){var g=$("gMe");if(!g)return;g.textContent="";if(!riverOn||!g
 function rvSpot(type){var useGps=following&&gps,p=useGps?{x:gps.x,y:gps.y}:rvCentreWorld();
   if(type==="tube"||(TYPE[type]&&TYPE[type].fam==="hazard")){var r=onRiver(p.x,p.y);if(r.d<25)p={x:r1(r.px),y:r1(r.py)}}
   return{x:r1(p.x),y:r1(p.y),gps:!!useGps,acc:useGps?Math.round(gps.acc):null}}
-function rvPlace(type){if(!canWrite){if(fbFs)joinSheet("editor");else rvToast("View only",false);return}if(!canPlace(type)){rvToast(deptMsg(),false);return}var sp=rvSpot(type),now=Date.now(),rep={by:myName||"Someone",at:now,acc:sp.acc,gps:sp.gps};
+function rvPlace(type){if(!canWrite){if(fbFs)joinSheet("code");else rvToast("View only",false);return}if(!canPlace(type)){rvToast(deptMsg(),false);return}var sp=rvSpot(type),now=Date.now(),rep={by:myName||"Someone",at:now,acc:sp.acc,gps:sp.gps};
   var t=TYPE[type];
   if(t.fam==="point"){var o={id:newId("w"),name:t.name,color:type==="rest"?"#1a9a4b":"#1b4fd8",notes:"",icons:[type],x:sp.x,y:sp.y,rep:rep,cr:mkCr()};putWp(o);pushUndo(function(){delWp(o.id,true)})}
   else{var it={id:newId(),type:type,x:sp.x,y:sp.y,side:"",label:"",color:"",rep:rep,cr:mkCr()};putItem(it);pushUndo(function(){delItem(it.id,true)})}
@@ -2368,7 +2387,7 @@ function sheet(title,kids,full,noCancel){var sh=rvEl("rvSheet");sh.innerHTML="";
   if(!noCancel){var c=h("button",{type:"button",className:"rv-cancel",text:"Cancel"});c.onclick=function(){sh.hidden=true};sh.appendChild(c)}sh.hidden=false}
 function pickTypes(title,types,cls){var g=h("div",{className:"rv-grid big"});types=types.filter(function(id){return canPlace(id)});if(!types.length){rvToast(deptMsg(),false);return}types.forEach(function(id){var b=h("button",{type:"button",className:"rv-btn "+cls,html:tokSvg(TYPE[id],null,48)+"<span></span>"});b.querySelector("span").textContent=id==="tube"?"Tube":TYPE[id].name;
   b.onclick=function(){rvEl("rvSheet").hidden=true;var m=rvPlace(id);if(m&&TYPE[id].fam==="hazard")photoAsk(m.kind,m.id)};g.appendChild(b)});sheet(title,[g],true)}
-function rvWaypoint(){if(!canWrite){if(fbFs)joinSheet("editor");else rvToast("View only",false);return}if(!canPlace("waypoint")){rvToast(deptMsg(),false);return}var sp=rvSpot("waypoint"),now=Date.now();
+function rvWaypoint(){if(!canWrite){if(fbFs)joinSheet("code");else rvToast("View only",false);return}if(!canPlace("waypoint")){rvToast(deptMsg(),false);return}var sp=rvSpot("waypoint"),now=Date.now();
   var o={id:newId("w"),name:"",color:"#d7263d",notes:"",icons:[],x:sp.x,y:sp.y,rep:{by:myName||"Someone",at:now,acc:sp.acc,gps:sp.gps},cr:mkCr()};putWp(o);pushUndo(function(){delWp(o.id,true)});
   try{if(navigator.vibrate)navigator.vibrate(40)}catch(_){}
   var ta=h("textarea",{className:"inp rv-notes",id:"rvNotes",maxLength:2000,placeholder:"Notes (optional)"}),sub=h("button",{type:"button",className:"rv-go",text:"Submit"}),pend=null;
@@ -2416,14 +2435,14 @@ function r3mark(){var L=LAYERS.filter(function(x){return x.id==="rapids"})[0];fo
 /* The guided tour is five steps, the same for everyone: log in, add things, River mode, live GPS, briefing.
    Everything else is explained by tooltips and the Help page. */
 var TDOCK=["stop","strainer","station","ambulance","tube"];
-/* the log-in form fills itself in: first name, last name, department, Log in */
+/* the log-in form fills itself in: first name, last name, access code, Log in */
 function artLogin(){var a='<rect width="320" height="150" rx="12" fill="#f2f4f7"/>',D="6s";
   a+='<rect x="70" y="10" width="180" height="130" rx="12" fill="#fff" stroke="#d6dce5"/>'+txt(84,30,"Log in",12,700);
   [["First name","Aisha",.12,40],["Last name","Rahman",.3,70]].forEach(function(f){var y=f[3];
     a+=txt(84,y,f[0],7,600,"#5b6573")+'<rect x="84" y="'+(y+4)+'" width="152" height="18" rx="5" fill="#f6f8fb" stroke="#d6dce5"/>'+
       '<g opacity="0">'+disc("0;1;1;0","0;"+f[2]+";.95;1",D)+txt(90,y+16.5,f[1],9,600)+'</g>'});
-  a+=txt(84,100,"Department",7,600,"#5b6573")+'<rect x="84" y="104" width="100" height="18" rx="5" fill="#f6f8fb" stroke="#d6dce5"/>'+txt(176,116.5,"▾",8,700,"#5b6573","end")+
-    '<g opacity="0">'+disc("0;1;1;0","0;.48;.95;1",D)+txt(90,116.5,"Logistics",9,600)+'</g>'+
+  a+=txt(84,100,"Access code",7,600,"#5b6573")+'<rect x="84" y="104" width="100" height="18" rx="5" fill="#f6f8fb" stroke="#d6dce5"/>'+
+    '<g opacity="0">'+disc("0;1;1;0","0;.48;.95;1",D)+txt(90,116.5,"K7QM-P3XR",9,600)+'</g>'+
     '<rect x="190" y="104" width="46" height="18" rx="9" fill="#111418"/>'+txt(213,116.5,"Log in",8,700,"#fff","middle")+
     '<rect x="190" y="104" width="46" height="18" rx="9" fill="#1b6fd8" opacity="0">'+disc("0;1;0;0","0;.66;.74;1",D)+'</rect>'+
     '<g opacity="0">'+disc("0;1;1;0","0;.74;.95;1",D)+'<circle cx="236" cy="22" r="8" fill="#1b6fd8"/>'+txt(236,25,"A",8,700,"#fff","middle")+'</g>';
@@ -2452,7 +2471,7 @@ function artGps(){var a=ABG,D="9s";a+=rv(10);
 var TOUR=[];
 function buildTour(){var inn=fbFs&&canWrite;
   return [
-  {el:"#bJoin",art:"login",t:"Log in to add things",b:inn?"You’re logged in. On another phone or laptop, use the same first name, last name and department to change your own things.":"Anyone can look. To add things, tap Log in and type your first name, last name and department.",enter:function(){select(null);closePops();go(fitView())}},
+  {el:"#bJoin",art:"login",t:"Log in to add things",b:inn?"You’re logged in. On another phone or laptop, log in with the same name and code to change your own things.":"Anyone can look. To add things, tap Log in and type your first and last name and the code your group gave you.",enter:function(){select(null);closePops();go(fitView())}},
   {art:"gps",t:"See everyone on the river",b:"River mode shares your location automatically, so the team sees your dot move down the river. You see theirs too."},
   {el:"#dock",art:"drag",t:"Drag icons onto the river",b:"Pick an icon from the bar at the bottom and drag it onto the river. It snaps to the nearest bank. Changes show for everyone in real time.",enter:function(){select(null)}},
   {el:"#bRiver",art:99,t:"River mode",b:"On the water, River mode gives you big buttons and follows your GPS. Report a hazard in two taps.",enter:function(){closePops()}},
@@ -2615,7 +2634,7 @@ async function doExport(opts){opts=opts&&opts.snap?opts:{};if(exporting)return;
     var W0=1340,H0=Math.round(1340*(200-56)/CW);setXmsg("Drawing the whole river…");
     var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;P.forEach(function(q){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])});
     var fvAll=rotFrame(P,W0,H0,60),img=await raster(snapshot(fvAll,W0,H0,1),W0,H0);doc.setDrawColor(214,220,229);doc.setLineWidth(.3);doc.addImage(img,"JPEG",M,56,CW,CW*H0/W0);doc.rect(M,56,CW,CW*H0/W0);northArrow(doc,M+CW-12,56+12,fvAll.rot);
-    var tot={race:0,safety:0,hazard:0,logistics:0};items.forEach(function(it){var t=TYPE[it.type];if(t&&tot[t.fam]!=null)tot[t.fam]++});
+    var tot={race:0,safety:0,hazard:0,logistics:0};items.forEach(function(it){var t=TYPE[it.type];if(t){var tf=t.fam==="rs"?"safety":t.fam;if(tot[tf]!=null)tot[tf]++}});
     doc.setFontSize(8.5);doc.setFont("helvetica","normal");doc.setTextColor(91,101,115);
     doc.text(pdfText("Whole run, "+curRiver.up+" to "+curRiver.down+", about "+(TOTAL*MPU/1000).toFixed(1)+" km. On the map: "+tot.race+" race kit, "+tot.safety+" safety, "+tot.hazard+" hazard counters, "+wps.size+" waypoints, "+ink.size+" drawings and notes."),M,204);
     /* section pages */
@@ -2655,7 +2674,7 @@ async function doExport(opts){opts=opts&&opts.snap?opts:{};if(exporting)return;
         if(P2.notes){doc.setTextColor(17,20,24);doc.text(doc.splitTextToSize(pdfText(P2.notes),pcw).slice(0,3),cx,yy+0.6)}}}
     var np=doc.getNumberOfPages();for(var pg=1;pg<=np;pg++){doc.setPage(pg);doc.setFontSize(8);doc.setTextColor(152,162,176);doc.text("Page "+pg+" of "+np+"  |  Sungai Geroh race map  |  For planning, not navigation",PW-M,207,{align:"right"})}
     var blob=doc.output("blob"),fname=curRiver.title.replace(/ /g,"-")+"-briefing-"+now.toISOString().slice(0,10)+".pdf";window.__lastPdf=blob;
-    if(!opts.snap){var tot2={race:0,safety:0,hazard:0};items.forEach(function(it){var t=TYPE[it.type];if(t&&tot2[t.fam]!=null)tot2[t.fam]++});
+    if(!opts.snap){var tot2={race:0,safety:0,hazard:0};items.forEach(function(it){var t=TYPE[it.type];if(t){var tf2=t.fam==="rs"?"safety":t.fam;if(tot2[tf2]!=null)tot2[tf2]++}});
       saveReport({at:now.getTime(),by:byName,brief:Object.assign({},brief),counts:{race:tot2.race,safety:tot2.safety,hazard:hazCount(),wps:wps.size,ink:ink.size,photos:photoCount()},snap:makeSnap()})}
     if(!dl&&window.matchMedia&&matchMedia("(pointer:coarse)").matches){pdfReady(blob,fname);setXmsg("PDF ready");return}
     if(!dl){try{var u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=fname;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u)},4000);setXmsg("Downloaded "+fname)}
@@ -2715,7 +2734,7 @@ function renderLatest(){var pnl=$("lpanel");pnl.textContent="";var r=reports[lSe
 /* full scrollable report inside the Latest screen, built from the saved copy */
 var repImg={},repTok=0;
 function reportData(r){var restore=useSnap(r.snap,r.brief);try{var out=[];
-  SECS.forEach(function(s){var f=sectionFacts(s),fam={race:0,safety:0,hazard:0},ph=[];for(var t in f.counts){var tt=TYPE[t];if(tt&&fam[tt.fam]!=null)fam[tt.fam]+=f.counts[t]}
+  SECS.forEach(function(s){var f=sectionFacts(s),fam={race:0,safety:0,hazard:0},ph=[];for(var t in f.counts){var tt=TYPE[t];if(tt){var tf3=tt.fam==="rs"?"safety":tt.fam;if(fam[tf3]!=null)fam[tf3]+=f.counts[t]}}
     items.forEach(function(it){var tt=TYPE[it.type];if(!pics(it).length||!tt||!layerOn[tt.fam])return;var rr=onRiver(it.x,it.y);if(rr.d<=300&&secOfIdx(rr.i)===s)pics(it).forEach(function(pd){ph.push([pd,it.label||tt.name])})});
     f.wps.forEach(function(w){pics(w).forEach(function(pd){ph.push([pd,w.name||"Waypoint"])})});
     for(var mk in mo){if(!pics(mo[mk]).length)continue;var mm=markById(mk);if(!mm)continue;var rr2=onRiver(mm.x,mm.y);if(rr2.d<=150&&secOfIdx(rr2.i)===s)pics(mo[mk]).forEach(function(pd){ph.push([pd,mm.base||mm.n])})}
@@ -2765,9 +2784,9 @@ $("bLatest").onclick=openLatest;$("lback").onclick=closeLatest;
 function setStatus(text,cls){var s=$("status");if(fbFs&&!canWrite&&/^(Live|Live · saved)$/.test(text))text="View only";s.className="status "+(cls||"");s.lastChild.textContent=text}
 /* Header account button: "Log in" when viewing, your initial + name once joined */
 function renderAcct(){if(lsv)lsv.refresh();var b=$("bMe");if(!b)return;document.body.classList.toggle("viewer",!!(fbFs&&!canWrite));if(!fbFs){b.hidden=true;return}b.hidden=false;b.textContent="";
-  if(!canWrite){b.className="xbtn mebtn";b.innerHTML=ico("pen")+"<span>Log in</span>";b.title="Log in to add or change things";b.setAttribute("aria-label","Log in to add or change things");return}
+  if(!canWrite&&myRole!=="guest"){b.className="xbtn mebtn";b.innerHTML=ico("pen")+"<span>Log in</span>";b.title="Log in to add or change things";b.setAttribute("aria-label","Log in to add or change things");return}
   var nm=(myName||"You").trim(),av=h("i",{className:"av",text:(nm.charAt(0)||"?").toUpperCase()});
-  b.className="xbtn mebtn on"+(myRole==="admin"?" admin":"");b.appendChild(av);b.appendChild(h("span",{text:nm.split(/\s+/)[0].slice(0,14)+(myRole==="admin"?" · admin":myLead?" · lead":"")}));
+  b.className="xbtn mebtn on"+(myRole==="admin"?" admin":"");b.appendChild(av);b.appendChild(h("span",{text:nm.split(/\s+/)[0].slice(0,14)+(myRole==="admin"?" · admin":myLead?" · lead":myRole==="guest"?" · comments":"")}));
   b.title=nm+(myDept?" ("+myDept+")":"")+(myRole==="admin"?", admin":"")+": tap for your account";b.setAttribute("aria-label","Your account: "+nm)}
 function saveLocal(){try{var o={items:[],notes:notes,ink:[],wps:[],mo:mo,brief:brief};items.forEach(function(it){var b=body(it);b.id=it.id;o.items.push(b)});ink.forEach(function(d,id){o.ink.push([id,d])});wps.forEach(function(w,id){o.wps.push([id,wpBody(w)])});localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}}
 function loadLocal(){try{var d=JSON.parse(localStorage.getItem(KEY)||"null");if(!d)return;(d.items||[]).forEach(function(it){var v=cleanItem(it.id,it);if(v)items.set(v.id,v)});notes=d.notes||{};
@@ -2795,6 +2814,9 @@ function logAct(act,what,wh,key,ref,ic){if(!fbFs||!fbUid||myRole==="viewer")retu
    comments/{id} = {on:"item:<id>"|"wp:<id>"|"mark:<layer:ix>", text, cr:{by,at,uid}, dept}
    ccount/all    = {n:{<key>:count}}  one small doc so the map can show badges without reading every comment */
 var cmCount={},cmSub=null,cmDraft={};
+function canCm(){return canWrite||myRole==="guest"}
+/* guests (no code) may comment and delete their own comments */
+function cmWhy(o){if(!(fbFs&&myRole==="guest"))return whyNot(o);if(o===undefined)return null;var u=ownerUid(o);if(u&&u===fbUid)return null;if(myPk&&o&&o.cr&&o.cr.pk===myPk)return null;return"own"}
 function cmN(key){return Math.max(0,+cmCount[key]||0)}
 function cmBadge(n,x,y,k){return '<g class="cmb" transform="translate('+x+','+y+')'+(k?' scale('+k+')':'')+'"><path d="M-8.5-7h17a2.5 2.5 0 0 1 2.5 2.5v6.5a2.5 2.5 0 0 1-2.5 2.5H-.5l-4.5 4V4.5h-3.5A2.5 2.5 0 0 1-11 2v-6.5A2.5 2.5 0 0 1-8.5-7z" fill="#7b2cbf" stroke="#fff" stroke-width="1.4"/><text y="2.4" text-anchor="middle" fill="#fff" style="font:700 8px var(--map)">'+(n>9?"9+":n)+'</text></g>'}
 var leadOff=null;
@@ -2807,7 +2829,7 @@ function backfillDept(){if(!fbFs||myRole!=="admin")return;fbFs.collection("membe
 /* ---------- Live locations: people in River mode can share where they are; everyone with the link sees them ----------
    live/{uid} = {name,dept,x,y,acc,at}. Sent once a minute (also while standing still), or every 10 s while moving more than ~25 m. */
 var sharing=false,liveHb=null,liveLast=null,liveMap=new Map(),liveOff=null,LIVE_MAX=30*60e3;
-function setShare(on,quiet){if(on){if(!fbFs){rvToast("Sharing needs the shared plan",false);return}if(!canWrite){joinSheet("editor");return}}
+function setShare(on,quiet){if(on){if(!fbFs){rvToast("Sharing needs the shared plan",false);return}if(!canWrite&&myRole!=="guest"){joinSheet("code");return}}
   sharing=!!on;try{localStorage.setItem("geroh-share",sharing?"1":"0")}catch(_){}var b=rvEl("rvShare");if(b)b.setAttribute("aria-pressed",String(sharing));
   clearInterval(liveHb);liveHb=null;
   if(sharing){liveLast=null;liveTick();liveHb=setInterval(liveTick,20e3);/* phones send no GPS update while you stand still: keep saying "still here" once a minute */if(!quiet)rvToast("Sharing your location with the team. Keep this screen on: phones stop sending when locked.",false)}
@@ -2829,32 +2851,32 @@ function cmBump(key,v){if(!fbFs)return;var o={};o[key]=v;fbFs.collection("ccount
 function cmWatch(key){if(cmSub&&cmSub.key===key)return cmSub;cmStop();var me=cmSub={key:key,list:null,off:null};
   me.off=fbFs.collection("comments").where("on","==",key).onSnapshot(function(snap){
     me.list=snap.docs.map(function(d){var v=d.data();return{id:d.id,text:String(v.text||""),cr:v.cr||{},dept:String(v.dept||"")}}).sort(function(a,b){return(a.cr.at||0)-(b.cr.at||0)});
-    if(!snap.metadata.fromCache&&!snap.metadata.hasPendingWrites&&canWrite&&cmN(key)!==me.list.length)cmBump(key,me.list.length);
+    if(!snap.metadata.fromCache&&!snap.metadata.hasPendingWrites&&canCm()&&cmN(key)!==me.list.length)cmBump(key,me.list.length);
     if(cmSub===me)cmPaint()},function(){me.list=me.list||[];if(cmSub===me)cmPaint()});return me}
 function cmStop(){if(cmSub&&cmSub.off)cmSub.off();cmSub=null}
 function cmGrow(ta){ta.style.height="auto";ta.style.height=Math.min(120,ta.scrollHeight+2)+"px"}
 function cmBlock(key,what,x,y){if(!fbFs)return null;cmWatch(key);
   var box=h("div",{className:"cmbox",id:"cmBox"});box._key=key;box._what=what;box._x=x;box._y=y;
   box.appendChild(h("div",{className:"lbl-s",id:"cmHead",text:"Comments"}));box.appendChild(h("div",{id:"cmList"}));
-  var ta=h("textarea",{className:"inp cmin",id:"cmIn",maxLength:500,rows:1,placeholder:canWrite?"Add a comment…":"Log in to comment","aria-label":"Add a comment"});ta.value=cmDraft[key]||"";
-  var go=h("button",{type:"button",className:"btn primary cmgo",text:"Post"});ro(ta,whyNot());ro(go,whyNot());
-  function post(){var v=ta.value.trim();if(!v)return;var w=whyNot();if(w){deny(w,ta);return}ta.value="";cmDraft[key]="";cmGrow(ta);cmAdd(key,v,what,x,y)}
+  var ta=h("textarea",{className:"inp cmin",id:"cmIn",maxLength:500,rows:1,placeholder:canCm()?"Add a comment…":"Log in to comment","aria-label":"Add a comment"});ta.value=cmDraft[key]||"";
+  var go=h("button",{type:"button",className:"btn primary cmgo",text:"Post"});ro(ta,cmWhy());ro(go,cmWhy());
+  function post(){var v=ta.value.trim();if(!v)return;var w=cmWhy();if(w){deny(w,ta);return}ta.value="";cmDraft[key]="";cmGrow(ta);cmAdd(key,v,what,x,y)}
   ta.addEventListener("input",function(){cmDraft[key]=ta.value;cmGrow(ta)});
   ta.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey&&!e.isComposing){e.preventDefault();post()}});
   go.onclick=post;box.appendChild(h("div",{className:"cmrow"},[ta,go]));setTimeout(function(){cmGrow(ta);cmPaint()},0);return box}
 function cmPaint(){var box=$("cmBox");if(!box||!cmSub||cmSub.key!==box._key)return;var list=cmSub.list,hd=$("cmHead"),ls=$("cmList");
   var n=list?list.length:cmN(box._key);hd.textContent="Comments"+(n?" · "+n:"");ls.textContent="";ls.className=list&&list.length?"cmlist":"";
   if(!list){if(n)ls.appendChild(h("p",{className:"cmnone",text:"Loading comments…"}));return}
-  if(!list.length){ls.appendChild(h("p",{className:"cmnone",text:canWrite?"No comments yet.":"No comments yet. Log in to add one."}));return}
+  if(!list.length){ls.appendChild(h("p",{className:"cmnone",text:canCm()?"No comments yet.":"No comments yet. Log in to add one."}));return}
   list.forEach(function(c){var mine=c.cr.uid&&c.cr.uid===fbUid,row=h("div",{className:"cm"+(mine?" mine":"")});
     row.appendChild(h("div",{className:"cmt"},[h("b",{text:c.cr.by||"Someone"}),c.dept?h("span",{text:c.dept}):null,h("span",{text:c.cr.at?fmtCr(c.cr.at):""})]));
     row.appendChild(h("p",{text:c.text}));
-    if(canWrite&&!whyNot(c)){var x=h("button",{type:"button",className:"cmx","aria-label":"Delete comment",title:"Delete comment",html:ico("close")});x.onclick=function(){cmDel(c,box._key,box._what,box._x,box._y)};row.appendChild(x)}
+    if(canCm()&&!cmWhy(c)){var x=h("button",{type:"button",className:"cmx","aria-label":"Delete comment",title:"Delete comment",html:ico("close")});x.onclick=function(){cmDel(c,box._key,box._what,box._x,box._y)};row.appendChild(x)}
     ls.appendChild(row)});ls.scrollTop=ls.scrollHeight}
-function cmAdd(key,text,what,x,y){if(!fbFs||whyNot())return;var d={on:key,text:text.slice(0,500),cr:mkCr(),dept:myDept||""};
+function cmAdd(key,text,what,x,y){if(!fbFs||cmWhy())return;var d={on:key,text:text.slice(0,500),cr:mkCr(),dept:myDept||""};
   fbFs.collection("comments").add(d).then(function(){setStatus("Live · saved","ok")},function(){setStatus("Comment not saved · check signal","warn")});
   cmBump(key,firebase.firestore.FieldValue.increment(1));logAct("commented",what+": “"+text.slice(0,60)+(text.length>60?"…":"")+"”",secTxt(x,y),null,key)}
-function cmDel(c,key,what,x,y){var w=whyNot(c);if(w){deny(w);return}if(!window.confirm("Delete this comment?\n\n“"+c.text.slice(0,120)+"”"))return;
+function cmDel(c,key,what,x,y){var w=cmWhy(c);if(w){deny(w);return}if(!window.confirm("Delete this comment?\n\n“"+c.text.slice(0,120)+"”"))return;
   fbFs.collection("comments").doc(c.id).delete().catch(function(){setStatus("Not deleted · check signal","warn")});
   cmBump(key,firebase.firestore.FieldValue.increment(-1));logAct("deleted a comment",what+": “"+c.text.slice(0,60)+"”",secTxt(x,y),null,key)}
 /* ---------- Recent changes: everyone sees what changed on the map in the last 16 hours ----------
@@ -2871,7 +2893,7 @@ function iconHtml(key,size){size=size||34;if(!key)return"";var c0=key.slice(0,2)
   if(c0==="m:"){var m=markById(id);if(m)return'<svg viewBox="-16 -16 32 32" width="'+size+'" height="'+size+'">'+markGlyph(m)+'</svg>'}
   if(key==="ink")return'<span class="fsq">'+ico("pen")+'</span>';
   if(key.indexOf("sec:")===0){var s2=byId(key.slice(4));if(s2)return'<span class="fsq fsec">'+s2.n+'</span>'}return""}
-function feedWrite(act,what,wh,ref,now,ic){if(!fbFs||/^(joined|became admin|logged out|made lead|removed lead)/.test(act))return;
+function feedWrite(act,what,wh,ref,now,ic){if(!fbFs||/^(joined|became admin|logged out|made lead|removed lead|made code|changed code|paused code|turned on code|deleted code|removed)/.test(act))return;
   fbFs.collection("feed").add({uid:fbUid,name:myName||"Someone",dept:myDept||"",at:now,act:act,what:String(what||"").slice(0,90),where:String(wh||"").slice(0,40),ref:String(ref||"").slice(0,120),ic:String(ic||iconKey(ref)).slice(0,60)}).catch(function(){})}
 function startFeed(){if(!fbFs)return;$("bFeed").hidden=false;if(feedOff)feedOff();var since=Date.now()-FEED_H*3600e3;
   feedOff=fbFs.collection("feed").where("at",">=",since).orderBy("at","desc").limit(150).onSnapshot(function(sn){feed=sn.docs.map(function(d){var v=d.data();return{id:d.id,uid:String(v.uid||""),name:String(v.name||"Someone"),dept:String(v.dept||""),at:+v.at||0,act:String(v.act||""),what:String(v.what||""),where:String(v.where||""),ref:String(v.ref||""),ic:String(v.ic||"")}});
@@ -2982,18 +3004,37 @@ async function startFirebase(){var B="https://www.gstatic.com/firebasejs/10.12.2
     try{await fbFs.enablePersistence({synchronizeTabs:true})}catch(_){}
     var cred=await firebase.auth().signInAnonymously();fbUid=cred.user.uid;
     var mem=null;try{mem=await fbFs.doc("members/"+fbUid).get()}catch(_){}
-    if(mem&&mem.exists){var md=mem.data()||{};myRole=md.role==="admin"?"admin":md.role==="lead"?"lead":"editor";if(typeof md.name==="string"&&md.name)myName=md.name.slice(0,40);if(typeof md.dept==="string")myDept=md.dept.slice(0,40);
+    var needCode="";
+    if(mem&&mem.exists){var md=mem.data()||{};myRole=md.role==="admin"?"admin":md.role==="lead"?"lead":md.role==="editor"?"editor":"guest";
+      myCode=typeof md.code==="string"?md.code:"";myRescue=md.rescue===true;if(myRole!=="guest")needCode=await checkMyCode();if(typeof md.name==="string"&&md.name)myName=md.name.slice(0,40);if(typeof md.dept==="string")myDept=md.dept.slice(0,40);
       myPk=pkOfMember(md);if(myPk&&md.pk!==myPk)fbFs.doc("members/"+fbUid).update({pk:myPk}).catch(function(){})}else myRole="viewer";
-    setWrite(myRole!=="viewer");startShared(fbFs);startComments();startFeed();startLive();watchLead();if(myRole==="admin")setTimeout(backfillDept,6000);logVisit();handleInvite();
+    setWrite(myRole!=="viewer"&&myRole!=="guest");startShared(fbFs);startComments();startFeed();startLive();watchLead();watchCode();
+    if(needCode)setTimeout(function(){codeHint(needCode)},1200);if(myRole==="admin")setTimeout(backfillDept,6000);logVisit();handleInvite();
   }catch(e){setStatus("Offline · on this device","warn")}}
+/* is the code this device logged in with still good? If not, the device drops to comments only. Returns "" or why not. */
+async function checkMyCode(){if(myRole==="admin"&&myRescue){myFams=null;return""}
+  if(!myCode){heldRole="";myRole="guest";return"none"}
+  var v=null;try{var d=await fbFs.doc("codes/"+myCode).get();v=d.exists?d.data()||{}:null}catch(_){return""}
+  var st=codeState(v);if(st==="ok"){myFams=Array.isArray(v.fams)?v.fams.slice():[];return""}
+  heldRole=myRole;myRole="guest";return st}
+function codeHint(st){showHint(ico("lock"),st==="none"?"Editing now needs your group's code. Tap Log in and enter it. You can still comment.":
+  st==="paused"?"Your group's code has been paused, so you can only comment for now.":st==="expired"?"Your group's code has expired, so you can only comment for now. Ask an admin for a new one.":
+  "Your group's code was removed, so you can only comment for now. Ask an admin for a new one.",false)}
+function watchCode(){if(codeOff){codeOff();codeOff=null}clearTimeout(codeT);if(!fbFs||!myCode||myRescue)return;
+  if(myRole==="guest"&&!heldRole)return;
+  codeOff=fbFs.doc("codes/"+myCode).onSnapshot(function(d){var v=d.exists?d.data()||{}:null,st=codeState(v);clearTimeout(codeT);
+    if(st==="ok"){myFams=Array.isArray(v.fams)?v.fams.slice():[];if(heldRole){myRole=heldRole;heldRole="";setWrite(true);showHint(ico("ok"),"Your group's code works again. You can edit.",false)}else{renderTabs();renderTray()}
+      if(+v.until){var left=+v.until-Date.now();if(left>0&&left<20*864e5)codeT=setTimeout(function(){if(myRole!=="guest"){heldRole=myRole;myRole="guest";setWrite(false);codeHint("expired")}},left+500)}return}
+    if(myRole!=="guest"){heldRole=myRole;myRole="guest";setWrite(false);codeHint(st)}},function(){})}
 function setWrite(ok){canWrite=ok;if(!ok){setArmed(null);setTool(null)}renderTabs();renderTray();updUndo();renderCard();setStatus(ok?"Live":"View only",ok?"ok":"warn");renderAcct()}
 /* ---------- Joining: view only → editor (name + department) → admin (+ admin code) ---------- */
 function devName(){var u=navigator.userAgent||"";if(/iPad/.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1))return"iPad";if(/iPhone/.test(u))return"iPhone";
   if(/Android/.test(u))return/Mobile/.test(u)?"Android phone":"Android tablet";if(/Windows/.test(u))return"Windows computer";if(/Macintosh/.test(u))return"Mac";if(/CrOS/.test(u))return"Chromebook";if(/Linux/.test(u))return"Linux computer";return"Other device"}
 function logVisit(){if(!fbFs||!fbUid)return;try{fbFs.collection("visits").add({uid:fbUid,at:Date.now(),dev:devName(),role:myRole,name:myRole!=="viewer"?(myName||""):"",dept:myRole!=="viewer"?(myDept||""):""}).catch(function(){})}catch(_){}}
-function handleInvite(){var hs=location.hash||"",m=/^#admin=?(.*)$/.exec(hs);if(!m&&hs!=="#join")return;
+function handleInvite(){var hs=location.hash||"",m=/^#(?:admin|join)=?(.*)$/.exec(hs);if(!m)return;
   try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}
-  if(m){if(myRole!=="admin")joinSheet("admin",decodeURIComponent(m[1]||""))}else if(myRole==="viewer")joinSheet("editor")}
+  var c="";try{c=decodeURIComponent(m[1]||"")}catch(_){}
+  if(c){if(myRole!=="admin"&&normCode(c)!==myCode)joinSheet("code",c)}else if(myRole==="viewer"||myRole==="guest")joinSheet("code")}
 /* first name and surname: at least two words, each with a letter in it */
 function hasLetter(v){return /\p{L}/u.test(String(v||""))}
 function tidyName(v){return String(v||"").trim().replace(/\s+/g," ")}
@@ -3001,48 +3042,63 @@ function buzz(fields){fields.forEach(function(f){f.classList.remove("bad","buzz"
 function deptSelect(cur){var sl=h("select",{className:"inp jsel",id:"jDept","aria-label":"Department"});sl.appendChild(h("option",{value:"",text:"Department…"}));
   DEPT_TOP.forEach(function(d){sl.appendChild(h("option",{value:d,text:d}))});sl.appendChild(h("option",{disabled:true,text:"──────────"}));
   DEPT_REST.forEach(function(d){sl.appendChild(h("option",{value:d,text:d}))});if(cur&&DEPT_TOP.concat(DEPT_REST).indexOf(cur)>=0)sl.value=cur;return sl}
-function joinSheet(mode,code){if(!fbFs)return;mode=mode==="admin"?"admin":"editor";var m=$("jmodal");m.hidden=false;var pnl=$("jpanel");pnl.textContent="";
-  var sp=tidyName(myName).split(" "),keepF=$("jFirst")?$("jFirst").value:(sp[0]||""),keepL=$("jLast")?$("jLast").value:sp.slice(1).join(" "),keepD=$("jDept")?$("jDept").value:myDept;
+function joinSheet(mode,code){if(!fbFs)return;mode=mode==="guest"?"guest":"code";var m=$("jmodal");m.hidden=false;var pnl=$("jpanel");
+  var sp=tidyName(myName).split(" "),keepF=$("jFirst")?$("jFirst").value:(sp[0]||""),keepL=$("jLast")?$("jLast").value:sp.slice(1).join(" "),keepD=$("jDept")?$("jDept").value:myDept,
+    keepC=code?String(code):$("jCode")?$("jCode").value:"";pnl.textContent="";
   var fn=h("input",{type:"text",className:"inp",id:"jFirst",maxLength:24,placeholder:"First name",autocomplete:"given-name",autocapitalize:"words","aria-label":"First name"});fn.value=keepF||"";
   var ln=h("input",{type:"text",className:"inp",id:"jLast",maxLength:24,placeholder:"Last name",autocomplete:"family-name",autocapitalize:"words","aria-label":"Last name"});ln.value=keepL||"";
-  var dp=deptSelect(keepD),cd=null;
-  if(mode==="admin"){cd=h("input",{type:"password",className:"inp",id:"jCode",maxLength:60,placeholder:"Lead or admin code",autocomplete:"off",autocapitalize:"none"});cd.value=code||""}
-  var msg=h("span",{className:"xmsg"}),go2=h("button",{type:"button",className:"btn primary big",text:mode==="admin"?"Log in":"Log in"}),cl=h("button",{type:"button",className:"btn big",text:"Not now"});
+  var dp=mode==="guest"?deptSelect(keepD):null,cd=null;
+  if(mode==="code"){cd=h("input",{type:"text",className:"inp jcode",id:"jCode",maxLength:40,placeholder:"Access code",autocomplete:"off",autocapitalize:"characters",spellcheck:false,"aria-label":"Access code"});cd.value=keepC||""}
+  var msg=h("span",{className:"xmsg"}),go2=h("button",{type:"button",className:"btn primary big",text:"Log in"}),cl=h("button",{type:"button",className:"btn big",text:"Not now"});
   cl.onclick=function(){m.hidden=true};
   [fn,ln,dp,cd].forEach(function(f){if(f)f.addEventListener(f.tagName==="SELECT"?"change":"input",function(){f.classList.remove("bad")})});
-  go2.onclick=async function(){var f1=tidyName(fn.value),l1=tidyName(ln.value),n=f1+" "+l1,d=dp.value,c=cd?cd.value.trim():"",bad=[],why=[];
-    if(!hasLetter(f1)){bad.push(fn);why.push("your first name")}if(!hasLetter(l1)){bad.push(ln);why.push("your last name")}if(!d){bad.push(dp);why.push("your department")}if(cd&&!c){bad.push(cd);why.push("the code")}
+  function fail(t){msg.textContent=t;if(cd){buzz([cd]);cd.select()}go2.disabled=false}
+  go2.onclick=async function(){var f1=tidyName(fn.value),l1=tidyName(ln.value),n=f1+" "+l1,bad=[],why=[];
+    if(!hasLetter(f1)){bad.push(fn);why.push("your first name")}if(!hasLetter(l1)){bad.push(ln);why.push("your last name")}
+    if(dp&&!dp.value){bad.push(dp);why.push("your department")}if(cd&&!normCode(cd.value)){bad.push(cd);why.push("your code")}
     if(bad.length){buzz(bad);msg.textContent="Add "+why.join(", ").replace(/, ([^,]*)$/," and $1")+".";bad[0].focus();return}fn.value=f1;ln.value=l1;
-    go2.disabled=true;msg.textContent="Logging in…";var pk=personKey(f1,l1,d),data={name:n,first:f1,last:l1,dept:d,role:mode,at:Date.now(),dev:devName()};if(pk)data.pk=pk;if(cd)data.code=c;
-    try{var got=mode;if(cd){try{data.role="admin";await fbFs.doc("members/"+fbUid).set(data);got="admin"}catch(e1){if(!e1||e1.code!=="permission-denied")throw e1;data.role="lead";await fbFs.doc("members/"+fbUid).set(data);got="lead"}}
-      else await fbFs.doc("members/"+fbUid).set(data);
-      var was=myRole;myRole=got;myName=n;myDept=d;myPk=pk;watchLead();
-      try{localStorage.setItem("geroh-name",n);localStorage.setItem("geroh-dept",d)}catch(_){}
-      m.hidden=true;setWrite(true);logAct(got==="admin"?(was==="editor"?"became admin":"joined as admin"):got==="lead"?"joined as lead":"joined","",got==="lead"?d:"");
-      showHint(ico("ok"),got==="admin"?"You're in as admin":got==="lead"?"You're in as lead of "+d+". You can change anything "+d+" put down.":"You're in. Changes you make are shared with the team.",false);
-      try{if(!localStorage.getItem(TKEY))setTimeout(function(){if(tourI<0)startTour()},900)}catch(_){}}
-    catch(e){msg.textContent=e&&e.code==="permission-denied"?(mode==="admin"?"That code isn't right.":"Couldn't join right now. Ask an admin to check the setup."):"Couldn't join. Try again when you have signal.";if(e&&e.code==="permission-denied"&&cd){buzz([cd]);cd.select()}}
+    go2.disabled=true;msg.textContent="Logging in…";
+    var data={name:n,first:f1,last:l1,at:Date.now(),dev:devName()},got,fams=null;
+    try{
+      if(mode==="guest"){data.role="guest";data.dept=dp.value;got="guest"}
+      else{var c=normCode(cd.value),cv=null;
+        if(c.length>=6){try{var cs=await fbFs.doc("codes/"+c).get({source:"server"});if(cs.exists)cv=cs.data()||{}}catch(e0){if(!e0||(e0.code!=="permission-denied"&&e0.code!=="invalid-argument"))throw e0}}
+        if(cv){var st=codeState(cv);if(st!=="ok"){fail(st==="paused"?"That code is paused. Ask an admin to turn it back on.":"That code has expired. Ask an admin for a new one.");return}
+          data.role=["editor","lead","admin"].indexOf(cv.role)>=0?cv.role:"editor";data.dept=String(cv.dept||"").slice(0,40);data.code=c;fams=Array.isArray(cv.fams)?cv.fams.slice():[];got=data.role}
+        /* not in the list: it may be the emergency admin code kept in the database rules */
+        else{data.role="admin";data.dept="Admin";data.code=String(cd.value).trim();data.rescue=true;got="admin"}}
+      var pk=personKey(f1,l1,data.dept);if(pk)data.pk=pk;
+      await fbFs.doc("members/"+fbUid).set(data);
+      var was=myRole;heldRole="";myRole=got;myName=n;myDept=data.dept;myPk=pk;myCode=data.code||"";myRescue=!!data.rescue;myFams=fams;watchLead();watchCode();
+      try{localStorage.setItem("geroh-name",n);localStorage.setItem("geroh-dept",data.dept)}catch(_){}
+      m.hidden=true;setWrite(got!=="guest");
+      logAct(got==="guest"?"joined to comment":got==="admin"?(was==="viewer"?"joined as admin":"became admin"):got==="lead"?"joined as lead":"joined","",got==="guest"||got==="admin"?"":data.dept);
+      showHint(ico("ok"),got==="admin"?"You're in as admin":got==="lead"?"You're in as lead of "+data.dept+". You can change anything "+data.dept+" put down.":
+        got==="guest"?"You're in. You can comment on anything. To add or change things, ask your group for its code.":"You're in with the "+data.dept+" code. "+deptMsg(),false);
+      try{if(got!=="guest"&&!localStorage.getItem(TKEY))setTimeout(function(){if(tourI<0)startTour()},900)}catch(_){}}
+    catch(e){if(e&&e.code==="permission-denied")fail(mode==="code"?"That code isn't right. Check it with your group.":"Couldn't join right now. Ask an admin to check the setup.");
+      else fail("Couldn't join. Try again when you have signal.");return}
     go2.disabled=false};
-  pnl.appendChild(h("h2",{text:mode==="admin"?"Log in as lead or admin":"Log in to edit"}));
-  pnl.appendChild(h("p",{text:mode==="admin"?"Use the lead code to manage everything your department puts down, or the admin code to manage everything, unlock things and see the logs.":"Anyone can view the plan. To add things, tell us who you are. You only do this once on this device. You can change what you put down; admins can change everything."}));
-  pnl.appendChild(h("div",{className:"jnames"},[fn,ln]));pnl.appendChild(dp);if(cd)pnl.appendChild(cd);
+  pnl.appendChild(h("h2",{text:mode==="guest"?"Log in to comment":"Log in to edit"}));
+  pnl.appendChild(h("p",{text:mode==="guest"?"No code? You can still comment on anything. Tell us who you are.":"Anyone can view the plan. To add or change things, enter your name and the code your group gave you. You only do this once on this device."}));
+  pnl.appendChild(h("div",{className:"jnames"},[fn,ln]));if(dp)pnl.appendChild(dp);if(cd)pnl.appendChild(cd);
   pnl.appendChild(h("p",{className:"jnote",text:"Visits and changes are logged for the safety team."}));
   pnl.appendChild(h("div",{className:"xfoot"},[msg,cl,go2]));
-  if(mode==="editor"){var ad=h("button",{type:"button",className:"jlink",text:"Log in as lead or admin"});ad.onclick=function(){joinSheet("admin")};pnl.appendChild(ad)}
-  else{var bk=h("button",{type:"button",className:"jlink",text:"Log in without a code"});bk.onclick=function(){joinSheet("editor")};if(myRole==="viewer")pnl.appendChild(bk)}
-  setTimeout(function(){(!fn.value?fn:!ln.value?ln:cd&&!cd.value?cd:!dp.value?dp:go2).focus()},60)}
+  if(mode==="code"){if(myRole==="viewer"){var gl=h("button",{type:"button",className:"jlink",text:"No code? Log in to comment"});gl.onclick=function(){joinSheet("guest")};pnl.appendChild(gl)}}
+  else{var bk=h("button",{type:"button",className:"jlink",text:"I have a code"});bk.onclick=function(){joinSheet("code")};pnl.appendChild(bk)}
+  setTimeout(function(){(!fn.value?fn:!ln.value?ln:cd&&!cd.value?cd:dp&&!dp.value?dp:go2).focus()},60)}
 function accountSheet(){if(!fbFs)return;var m=$("jmodal");m.hidden=false;var pnl=$("jpanel");pnl.textContent="";
-  pnl.appendChild(h("div",{className:"who"},[h("div",{style:"flex:1;min-width:0"},[h("b",{text:myName||"You"}),h("br"),h("small",{text:myDept||"No department"})]),h("span",{className:"rolebadge"+(myRole==="admin"?" admin":myLead?" lead":""),text:myRole==="admin"?"Admin":myLead?"Lead · "+myLead:"Editor"})]));
+  pnl.appendChild(h("div",{className:"who"},[h("div",{style:"flex:1;min-width:0"},[h("b",{text:myName||"You"}),h("br"),h("small",{text:myDept||"No department"})]),h("span",{className:"rolebadge"+(myRole==="admin"?" admin":myLead?" lead":""),text:myRole==="admin"?"Admin":myLead?"Lead · "+myLead:myRole==="guest"?"Comments only":"Editor"})]));
   var acts=h("div",{className:"acts"});
   if(myRole==="admin"){acts.appendChild(btn("star","Admin page: activity, visits, people",function(){m.hidden=true;openAdmin()},"primary"))}
   acts.appendChild(btn("undo","Recently deleted",function(){binSheet()}));
-  if(myRole!=="admin")acts.appendChild(btn("lock",myRole==="lead"?"Log in as admin":"Log in as lead or admin",function(){joinSheet("admin")}));
+  if(myRole!=="admin")acts.appendChild(btn("lock",myRole==="guest"?"Log in with a code to edit":"Use a different code",function(){joinSheet("code")}));
   acts.appendChild(btn("exit","Log out",function(){logout()},"danger"));
   pnl.appendChild(acts);pnl.appendChild(h("p",{className:"jnote",text:"Logging out turns this device back to view only. Your changes stay on the map."}));
   pnl.appendChild(h("div",{className:"xfoot"},[h("span",{className:"xmsg"}),h("button",{type:"button",className:"btn big",text:"Close",onclick:function(){m.hidden=true}})]))}
 async function logout(){if(!fbFs||!fbUid)return;var m=$("jmodal");try{await logAct("logged out","","");await fbFs.doc("members/"+fbUid).delete()}
   catch(e){var x=$("jpanel").querySelector(".xmsg");if(x)x.textContent="Couldn't log out. Try again when you have signal.";return}
-  myRole="viewer";myPk="";myLead="";m.hidden=true;setWrite(false);showHint(ico("ok"),"Logged out. This device is view only.",false)}
+  myRole="viewer";myPk="";myLead="";myCode="";myFams=null;myRescue=false;heldRole="";watchCode();m.hidden=true;setWrite(false);showHint(ico("ok"),"Logged out. This device is view only.",false)}
 /* deleting something someone else added asks first */
 function okToDelete(o,label){var c=o&&o.cr;if(!c||!fbFs)return true;var mine=c.uid?c.uid===fbUid:(c.by===myName);if(mine)return true;
   return window.confirm(label+" was added by "+c.by+" at "+fmtCr(c.at)+". Delete it anyway?\n\nIt goes to Recently deleted, where anyone can bring it back.")}
@@ -3068,8 +3124,8 @@ async function openAdmin(){if(myRole!=="admin"||!fbFs)return;var m=$("amodal");m
   var tabs=h("div",{className:"atabs",role:"tablist"}),body2=h("div",{},[h("p",{className:"jnote",text:"Loading…"})]);
   pnl.appendChild(h("div",{className:"chead"},[h("h2",{text:"Admin",style:"flex:1;margin:0"}),h("button",{type:"button",className:"ib","aria-label":"Close",html:ico("close"),onclick:function(){m.hidden=true}})]));
   pnl.appendChild(tabs);pnl.appendChild(body2);
-  var L=[],V=[],M=[],LD={};try{var r=await Promise.all([fbFs.collection("log").orderBy("at","desc").limit(500).get(),fbFs.collection("visits").orderBy("at","desc").limit(2000).get(),fbFs.collection("members").get(),fbFs.collection("leads").get().catch(function(){return{forEach:function(){}}})]);
-    r[0].forEach(function(d){L.push(d.data()||{})});r[1].forEach(function(d){V.push(d.data()||{})});r[2].forEach(function(d){var v=d.data()||{};v.uid=d.id;M.push(v)});r[3].forEach(function(d){LD[d.id]=(d.data()||{}).dept||""});M.forEach(function(v){v.pk=pkOfMember(v)})}
+  var L=[],V=[],M=[],LD={},CD=[];try{var r=await Promise.all([fbFs.collection("log").orderBy("at","desc").limit(500).get(),fbFs.collection("visits").orderBy("at","desc").limit(2000).get(),fbFs.collection("members").get(),fbFs.collection("leads").get().catch(function(){return{forEach:function(){}}}),fbFs.collection("codes").get().catch(function(){return{forEach:function(){}}})]);
+    r[0].forEach(function(d){L.push(d.data()||{})});r[1].forEach(function(d){V.push(d.data()||{})});r[2].forEach(function(d){var v=d.data()||{};v.uid=d.id;M.push(v)});r[3].forEach(function(d){LD[d.id]=(d.data()||{}).dept||""});r[4].forEach(function(d){var v=d.data()||{};v.id=d.id;CD.push(v)});M.forEach(function(v){v.pk=pkOfMember(v)})}
   catch(e){body2.textContent="";body2.appendChild(h("p",{className:"jnote",text:"Couldn't load the logs. Check your signal, or that the database rules are up to date."}));return}
   function when(t){var d=new Date(num(t,0)),p2=function(n){return(n<10?"0":"")+n};return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+" "+p2(d.getHours())+":"+p2(d.getMinutes())}
   function who(v){return(v.name||"Someone")+(v.dept?" ("+v.dept+")":"")}
@@ -3088,19 +3144,73 @@ async function openAdmin(){if(myRole!=="admin"||!fbFs)return;var m=$("amodal");m
       box2.appendChild(h("h3",{text:"Recent visits",style:"margin:4px 0 -6px;font-size:14px"}));
       box2.appendChild(table(["When","Who","Device"],V.slice(0,150).map(function(v){return[{t:when(v.at),c:"mut"},v.name?who(v)+(v.role==="admin"?" · admin":""):"Visitor",v.dev||""]})));return box2},
     People:function(){var box2=h("div",{style:"display:flex;flex-direction:column;gap:14px"}),ch={};L.forEach(function(v){if(v.uid)ch[v.uid]=(ch[v.uid]||0)+1});
-      var byP={},ms=[];M.forEach(function(v){var k=v.pk||("uid:"+v.uid);if(!byP[k]){byP[k]={name:v.name,dept:v.dept,role:v.role,at:v.at||0,pk:v.pk,uids:[],devs:0};ms.push(byP[k])}var g=byP[k];g.uids.push(v.uid);g.devs++;if(v.role==="admin")g.role="admin";else if(v.role==="lead"&&g.role!=="admin")g.role="lead";if((v.at||0)>g.at)g.at=v.at});
+      var byP={},ms=[];M.forEach(function(v){var k=v.pk||("uid:"+v.uid);if(!byP[k]){byP[k]={name:v.name,dept:v.dept,role:v.role,at:v.at||0,pk:v.pk,code:v.code||"",rescue:v.rescue===true,uids:[],devs:0};ms.push(byP[k])}var g=byP[k];g.uids.push(v.uid);g.devs++;if(v.role==="admin")g.role="admin";else if(v.role==="lead"&&g.role!=="admin")g.role="lead";if((v.at||0)>g.at)g.at=v.at});
       ms.forEach(function(g){g.changes=g.uids.reduce(function(a,u){return a+(ch[u]||0)},0)});
       ms.sort(function(a,b){return(a.dept||"").localeCompare(b.dept||"")||(a.name||"").localeCompare(b.name||"")});
-      function leadBtn(v){if(v.role==="admin"||!v.pk)return"";if(v.role==="lead"&&!LD[v.pk])return"Lead code";var on=!!LD[v.pk],b=h("button",{type:"button",className:"btn"+(on?" primary":""),style:"height:34px;padding:0 10px;font-size:13px",text:on?"Lead ✓":"Make lead"});
+      function leadBtn(v){if(v.role==="admin"||v.role==="guest"||!v.pk)return"";if(v.role==="lead"&&!LD[v.pk])return"Lead code";var on=!!LD[v.pk],b=h("button",{type:"button",className:"btn"+(on?" primary":""),style:"height:34px;padding:0 10px;font-size:13px",text:on?"Lead ✓":"Make lead"});
         b.title=on?"Leads "+LD[v.pk]+". Tap to remove.":(v.dept?"Let "+(v.name||"them")+" edit everything "+v.dept+" put down":"Needs a department first");if(!v.dept&&!on)b.disabled=true;
         b.onclick=function(){b.disabled=true;var p2=on?fbFs.doc("leads/"+v.pk).delete():fbFs.doc("leads/"+v.pk).set({dept:v.dept,name:v.name||"",by:myName||"",at:Date.now()});
           p2.then(function(){if(on)delete LD[v.pk];else LD[v.pk]=v.dept;logAct(on?"removed lead":"made lead",(v.name||"Someone")+" · "+(v.dept||""),"");show("People")},function(){b.disabled=false;b.textContent="Couldn't save";b.title="Check the database rules are up to date"})};return b}
-      box2.appendChild(table(["Name","Department","Role","Devices","Last joined","Changes","Department lead"],ms.map(function(v){return[v.name||"?",v.dept||"",v.role==="admin"?"Admin":(LD[v.pk]||v.role==="lead")?"Lead":"Editor",{t:v.devs,c:"n"},{t:v.at?when(v.at):"",c:"mut"},{t:v.changes,c:"n"},leadBtn(v)]})));
+      function codeName(v){if(v.role==="guest")return"No code";if(v.rescue)return"Emergency admin code";if(!v.code)return"None (old login)";var c=CD.filter(function(x){return x.id===v.code})[0];return c?(c.name||c.id)+(codeState(c)!=="ok"?" (not working)":""):"Deleted code"}
+      function rmBtn(v){if(v.uids.indexOf(fbUid)>=0)return"";var b=h("button",{type:"button",className:"btn danger",style:"height:34px;padding:0 10px;font-size:13px",text:"Remove"});
+        b.title="Log "+(v.name||"them")+" out on all their devices. Their things stay on the map.";
+        b.onclick=function(){if(!window.confirm("Remove "+(v.name||"this person")+"?\n\nThey are logged out on all their devices and can only view until they log in again with a code. What they put down stays on the map."))return;b.disabled=true;
+          Promise.all(v.uids.map(function(u){return fbFs.doc("members/"+u).delete()}).concat(LD[v.pk]?[fbFs.doc("leads/"+v.pk).delete()]:[])).then(function(){
+            M=M.filter(function(x){return v.uids.indexOf(x.uid)<0});if(LD[v.pk])delete LD[v.pk];logAct("removed",(v.name||"Someone")+" · "+(v.dept||""),"");show("People")},function(){b.disabled=false;b.textContent="Couldn't remove"})};return b}
+      box2.appendChild(table(["Name","Department","Role","Code","Devices","Last joined","Changes","Department lead",""],ms.map(function(v){return[v.name||"?",v.dept||"",v.role==="admin"?"Admin":(LD[v.pk]||v.role==="lead")?"Lead":v.role==="guest"?"Comments only":"Editor",{t:codeName(v),c:"mut"},{t:v.devs,c:"n"},{t:v.at?when(v.at):"",c:"mut"},{t:v.changes,c:"n"},leadBtn(v),rmBtn(v)]})));
       box2.appendChild(h("p",{className:"jnote",text:"A department lead can move, edit or remove anything put down by people in their department, as well as their own things. Only admins can unlock things or change everything."}));
       var bd={};M.forEach(function(v){var k=v.dept||"No department";bd[k]=(bd[k]||0)+1});
       box2.appendChild(h("h3",{text:"By department",style:"margin:4px 0 -6px;font-size:14px"}));
       box2.appendChild(table(["Department","People"],Object.keys(bd).sort(function(a,b){return bd[b]-bd[a]}).map(function(k){return[k,{t:bd[k],c:"n"}]})));
-      box2.appendChild(h("p",{className:"jnote",text:"People with the same first name, last name and department count as one person on all their devices. Logging out on a device removes that device; their log entries stay."}));return box2}};
+      box2.appendChild(h("p",{className:"jnote",text:"People with the same first name, last name and department count as one person on all their devices. Logging out on a device removes that device; their log entries stay. Remove logs a person out everywhere."}));return box2}};
+  /* ---- Codes: make, share, pause and delete access codes ---- */
+  function famTxt(f){f=Array.isArray(f)?f:[];return f.length?f.map(function(x){return FAM_NAMES[x]||x}).join(", "):"Nothing (comments only)"}
+  function roleTxt(r){return r==="admin"?"Admin":r==="lead"?"Lead":"Editor"}
+  function inviteLink(c){return location.origin+location.pathname+"#join="+encodeURIComponent(c)}
+  function codeForm(v){body2.textContent="";var isNew=!v;v=v||{};
+    var f=h("div",{className:"cdform"});f.appendChild(h("h3",{text:isNew?"New code":"Change code "+v.id,style:"margin:0;font-size:15px"}));
+    var nm=h("input",{type:"text",className:"inp",maxLength:40,placeholder:"e.g. Activities team"});nm.value=v.name||"";
+    var gp=h("select",{className:"inp jsel"}),seen={};CODE_GROUPS.concat(DEPT_TOP,DEPT_REST).forEach(function(d){if(seen[d])return;seen[d]=1;gp.appendChild(h("option",{value:d,text:d}))});
+    if(v.dept&&!seen[v.dept])gp.appendChild(h("option",{value:v.dept,text:v.dept}));gp.value=v.dept||CODE_GROUPS[0];
+    var rl=h("select",{className:"inp jsel"});[["editor","Editor: changes what they put down"],["lead","Lead: changes anything their group put down"],["admin","Admin: changes everything, sees logs, manages codes"]].forEach(function(o){rl.appendChild(h("option",{value:o[0],text:o[1]}))});rl.value=v.role||"editor";
+    var fb=h("div",{className:"cdfams"}),cbs={};Object.keys(FAM_NAMES).forEach(function(k){var cb=h("input",{type:"checkbox"});cbs[k]=cb;fb.appendChild(h("label",{},[cb,document.createTextNode(FAM_NAMES[k])]))});
+    function setFams(a){Object.keys(cbs).forEach(function(k){cbs[k].checked=a.indexOf(k)>=0})}
+    setFams(isNew?(GROUP_FAMS[gp.value]||[]):(Array.isArray(v.fams)?v.fams:[]));
+    var famsTouched=!isNew;Object.keys(cbs).forEach(function(k){cbs[k].onchange=function(){famsTouched=true}});
+    gp.onchange=function(){if(!famsTouched)setFams(GROUP_FAMS[gp.value]||[])};
+    var ex=h("input",{type:"date",className:"inp"});if(+v.until){var dd=new Date(+v.until-1);ex.value=dd.getFullYear()+"-"+("0"+(dd.getMonth()+1)).slice(-2)+"-"+("0"+dd.getDate()).slice(-2)}
+    var cc=h("input",{type:"text",className:"inp jcode",maxLength:40,autocapitalize:"characters",spellcheck:false});cc.value=isNew?newCodeText():v.id;if(!isNew)cc.disabled=true;
+    var fm=h("span",{className:"xmsg"}),sv=h("button",{type:"button",className:"btn primary",text:isNew?"Make code":"Save"}),cn=h("button",{type:"button",className:"btn",text:"Cancel",onclick:function(){show("Codes")}});
+    f.appendChild(h("label",{},["Name (only admins see this)",nm]));f.appendChild(h("label",{},["Group (their department)",gp]));f.appendChild(h("label",{},["Role",rl]));
+    f.appendChild(h("label",{},["Can put on the map",fb]));f.appendChild(h("label",{},["Works until (leave empty for no end date)",ex]));
+    f.appendChild(h("label",{},["Code (at least 6 letters or numbers)",cc]));f.appendChild(h("div",{className:"cdbtns"},[sv,cn,fm]));
+    sv.onclick=async function(){var code=normCode(cc.value);if(code.length<6){fm.textContent="The code needs at least 6 letters or numbers.";cc.focus();return}
+      var fams=Object.keys(cbs).filter(function(k){return cbs[k].checked}),until=0;if(ex.value){var t=new Date(ex.value+"T00:00:00");until=t.getTime()+864e5}
+      var d={name:tidyName(nm.value).slice(0,40)||gp.value,dept:gp.value,role:rl.value,fams:fams,until:until,off:isNew?false:v.off===true,by:isNew?(myName||""):(v.by||""),at:isNew?Date.now():(v.at||Date.now()),ed:Date.now()};
+      sv.disabled=true;fm.textContent="Saving…";
+      try{if(isNew){var ex2=await fbFs.doc("codes/"+code).get({source:"server"});if(ex2.exists){fm.textContent="That code is already used. Pick another.";sv.disabled=false;return}}
+        await fbFs.doc("codes/"+code).set(d);d.id=code;CD=CD.filter(function(x){return x.id!==code});CD.push(d);logAct(isNew?"made code":"changed code",d.name+" · "+d.dept,"");show("Codes")}
+      catch(e){sv.disabled=false;fm.textContent="Couldn't save. Check your signal, or that the database rules are up to date."}};
+    body2.appendChild(f);nm.focus()}
+  views.Codes=function(){var box2=h("div",{style:"display:flex;flex-direction:column;gap:10px"});
+    box2.appendChild(h("p",{className:"jnote",style:"margin:0",text:"Give each group its own code. People log in with their name and their group's code, and the code decides their department and what they can put on the map. Pause or delete a code to stop everyone using it straight away. People without a code can only comment."}));
+    var nb=h("button",{type:"button",className:"btn primary",text:"New code"});nb.onclick=function(){codeForm(null)};box2.appendChild(h("div",{},[nb]));
+    if(!CD.length){box2.appendChild(h("p",{className:"jnote",text:"No codes yet."}));return box2}
+    var users={};M.forEach(function(m2){if(m2.code){users[m2.code]=users[m2.code]||{};users[m2.code][m2.pk||m2.uid]=1}});
+    CD.slice().sort(function(a,b){return(a.dept||"").localeCompare(b.dept||"")||(a.name||"").localeCompare(b.name||"")}).forEach(function(c){var st=codeState(c),n=Object.keys(users[c.id]||{}).length;
+      var cp=h("button",{type:"button",className:"btn",text:"Copy invite link"});cp.onclick=function(){var l=inviteLink(c.id);
+        (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(l):Promise.reject()).then(function(){cp.textContent="Copied ✓";setTimeout(function(){cp.textContent="Copy invite link"},1800)},function(){window.prompt("Copy this link:",l)})};
+      var eb=h("button",{type:"button",className:"btn",text:"Change"});eb.onclick=function(){codeForm(c)};
+      var pb=h("button",{type:"button",className:"btn",text:c.off?"Turn on":"Pause"});pb.onclick=function(){pb.disabled=true;var on=c.off===true;
+        fbFs.doc("codes/"+c.id).update({off:!on,ed:Date.now()}).then(function(){c.off=!on;logAct(on?"turned on code":"paused code",(c.name||"")+" · "+(c.dept||""),"");show("Codes")},function(){pb.disabled=false;pb.textContent="Couldn't save"})};
+      var db2=h("button",{type:"button",className:"btn danger",text:"Delete"});db2.onclick=function(){if(!window.confirm("Delete the code "+c.id+" ("+(c.name||c.dept)+")?\n\n"+(n?n+" "+(n===1?"person":"people")+" using it can only comment until they log in with another code. ":"")+"What they put down stays on the map."))return;db2.disabled=true;
+        fbFs.doc("codes/"+c.id).delete().then(function(){CD=CD.filter(function(x){return x.id!==c.id});logAct("deleted code",(c.name||"")+" · "+(c.dept||""),"");show("Codes")},function(){db2.disabled=false;db2.textContent="Couldn't delete"})};
+      box2.appendChild(h("div",{className:"cdrow"+(st!=="ok"?" off":"")},[
+        h("div",{className:"cdtop"},[h("span",{className:"cdcode",text:c.id}),h("span",{className:"cdpill"+(st!=="ok"?" off":""),text:st==="ok"?"Working":st==="paused"?"Paused":"Expired"}),h("b",{text:c.name||"",style:"font-size:14px"})]),
+        h("small",{text:(c.dept||"No group")+" · "+roleTxt(c.role)+" · "+n+" "+(n===1?"person":"people")+(+c.until?" · until "+new Date(+c.until-1).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"")}),
+        h("small",{text:"Can put on the map: "+(c.role==="admin"?"Everything":famTxt(c.fams))}),
+        h("div",{className:"cdbtns"},[cp,eb,pb,db2])]))});
+    return box2};
   function show(k){tabs.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.textContent===k))});body2.textContent="";body2.appendChild(views[k]())}
   Object.keys(views).forEach(function(k){var b=h("button",{type:"button",role:"tab",text:k});b.onclick=function(){show(k)};tabs.appendChild(b)});show("Activity")}
 

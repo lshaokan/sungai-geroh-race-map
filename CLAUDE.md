@@ -25,20 +25,27 @@ pushing to `main` goes straight to the live site.
 | Role | How | Can change |
 |---|---|---|
 | Viewer | opens the link | nothing (tries show a red "Log in to edit" bubble) |
-| Editor | Log in: first + last name + department | what they put down, shared notes, comments |
-| Lead | Log in as lead or admin + **lead code** (or admin taps "Make lead" in Admin → People) | everything their department put down |
-| Admin | same form + **admin code** | everything, unlock, logs, admin page |
+| Guest | Log in → "No code? Log in to comment": name + department | comments only (and share own live GPS) |
+| Editor | Log in: first + last name + **access code** (the code gives the department) | what they put down, shared notes, comments |
+| Lead | a code with role Lead (or admin taps "Make lead" in Admin → People) | everything their department put down |
+| Admin | a code with role Admin, or the **emergency admin code** in the rules | everything, unlock, logs, admin page, codes |
 
+- **Access codes** live in Firestore `codes/{CODE}` = `{name, dept, role: editor|lead|admin, fams:[race,safety,hazard,logistics,point], off, until, by, at}`.
+  Admins manage them in Admin → Codes (new, copy invite link `#join=CODE`, change, pause/turn on, delete). The rules check
+  on every write that your member doc's `code` still works (exists, not `off`, not past `until`) and that your role and
+  department match it, so pausing or deleting a code takes effect straight away. Admin → People → Remove logs a person out everywhere.
+  Members with no working code (old logins, paused codes) drop to comments only. Groups: River Safety, H&S, Activities,
+  Logistics (`GROUPS` / `GROUP_FAMS` set the starting ticks for a new code; each code's ticks are what counts).
 - A **person** = first + last name + department (`personKey`, stored as `pk`); the same person on
   another device can edit their own things. Each placed thing records `cr:{by,at,uid,dept,pk}`.
 - The app checks permissions in `whyNot(o)` / `deny()`; the **database rules enforce the same**:
-  `firebase/firestore.rules` (codes are placeholders `__ADMIN_CODE__`, `__LEAD_CODE__`; Marcus has
-  the real ones). Rules are published by hand in the Firebase console → Firestore Database → Rules.
+  `firebase/firestore.rules` (the emergency admin code is the placeholder `__ADMIN_CODE__`; Marcus has
+  the real one). Rules are published by hand in the Firebase console → Firestore Database → Rules.
   **Never commit the real codes** (grep the diff for them before every commit).
-- **What each department may place** (`DEPT_CAN` in the app, `deptMay` in the rules): Activities = Race kit,
-  Logistics = Logistics, H&S = Safety + Hazards; those three also add Points/waypoints and draw.
-  Other departments place nothing (they can still comment). Admins place anything. The dock only shows
-  the tabs you may use; Kitchen etc. see no dock.
+- **What each person may place** comes from their code's `fams` ticks (`placeFams()` in the app, `deptMay` in the rules);
+  `rs` = River safety kit (stop bar, throw rope, lifeguard, river entry/exit signs); `safety` = ambulance, first aid, water;
+  hazards are their own group; `point` = waypoints and drawing. A code with no ticks places nothing (can still comment). Admins place anything.
+  The dock only shows the tabs you may use; guests and codes with no ticks see no dock.
 - Admin pages, logs and visits are admin-only in the rules.
 
 ## Testing

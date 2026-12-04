@@ -29,7 +29,7 @@ const SEED={
   'feed/f1':{uid:'u-aisha',name:'Aisha Rahman',dept:'Logistics',at:now-1800e3,act:'added',what:'River tube “Tubes”',where:'Section 1',ref:'item:log1',ic:'t:tube'},
   'live/u-siti':{name:'Siti Noor',dept:'H&S',x:569,y:214,acc:8,at:now},
 };
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1');localStorage.setItem('geroh-river-tour-done-v1','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1');localStorage.setItem('geroh-river-tour-done-v1','1')}catch(_){}};
 const denyTxt=p=>p.evaluate(()=>{const d=document.getElementById('deny');return d&&!d.classList.contains('fade')?d.innerText.split('\n')[0]:'(none)'});
 const hideDeny=p=>p.evaluate(()=>{const d=document.getElementById('deny');if(d)d.classList.add('fade');document.getElementById('bMe').classList.remove('ping');const j=document.getElementById('jmodal');if(j)j.hidden=true});
 const seen=p=>p.evaluate(()=>({items:[...document.querySelectorAll('#gItems .item,#gItems .cluster')].flatMap(e=>(e.getAttribute('data-ids')||e.getAttribute('data-id')).split(',')).sort().join(','),clusters:document.querySelectorAll('#gItems .cluster').length,
