@@ -881,7 +881,7 @@ function token(t,color){
   if(t.fam==="point")return '<rect x="-12.5" y="-12.5" width="25" height="25" rx="7" fill="#111418" stroke="#fff" stroke-width="2"/>'+g;
   if(tm==="haz")return '<rect x="-10.6" y="-10.6" width="21.2" height="21.2" rx="4.5" transform="rotate(45)" fill="#ffc300" stroke="#fff" stroke-width="2"/>'+g.replace(/HC/g,HC);
   if(t.id==="stop")return '<rect x="-15" y="-4.5" width="30" height="9" rx="3" fill="#d6283a" stroke="#fff" stroke-width="2"/>';
-  if(t.id==="entry"||t.id==="exit"){var ad=t.id==="entry"?"M12 0H-11M-3.5-7.5L-11.5 0-3.5 7.5":"M-12 0H11M3.5-7.5L11.5 0 3.5 7.5",af=t.id==="entry"?"#1b6fd8":"#ffc300";
+  if(t.id==="entry"||t.id==="exit"){var ad=t.id==="entry"?"M12 0H-11M-3.5-7.5L-11.5 0-3.5 7.5":"M-12 0H11M3.5-7.5L11.5 0 3.5 7.5",af=t.id==="entry"?"#22d3ee":"#ffc300";
     return '<path d="'+ad+'" fill="none" stroke="#111418" stroke-opacity=".75" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="'+ad+'" fill="none" stroke="'+af+'" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"/>'}
   if(tm==="rs")return '<rect x="-11" y="-11" width="22" height="22" rx="3.5" transform="rotate(45)" fill="'+c+'" stroke="#fff" stroke-width="2"/><g transform="scale(.82)">'+g.replace(/FC/g,c)+'</g>';
   if(tm==="hs"){var hg=t.id==="ambulance"?g.replace(/#fff/g,"#d6283a").replace(/FC/g,"#fff"):t.id==="firstaid"?g.replace(/#fff/g,"#d6283a"):g.replace(/#fff/g,"#2f7fd0");
