@@ -4,7 +4,7 @@ const BOX=['.tl','.tc','.compass','.vstack','.zstack','#card','#dock','#hint','.
 (async()=>{const b=await chromium.launch();const report=[];
 for(const [name,w,h] of DEV){
  const p=await b.newPage({viewport:{width:w,height:h},hasTouch:true,isMobile:w<700});const errs=[];p.on('pageerror',e=>errs.push(e.message));
- await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v2','1')}catch(_){}});
+ await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}});
  await p.goto('http://localhost:8765/');await p.waitForTimeout(3500);
  const states={base:async()=>{},section:async()=>{await p.evaluate(()=>document.querySelectorAll('.rseg')[3].click());await p.waitForTimeout(500)},
   draw:async()=>{await p.evaluate(()=>{document.querySelector('#card .ib')&&document.querySelector('#card .ib').click();document.querySelectorAll('.tab')[4].click()});await p.waitForTimeout(300)},

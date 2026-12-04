@@ -1987,7 +1987,7 @@ function tourArt(i){if(ART2[i])return ART2[i]();var a=ABG,D="5s";
   case 99:a+=rv(9,' opacity=".6"')+
       '<g transform="translate(150,58)"><circle r="16" fill="rgba(27,79,216,.15)">'+AN("r","10;20;10",null,"2s")+'</circle><circle r="7" fill="#fff"/><circle r="5" fill="#1b4fd8"/></g>'+
       '<g opacity="0" transform="translate(150,46)">'+AN("opacity","0;0;1;1;0","0;.45;.5;.92;1","5s")+tk("strainer",.6)+'</g>'+
-      [["hazard","#ffc300"],["truck","#fff"],["waypoint","#fff"]].map(function(b2,ix){var x=40+ix*84;return '<g><rect x="'+x+'" y="88" width="76" height="26" rx="8" fill="'+b2[1]+'" stroke="#111418" stroke-width="2">'+(ix===0?AN("stroke-width","2;2;4;2;2","0;.35;.42;.5;1","5s"):"")+'</rect>'+at(x+16,101,tk(b2[0],.42))+txt(x+30,105,["Hazard","External","Waypoint"][ix],9.5,700,"#111418")+'</g>'}).join("")+
+      [["hazard","#ffc300"],["truck","#fff"],["waypoint","#fff"]].map(function(b2,ix){var x=40+ix*84;return '<g><rect x="'+x+'" y="88" width="76" height="26" rx="8" fill="'+b2[1]+'" stroke="#111418" stroke-width="2">'+(ix===0?AN("stroke-width","2;2;4;2;2","0;.35;.42;.5;1","5s"):"")+'</rect>'+at(x+16,101,tk(b2[0],.42))+txt(x+30,105,["Hazard","Transport","Waypoint"][ix],9.5,700,"#111418")+'</g>'}).join("")+
       '<rect x="230" y="10" width="80" height="22" rx="7" fill="#fff"/><circle cx="241" cy="21" r="4" fill="#1a9a4b"/>'+txt(250,25,"GPS ±8 m",9.5,600);break;
   case 15:a+=rv(9)+at(304,40,tk("finish",.6))+'<g>'+tk("tube",.6)+'<animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" path="'+RV+'"/></g>'+
       '<g transform="translate(304,40)" opacity="0">'+AN("opacity","0;0;1;0","0;.7;.75;1","5s")+[0,45,90,135,180,225,270,315].map(function(d){return '<path d="M0-16V-24" stroke="#ffc300" stroke-width="3" stroke-linecap="round" transform="rotate('+d+')"/>'}).join("")+'</g>';break;
@@ -2255,60 +2255,52 @@ function rvItemSheet(kind,id){var o=kind==="item"?items.get(id):wps.get(id);if(!
   sheet(kind==="item"?(o.label||t.name):(o.name||t.name),kids)}
 
 /* ---------- Guided tour ---------- */
-var TKEY="geroh-tour-done-v2",tourI=-1;
+var TKEY="geroh-tour-done-v3",tourI=-1;
 function r3mark(){var L=LAYERS.filter(function(x){return x.id==="rapids"})[0];for(var i=0;i<L.pts.length;i++)if(L.pts[i].n==="Rapid 3")return "rapids:"+i;return null}
-/* The guided tour is short and fitted to who you are: viewers learn to look around and log in,
-   editors see only their own team's icons, teams that place nothing learn they can comment. */
-function tourWho(){if(!fbFs||myRole==="admin")return"admin";if(!canWrite)return"viewer";return(placeFams()||[]).length?"editor":"talk"}
-function tourGroups(){return GROUPS.filter(function(g){return g[0]!=="point"&&tabAllowed(g[0])&&TYPES.some(function(t){return grp(t)===g[0]&&!t.hide&&canPlace(t.id)})})}
-function tourTypes(gs){var out=[];if(gs.length===1)TYPES.forEach(function(t){if(grp(t)===gs[0][0]&&!t.hide&&canPlace(t.id))out.push(t.id)});
-  else gs.forEach(function(g){for(var i=0;i<TYPES.length;i++){var t=TYPES[i];if(grp(t)===g[0]&&!t.hide&&canPlace(t.id)){out.push(t.id);break}}});return out.slice(0,5)}
-function andList(a){return a.length<2?(a[0]||""):a.slice(0,-1).join(", ")+" and "+a[a.length-1]}
-/* your team's icons fly from the dock onto the river, one after another */
-function artTeam(){var ids=tourTypes(tourGroups()),n=ids.length,D=(2+n*1.1).toFixed(1)+"s",a='<rect width="320" height="150" rx="12" fill="#f2f4f7"/>';
-  var RP="M8 64C60 66 78 22 132 26S222 78 312 40";
-  a+='<path d="'+RP+'" fill="none" stroke="#2a6fdb" stroke-width="13" stroke-linecap="round"/><path d="'+RP+'" fill="none" stroke="#92cdf3" stroke-width="9" stroke-linecap="round"/>';
-  a+='<rect x="'+(160-n*24-8)+'" y="100" width="'+(n*48+16)+'" height="44" rx="12" fill="#fff" stroke="#d6dce5"/>';
-  var spots=[[62,58],[128,22],[196,56],[262,56],[300,34]];
-  ids.forEach(function(id,i){var dx=160-n*24+24+i*48,dy=123,s=spots[Math.round(i*(4/(Math.max(n-1,1))))]||spots[i],T0=(.08+i*(.8/n)),T1=T0+.5/n*.9;
-    a+=at(dx,dy,tk(id,.58));
-    a+='<g opacity="0">'+AN("opacity","0;0;1;1;0","0;"+T0.toFixed(3)+";"+(T0+.01).toFixed(3)+";.95;1",D)+'<g>'+TR("translate",dx+" "+dy+";"+dx+" "+dy+";"+s[0]+" "+s[1]+";"+s[0]+" "+s[1],"0;"+T0.toFixed(3)+";"+T1.toFixed(3)+";1",D)+tk(id,.6)+'</g></g>'});
+/* The guided tour is five steps, the same for everyone: log in, add things, River mode, live GPS, briefing.
+   Everything else is explained by tooltips and the Help page. */
+var TDOCK=["stop","strainer","station","ambulance","tube"];
+/* the log-in form fills itself in: first name, last name, department, Log in */
+function artLogin(){var a='<rect width="320" height="150" rx="12" fill="#f2f4f7"/>',D="6s";
+  a+='<rect x="70" y="10" width="180" height="130" rx="12" fill="#fff" stroke="#d6dce5"/>'+txt(84,30,"Log in",12,700);
+  [["First name","Aisha",.12,40],["Last name","Rahman",.3,70]].forEach(function(f){var y=f[3];
+    a+=txt(84,y,f[0],7,600,"#5b6573")+'<rect x="84" y="'+(y+4)+'" width="152" height="18" rx="5" fill="#f6f8fb" stroke="#d6dce5"/>'+
+      '<g opacity="0">'+disc("0;1;1;0","0;"+f[2]+";.95;1",D)+txt(90,y+16.5,f[1],9,600)+'</g>'});
+  a+=txt(84,100,"Department",7,600,"#5b6573")+'<rect x="84" y="104" width="100" height="18" rx="5" fill="#f6f8fb" stroke="#d6dce5"/>'+txt(176,116.5,"▾",8,700,"#5b6573","end")+
+    '<g opacity="0">'+disc("0;1;1;0","0;.48;.95;1",D)+txt(90,116.5,"Logistics",9,600)+'</g>'+
+    '<rect x="190" y="104" width="46" height="18" rx="9" fill="#111418"/>'+txt(213,116.5,"Log in",8,700,"#fff","middle")+
+    '<rect x="190" y="104" width="46" height="18" rx="9" fill="#1b6fd8" opacity="0">'+disc("0;1;0;0","0;.66;.74;1",D)+'</rect>'+
+    '<g opacity="0">'+disc("0;1;1;0","0;.74;.95;1",D)+'<circle cx="236" cy="22" r="8" fill="#1b6fd8"/>'+txt(236,25,"A",8,700,"#fff","middle")+'</g>';
+  a+='<g>'+TR("translate","230 44;230 44;230 74;230 74;150 114;150 114;212 114;212 114","0;.12;.26;.42;.46;.6;.64;1",D)+'<g transform="translate(-2,-4)">'+cursorG()+'</g></g>';
   return '<svg viewBox="0 0 320 150" aria-hidden="true">'+a+'</svg>'}
-/* group chips filter the icons (hazards always show); the river switch sits underneath */
-function artLook(){var a='<rect width="320" height="150" rx="12" fill="#f2f4f7"/>',D="7.5s",x=10,cx={};
-  var chips=[["all","All","#111418"],["rs","River safety",GRPC.rs],["haz","Hazards","#ffc300"],["act","Activities",GRPC.act],["hs","H&S",GRPC.hs],["logi","Logistics",GRPC.logi]];
-  var on={all:"0;.3",haz:".36;.63",logi:".69;.97"};
-  chips.forEach(function(c){var w=Math.round(c[1].length*3.9+17);cx[c[0]]=x+w/2;
-    var sel=on[c[0]];a+='<rect x="'+x+'" y="10" width="'+w+'" height="20" rx="10" fill="#fff" stroke="#d6dce5"/>';
-    if(sel){var t=sel.split(";");a+='<rect x="'+x+'" y="10" width="'+w+'" height="20" rx="10" fill="#111418" opacity="0">'+disc("0;1;0;0","0;"+t[0]+";"+t[1]+";1",D)+'</rect>'}
-    a+='<circle cx="'+(x+9)+'" cy="20" r="3" fill="'+c[2]+'"/>'+txt(x+14,23,c[1],8,650,"#111418");
-    if(sel){var t2=sel.split(";");a+='<g opacity="0">'+disc("0;1;0;0","0;"+t2[0]+";"+t2[1]+";1",D)+'<circle cx="'+(x+9)+'" cy="20" r="3" fill="'+c[2]+'"/>'+txt(x+14,23,c[1],8,650,"#fff")+'</g>'}
-    x+=w+3});
-  a+='<rect x="10" y="36" width="96" height="20" rx="7" fill="#e8ecf2"/><rect x="12" y="38" width="44" height="16" rx="6" fill="#fff"/>'+txt(34,49.5,"Geroh",8.5,700,"#111418","middle")+txt(80,49.5,"Geruntum",8.5,600,"#5b6573","middle");
-  var RP="M8 118C60 120 78 80 132 84S222 128 312 94";
+/* a hand drags icons up from the bottom bar onto the river, one after another */
+function artDrag(){var a='<rect width="320" height="160" rx="12" fill="#f2f4f7"/>',D="7s",RP="M8 60C60 62 78 20 132 24S222 74 312 38";
   a+='<path d="'+RP+'" fill="none" stroke="#2a6fdb" stroke-width="13" stroke-linecap="round"/><path d="'+RP+'" fill="none" stroke="#92cdf3" stroke-width="9" stroke-linecap="round"/>';
-  /* icon, x, y, which chips show it */
-  [["stop",42,113,"all"],["strainer",104,90,"all haz logi"],["station",150,84,"all"],["ambulance",206,112,"all"],["tube",252,106,"all logi"],["rocks",292,96,"all haz logi"]].forEach(function(t){
-    var s=t[3].split(" "),vis=function(k){return s.indexOf(k)>=0?1:.12};
-    a+='<g opacity="1">'+AN("opacity",vis("all")+";"+vis("all")+";"+vis("haz")+";"+vis("haz")+";"+vis("logi")+";"+vis("logi")+";"+vis("all"),"0;.3;.36;.63;.69;.97;1",D)+at(t[1],t[2],tk(t[0],.55))+'</g>'});
-  a+='<g>'+TR("translate",(cx.all)+" 28;"+(cx.all)+" 28;"+cx.haz+" 28;"+cx.haz+" 28;"+cx.logi+" 28;"+cx.logi+" 28;"+cx.all+" 28","0;.3;.35;.63;.68;.97;1",D)+'<g transform="translate(-2,-6)">'+cursorG()+'</g></g>';
-  return '<svg viewBox="0 0 320 150" aria-hidden="true">'+a+'</svg>'}
-function artComment(){var a='<rect width="320" height="120" rx="12" fill="#f2f4f7"/>',D="5s";
-  a+=rv(9)+at(150,58,tk("ambulance",.7))+'<g opacity="0">'+AN("opacity","0;0;1;1;0","0;.25;.3;.92;1",D)+'<circle cx="166" cy="42" r="9" fill="#7c3aed"/>'+txt(166,46,"2",11,700,"#fff","middle")+'</g>'+
-    '<g opacity="0">'+AN("opacity","0;0;1;1;0","0;.45;.5;.92;1",D)+'<rect x="186" y="18" width="120" height="30" rx="10" fill="#fff" stroke="#d6dce5"/>'+txt(196,37,"Park on the left bank",10,600)+'</g>';
+  a+='<rect x="32" y="108" width="256" height="44" rx="12" fill="#fff" stroke="#d6dce5"/>';
+  TDOCK.forEach(function(id,i){a+=at(72+i*44,130,tk(id,.62))});
+  /* three drags: dock slot -> spot on the river */
+  [[0,58,58,.04,.26],[2,176,46,.36,.58],[4,268,50,.68,.9]].forEach(function(d){var sx=72+d[0]*44,sy=130,t0=d[3],t1=d[4],id=TDOCK[d[0]];
+    a+='<g opacity="0">'+AN("opacity","0;0;1;1;0","0;"+t0+";"+(t0+.01).toFixed(2)+";.95;1",D)+'<g>'+TR("translate",sx+" "+sy+";"+sx+" "+sy+";"+d[1]+" "+d[2]+";"+d[1]+" "+d[2],"0;"+t0+";"+t1+";1",D)+tk(id,.7)+'</g></g>';
+    a+='<circle cx="'+d[1]+'" cy="'+d[2]+'" r="8" fill="none" stroke="#111418" stroke-width="1.6" opacity="0">'+AN("r","8;8;20;20","0;"+t1+";"+(t1+.08).toFixed(2)+";1",D)+AN("opacity","0;0;.7;0;0","0;"+t1+";"+(t1+.01).toFixed(2)+";"+(t1+.08).toFixed(2)+";1",D)+'</circle>'});
+  a+='<g>'+TR("translate","72 130;72 130;58 58;58 58;160 130;160 130;176 46;176 46;248 130;248 130;268 50;268 50;72 130","0;.04;.26;.3;.33;.36;.58;.62;.65;.68;.9;.94;1",D)+'<g transform="translate(4,4)">'+cursorG()+'</g></g>';
+  return '<svg viewBox="0 0 320 160" aria-hidden="true">'+a+'</svg>'}
+/* live GPS: your dot and the team's dots float down the river */
+function artGps(){var a=ABG,D="9s";a+=rv(10);
+  [["You","#1b6fd8",.1,.55,1],["Aisha","#8a5a2b",.3,.8,0],["Ben","#d6283a",0,.4,0],["Wei","#1b4fd8",.45,.98,0]].forEach(function(p){
+    a+='<g>'+'<animateMotion dur="'+D+'" repeatCount="indefinite" keyPoints="'+p[2]+";"+p[3]+'" keyTimes="0;1" calcMode="linear" path="'+RV+'"/>'+
+      (p[4]?'<circle r="12" fill="#1b6fd8" opacity=".18">'+AN("r","8;14;8","0;.5;1","2s")+'</circle>':'')+
+      '<circle r="'+(p[4]?6:5)+'" fill="'+p[1]+'" stroke="#fff" stroke-width="2"/>'+
+      '<rect x="-17" y="-24" width="34" height="13" rx="6.5" fill="#fff" stroke="#d6dce5"/>'+txt(0,-14.5,p[0],7.5,700,"#111418","middle")+'</g>'});
+  a+='<rect x="236" y="92" width="74" height="20" rx="10" fill="#111418"/><circle cx="249" cy="102" r="4" fill="#3ddc84">'+AN("opacity","1;.3;1","0;.5;1","1.6s")+'</circle>'+txt(258,105.5,"Sharing",8.5,700,"#fff");
   return '<svg viewBox="0 0 320 120" aria-hidden="true">'+a+'</svg>'}
 var TOUR=[];
-function buildTour(){var who=tourWho(),gs=tourGroups(),S=[];
-  S.push({art:0,t:"The race plan, on one map",b:"Everyone sees the same plan, live, on phone, iPad or laptop. This takes under a minute."});
-  S.push({el:".tc",art:"look",t:"Find your way around",b:"Switch between Geroh and Geruntum, or tap a group to see only its icons. Pinch to zoom, drag to move.",enter:function(){select(null);go(fitView())}});
-  S.push({el:"#card",art:5,t:"Tap anything",b:"Tap an icon or marker to see its notes, photos and comments.",enter:function(){var id=r3mark();if(id){select({kind:"mark",id:id});var m=markById(id);go(centreOn(m.x,m.y,Math.max(view.k,kfit*3.2)))}}});
-  if(who==="viewer")S.push({el:"#bJoin",art:null,t:"Want to add things?",b:"Log in with your name and team. You’ll get your team’s icons to put on the map.",enter:function(){select(null)}});
-  else if(who==="talk")S.push({art:"comment",t:"Comment on anything",b:(myDept||"Your team")+" doesn’t put icons on the map, but you can comment on any of them. A purple bubble shows how many comments there are.",enter:function(){select(null)}});
-  else{var nm=gs.map(function(g){return g[1]});
-    S.push({el:"#dock",art:"team",t:who==="admin"?"You can place everything":"Your icons: "+andList(nm),b:"Drag an icon onto the river. It snaps to the nearest bank. Tap it later to label, move or remove it, and Undo takes back a slip.",enter:function(){select(null);if(gs.length)setTab(gs[0][0])}})}
-  S.push({el:"#bRiver",art:99,t:"On the water",b:"River mode follows your GPS. Report a hazard in two taps and see where the rest of the team is.",enter:function(){closePops()}});
-  S.push({el:"#bMenu",art:13,t:"Briefing and help",b:"The menu has the PDF for the briefing, recent changes and this tour, any time.",enter:function(){closeExport()}});
-  return S}
+function buildTour(){var inn=fbFs&&canWrite;
+  return [
+  {el:"#bJoin",art:"login",t:"Log in to add things",b:inn?"You’re logged in. On another phone or laptop, use the same first name, last name and department to change your own things.":"Anyone can look. To add things, tap Log in and type your first name, last name and department.",enter:function(){select(null);closePops();go(fitView())}},
+  {el:"#dock",art:"drag",t:"Drag icons onto the river",b:"Pick an icon from the bar at the bottom and drag it onto the river. It snaps to the nearest bank. Tap it later to change it.",enter:function(){select(null)}},
+  {el:"#bRiver",art:99,t:"River mode",b:"On the water, River mode gives you big buttons and follows your GPS. Report a hazard in two taps.",enter:function(){closePops()}},
+  {art:"gps",t:"See everyone on the river",b:"In River mode, tap Share and the team sees your dot move down the river. You see theirs too."},
+  {el:"#bMenu",art:13,t:"Briefing PDF",b:"Before race day, open the menu ☰ and tap Export a briefing: the whole river, then one page per section.",enter:function(){closeExport()}}]}
 var RKEY="geroh-river-tour-done-v2";
 var RTOUR=[
  {art:100,wide:true,t:"The map follows you",b:"Allow location when asked. You’re the blue dot. Drag the map and a crosshair appears: new reports go there instead. The blue button snaps back to you."},
@@ -2325,7 +2317,7 @@ function riverTour(){if(tourI<0)startTour(RTOUR,"river")}
 function maybeRiverTour(){try{if(localStorage.getItem(RKEY))return}catch(_){return}setTimeout(function(){if(riverOn&&tourI<0&&rvEl("rvSheet").hidden)riverTour()},700)}
 function endTour(){clearInterval(tourTimer);document.body.classList.remove("tourjoin");$("tourArrow").hidden=true;$("tour").hidden=true;tourI=-1;if(tourKind==="river"){try{localStorage.setItem(RKEY,"1")}catch(_){}tourKind="main";tourList=TOUR;return}try{localStorage.setItem(TKEY,"1")}catch(_){}closePops();closeExport();select(null);dockShut=true;setTab("act");dockState();go(fitView())}
 function tourGo(i){if(i<0)return;if(i>=tourList.length){endTour();return}tourI=i;var st=tourList[i];document.body.classList.toggle("tourjoin",st.el==="#bJoin");if(st.enter)st.enter();
-  clearInterval(tourTimer);$("tourArrow").hidden=true;var c=$("tourCard");c.textContent="";c.classList.toggle("wide",!!st.wide);var art=h("div",{className:"art",html:st.art==="team"?artTeam():st.art==="comment"?artComment():st.art==="look"?artLook():st.art!=null?tourArt(st.art):""});if(st.art!=null)c.appendChild(art);
+  clearInterval(tourTimer);$("tourArrow").hidden=true;var c=$("tourCard");c.textContent="";c.classList.toggle("wide",!!st.wide);var art=h("div",{className:"art",html:st.art==="login"?artLogin():st.art==="drag"?artDrag():st.art==="gps"?artGps():st.art!=null?tourArt(st.art):""});if(st.art!=null)c.appendChild(art);
   try{var asv=art.querySelector("svg");if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches&&asv.pauseAnimations){asv.setCurrentTime(2.6);asv.pauseAnimations()}}catch(_){}c.appendChild(h("h3",{id:"tourT",text:st.t}));if(st.b)c.appendChild(h("p",{text:st.b}));
   if(st.rows){var ul2=h("div",{className:"tlist"});st.rows.forEach(function(r){var txt2=r[2]==="SYNCNOTE"?(fbFs?"Reports reach everyone within a second or two, and wait on the phone through stretches with no signal.":"Right now reports are saved on this phone. Once the team’s shared plan is switched on, they’ll reach everyone automatically."):r[2];
       ul2.appendChild(h("div",{className:"trow",html:ico(r[0])},[h("div",{},[h("b",{text:r[1]}),h("span",{text:txt2})])]))});c.appendChild(ul2)}
@@ -2334,7 +2326,7 @@ function tourGo(i){if(i<0)return;if(i>=tourList.length){endTour();return}tourI=i
   var dots=h("div",{className:"tdots","aria-label":"Step "+(i+1)+" of "+tourList.length});tourList.forEach(function(_,j){dots.appendChild(h("i",{className:j===i?"on":""}))});
   var nav=h("div",{className:"tnav"},[dots]);if(i>0){var bk=h("button",{type:"button",className:"btn",text:"Back"});bk.onclick=function(){tourGo(i-1)};nav.appendChild(bk)}
   else{var sk=h("button",{type:"button",className:"tskip",text:tourKind==="river"?"Skip":"Skip tour"});sk.onclick=endTour;nav.appendChild(sk)}
-  var nx=h("button",{type:"button",className:"btn primary",text:i===tourList.length-1?(tourKind==="river"?"Got it":"Start planning"):"Next"});nx.onclick=function(){tourGo(i+1)};nav.appendChild(nx);c.appendChild(nav);
+  var nx=h("button",{type:"button",className:"btn primary",text:i===tourList.length-1?(tourKind==="river"?"Got it":"Start"):"Next"});nx.onclick=function(){tourGo(i+1)};nav.appendChild(nx);c.appendChild(nav);
   if(i>0){var x=h("button",{type:"button",className:"tclose","aria-label":"Close the tour",title:"Close",html:ico("close")});x.onclick=endTour;c.appendChild(x)}
   setTimeout(placeTour,40);setTimeout(placeTour,360);setTimeout(function(){nx.focus()},60)}
 function placeTour(){if(tourI<0)return;var st=tourList[tourI],sp=$("tourSpot"),c=$("tourCard"),vw=window.innerWidth,vh=window.innerHeight,cw=c.offsetWidth,ch=c.offsetHeight,pad=6,el=st.el&&document.querySelector(st.el),r=el&&el.getClientRects().length?el.getBoundingClientRect():null;

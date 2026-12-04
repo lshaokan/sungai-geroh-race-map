@@ -1,5 +1,5 @@
-// Guided tour: short and fitted to who you are. Viewer, team member (Logistics), a team that places
-// nothing (Kitchen) and admin each get their own steps. Screenshots of every step land in tests/tour-*.png.
+// Guided tour: the same 5 short steps for everyone (log in, drag icons, River mode, live GPS, briefing).
+// Run as a viewer, a team member (Logistics), a team that places nothing (Kitchen) and admin. Screenshots of every step land in tests/tour-*.png.
 // Local emulator only.   node tour.js "$ADMIN_CODE"
 const {chromium}=require('playwright');const fs=require('fs');const SDK=process.env.FIREBASE_SDK_DIR||'';const ADMIN=process.argv[2]||'';
 (async()=>{const b=await chromium.launch();const errs=[];
@@ -7,7 +7,7 @@ const mk=async(n,vp,hash,touch)=>{const ctx=await b.newContext({viewport:vp,hasT
   if(SDK)await ctx.route(/gstatic\.com\/firebasejs\/10\.12\.2\/(.*\.js)/,r=>{const f=r.request().url().split('/').pop();r.fulfill({body:fs.readFileSync(SDK+'/'+f),contentType:'application/javascript'})});
   await ctx.route(/^https:\/\/(firestore|identitytoolkit|securetoken)\.googleapis\.com/,r=>{errs.push(n+' tried real Firebase');r.abort()});
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));
-  await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v2','1')}catch(_){}});
+  await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}});
   await p.goto('http://localhost:8765/'+(hash||''));await p.waitForTimeout(4000);return p};
 const join=async(p,f,l,d)=>{if(!(await p.isVisible('#jpanel')))await p.click('#bJoin');await p.waitForTimeout(300);await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.selectOption('#jDept',d);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800)};
 const run=async(p,tag)=>{await p.evaluate(()=>document.getElementById('bHelp').click());await p.waitForTimeout(300);await p.click('#pHelp .tourbtn');

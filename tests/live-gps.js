@@ -1,6 +1,6 @@
 // Live GPS: a phone in River mode shares its position; a viewer (not logged in) sees the named dot; stopping removes it.
 const {chromium,devices}=require('playwright');
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v2','1');localStorage.setItem('geroh-river-tour-done-v2','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1');localStorage.setItem('geroh-river-tour-done-v2','1')}catch(_){}};
 (async()=>{const b=await chromium.launch();const errs=[];
 const ph=await (await b.newContext({...devices['iPhone 13'],geolocation:{latitude:4.4352,longitude:101.1810},permissions:['geolocation']})).newPage();ph.on('pageerror',e=>errs.push('phone '+e.message));
 await ph.addInitScript(init);await ph.goto('http://localhost:8765/#join');await ph.waitForTimeout(3800);
