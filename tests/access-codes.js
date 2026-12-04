@@ -16,9 +16,9 @@ check('login sheet has a code box and no department list',await A.$('#jCode')&&!
 await login(A,'Ann','Act','WRONG-CODE');check('wrong code is refused',/isn't right/.test(await A.textContent('#jpanel .xmsg')),await A.textContent('#jpanel .xmsg'));
 await A.fill('#jCode','test-activities');await A.locator('#jpanel .btn.primary').click();await A.waitForTimeout(2500);
 check('Activities code logs in (typed in small letters)',await A.$eval('#jmodal',m=>m.hidden),await hint(A));
-check('Activities sees only its tabs',(await tabs(A)).join('|')==='Race|Points|Draw',(await tabs(A)).join('|'));
+check('Activities sees only its tabs',(await tabs(A)).join('|')==='Activities|Waypoints|Draw',(await tabs(A)).join('|'));
 await A.keyboard.press('Escape');
-await A.locator('.tab',{hasText:'Race'}).click();await A.locator('#tk-flag').click();await A.mouse.click(700,420);await A.waitForTimeout(800);
+await A.locator('.tab',{hasText:'Activities'}).click();await A.locator('#tk-flag').click();await A.mouse.click(700,420);await A.waitForTimeout(800);
 const flag=await A.evaluate(()=>{const e=document.querySelector('#gItems .item.sel');return e&&e.getAttribute('data-id')});check('Activities places a flag',!!flag);await A.keyboard.press('Escape');
 // 2. no code: comments only
 const G=await mk('G');await G.locator('#bMe').click();await G.waitForTimeout(300);await G.locator('#jpanel .jlink',{hasText:'No code'}).click();await G.waitForTimeout(200);

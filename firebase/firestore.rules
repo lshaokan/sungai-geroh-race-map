@@ -61,6 +61,8 @@ service cloud.firestore {
     function liveOk(col, doc) { return col != 'live' || doc == request.auth.uid; }
     // Comments: only the writer or an admin can change or delete one.
     function commentOk(col) { return col != 'comments' || isAdmin() || mine(); }
+    // Lifesavers board (River Safety's daily people and equipment): only River Safety leads and admins can change it.
+    function rsBoard(col) { return col != 'lifesavers' || isAdmin() || leadOf('River Safety'); }
     // Guests (logged in without a code) may add comments, bump the comment counts, add to recent changes
     // and share their own live location.
     function guestOk(col) { return col in ['comments', 'ccount', 'feed', 'live']; }
@@ -108,14 +110,14 @@ service cloud.firestore {
     // The plan itself. Locked things: only admins can move, delete or unlock them.
     match /{col}/{doc} {
       allow read: if signedIn() && !special(col);
-      allow create: if !special(col) && ((isEditor() && mayCreate(col) && liveOk(col, doc))
+      allow create: if !special(col) && ((isEditor() && mayCreate(col) && liveOk(col, doc) && rsBoard(col))
         || (isMember() && guestOk(col) && liveOk(col, doc)
             && (col != 'comments' || request.resource.data.get('cr', {}).get('uid', '') == request.auth.uid)));
       allow update: if isMember() && (col == 'ccount' || (col == 'live' && liveOk(col, doc)));
-      allow update: if isEditor() && !special(col) && mayChange(col) && commentOk(col) && typeOk(col) && liveOk(col, doc)
+      allow update: if isEditor() && !special(col) && mayChange(col) && commentOk(col) && typeOk(col) && liveOk(col, doc) && rsBoard(col)
         && (!wasLocked() || isAdmin()
             || (request.resource.data.get('locked', false) == true && samePlace()));
-      allow delete: if isEditor() && !special(col) && mayChange(col) && commentOk(col) && liveOk(col, doc) && (!wasLocked() || isAdmin());
+      allow delete: if isEditor() && !special(col) && mayChange(col) && commentOk(col) && liveOk(col, doc) && rsBoard(col) && (!wasLocked() || isAdmin());
       allow delete: if isMember() && ((col == 'comments' && mine()) || (col == 'live' && liveOk(col, doc)));
     }
   }
