@@ -629,7 +629,7 @@ body.viewer #bMe{display:none!important}
 body.viewer #bJoin{display:flex}
 body.viewer.tourjoin #bJoin{display:flex!important;animation:none}
 body.viewer #dock{display:none!important}
-body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoin,body:has(#tour:not([hidden])) #bJoin{display:none}
+body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoin,body:has(#tour:not([hidden])) #bJoin,body:has(.pop:not([hidden])) #bJoin{display:none}
 @media (hover:hover){#bJoin:hover{background:#eef1f6}}
 @media (max-width:599px) and (min-height:501px){
   .tl .mebtn span:not(.av){display:none!important}.tl .mebtn{padding:0 6px!important;min-width:40px!important}
@@ -1790,7 +1790,7 @@ function findNext(key){var L=findList(key);if(!L.length)return;layerOn[key]=true
   go(v);setTimeout(function(){var sp=toScreen(o.x,o.y),a=$("app").getBoundingClientRect(),z=h("div",{className:"findring"});z.style.left=(sp.x-a.left)+"px";z.style.top=(sp.y-a.top)+"px";$("app").appendChild(z);setTimeout(function(){z.remove()},1600)},450);
   showHint(ico("target"),o.name+" · "+(i+1)+" of "+L.length+(L.length>1?" · press again for the next":""),false)}
 (function(){var p=$("pHelp");p.appendChild(popDone());var tb=h("button",{type:"button",className:"tourbtn",html:ico("play")+"<span>Take the guided tour</span>"});tb.onclick=function(){closePops();startTour()};p.appendChild(tb);p.appendChild(h("h4",{text:"How it works"}));var g=h("div",{className:"help"});
-  [["drag","Drag a counter from the dock onto the river. It settles on the nearest bank."],["drag","On iPad and phones, press and hold an icon to move it. A quick swipe moves the map."],["tap","Tap anything on the map to see its details. Landmarks and routes from the Google map show a small bubble first: tap it for details, or the eye to hide it on this device (Layers brings it back)."],["pinI","Waypoints tab: drop a waypoint. Tap a waypoint or marker, then tap or drag icons onto it. Give it a colour and notes."],["pen","Open Draw: Apple Pencil or mouse draws."],["finger","One finger, or drag empty map, moves the map."],["pinch","Pinch or scroll to zoom. Stacks split apart as you zoom in."],["undo","Undo reverses your last change. Ctrl+Z works too."]].forEach(function(r){g.appendChild(h("span",{html:ico(r[0])}));g.appendChild(h("span",{text:r[1]}))});
+  [["drag","Drag an icon from the bottom bar onto the river. On phone and iPad, press and hold an icon to move it."],["tap","Tap anything on the map to see its notes, photos and comments."],["layers","Tap a group at the top to see only its icons. Hazards always show."],["pinch","Pinch or scroll to zoom. Drag the map to move it."],["undo","Undo takes back your last change. Ctrl+Z works too."]].forEach(function(r){g.appendChild(h("span",{html:ico(r[0])}));g.appendChild(h("span",{text:r[1]}))});
   p.appendChild(g)})();
 
 /* ---------- Tour animations (inline SVG, SMIL) ---------- */
@@ -1873,7 +1873,7 @@ var ART2={0:artWelcome,2:artRibbon,4:artZoom,5:artDragIn};
 var RVM_RIVER="M8 116C60 118 78 70 132 74S222 126 312 88";
 function rvMock(o){o=o||{};var a='<rect width="320" height="220" rx="12" fill="#f2f4f7"/><path d="M0 60H320M0 100H320M0 140H320M40 36V156M100 36V156M160 36V156M220 36V156M280 36V156" stroke="#e2e7ee"/>';
   a+='<g id="'+(o.mapId||"")+'">'+(o.mapAnim||"")+'<path d="'+RVM_RIVER+'" fill="none" stroke="#2a6fdb" stroke-width="12" stroke-linecap="round"/><path d="'+RVM_RIVER+'" fill="none" stroke="#92cdf3" stroke-width="8" stroke-linecap="round"/>'+(o.onMap||"")+'</g>';
-  a+='<rect x="8" y="8" width="46" height="24" rx="7" fill="#111418"/>'+txt(31,24.5,"Exit",11,700,"#fff","middle")+
+  a+='<rect x="8" y="8" width="24" height="24" rx="7" fill="#111418"/><path d="M15 15l10 10M25 15l-10 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'+
      '<rect x="60" y="8" width="252" height="24" rx="7" fill="#fff" stroke="#d6dce5"/><circle cx="72" cy="20" r="4" fill="#1a9a4b"/>'+txt(81,24,o.gpsText||"GPS ±8 m · section 7 · km 3.51",10,600);
   var B=[["hazard","Hazard","#ffc300"],["truck","Transport","#fff"],["waypoint","Waypoint","#fff"],["station","Station","#fff"]];
   B.forEach(function(b,ix){var x=8+ix*77;a+='<g><rect x="'+x+'" y="160" width="72" height="52" rx="10" fill="'+b[2]+'" stroke="#111418" stroke-width="2">'+(o.press===ix?AN("stroke-width","2;2;5;2;2","0;"+o.pt+";"+(o.pt+.03).toFixed(2)+";"+(o.pt+.06).toFixed(2)+";1",o.dur):"")+'</rect>'+at(x+36,180,tk(b[0],.62))+txt(x+36,205,b[1],10,700,"#111418","middle")+'</g>'});
@@ -2185,15 +2185,17 @@ function buildRiver(){var r=rvEl("river");r.innerHTML=
   '<div class="rv-sheet" id="rvSheet" hidden></div>';
   var g=rvEl("rvGrid");RV_BTNS.forEach(function(bt){var b=h("button",{type:"button",className:"rv-btn "+bt[2],html:tokSvg(TYPE[bt[0]],null,48)+"<span></span>"});b.querySelector("span").textContent=bt[1];
     b.onclick=function(){if(bt[1]==="Hazard")pickTypes("What's the hazard?",HAZ_TYPES,"haz");else if(bt[1]==="Transport")pickTypes("Transport",EXT_TYPES,"");else if(bt[1]==="Waypoint")rvWaypoint();else rvPlace(bt[0])};g.appendChild(b)});
-  rvEl("rvExit").onclick=exitRiver;rvEl("rvShare").onclick=function(){setShare(!sharing)};rvEl("rvHelp").onclick=function(){rvEl("rvSheet").hidden=true;riverTour()};rvEl("rvRec").onclick=function(){following=true;rvEl("rvRec").hidden=true;rvEl("rvCross").hidden=true;if(gps)rvFollow(true)}}
+  rvEl("rvExit").onclick=exitRiver;rvEl("rvShare").onclick=function(){var on=!sharing;try{if(on)localStorage.removeItem("geroh-share-off");else localStorage.setItem("geroh-share-off","1")}catch(_){}setShare(on)};rvEl("rvHelp").onclick=function(){rvEl("rvSheet").hidden=true;riverTour()};rvEl("rvRec").onclick=function(){following=true;rvEl("rvRec").hidden=true;rvEl("rvCross").hidden=true;if(gps)rvFollow(true)}}
 function rvFree(){var r=svg.getBoundingClientRect(),t=rvEl("river").querySelector(".rv-top").getBoundingClientRect(),g=rvEl("rvGrid").getBoundingClientRect();
   return{t:t.bottom-r.top+8,b:r.bottom-g.top+8,l:12,r:12,w:r.width,h:r.height}}
 function placeCross(){var f=rvFree(),c=rvEl("rvCross");c.style.left=(f.w/2-20)+"px";c.style.top=(f.t+(f.h-f.t-f.b)/2-20)+"px"}
 function rvCentreWorld(){var f=rvFree(),r=svg.getBoundingClientRect();return toWorld(r.left+f.w/2,r.top+f.t+(f.h-f.t-f.b)/2)}
 function enterRiver(){if(riverOn)return;riverOn=true;try{localStorage.setItem("geroh-river",String(Date.now()))}catch(_){}closePops();closeExport();select(null);setArmed(null);setTool(null);document.body.classList.add("rivermode");
   if(!rvEl("river").firstChild)buildRiver();rvEl("river").hidden=false;following=true;rvEl("rvRec").hidden=true;placeCross();
-  if(!myName){nameSheet(function(){startGeo();maybeRiverTour()})}else{startGeo();maybeRiverTour()}}
-function exitRiver(){if(sharing)setShare(false,true);riverOn=false;try{localStorage.removeItem("geroh-river")}catch(_){}document.body.classList.remove("rivermode");rvEl("river").hidden=true;rvEl("rvSheet").hidden=true;
+  if(!myName){nameSheet(function(){startGeo();rvAutoShare();maybeRiverTour()})}else{startGeo();rvAutoShare();maybeRiverTour()}}
+/* River mode shares your location by default (logged-in people); the button turns it off */
+function rvAutoShare(){try{if(localStorage.getItem("geroh-share-off"))return}catch(_){}if(fbFs&&(canWrite||myRole==="guest")&&!sharing)setShare(true)}
+function exitRiver(){if(sharing)setShare(false,true);try{localStorage.removeItem("geroh-share-off")}catch(_){}riverOn=false;try{localStorage.removeItem("geroh-river")}catch(_){}document.body.classList.remove("rivermode");rvEl("river").hidden=true;rvEl("rvSheet").hidden=true;
   if(geoWatch!=null&&navigator.geolocation){navigator.geolocation.clearWatch(geoWatch);geoWatch=null}
   renderMe();go(fitView())}
 function gpsStatus(cls,text){var g=rvEl("rvGps");if(!g)return;g.className="rv-gps "+cls;g.lastChild.textContent=text}
@@ -2316,16 +2318,16 @@ var TOUR=[];
 function buildTour(){var inn=fbFs&&canWrite;
   return [
   {el:"#bJoin",art:"login",t:"Log in to add things",b:inn?"You’re logged in. On another phone or laptop, log in with the same name and code to change your own things.":"Anyone can look. To add things, tap Log in and type your first and last name and the code your group gave you.",enter:function(){select(null);closePops();go(fitView())}},
-  {art:"gps",t:"See everyone on the river",b:"In River mode, tap Share and the team sees your dot move down the river. You see theirs too."},
+  {art:"gps",t:"See everyone on the river",b:"River mode shares your location automatically, so the team sees your dot move down the river. You see theirs too."},
   {el:"#dock",art:"drag",t:"Drag icons onto the river",b:"Pick an icon from the bar at the bottom and drag it onto the river. It snaps to the nearest bank. Changes show for everyone in real time.",enter:function(){select(null)}},
   {el:"#bRiver",art:99,t:"River mode",b:"On the water, River mode gives you big buttons and follows your GPS. Report a hazard in two taps.",enter:function(){closePops()}},
   {el:"#bMenu",art:13,t:"Briefing PDF",b:"Before race day, open the menu ☰ and tap Export a briefing: the whole river, then one page per section.",enter:function(){closeExport()}}]}
-var RKEY="geroh-river-tour-done-v2";
+var RKEY="geroh-river-tour-done-v3";
 var RTOUR=[
- {art:100,wide:true,t:"The map follows you",b:"Allow location when asked. You’re the blue dot. Drag the map and a crosshair appears: new reports go there instead. The blue button snaps back to you."},
- {art:101,wide:true,t:"Report in two taps",b:"Press Hazard, pick the type, done. It drops where you are, and you can add a photo or skip."},
- {art:104,wide:true,t:"Mis-tap? Undo",b:"Transport, Waypoint and Station work the same way. Every press shows an Undo banner for a few seconds."},
- {art:null,wide:true,t:"Before you launch",b:"",rows:[["finger","Wake the screen","Phones stop tracking while locked. Tap the screen before you report."],["river","Signal","SYNCNOTE"],["help","See this again","Press ? at the top."]]}
+ {art:100,wide:true,t:"The map follows you",b:"You’re the blue dot. Drag the map to put a report somewhere else; the blue button brings you back."},
+ {el:"#rvShare",art:"gps",wide:true,t:"Your location is shared",b:"While River mode is on, the team sees your dot move down the river. Tap this button to stop sharing."},
+ {el:"#rvGrid",art:101,wide:true,t:"Report in two taps",b:"Tap Hazard and pick the type. It drops where you are. Wrong button? Tap Undo on the banner."},
+ {art:null,wide:true,t:"Before you launch",b:"",rows:[["finger","Wake the screen","Phones stop tracking while locked. Tap the screen before you report."],["river","Signal","SYNCNOTE"]]}
 ];
 var tourTimer=0;
 function tourPoint(st,k){var rows=document.querySelectorAll("#tourCard .trow");rows.forEach(function(r,j){r.classList.toggle("on",j===k)});var L=st._l||st.list,t=document.querySelector(L[k][3]),ar=$("tourArrow");if(!t)return;
