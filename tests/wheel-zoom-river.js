@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
 (async()=>{const b=await chromium.launch();const errs=[];
 const E=await (await b.newContext({viewport:{width:1440,height:900}})).newPage();E.on('pageerror',e=>errs.push('E '+e.message));await E.addInitScript(init);await E.goto('http://localhost:8765/#join');await E.waitForTimeout(3800);
 await E.fill('#jFirst','Pat');await E.fill('#jLast','Lee');await E.selectOption('#jDept','Activities');await E.locator('#jpanel .btn.primary').click();await E.waitForTimeout(1800);await E.keyboard.press('Escape');

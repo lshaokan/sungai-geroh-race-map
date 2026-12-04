@@ -1,6 +1,6 @@
 // Geruntum: second blue river with a Geroh | Geruntum switch; sections/strip/fit/snapping follow the active river.
 const {chromium,devices}=require('playwright');
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1');localStorage.setItem('geroh-river-tour-done-v1','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1');localStorage.setItem('geroh-river-tour-done-v3','1')}catch(_){}};
 (async()=>{const b=await chromium.launch();const errs=[];const p=await (await b.newContext({viewport:{width:1280,height:800}})).newPage();p.on('pageerror',e=>errs.push(e.message));
 await p.addInitScript(init);await p.goto('http://localhost:8765/#join');await p.waitForTimeout(3800);
 await p.fill('#jFirst','Pat');await p.fill('#jLast','Lee');await p.selectOption('#jDept','Activities');await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800);await p.keyboard.press('Escape');
