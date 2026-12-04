@@ -4,9 +4,9 @@ const {chromium,devices}=require('playwright');const fs=require('fs');const SDK=
 (async()=>{const b=await chromium.launch();const errs=[];
 const mk=async(vp)=>{const ctx=await b.newContext(vp||{...devices['iPhone 13'],geolocation:{latitude:4.4352,longitude:101.1810},permissions:['geolocation']});
 await ctx.route(/gstatic\.com\/firebasejs\/10\.12\.2\/(.*\.js)/,r=>{const f=r.request().url().split('/').pop();r.fulfill({body:fs.readFileSync(SDK+'/'+f),contentType:'application/javascript'})});
-const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};localStorage.setItem('geroh-tour-done-v3','1');localStorage.setItem('geroh-river-tour-done-v3','1')});return p};
+const p=await ctx.newPage();p.on('pageerror',e=>errs.push(e.message));await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};localStorage.setItem('geroh-tour-done-v3','1');localStorage.setItem('geroh-river-tour-done-v3','1')});return p};
 const ph=await mk();await ph.goto('http://localhost:8765/#join');await ph.waitForTimeout(3800);
-await ph.fill('#jFirst','Sam');await ph.fill('#jLast','Wong');await ph.selectOption('#jDept','Logistics');await ph.locator('#jpanel .btn.primary').tap();await ph.waitForTimeout(2000);
+await ph.fill('#jFirst','Sam');await ph.fill('#jLast','Wong');await ph.evaluate('window.__tc("Logistics")');await ph.locator('#jpanel .btn.primary').tap();await ph.waitForTimeout(2000);
 await ph.locator('#bRiver').tap();await ph.waitForTimeout(3000);
 console.log('1 entering River mode shares:',await ph.getAttribute('#rvShare','aria-pressed'));
 const v=await mk({viewport:{width:1280,height:800}});await v.goto('http://localhost:8765/');await v.waitForTimeout(4500);

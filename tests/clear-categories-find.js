@@ -1,10 +1,10 @@
 const {chromium,devices}=require('playwright');
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
 const denyTxt=p=>p.evaluate(()=>{const d=document.getElementById('deny');return d&&!d.classList.contains('fade')?d.innerText.split('\n')[0]:'(none)'});
 const hint=p=>p.evaluate(()=>{const h=document.getElementById('hint');return h.classList.contains('fade')?'':h.innerText});
 (async()=>{const b=await chromium.launch();const errs=[];
 const mk=async(n,opt)=>{const ctx=await b.newContext(opt||{viewport:{width:1280,height:800}});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));await p.addInitScript(init);await p.goto('http://localhost:8765/#join');await p.waitForTimeout(3800);return p};
-const join=async(p,f,l,d)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.selectOption('#jDept',d);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800);await p.keyboard.press('Escape')};
+const join=async(p,f,l,d)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.evaluate('window.__tc('+JSON.stringify(d)+')');await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800);await p.keyboard.press('Escape')};
 const E=await mk('E');await join(E,'Pat','Lee','Logistics');
 const tabs=await E.$$eval('.tab span',x=>x.map(e=>e.textContent));console.log('1 tabs:',tabs.join(', '));
 for(const t of ['Logistics','Points']){await E.locator('.tab',{hasText:t}).click();await E.waitForTimeout(150);console.log('  ',t+':',(await E.$$eval('.tray .tk span',x=>x.map(e=>e.textContent))).join(', '))}

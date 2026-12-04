@@ -13,17 +13,17 @@ const put=(p,d)=>rq('PATCH',BASE+'/'+p,{fields:Object.fromEntries(Object.entries
 const liveDocs=async()=>{const r=await rq('GET',BASE+'/live');const o={};(r.body.documents||[]).forEach(d=>{const f=d.fields;o[f.name.stringValue]={at:+(f.at.doubleValue??f.at.integerValue),x:+(f.x.doubleValue??f.x.integerValue),y:+(f.y.doubleValue??f.y.integerValue)}});return o};
 const ll=(x,y)=>({latitude:4.4520-y/50000,longitude:101.1770+x/50000,accuracy:6});   // inverse of the app's ll2w
 const GEROH=[[1205,416.4],[1155.9,420.9],[1097.2,385],[1064.1,323.6],[1060.5,270.5],[1083.5,188.3],[1074.6,149.5],[1011.2,121.8],[902,77.6]];
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1');localStorage.setItem('geroh-river-tour-done-v1','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v3','1');localStorage.setItem('geroh-river-tour-done-v3','1')}catch(_){}};
 let fails=0;const ok=(n,c,i)=>{if(!c)fails++;console.log((c?'PASS ':'FAIL ')+n+(i!==undefined?'  '+(typeof i==='string'?i:JSON.stringify(i)):''))};
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
-await rq('DELETE','/emulator'+BASE);
+await rq('DELETE','/emulator'+BASE);await require('./emu/seed-codes.js').seed();
 const now=Date.now();await put('live/old6',{name:'Faded Five',dept:'Logistics',x:700,y:82,acc:5,at:now-6*60e3});await put('live/old31',{name:'Gone Thirty',dept:'H&S',x:650,y:100,acc:5,at:now-31*60e3});
 const b=await chromium.launch();const errs=[];
 const sharer=async(first,last,dept,pos)=>{const ctx=await b.newContext({...devices['iPhone 13'],geolocation:ll(...pos),permissions:['geolocation']});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(first+': '+e.message));
   await p.addInitScript(init);await p.goto('http://localhost:8765/#join');await p.waitForTimeout(3800);
-  await p.fill('#jFirst',first);await p.fill('#jLast',last);await p.selectOption('#jDept',dept);await p.locator('#jpanel .btn.primary').tap();await p.waitForTimeout(2000);
-  await p.locator('#bRiver').tap();await p.waitForTimeout(2500);await p.locator('#rvShare').tap();await p.waitForTimeout(1500);
+  await p.fill('#jFirst',first);await p.fill('#jLast',last);await p.evaluate('window.__tc('+JSON.stringify(dept)+')');await p.locator('#jpanel .btn.primary').tap();await p.waitForTimeout(2000);
+  await p.locator('#bRiver').tap();await p.waitForTimeout(2500);if(await p.getAttribute('#rvShare','aria-pressed')!=='true'){await p.locator('#rvShare').tap();await p.waitForTimeout(1500)}
   return {p,ctx,first,on:await p.getAttribute('#rvShare','aria-pressed')}};
 const sam=await sharer('Sam','Wong','Logistics',GEROH[0]);const t0=Date.now();
 const pat=await sharer('Pat','Lee','Activities',[1064.1,323.6]);const patStart=Date.now();

@@ -1,6 +1,6 @@
 const {chromium}=require('playwright');
 const ADMIN=process.argv[2]||'';
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
 const denyTxt=p=>p.evaluate(()=>{const d=document.getElementById('deny');return d&&!d.classList.contains('fade')?d.innerText.replace(/\n/g,' / '):'(none)'});
 const comments=p=>p.$$eval('#cmList .cm',x=>x.map(e=>e.innerText.replace(/\n/g,' | ')+(e.querySelector('.cmx')?' [x]':'')));
 const badge=(p,id)=>p.evaluate(id=>{const e=document.querySelector('#gItems .item[data-id="'+id+'"] .cmb');return e?e.textContent:'none'},id);
@@ -9,7 +9,7 @@ const mk=async(n,hash,vp)=>{const ctx=await b.newContext({viewport:vp||{width:11
   await ctx.route(/^https:\/\/(firestore|identitytoolkit|securetoken)\.googleapis\.com/,r=>{errs.push(n+' real FB');r.abort()});
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));p.on('dialog',d=>{console.log('  ['+n+' dialog] '+d.message().replace(/\n+/g,' '));d.accept()});
   await p.addInitScript(init);await p.goto('http://localhost:8765/'+(hash||''));await p.waitForTimeout(3800);return p};
-const join=async(p,f,l,d)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.selectOption('#jDept',d);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800)};
+const join=async(p,f,l,d)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.evaluate('window.__tc('+JSON.stringify(d)+')');await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800)};
 const open=async(p,id)=>{await p.evaluate(id=>{window.__sel&&0},id);const bb=await p.locator('#gItems .item[data-id="'+id+'"]').boundingBox();await p.mouse.click(bb.x+bb.width/2,bb.y+bb.height/2);await p.waitForTimeout(400);await p.locator('#card button',{hasText:'Details'}).click().catch(()=>{});await p.waitForTimeout(600)};
 const A=await mk('A','#join');await join(A,'Aisha','Rahman','Logistics');
 await A.locator('#tk-truck').click();await A.mouse.click(640,430);await A.waitForTimeout(900);const lorry=await A.evaluate(()=>document.querySelector('#gItems .item.sel').getAttribute('data-id'));
