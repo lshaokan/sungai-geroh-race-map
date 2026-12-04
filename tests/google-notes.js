@@ -1,12 +1,12 @@
 const {chromium}=require('playwright');
 const ADMIN=process.argv[2]||'';
-const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
 const denyTxt=p=>p.evaluate(()=>{const d=document.getElementById('deny');return d&&!d.classList.contains('fade')?d.innerText.replace(/\n/g,' / '):'(none)'});
 const noteArea=p=>p.evaluate(()=>{const c=document.getElementById('card');const out=[];c.querySelectorAll('.lbl-s,.quote,.gnmeta').forEach(e=>{if(!e.closest('#cmBox'))out.push(e.textContent)});return out.join(' | ')});
 (async()=>{const b=await chromium.launch();const errs=[];
 const mk=async(n,hash)=>{const ctx=await b.newContext({viewport:{width:1180,height:820}});await ctx.route(/^https:\/\/(firestore|identitytoolkit|securetoken)\.googleapis\.com/,r=>{errs.push(n+' real FB');r.abort()});
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));await p.addInitScript(init);await p.goto('http://localhost:8765/'+(hash||''));await p.waitForTimeout(3800);return p};
-const join=async(p,f,l,d)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.selectOption('#jDept',d);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800)};
+const join=async(p,f,l,d)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.evaluate('window.__tc('+JSON.stringify(d)+')');await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800)};
 const openR3=async p=>{await p.locator('.rseg').first().click();await p.waitForTimeout(900);
   const pt=await p.evaluate(()=>{const g=document.querySelector('#gMarks .mark[data-mark="rapids:5"]');if(!g)return null;const c=g.querySelectorAll('circle')[1]||g.querySelector('circle');const q=c.getBoundingClientRect();return{x:q.x+q.width/2,y:q.y+q.height/2}});
   await p.mouse.click(pt.x,pt.y);await p.waitForTimeout(500);if(!(await p.evaluate(()=>!document.getElementById('card').hidden))){const bs=await p.$$('#mtip button');await bs[bs.length-1].click();await p.waitForTimeout(500)}

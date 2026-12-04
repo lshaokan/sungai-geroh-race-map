@@ -9,7 +9,7 @@ const mk=async(n,vp,hash,touch)=>{const ctx=await b.newContext({viewport:vp,hasT
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));
   await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}});
   await p.goto('http://localhost:8765/'+(hash||''));await p.waitForTimeout(4000);return p};
-const join=async(p,f,l,d)=>{if(!(await p.isVisible('#jpanel')))await p.click('#bJoin');await p.waitForTimeout(300);await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.selectOption('#jDept',d);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800)};
+const join=async(p,f,l,d)=>{if(!(await p.isVisible('#jpanel')))await p.click('#bJoin');await p.waitForTimeout(300);await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.evaluate(d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')},d);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800)};
 const run=async(p,tag)=>{await p.evaluate(()=>document.getElementById('bHelp').click());await p.waitForTimeout(300);await p.click('#pHelp .tourbtn');
   const titles=[];for(let i=0;i<12;i++){await p.waitForTimeout(1600);if(!(await p.isVisible('#tour')))break;titles.push(await p.textContent('#tourT'));
     const box=await p.locator('#tourCard').boundingBox(),vp=p.viewportSize();if(box.x<0||box.y<0||box.x+box.width>vp.width+1||box.y+box.height>vp.height+1)errs.push(tag+' card off screen at step '+(i+1));
