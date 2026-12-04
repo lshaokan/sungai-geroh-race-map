@@ -3043,8 +3043,11 @@ function buzz(fields){fields.forEach(function(f){f.classList.remove("bad","buzz"
 function deptSelect(cur){var sl=h("select",{className:"inp jsel",id:"jDept","aria-label":"Department"});sl.appendChild(h("option",{value:"",text:"Department…"}));
   DEPT_TOP.forEach(function(d){sl.appendChild(h("option",{value:d,text:d}))});sl.appendChild(h("option",{disabled:true,text:"──────────"}));
   DEPT_REST.forEach(function(d){sl.appendChild(h("option",{value:d,text:d}))});if(cur&&DEPT_TOP.concat(DEPT_REST).indexOf(cur)>=0)sl.value=cur;return sl}
+/* what was typed on the login sheet: kept when switching between "code" and "comment" logins, so nothing has to be typed twice */
+var jDraft={f:"",l:"",d:""};function realDept(d){return !!d&&DEPT_TOP.concat(DEPT_REST).indexOf(d)>=0}
 function joinSheet(mode,code){if(!fbFs)return;mode=mode==="guest"?"guest":"code";var m=$("jmodal");m.hidden=false;var pnl=$("jpanel");
-  var sp=tidyName(myName).split(" "),keepF=$("jFirst")?$("jFirst").value:(sp[0]||""),keepL=$("jLast")?$("jLast").value:sp.slice(1).join(" "),keepD=$("jDept")?$("jDept").value:myDept,
+  if($("jFirst")&&$("jFirst").value.trim())jDraft.f=$("jFirst").value;if($("jLast")&&$("jLast").value.trim())jDraft.l=$("jLast").value;if($("jDept")&&$("jDept").value)jDraft.d=$("jDept").value;
+  var sp=tidyName(myName).split(" "),keepF=jDraft.f||sp[0]||"",keepL=jDraft.l||sp.slice(1).join(" "),keepD=jDraft.d||(realDept(myDept)?myDept:""),
     keepC=code?String(code):$("jCode")?$("jCode").value:"";pnl.textContent="";
   var fn=h("input",{type:"text",className:"inp",id:"jFirst",maxLength:24,placeholder:"First name",autocomplete:"given-name",autocapitalize:"words","aria-label":"First name"});fn.value=keepF||"";
   var ln=h("input",{type:"text",className:"inp",id:"jLast",maxLength:24,placeholder:"Last name",autocomplete:"family-name",autocapitalize:"words","aria-label":"Last name"});ln.value=keepL||"";
@@ -3052,7 +3055,7 @@ function joinSheet(mode,code){if(!fbFs)return;mode=mode==="guest"?"guest":"code"
   if(mode==="code"){cd=h("input",{type:"text",className:"inp jcode",id:"jCode",maxLength:40,placeholder:"Access code",autocomplete:"off",autocapitalize:"characters",spellcheck:false,"aria-label":"Access code"});cd.value=keepC||""}
   var msg=h("span",{className:"xmsg"}),go2=h("button",{type:"button",className:"btn primary big",text:"Log in"}),cl=h("button",{type:"button",className:"btn big",text:"Not now"});
   cl.onclick=function(){m.hidden=true};
-  [fn,ln,dp,cd].forEach(function(f){if(f)f.addEventListener(f.tagName==="SELECT"?"change":"input",function(){f.classList.remove("bad")})});
+  [fn,ln,dp,cd].forEach(function(f){if(f)f.addEventListener(f.tagName==="SELECT"?"change":"input",function(){f.classList.remove("bad");if(f===fn)jDraft.f=fn.value;else if(f===ln)jDraft.l=ln.value;else if(f===dp)jDraft.d=dp.value})});
   function fail(t){msg.textContent=t;if(cd){buzz([cd]);cd.select()}go2.disabled=false}
   go2.onclick=async function(){var f1=tidyName(fn.value),l1=tidyName(ln.value),n=f1+" "+l1,bad=[],why=[];
     if(!hasLetter(f1)){bad.push(fn);why.push("your first name")}if(!hasLetter(l1)){bad.push(ln);why.push("your last name")}
@@ -3067,7 +3070,7 @@ function joinSheet(mode,code){if(!fbFs)return;mode=mode==="guest"?"guest":"code"
         if(cv){var st=codeState(cv);if(st!=="ok"){fail(st==="paused"?"That code is paused. Ask an admin to turn it back on.":"That code has expired. Ask an admin for a new one.");return}
           data.role=["editor","lead","admin"].indexOf(cv.role)>=0?cv.role:"editor";data.dept=String(cv.dept||"").slice(0,40);data.code=c;fams=Array.isArray(cv.fams)?cv.fams.slice():[];got=data.role}
         /* not in the list: it may be the emergency admin code kept in the database rules */
-        else{data.role="admin";data.dept="Admin";data.code=String(cd.value).trim();data.rescue=true;got="admin"}}
+        else{data.role="admin";data.dept=jDraft.d||keepD||"Admin";data.code=String(cd.value).trim();data.rescue=true;got="admin"}}
       var pk=personKey(f1,l1,data.dept);if(pk)data.pk=pk;
       await fbFs.doc("members/"+fbUid).set(data);
       var was=myRole;heldRole="";myRole=got;myName=n;myDept=data.dept;myPk=pk;myCode=data.code||"";myRescue=!!data.rescue;myFams=fams;watchLead();watchCode();
