@@ -17,6 +17,7 @@ pushing to `main` goes straight to the live site.
   (extras on Google-map markers), `notes` (section notes), `brief`, `reports`, `photos`
   (chunked over 900 kB as `id~0..n`), `comments`, `ccount`, `feed` (recent changes, 16 h),
   `bin` (recently deleted), `live` (shared GPS, own doc only), `members`, `leads`, `log`, `visits`.
+  `lifesavers` (River Safety board: `d1`..`d6` per camp day, `roster` for hand-added names).
 - Without Firebase the app falls back to localStorage on the device.
 
 ## Who can do what (the important part)
@@ -57,15 +58,25 @@ See `tests/README.md`. Always run the relevant tests plus `layout-audit.js` befo
 - Short plain-English summaries; no jargon. Phone, iPad (mostly portrait) and laptop all matter.
 - Commit messages end with the Co-Authored-By / Claude-Session lines the session gives you.
 
+## Lifesavers board (River Safety)
+
+Red **Lifesavers** button in the header opens a full-screen board (`#lsv`, code block `var lsv=(function(){...`).
+Also opens from `#lifesavers` in the URL.
+- On phones the list is a drawer (pull the handle up/down, tap it to open/close; it shrinks while you place someone).
+- Personnel tab: drag lifesavers onto river positions (Upstream, Last man, Downstream) and the 23 tribes, per camp day
+  (Day 1 to Day 6 = Mon 14 to Sat 19 Dec 2026). Tap a name, then tap a box, also works (phones).
+- Equipment tab: 9 throw bags (TB1..TB9) and 2 Klymits (K1, K2, `img/klymit.png`) dragged onto lifesavers.
+- River runs strip = the blue rows of the Google Sheet "2026 WWSC Schedule", Draft 3 (hard-coded in `RUNS`).
+- Staff list hard-coded from the All Staff RSVP (`BASE`, with days each person said No). Hand-added names go in `lifesavers/roster`.
+- Only River Safety leads and admins can change it (`canEdit()` in the app, `rsBoard()` in the rules). Changes go to the
+  board's own log and the admin log (`act: "lifesavers"`), not to Recent changes.
+- CSS classes are prefixed (`lchip`, `lsub`...) because the app already uses `.chip`, `.sub`, `.ro`.
+- Test: `tests/lifesavers.js`.
+
 ## Pipeline
 
-1. **Staff ↔ tribe assignments** (next). Staff follow the tribes down the river. Marcus wants a
-   simple drag-and-drop screen: a list of staff on one side, one box per tribe, drag a staff name
-   onto a tribe to assign them (drag back or to another tribe to move). Works the same with mouse,
-   finger and phone. Marcus will supply the staff list (and tribe names); until then allow adding
-   names by hand. Shared live for everyone like the rest of the plan (Firestore), changes logged.
-   Open questions for Marcus: who may change assignments (admins/leads only?), should assigned staff
-   show on the map next to each tribe's flag, should it go in the PDF.
+1. **Staff ↔ tribe assignments**: built as the Lifesavers board (see above), PR from `claude/project-thread-uandb6`.
+   Still open with Marcus: show assigned staff on the map by each tribe's flag? Put it in the PDF?
 2. Done: Stop icon (Race kit), Change button, department placing, live GPS (`live`), Geruntum river + Geroh/Geruntum switch.
 
 ## Geruntum map (built: 4 sections, Lunch Spot 1 -> river mouth at the Gathering Point, ~530 m)
