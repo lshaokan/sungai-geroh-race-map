@@ -7,7 +7,7 @@ const ok=(name,cond,extra)=>{cond?pass++:fail++;console.log((cond?'PASS ':'FAIL 
 const mk=async(n,vp,touch)=>{const ctx=await b.newContext({viewport:vp||{width:1180,height:820},hasTouch:!!touch,isMobile:!!touch});
   await ctx.route(/^https:\/\/(firestore|identitytoolkit|securetoken)\.googleapis\.com/,r=>{errs.push(n+' tried real Firebase');r.abort()});
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));
-  await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v1','1')}catch(_){};document.addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.firebase-emulator-warning{display:none!important}';document.head.appendChild(st)})});
+  await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){};document.addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.firebase-emulator-warning{display:none!important}';document.head.appendChild(st)})});
   await p.goto('http://localhost:8765/');await p.waitForTimeout(3500);return p};
 const fill=async(p,f,l,d,code)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.selectOption('#jDept',d);if(code!=null)await p.fill('#jCode',code);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(2500);await p.keyboard.press('Escape')};
 const joinCode=async(p,f,l,d,code)=>{await p.locator('#bJoin').click();await p.waitForTimeout(200);await p.locator('#jpanel .jlink').click();await p.waitForTimeout(200);await fill(p,f,l,d,code)};
