@@ -9,7 +9,7 @@ const mk=async(n,vp,touch)=>{const ctx=await b.newContext({viewport:vp||{width:1
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));
   await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){};document.addEventListener('DOMContentLoaded',()=>{const st=document.createElement('style');st.textContent='.firebase-emulator-warning{display:none!important}';document.head.appendChild(st)})});
   await p.goto('http://localhost:8765/');await p.waitForTimeout(3500);return p};
-const login=async(p,f,l,code)=>{await p.locator('#bMe:visible, #bJoin:visible').first().click();await p.waitForTimeout(300);await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.fill('#jCode',code);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(2500);await p.keyboard.press('Escape')};
+const login=async(p,f,l,code)=>{await p.locator('#bMe:visible, #bJoin:visible').first().click();await p.waitForTimeout(300);await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.evaluate(()=>{if(!document.getElementById('jCode')){const l=document.querySelector('#jpanel .jhave');if(l)l.click()}});await p.fill('#jCode',code);await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(2500);await p.keyboard.press('Escape')};
 const openB=async p=>{await p.locator('#bLife').click();await p.waitForTimeout(1200)};
 const where=(p,n)=>p.evaluate(n=>{const c=[...document.querySelectorAll('#lsv .lchip')].find(x=>x.dataset.id===n&&!x.dataset.off);if(!c)return null;const d=c.closest('[data-drop]');return d?d.dataset.drop:null},n);
 const dragTo=async(p,sel,target)=>{const a=await p.locator(sel).first().boundingBox(),t=await p.locator(target).first().boundingBox();

@@ -9,7 +9,7 @@ const hideDeny=p=>p.evaluate(()=>{const d=document.getElementById('deny');if(d)d
 const mk=async(n,hash,vp)=>{const ctx=await b.newContext({viewport:vp||{width:1180,height:820},deviceScaleFactor:vp?2:1});
   await ctx.route(/^https:\/\/(firestore|identitytoolkit|securetoken)\.googleapis\.com/,r=>{errs.push(n+' tried real Firebase');r.abort()});
   const p=await ctx.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));p.on('dialog',d=>{console.log('  ['+n+' dialog] '+d.message().split('\n')[0]);d.accept()});
-  await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{const c=document.getElementById('jCode');if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}});
+  await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__tc=d=>{let c=document.getElementById('jCode');if(!c){const l=document.querySelector('#jpanel .jhave');if(l)l.click();c=document.getElementById('jCode')}if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}});
   await p.goto('http://localhost:8765/'+(hash||''));await p.waitForTimeout(4000);return p};
 const join=async(p,f,l,d)=>{await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.evaluate('window.__tc('+JSON.stringify(d)+')');await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(1800)};
 // viewer on iPad portrait

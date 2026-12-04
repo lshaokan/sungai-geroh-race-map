@@ -351,7 +351,7 @@ button:disabled{cursor:default}
 @keyframes ping{0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.55)}50%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 @media (prefers-reduced-motion:reduce){.nope,.zap{animation:none}.mebtn.ping::after{animation:none;transform:translate(-50%,-50%)}}
 .jnames{display:grid;grid-template-columns:1fr 1fr;gap:10px}.jnames .inp{min-width:0;width:100%;box-sizing:border-box}
-.jnote{font-size:12px;color:var(--muted);margin:-4px 0 0}.jlink{border:0;background:none;color:#1b4fd8;font:600 14px var(--map);padding:8px 0;align-self:flex-start;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.jnote{font-size:12px;color:var(--muted);margin:-4px 0 0}.jlink{border:0;background:none;color:#1b4fd8;font:600 14px var(--map);padding:8px 0;align-self:flex-start;cursor:pointer;text-decoration:underline;text-underline-offset:3px}.jlink.jhave{text-decoration:none;border:1.5px solid #1b4fd8;border-radius:10px;padding:10px 14px;min-height:44px;box-sizing:border-box}
 .rolebadge.lead{background:#1b4fd8!important;color:#fff!important}.who{display:flex;align-items:center;gap:12px}.who b{font-size:17px}.who small{color:var(--muted);font-size:13px}.rolebadge{font:700 11px var(--map);text-transform:uppercase;letter-spacing:.04em;padding:3px 8px;border-radius:999px;background:#eef1f6;color:#5b6573}.rolebadge.admin{background:#111418;color:#fff}
 .acts{display:flex;flex-direction:column;gap:8px}.acts .btn{justify-content:flex-start}
 .atabs{display:flex;gap:6px;flex-wrap:wrap}.atabs button{border:0;border-radius:999px;padding:8px 14px;background:#f1f3f7;font:600 13.5px var(--map);cursor:pointer}.atabs button[aria-pressed="true"]{background:#111418;color:#fff}
@@ -1888,6 +1888,7 @@ function menuSheet(){var m=$("mmodal"),p=$("mpanel");m.hidden=false;p.textConten
   function row(icon,t,sub,fn,count){var b=h("button",{type:"button",className:"mrow",html:icon},[h("span",{},[h("b",{text:t}),h("small",{text:sub})])]);if(count)b.appendChild(h("span",{className:"mct",text:String(count)}));b.onclick=function(){m.hidden=true;fn()};return b}
   p.appendChild(h("h2",{text:"More"}));var r=h("div",{className:"mrows"});
   if(fbFs)r.appendChild(row(svgI('<path d="M3.6 12a8.4 8.4 0 1 0 2.5-6" '+S+'/><path d="M3 3.8V8h4.2" '+S+'/><path d="M12 7.6V12l3 2" '+S+'/>'),"Recent changes","What changed in the last 16 hours",openFeed,nNew));
+  if(fbFs&&myRole==="admin")r.appendChild(row(ico("lock"),"Access codes","Make, share, pause or delete the codes for each group",function(){openAdmin("Codes")}));
   r.appendChild(row(ico("layers"),"Layers","Satellite, old markers, routes and more",function(){$("bLayers").click()}));
   r.appendChild(row(ico("clock"),"Latest briefing","Open or download the most recent PDF",function(){$("bLatest").click()}));
   r.appendChild(row(ico("dl"),"Export a briefing","Make the PDF with today’s conditions",function(){$("bExport").click()}));
@@ -2475,7 +2476,7 @@ function artGps(){var a=ABG,D="9s";a+=rv(10);
 var TOUR=[];
 function buildTour(){var inn=fbFs&&canWrite;
   return [
-  {el:"#bJoin",art:"login",t:"Log in to add things",b:inn?"You’re logged in. On another phone or laptop, log in with the same name and code to change your own things.":"Anyone can look. To add things, tap Log in and type your first and last name and the code your group gave you.",enter:function(){select(null);closePops();go(fitView())}},
+  {el:"#bJoin",art:"login",t:"Log in to add things",b:inn?"You’re logged in. On another phone or laptop, log in with the same name and code to change your own things.":"Anyone can look. Tap Log in and type your name and department to comment. To add things, tap “I have an access code” and type the code your group gave you.",enter:function(){select(null);closePops();go(fitView())}},
   {art:"gps",t:"See everyone on the river",b:"River mode shares your location automatically, so the team sees your dot move down the river. You see theirs too."},
   {el:"#dock",art:"drag",t:"Drag icons onto the river",b:"Pick an icon from the bar at the bottom and drag it onto the river. It snaps to the nearest bank. Changes show for everyone in real time.",enter:function(){select(null)}},
   {el:"#bRiver",art:99,t:"River mode",b:"On the water, River mode gives you big buttons and follows your GPS. Report a hazard in two taps.",enter:function(){closePops()}},
@@ -3013,8 +3014,12 @@ async function startFirebase(){var B="https://www.gstatic.com/firebasejs/10.12.2
       myCode=typeof md.code==="string"?md.code:"";myRescue=md.rescue===true;if(myRole!=="guest")needCode=await checkMyCode();if(typeof md.name==="string"&&md.name)myName=md.name.slice(0,40);if(typeof md.dept==="string")myDept=md.dept.slice(0,40);
       myPk=pkOfMember(md);if(myPk&&md.pk!==myPk)fbFs.doc("members/"+fbUid).update({pk:myPk}).catch(function(){})}else myRole="viewer";
     setWrite(myRole!=="viewer"&&myRole!=="guest");startShared(fbFs);startComments();startFeed();startLive();watchLead();watchCode();
-    if(needCode)setTimeout(function(){codeHint(needCode)},1200);if(myRole==="admin")setTimeout(backfillDept,6000);logVisit();handleInvite();
+    if(needCode)setTimeout(function(){codeHint(needCode)},1200);if(myRole==="admin")setTimeout(backfillDept,6000);if(myRole==="admin"&&myRescue)checkRescue();logVisit();handleInvite();
   }catch(e){setStatus("Offline · on this device","warn")}}
+/* an emergency-admin login stops working when the code in the rules is changed: a harmless write tells us, and the device goes back to view only */
+function checkRescue(){fbFs.doc("members/"+fbUid).update({chk:Date.now()}).catch(function(e){if(e&&e.code==="permission-denied"&&myRole==="admin"&&myRescue)rescueGone()})}
+function rescueGone(){myRole="viewer";myRescue=false;myCode="";myFams=null;heldRole="";watchCode();setWrite(false);
+  showHint(ico("lock"),"The emergency admin code has changed. Tap Log in and enter the new one.",false);setTimeout(function(){joinSheet("withcode")},600)}
 /* is the code this device logged in with still good? If not, the device drops to comments only. Returns "" or why not. */
 async function checkMyCode(){if(myRole==="admin"&&myRescue){myFams=null;return""}
   if(!myCode){heldRole="";myRole="guest";return"none"}
@@ -3048,7 +3053,9 @@ function deptSelect(cur){var sl=h("select",{className:"inp jsel",id:"jDept","ari
   DEPT_REST.forEach(function(d){sl.appendChild(h("option",{value:d,text:d}))});if(cur&&DEPT_TOP.concat(DEPT_REST).indexOf(cur)>=0)sl.value=cur;return sl}
 /* what was typed on the login sheet: kept when switching between "code" and "comment" logins, so nothing has to be typed twice */
 var jDraft={f:"",l:"",d:""};function realDept(d){return !!d&&DEPT_TOP.concat(DEPT_REST).indexOf(d)>=0}
-function joinSheet(mode,code){if(!fbFs)return;mode=mode==="guest"?"guest":"code";var m=$("jmodal");m.hidden=false;var pnl=$("jpanel");
+/* The normal login is name + department ("guest": comments only). The code box only shows when someone taps "I have an access code"
+   ("withcode"), opens an invite link with a code, or is already logged in (guests and editors changing their code). */
+function joinSheet(mode,code){if(!fbFs)return;mode=(mode==="withcode"||mode==="admin"||code)?"code":mode==="guest"?"guest":(myRole==="viewer"?"guest":"code");var m=$("jmodal");m.hidden=false;var pnl=$("jpanel");
   if($("jFirst")&&$("jFirst").value.trim())jDraft.f=$("jFirst").value;if($("jLast")&&$("jLast").value.trim())jDraft.l=$("jLast").value;if($("jDept")&&$("jDept").value)jDraft.d=$("jDept").value;
   var sp=tidyName(myName).split(" "),keepF=jDraft.f||sp[0]||"",keepL=jDraft.l||sp.slice(1).join(" "),keepD=jDraft.d||(realDept(myDept)?myDept:""),
     keepC=code?String(code):$("jCode")?$("jCode").value:"";pnl.textContent="";
@@ -3093,20 +3100,20 @@ function joinSheet(mode,code){if(!fbFs)return;mode=mode==="guest"?"guest":"code"
     catch(e){if(e&&e.code==="permission-denied")fail(mode==="code"?"That code isn't right. Check it with your group.":"Couldn't join right now. Ask an admin to check the setup.");
       else fail("Couldn't join. Try again when you have signal.");return}
     go2.disabled=false};
-  pnl.appendChild(h("h2",{text:mode==="guest"?"Log in to comment":"Log in to edit"}));
-  pnl.appendChild(h("p",{text:mode==="guest"?"No code? You can still comment on anything. Tell us who you are.":"Anyone can view the plan. To add or change things, enter your name and the code your group gave you. You only do this once on this device."}));
+  pnl.appendChild(h("h2",{text:mode==="guest"?"Log in":"Log in with your access code"}));
+  pnl.appendChild(h("p",{text:mode==="guest"?"Tell us who you are, and you can comment on anything. If your group gave you an access code, tap “I have an access code” to add and change things on the map.":"Enter your name and the code your group gave you. The code lets you add and change things on the map. You only do this once on this device."}));
   pnl.appendChild(h("div",{className:"jnames"},[fn,ln]));if(dp)pnl.appendChild(dp);if(cd)pnl.appendChild(cd);
   pnl.appendChild(h("p",{className:"jnote",text:"Visits and changes are logged for the safety team."}));
   pnl.appendChild(h("div",{className:"xfoot"},[msg,cl,go2]));
-  if(mode==="code"){if(myRole==="viewer"){var gl=h("button",{type:"button",className:"jlink",text:"No code? Log in to comment"});gl.onclick=function(){joinSheet("guest")};pnl.appendChild(gl)}}
-  else{var bk=h("button",{type:"button",className:"jlink",text:"I have a code"});bk.onclick=function(){joinSheet("code")};pnl.appendChild(bk)}
+  if(mode==="code"){if(myRole==="viewer"){var gl=h("button",{type:"button",className:"jlink",text:"No code? Log in with your name and department"});gl.onclick=function(){joinSheet("guest")};pnl.appendChild(gl)}}
+  else{var bk=h("button",{type:"button",className:"jlink jhave",text:"I have an access code"});bk.onclick=function(){joinSheet("withcode")};pnl.appendChild(bk)}
   setTimeout(function(){(!fn.value?fn:!ln.value?ln:cd&&!cd.value?cd:dp&&!dp.value?dp:go2).focus()},60)}
 function accountSheet(){if(!fbFs)return;var m=$("jmodal");m.hidden=false;var pnl=$("jpanel");pnl.textContent="";
   pnl.appendChild(h("div",{className:"who"},[h("div",{style:"flex:1;min-width:0"},[h("b",{text:myName||"You"}),h("br"),h("small",{text:myDept||"No department"})]),h("span",{className:"rolebadge"+(myRole==="admin"?" admin":myLead?" lead":""),text:myRole==="admin"?"Admin":myLead?"Lead · "+myLead:myRole==="guest"?"Comments only":"Editor"})]));
   var acts=h("div",{className:"acts"});
-  if(myRole==="admin"){acts.appendChild(btn("star","Admin page: activity, visits, people",function(){m.hidden=true;openAdmin()},"primary"))}
+  if(myRole==="admin"){acts.appendChild(btn("star","Access codes",function(){m.hidden=true;openAdmin("Codes")},"primary"));acts.appendChild(btn("star","Admin page: activity, visits, people",function(){m.hidden=true;openAdmin()}))}
   acts.appendChild(btn("undo","Recently deleted",function(){binSheet()}));
-  if(myRole!=="admin")acts.appendChild(btn("lock",myRole==="guest"?"Log in with a code to edit":"Use a different code",function(){joinSheet("code")}));
+  if(myRole!=="admin")acts.appendChild(btn("lock",myRole==="guest"?"I have an access code":"Use a different code",function(){joinSheet("withcode")}));
   acts.appendChild(btn("exit","Log out",function(){logout()},"danger"));
   pnl.appendChild(acts);pnl.appendChild(h("p",{className:"jnote",text:"Logging out turns this device back to view only. Your changes stay on the map."}));
   pnl.appendChild(h("div",{className:"xfoot"},[h("span",{className:"xmsg"}),h("button",{type:"button",className:"btn big",text:"Close",onclick:function(){m.hidden=true}})]))}
@@ -3134,13 +3141,16 @@ async function binSheet(){if(!fbFs)return;var m=$("jmodal");m.hidden=false;var p
       h("div",{className:"bt"},[h("b",{text:v.what||"Something"}),h("small",{text:"Deleted by "+(v.by||"someone")+(v.dept?" ("+v.dept+")":"")+" · "+ago(num(v.at,0))})]),rs]);list.appendChild(row)});
   if(myRole==="admin"){var em=h("button",{type:"button",className:"btn danger",text:"Empty bin"});em.onclick=function(){if(!window.confirm("Permanently delete everything in the bin?"))return;keep.forEach(function(d){fbFs.doc("bin/"+d.id).delete().catch(function(){})});logAct("emptied","the bin","");m.hidden=true};foot.insertBefore(em,foot.firstChild.nextSibling)}}
 /* ---------- Admin page: activity, visits, people ---------- */
-async function openAdmin(){if(myRole!=="admin"||!fbFs)return;var m=$("amodal");m.hidden=false;var pnl=$("apanel");pnl.textContent="";
+async function openAdmin(start){if(myRole!=="admin"||!fbFs)return;var m=$("amodal");m.hidden=false;var pnl=$("apanel");pnl.textContent="";
   var tabs=h("div",{className:"atabs",role:"tablist"}),body2=h("div",{},[h("p",{className:"jnote",text:"Loading…"})]);
   pnl.appendChild(h("div",{className:"chead"},[h("h2",{text:"Admin",style:"flex:1;margin:0"}),h("button",{type:"button",className:"ib","aria-label":"Close",html:ico("close"),onclick:function(){m.hidden=true}})]));
   pnl.appendChild(tabs);pnl.appendChild(body2);
   var L=[],V=[],M=[],LD={},CD=[];try{var r=await Promise.all([fbFs.collection("log").orderBy("at","desc").limit(500).get(),fbFs.collection("visits").orderBy("at","desc").limit(2000).get(),fbFs.collection("members").get(),fbFs.collection("leads").get().catch(function(){return{forEach:function(){}}}),fbFs.collection("codes").get().catch(function(){return{forEach:function(){}}})]);
     r[0].forEach(function(d){L.push(d.data()||{})});r[1].forEach(function(d){V.push(d.data()||{})});r[2].forEach(function(d){var v=d.data()||{};v.uid=d.id;M.push(v)});r[3].forEach(function(d){LD[d.id]=(d.data()||{}).dept||""});r[4].forEach(function(d){var v=d.data()||{};v.id=d.id;CD.push(v)});M.forEach(function(v){v.pk=pkOfMember(v)})}
-  catch(e){body2.textContent="";body2.appendChild(h("p",{className:"jnote",text:"Couldn't load the logs. Check your signal, or that the database rules are up to date."}));return}
+  catch(e){body2.textContent="";
+    if(e&&e.code==="permission-denied"&&myRescue){body2.appendChild(h("p",{className:"jnote",text:"Your admin login no longer works, probably because the emergency admin code was changed. Log in again with the new code."}));
+      body2.appendChild(h("button",{type:"button",className:"btn primary big",text:"Log in again",onclick:function(){m.hidden=true;rescueGone()}}));return}
+    body2.appendChild(h("p",{className:"jnote",text:"Couldn't load the logs. Check your signal, or that the database rules are up to date."}));return}
   function when(t){var d=new Date(num(t,0)),p2=function(n){return(n<10?"0":"")+n};return d.toLocaleDateString("en-GB",{weekday:"short",day:"numeric",month:"short"})+" "+p2(d.getHours())+":"+p2(d.getMinutes())}
   function who(v){return(v.name||"Someone")+(v.dept?" ("+v.dept+")":"")}
   function table(heads,rows){var t=h("table",{className:"atable"}),tr=h("tr");heads.forEach(function(x){tr.appendChild(h("th",{text:x}))});t.appendChild(h("thead",{},[tr]));var tb=h("tbody");
@@ -3186,10 +3196,10 @@ async function openAdmin(){if(myRole!=="admin"||!fbFs)return;var m=$("amodal");m
     var nm=h("input",{type:"text",className:"inp",maxLength:40,placeholder:"e.g. Activities team"});nm.value=v.name||"";
     var gp=h("select",{className:"inp jsel"}),seen={};CODE_GROUPS.concat(DEPT_TOP,DEPT_REST).forEach(function(d){if(seen[d])return;seen[d]=1;gp.appendChild(h("option",{value:d,text:d}))});
     if(v.dept&&!seen[v.dept])gp.appendChild(h("option",{value:v.dept,text:v.dept}));gp.value=v.dept||CODE_GROUPS[0];
-    var rl=h("select",{className:"inp jsel"});[["editor","Editor: changes what they put down"],["lead","Lead: changes anything their group put down"],["admin","Admin: changes everything, sees logs, manages codes"]].forEach(function(o){rl.appendChild(h("option",{value:o[0],text:o[1]}))});rl.value=v.role||"editor";
+    var rl=h("select",{className:"inp jsel"});[["editor","Editor: changes what they put down"],["lead","Lead: changes anything their group put down"],["admin","Admin: changes everything, sees logs, manages codes"]].forEach(function(o){rl.appendChild(h("option",{value:o[0],text:o[1]}))});rl.value=codeRole(v);
     var fb=h("div",{className:"cdfams"}),cbs={};Object.keys(FAM_NAMES).forEach(function(k){var cb=h("input",{type:"checkbox"});cbs[k]=cb;fb.appendChild(h("label",{},[cb,document.createTextNode(FAM_NAMES[k])]))});
     function setFams(a){Object.keys(cbs).forEach(function(k){cbs[k].checked=a.indexOf(k)>=0})}
-    setFams(isNew?(GROUP_FAMS[gp.value]||[]):(Array.isArray(v.fams)?v.fams:[]));
+    setFams(isNew?(GROUP_FAMS[gp.value]||[]):codeFams(v));
     var famsTouched=!isNew;Object.keys(cbs).forEach(function(k){cbs[k].onchange=function(){famsTouched=true}});
     gp.onchange=function(){if(!famsTouched)setFams(GROUP_FAMS[gp.value]||[])};
     var ex=h("input",{type:"date",className:"inp"});if(+v.until){var dd=new Date(+v.until-1);ex.value=dd.getFullYear()+"-"+("0"+(dd.getMonth()+1)).slice(-2)+"-"+("0"+dd.getDate()).slice(-2)}
@@ -3222,11 +3232,11 @@ async function openAdmin(){if(myRole!=="admin"||!fbFs)return;var m=$("amodal");m
       box2.appendChild(h("div",{className:"cdrow"+(st!=="ok"?" off":"")},[
         h("div",{className:"cdtop"},[h("span",{className:"cdcode",text:c.id}),h("span",{className:"cdpill"+(st!=="ok"?" off":""),text:st==="ok"?"Working":st==="paused"?"Paused":"Expired"}),h("b",{text:c.name||"",style:"font-size:14px"})]),
         h("small",{text:(c.dept||"No group")+" · "+roleTxt(c.role)+" · "+n+" "+(n===1?"person":"people")+(+c.until?" · until "+new Date(+c.until-1).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"")}),
-        h("small",{text:"Can put on the map: "+(c.role==="admin"?"Everything":famTxt(c.fams))}),
+        h("small",{text:"Can put on the map: "+(codeRole(c)==="admin"?"Everything":famTxt(codeFams(c)))}),
         h("div",{className:"cdbtns"},[cp,eb,pb,db2])]))});
     return box2};
   function show(k){tabs.querySelectorAll("button").forEach(function(b){b.setAttribute("aria-pressed",String(b.textContent===k))});body2.textContent="";body2.appendChild(views[k]())}
-  Object.keys(views).forEach(function(k){var b=h("button",{type:"button",role:"tab",text:k});b.onclick=function(){show(k)};tabs.appendChild(b)});show("Activity")}
+  Object.keys(views).forEach(function(k){var b=h("button",{type:"button",role:"tab",text:k});b.onclick=function(){show(k)};tabs.appendChild(b)});show(start&&views[start]?start:"Activity")}
 
 /* ---------- Touch devices: keyboard + page-zoom guards ---------- */
 document.addEventListener("gesturestart",function(e){e.preventDefault()},{passive:false});

@@ -15,7 +15,7 @@ const mk=async()=>{const ctx=await b.newContext({...devices['iPhone 13'],geoloca
   await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};localStorage.setItem('geroh-tour-done-v3','1');localStorage.setItem('geroh-river-tour-done-v3','1');
     new MutationObserver(()=>document.querySelectorAll('.firebase-emulator-warning').forEach(e=>e.remove())).observe(document,{childList:true,subtree:true})});
   await p.goto('http://localhost:8765/');await p.waitForTimeout(4000);return p};
-const login=async(p,f,l,code)=>{await p.locator('#bJoin').tap();await p.waitForTimeout(300);await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.fill('#jCode',code);
+const login=async(p,f,l,code)=>{await p.locator('#bJoin').tap();await p.waitForTimeout(300);await p.fill('#jFirst',f);await p.fill('#jLast',l);await p.evaluate(()=>{if(!document.getElementById('jCode')){const l=document.querySelector('#jpanel .jhave');if(l)l.click()}});await p.fill('#jCode',code);
   await p.locator('#jpanel .btn.primary').tap();await p.waitForTimeout(3000);return p.evaluate(()=>{const m=document.querySelector('#jpanel .xmsg');return (document.getElementById('jmodal').hidden?'':'still open: '+(m&&m.textContent))+document.getElementById('bMe').title})};
 // 1. hand-made River Safety code with no ticks list, role "Editor"
 let p=await mk();let who=await login(p,'Rae','Tan','hand-rs1');check('hand-made River Safety code logs in',/Rae Tan \(River Safety\)/.test(who),who);
@@ -28,9 +28,8 @@ check('...and it is saved in the shared plan',(await items()).includes('strainer
 // 2. hand-made code with role "Admin" in capitals
 p=await mk();who=await login(p,'Marcus','Lim','HAND-ADM1');check('hand-made code with role "Admin" logs in as admin',/admin/.test(who),who);
 // 3. emergency admin code typed in small letters
-p=await mk();await p.locator('#bJoin').tap();await p.waitForTimeout(300);await p.getByText('No code? Log in to comment').tap();await p.waitForTimeout(300);
-await p.fill('#jFirst','Marcus');await p.fill('#jLast','Lim');await p.selectOption('#jDept','River Safety');await p.getByText('I have a code').tap();await p.waitForTimeout(300);
-await p.fill('#jCode','admintest1');await p.locator('#jpanel .btn.primary').tap();await p.waitForTimeout(3000);
+p=await mk();await p.locator('#bJoin').tap();await p.waitForTimeout(300);await p.fill('#jFirst','Marcus');await p.fill('#jLast','Lim');await p.selectOption('#jDept','River Safety');await p.locator('#jpanel .jhave').tap();await p.waitForTimeout(300);
+await p.evaluate(()=>{if(!document.getElementById('jCode')){const l=document.querySelector('#jpanel .jhave');if(l)l.click()}});await p.fill('#jCode','admintest1');await p.locator('#jpanel .btn.primary').tap();await p.waitForTimeout(3000);
 who=await p.evaluate(()=>document.getElementById('bMe').title);check('emergency admin code in small letters logs in as admin',/Marcus Lim \(River Safety\), admin/.test(who),who);
 await p.reload();await p.waitForTimeout(4500);who=await p.evaluate(()=>document.getElementById('bMe').title);check('...and is still admin after a reload',/admin/.test(who),who);
 await p.locator('#bRiver').tap();await p.waitForTimeout(2500);await p.locator('#river button:visible',{hasText:'Hazard'}).first().tap();await p.waitForTimeout(500);
