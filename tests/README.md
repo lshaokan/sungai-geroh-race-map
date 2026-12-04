@@ -74,6 +74,7 @@ Screenshots and PDFs the tests write land in `tests/` and are git-ignored.
 |---|---|
 | rules-test.py | Every database rule: viewers, guests, access codes (paused, expired, deleted, wrong group), editors, own things, same person on two devices, leads (code and admin-made), admin, locks, comments, logs |
 | access-codes.js | Logging in with a code, comments-only guests, lead codes, invite links, admin Codes tab (make, pause, turn on, delete) and removing a person |
+| login-keeps-name.js | Switching between the code login and the comment login keeps the name and department; the emergency admin code keeps the department you picked (needs emulator rules with ADMIN_CODE=ADMINTEST1) |
 | tour.js | Guided tour: the same 5 steps for everyone (log in, drag icons, River mode, live GPS, briefing), on phone and laptop, card on screen; first visit only; screenshots of every step |
 | river-share-default.js | River mode shares location by default; Off sticks through a reload; re-entering turns it on; viewers aren't asked to log in |
 | v11-ui.js | 1.1 layout: viewers get one Log in button and no dock, team tabs filter icons (hazards always show), sections fold away |
