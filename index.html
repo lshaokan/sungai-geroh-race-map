@@ -622,7 +622,7 @@ body.viewer #bMe{display:none!important}
 body.viewer #bJoin{display:flex}
 body.viewer.tourjoin #bJoin{display:flex!important;animation:none}
 body.viewer #dock{display:none!important}
-body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoin,body:has(#tour:not([hidden])) #bJoin{display:none}
+body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoin,body:has(#tour:not([hidden])) #bJoin,body:has(.pop:not([hidden])) #bJoin{display:none}
 @media (hover:hover){#bJoin:hover{background:#eef1f6}}
 @media (max-width:599px) and (min-height:501px){
   .tl .mebtn span:not(.av){display:none!important}.tl .mebtn{padding:0 6px!important;min-width:40px!important}
@@ -1781,7 +1781,7 @@ function findNext(key){var L=findList(key);if(!L.length)return;layerOn[key]=true
   go(v);setTimeout(function(){var sp=toScreen(o.x,o.y),a=$("app").getBoundingClientRect(),z=h("div",{className:"findring"});z.style.left=(sp.x-a.left)+"px";z.style.top=(sp.y-a.top)+"px";$("app").appendChild(z);setTimeout(function(){z.remove()},1600)},450);
   showHint(ico("target"),o.name+" · "+(i+1)+" of "+L.length+(L.length>1?" · press again for the next":""),false)}
 (function(){var p=$("pHelp");p.appendChild(popDone());var tb=h("button",{type:"button",className:"tourbtn",html:ico("play")+"<span>Take the guided tour</span>"});tb.onclick=function(){closePops();startTour()};p.appendChild(tb);p.appendChild(h("h4",{text:"How it works"}));var g=h("div",{className:"help"});
-  [["drag","Drag a counter from the dock onto the river. It settles on the nearest bank."],["drag","On iPad and phones, press and hold an icon to move it. A quick swipe moves the map."],["tap","Tap anything on the map to see its details. Landmarks and routes from the Google map show a small bubble first: tap it for details, or the eye to hide it on this device (Layers brings it back)."],["pinI","Waypoints tab: drop a waypoint. Tap a waypoint or marker, then tap or drag icons onto it. Give it a colour and notes."],["pen","Open Draw: Apple Pencil or mouse draws."],["finger","One finger, or drag empty map, moves the map."],["pinch","Pinch or scroll to zoom. Stacks split apart as you zoom in."],["undo","Undo reverses your last change. Ctrl+Z works too."]].forEach(function(r){g.appendChild(h("span",{html:ico(r[0])}));g.appendChild(h("span",{text:r[1]}))});
+  [["drag","Drag an icon from the bottom bar onto the river. On phone and iPad, press and hold an icon to move it."],["tap","Tap anything on the map to see its notes, photos and comments."],["layers","Tap a group at the top to see only its icons. Hazards always show."],["pinch","Pinch or scroll to zoom. Drag the map to move it."],["undo","Undo takes back your last change. Ctrl+Z works too."]].forEach(function(r){g.appendChild(h("span",{html:ico(r[0])}));g.appendChild(h("span",{text:r[1]}))});
   p.appendChild(g)})();
 
 /* ---------- Tour animations (inline SVG, SMIL) ---------- */
