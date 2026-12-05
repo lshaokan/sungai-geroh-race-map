@@ -1198,7 +1198,7 @@ function apply(){
   for(i=0;i<posEls.length;i++){f=posEls[i];f.el.setAttribute("transform","translate("+f.x+","+f.y+") scale("+posScale(f,uinv)+")")}
   var w=Math.max(7,5.5*inv);
   waterEls.forEach(function(we){we.el.setAttribute("stroke-width",we.kind==="water"?w:we.kind==="edge"?w+2.6*inv:w+12*inv)});
-  var rel=view.k/kfit,lv=forceLevel||(rel<1.8?1:rel<4.5?2:3);
+  var rel=view.k/kfit,lv=forceLevel||(rel<1.2?1:rel<4.5?2:3);
   if(lv!==level||!svg.dataset.ready){level=lv;svg.dataset.level=lv;svg.dataset.ready=1;["lv1","lv2","lv3"].forEach(function(id,ix){$(id).setAttribute("aria-pressed",String(ix+1===lv))});renderItems()}
   else if(Math.abs(view.k-clusterK)/view.k>0.05)renderItems();
   updScale();schedDeclutter();schedSat();if(riverOn)renderMe();if(tip)posTip();
