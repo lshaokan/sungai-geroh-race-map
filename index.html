@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Geroh Map">
+<meta name="apple-mobile-web-app-title" content="Kestrel">
+<meta name="application-name" content="Kestrel">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#f2f4f7">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}/* ---------- Lifesavers: River Safety board (people on positions and tribes, throw bags and Klymits) ---------- */
 .lbtn{background:var(--safety)}
@@ -163,7 +167,7 @@
 </style>
 </head>
 <body>
-<title>Sungai Geroh Race Map</title>
+<title>Kestrel · Sungai Geroh</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
 <style>
@@ -204,10 +208,13 @@ button:disabled{cursor:default}
 #dock{grid-area:3/1/4/4;justify-self:center;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;padding:6px;gap:0;max-width:100%;box-sizing:border-box}
 
 /* title plate */
-.brand{display:flex;flex-direction:column;line-height:1.05;margin-right:6px}
+.brand{display:flex;align-items:center;gap:9px;margin-right:6px;min-width:0}
+.bmark{width:30px;height:23px;flex:none}
+.btxt{display:flex;flex-direction:column;line-height:1.05;min-width:0}
+.bk{font:700 10px var(--map);letter-spacing:.24em;color:var(--muted);margin-bottom:1px}
 .brand b{font:700 17px var(--map);letter-spacing:.01em;white-space:nowrap}
 .status{white-space:nowrap;min-width:0;max-width:100%}.status span{overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media (max-width:420px){.brand{min-width:0;max-width:150px}}
+@media (max-width:420px){.brand{min-width:0;max-width:185px}}
 .status{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);margin-top:2px}
 .status i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
 .status.ok i{background:var(--go)}
@@ -226,7 +233,7 @@ button:disabled{cursor:default}
 .latest b{font-weight:700;white-space:nowrap}.latest span{color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .latest i{font-style:normal;font-weight:700;color:var(--accent)}
 @media (hover:hover){.latest:hover{background:#e3e8f0}}
-@media (max-width:520px){.tl .ib,.tl .xbtn{width:40px;min-width:40px;height:40px;padding:0}.tl .ib svg{width:20px;height:20px}.brand{margin-right:2px}.brand b{font-size:14px}.status{font-size:10.5px}
+@media (max-width:520px){.tl .ib,.tl .xbtn{width:40px;min-width:40px;height:40px;padding:0}.tl .ib svg{width:20px;height:20px}.brand{margin-right:2px;gap:7px}.bmark{width:24px;height:18px}.bk{font-size:9px}.brand b{font-size:14px}.status{font-size:10.5px}
   .latest{min-height:40px;padding:6px 8px;margin:4px 0 0 4px;font-size:12px;flex:1 1 0;min-width:0;order:10}
   .tl::after{content:"";flex-basis:100%;height:0;order:8}
   .tl .rbtn{order:9;margin-top:4px;margin-left:-6px}.tl .mebtn{order:9;margin-top:4px;margin-left:0}}
@@ -823,7 +830,7 @@ body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoi
 
   <div id="hud">
     <div class="tl plate">
-      <div class="brand"><b>Sungai Geroh</b><div class="status" id="status"><i></i><span>Starting</span></div></div>
+      <div class="brand" title="Kestrel"><svg class="bmark" viewBox="1 5 30 23" aria-hidden="true"><polygon points="1,11 12.5,11 16,6.5 19.5,11 31,11 23,17 18.5,17 16,27 13.5,17 9,17" fill="#111418"/><polygon points="16,6.5 19.5,11 12.5,11" fill="#1b4fd8"/></svg><div class="btxt"><span class="bk">KESTREL</span><b>Sungai Geroh</b><div class="status" id="status"><i></i><span>Starting</span></div></div></div>
       <button class="ib" id="bLayers" type="button" aria-label="Layers" title="Layers" aria-expanded="false"></button>
       <button class="ib" id="bHelp" type="button" aria-label="How to use" title="How to use" aria-expanded="false"></button>
       <button class="ib" id="bFeed" type="button" aria-label="Recent changes" title="Recent changes: the last 16 hours" hidden></button>

@@ -4,6 +4,12 @@ Planning map for the WWSC tube race on Sungai Geroh (River Safety team, owner: M
 Live at https://wwsc-river-map.netlify.app. Netlify deploys `main` automatically (~30 s);
 pushing to `main` goes straight to the live site.
 
+## Name and logo
+
+The app is called **Kestrel** (Dec 2026). Logo = option B "Hover" (bird with flat wings, blue head): `img/kestrel-logo.svg`
+(white version `kestrel-logo-white.svg`), tab icon `img/favicon.svg` (turns white in dark mode) + `favicon-32.png`,
+home-screen icon `img/apple-touch-icon.png`, big square `img/kestrel-512.png`. Header: mark + small "KESTREL" above the river name (`.brand`, `.bmark`, `.bk`).
+
 ## Shape of the app
 
 - Everything is in **`index.html`**: CSS, markup, then one big script (an IIFE). ~2,700 lines;
