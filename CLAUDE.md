@@ -10,7 +10,7 @@ The app is called **Kestrel** (Dec 2026). Logo = option B "Hover" (bird with fla
 (white version `kestrel-logo-white.svg`), tab icon `img/favicon.svg` (turns white in dark mode) + `favicon-32.png`,
 home-screen icon `img/apple-touch-icon.png`, big square `img/kestrel-512.png`. Header: mark + KESTREL as the title, river name and status under it (`.brand`, `.bmark`, `.bk`). Marcus wants the name prominent so people call the app Kestrel.
 Tap the header logo (or ☰ → About Kestrel) for the About panel (`aboutSheet()`, reuses `#mpanel` with class `about`): Property of WWSC (`img/wwsc.png`),
-Developed by Marcus Lim, version, internal-use note. Loading screen `#splash` (dark, mark + KESTREL, WWSC at the bottom; `pointer-events:none`) shows for 2 seconds
+Developed by Marcus Lim, version, internal-use note. Loading screen `#splash` (dark, mark + KESTREL, WWSC logo + "Pure good fun" at the bottom; `pointer-events:none`) shows for 2 seconds
 (Marcus, 5 Dec), then fades out. The login panel starts with a KESTREL strip (`.jbrand`).
 
 ## Shape of the app
