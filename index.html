@@ -846,6 +846,79 @@ body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoi
 #hud>#dock{animation:v11slide .5s .15s cubic-bezier(.2,.8,.2,1) backwards}
 #map.tm-fade #gItems{animation:v11fade .3s ease backwards}
 @media (prefers-reduced-motion:reduce){.item.newpop .tokin,#card,.xpanel,.xback,.pop,#hud>*,#bJoin,#map.tm-fade #gItems,.tc.secopen .rib{animation:none!important}}
+/* ================= balance pass (phones and iPads) =================
+   One slim header row, the six team tabs in an even grid, one row of river controls,
+   a proper header on bottom sheets, and toolbar labels on one line. */
+.rbtn em{font-style:normal}
+.wfit{display:none}
+.pophead{display:none}
+@media (max-width:599px) and (min-height:501px){
+  /* header: logo + KESTREL, river and status on one small line beneath */
+  .tl{min-height:52px;box-sizing:border-box;padding:6px 6px 6px 12px;gap:6px}
+  .brand{gap:8px;margin-right:2px}
+  .bmark{width:28px;height:22px}
+  .brand{flex:none}
+  .btxt{display:grid;grid-template-columns:auto auto;justify-content:start;align-items:center;column-gap:7px;row-gap:3px}
+  .bk{grid-column:1/3;font-size:17px;letter-spacing:.2em;margin:0}
+  .brand .btxt>b{font-size:12px!important;font-weight:650!important;max-width:9em}
+  .status{margin:0;font-size:11px;gap:4px}.status i{width:6px;height:6px}
+  .tl .ib,.tl .xbtn{height:40px!important;min-width:40px!important;border-radius:11px}
+  .tl .lbtn,.tl .mebtn,.tl #bMenu{width:40px!important;padding:0!important;justify-content:center}
+  .tl .lbtn span{display:none}
+  .tl .rbtn{padding:0 12px!important;gap:6px;font-size:14px}
+  /* team tabs: an even 3 x 2 grid; river controls and the fold arrow share one row underneath */
+  .tc{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:6px;align-items:center;padding:6px}
+  .trow0{display:contents}
+  .teams{grid-column:1/3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:0;padding:0 0 6px}
+  .tm{height:34px;padding:0 6px;gap:6px;justify-content:center;font-size:13px;min-width:0}
+  .tm i{width:9px;height:9px}
+  .tcrow{grid-column:1;grid-row:2;flex-wrap:wrap;gap:6px;row-gap:6px;min-width:0}
+  .tfold{grid-column:2;grid-row:2;align-self:start;margin:0;height:34px;width:34px;border-radius:10px;background:#f1f3f7;color:var(--ink)}
+  .rends{grid-column:1/3}
+  .rivsw{margin:0}.rivsw button{height:30px;padding:0 10px;font-size:13px}
+  .secb,#bWhole{height:34px;padding:0 10px;font-size:13px;border-radius:10px;box-sizing:border-box}
+  .tc.min{display:block;padding:4px}
+  .tc.min .tfold{width:auto;background:none}
+  /* bottom toolbar: every label on one line, evenly spaced */
+  #dock .tab{padding-left:0;padding-right:0}
+  #dock .tab span,#dock .tool span{white-space:nowrap;font-size:10.5px;letter-spacing:-.01em}
+  #dock .undo .tool{width:44px;min-width:44px}
+  /* bottom sheets (layers, help): a white header bar with the title and Done, so rows scroll under it */
+  .pop{padding-top:0}
+  .pophead{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:3;margin:0 -12px 6px;padding:12px 12px 10px 16px;background:#fff;border-bottom:1px solid var(--line);border-radius:20px 20px 0 0}
+  .pophead b{font:700 13px var(--map);letter-spacing:.14em;text-transform:uppercase;color:var(--ink)}
+  .pophead .popdone{position:static;margin:0;display:block}
+}
+/* narrow phones: shorter River button so the header never squeezes the name */
+@media (max-width:429px) and (min-height:501px){.tl .rbtn em{display:none}
+  #dock .tab span[data-short]{font-size:0;letter-spacing:0}#dock .tab span[data-short]::after{content:attr(data-short);font-size:10.5px}
+}
+@media (max-width:413px) and (min-height:501px){
+  #bWhole{width:34px;padding:0;justify-content:center}#bWhole span{display:none}#bWhole .wfit{display:block}
+}
+@media (max-width:389px) and (min-height:501px){.tl .rbtn span{display:none!important}.tl .rbtn{width:44px!important;padding:0!important;justify-content:center}
+  #dock .tab span,#dock .tool span,#dock .tab span[data-short]::after{font-size:9.5px}}
+@media (max-width:389px) and (min-height:501px){
+  .tl{gap:4px;padding-left:10px}.bk{font-size:15px;letter-spacing:.15em}.bmark{width:24px;height:19px}.brand{gap:6px}
+  .tm{font-size:12px;gap:4px;padding:0 4px}
+  .rivsw button{padding:0 8px;font-size:12.5px}#bSecs{padding:0 8px;font-size:12.5px}
+}
+/* iPads, portrait: header and team panel the same width, buttons to the right */
+@media (min-width:600px) and (max-width:999px) and (min-height:501px){
+  .tl{justify-self:stretch;flex-wrap:nowrap}
+  .brand{flex:1 1 auto}
+  .tc{justify-self:stretch;width:auto}
+  .teams{flex-wrap:nowrap}.tm{flex:1 1 auto;justify-content:center}
+}
+/* iPads, landscape and small laptops: header buttons as icons so all team tabs fit on one row */
+@media (min-width:1000px) and (max-width:1299px){
+  .tl .lbtn span,.tl .mebtn span:not(.av){display:none!important}
+  .tl .lbtn,.tl .mebtn{width:40px!important;min-width:40px!important;padding:0!important;justify-content:center}
+  .teams{flex-wrap:nowrap}
+  .tm{padding:0 10px 0 8px;font-size:12.5px;flex:1 1 auto;justify-content:center}
+}
+/* tablets and up: toolbar labels never wrap */
+@media (min-width:600px){#dock .tab span,#dock .tool span{white-space:nowrap}}
 </style>
 
 <div id="app">
@@ -878,7 +951,7 @@ body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoi
     </div>
     <div class="tc plate" aria-label="Teams and river sections">
       <div class="trow0"><div class="teams" id="teams" role="tablist" aria-label="Show one team"></div><button type="button" class="tfold" id="bFold" aria-expanded="true" aria-label="Hide teams and sections" title="Hide teams and sections"><i></i><span></span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 15l6-6 6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
-      <div class="tcrow"><div class="rivsw" role="group" aria-label="River"><button type="button" data-r="geroh" aria-pressed="true">Geroh</button><button type="button" data-r="geruntum" aria-pressed="false">Geruntum</button></div><button type="button" class="secb" id="bSecs" aria-expanded="false">Sections <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="secb" id="bWhole">Whole river</button><div class="rib"><div class="rtop" id="rtop"></div><div class="rtrack" id="rtrack"></div><div class="rbot" id="rbot"></div></div></div>
+      <div class="tcrow"><div class="rivsw" role="group" aria-label="River"><button type="button" data-r="geroh" aria-pressed="true">Geroh</button><button type="button" data-r="geruntum" aria-pressed="false">Geruntum</button></div><button type="button" class="secb" id="bSecs" aria-expanded="false">Sections <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button type="button" class="secb" id="bWhole" aria-label="Whole river" title="Whole river"><svg class="wfit" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Whole river</span></button><div class="rib"><div class="rtop" id="rtop"></div><div class="rtrack" id="rtrack"></div><div class="rbot" id="rbot"></div></div></div>
       <div class="rends"><span>Rapid 0 · upstream</span><span>Hussein Bridge · downstream</span></div>
     </div>
     <div class="tr">
@@ -1480,12 +1553,13 @@ function undo(){var f=undoStack.pop();if(f)f();updUndo()}
 function updUndo(){$("bUndo").disabled=!undoStack.length||!canWrite;var uw=$("bUndo").parentNode;if(uw)uw.hidden=!!(fbFs&&!canWrite)}
 
 /* ---------- Dock ---------- */
+var TSHORT={rs:"River",point:"Points"};
 function renderTabs(){var tb=$("tabs");tb.textContent="";
   var TABS=GROUPS.concat([["draw","Draw"]]).filter(function(p){return tabAllowed(p[0])});
   if(TABS.length&&!TABS.some(function(p){return p[0]===tab})){tab=TABS[0][0];setTimeout(renderTray,0)}$("dock").hidden=!!(fbFs&&canWrite&&!TABS.length);
   TABS.forEach(function(p){
     var b=h("button",{type:"button",className:"tab",role:"tab","aria-pressed":String(tab===p[0]&&!(isPhone()&&dockShut)),html:svgI(IC[GRPIC[p[0]]])+"<span></span>"});
-    b.querySelector("span").textContent=p[1];if(p[0]!=="draw"&&tab!==p[0])b.querySelector("svg").style.color=GRPC[p[0]];
+    b.querySelector("span").textContent=p[1];if(TSHORT[p[0]])b.querySelector("span").setAttribute("data-short",TSHORT[p[0]]);if(p[0]!=="draw"&&tab!==p[0])b.querySelector("svg").style.color=GRPC[p[0]];
     b.onclick=function(){if(isPhone()){if(tab===p[0]&&!dockShut){dockShut=true;if(tool)setTool(null);dockState();renderTabs();return}dockShut=false;dockState()}setTab(p[0])};tb.appendChild(b)});dockState();tintDock()}
 function setTab(t){tab=t;tintDock();if(isPhone()&&tourI>=0){dockShut=false;dockState()}if(t==="draw"){setArmed(null);if(!tool&&!whyNot())setTool("pen")}else setTool(null);renderTabs();renderTray()}
 function renderTray(){var tr=$("tray");tr.textContent="";
@@ -1861,7 +1935,7 @@ document.addEventListener("keydown",function(e){var tag=(e.target.tagName||"").t
   if((e.key==="Delete"||e.key==="Backspace")&&sel&&canWrite){if(sel.kind==="wp"){e.preventDefault();delWp(sel.id)}else if(sel.kind==="item"){e.preventDefault();delItem(sel.id)}else if(sel.kind==="ink"){e.preventDefault();removeInk(sel.id)}}});
 
 /* ---------- Popovers: layers + help ---------- */
-function popDone(){var b=h("button",{type:"button",className:"popdone",text:"Done"});b.onclick=function(){closePops()};return b}
+function popDone(t){var d=h("div",{className:"pophead"});d.appendChild(h("b",{text:t||""}));var b=h("button",{type:"button",className:"popdone",text:"Done"});b.onclick=function(){closePops()};d.appendChild(b);return d}
 var clearOn=false,clearSel=new Set();
 function clearKeyOf(tg){var c;if(!tg.closest)return null;if(c=tg.closest(".item"))return"item:"+c.getAttribute("data-id");if(c=tg.closest(".wp"))return"wp:"+c.getAttribute("data-wp");if(c=tg.closest(".ink"))return"ink:"+c.getAttribute("data-ink");return null}
 function clearObj(k){var i=k.indexOf(":"),kind=k.slice(0,i),id=k.slice(i+1);return kind==="item"?items.get(id):kind==="wp"?wps.get(id):ink.get(id)}
@@ -1957,7 +2031,7 @@ function lrow(key,glyph,name,count,locate){var id="ly-"+key,cb=h("input",{type:"
   var kids=[h("span",{className:"g",html:glyph}),h("label",{htmlFor:id},[h("span",{text:name}),count!=null?h("small",{text:count}):null])];
   if(locate){var lb=h("button",{type:"button",className:"loc","aria-label":"Show "+name+" on the map",title:"Show on map",html:ico("target")});lb.onclick=function(){layerOn[key]=true;cb.checked=true;applyLayers();locate()};kids.push(lb)}
   kids.push(cb);return h("div",{className:"lrow"},kids)}
-function renderLayers(){var p=$("pLayers");p.textContent="";p.appendChild(popDone());
+function renderLayers(){var p=$("pLayers");p.textContent="";p.appendChild(popDone("Layers"));
   p.appendChild(h("h4",{text:"Your plan"}));
   var SAMPLE={race:"flag",rs:"rope",safety:"ambulance",hazard:"strainer",logistics:"truck"};
   ["race","rs","safety","hazard","logistics"].forEach(function(f){var n=0;items.forEach(function(it){if(TYPE[it.type]&&TYPE[it.type].fam===f)n++});
@@ -1997,7 +2071,7 @@ function findNext(key){var L=findList(key);if(!L.length)return;layerOn[key]=true
   if(!pop.hidden){var q=pop.getBoundingClientRect();if(q.top>r.top+r.height*0.35)v.ty-=(r.bottom-q.top)/2;else if(q.left<r.left+r.width*0.5&&q.right<r.left+r.width*0.7)v.tx+=(q.right-r.left)/2}
   go(v);setTimeout(function(){var sp=toScreen(o.x,o.y),a=$("app").getBoundingClientRect(),z=h("div",{className:"findring"});z.style.left=(sp.x-a.left)+"px";z.style.top=(sp.y-a.top)+"px";$("app").appendChild(z);setTimeout(function(){z.remove()},1600)},450);
   showHint(ico("target"),o.name+" · "+(i+1)+" of "+L.length+(L.length>1?" · press again for the next":""),false)}
-(function(){var p=$("pHelp");p.appendChild(popDone());var tb=h("button",{type:"button",className:"tourbtn",html:ico("play")+"<span>Take the guided tour</span>"});tb.onclick=function(){closePops();startTour()};p.appendChild(tb);p.appendChild(h("h4",{text:"How it works"}));var g=h("div",{className:"help"});
+(function(){var p=$("pHelp");p.appendChild(popDone("How to use"));var tb=h("button",{type:"button",className:"tourbtn",html:ico("play")+"<span>Take the guided tour</span>"});tb.onclick=function(){closePops();startTour()};p.appendChild(tb);p.appendChild(h("h4",{text:"How it works"}));var g=h("div",{className:"help"});
   [["drag","Drag an icon from the bottom bar onto the river. On phone and iPad, press and hold an icon to move it."],["tap","Tap anything on the map to see its notes, photos and comments."],["layers","Tap a group at the top to see only its icons. Hazards always show."],["pinch","Pinch or scroll to zoom. Drag the map to move it."],["undo","Undo takes back your last change. Ctrl+Z works too."]].forEach(function(r){g.appendChild(h("span",{html:ico(r[0])}));g.appendChild(h("span",{text:r[1]}))});
   p.appendChild(g)})();
 
@@ -2745,7 +2819,7 @@ $("pview").querySelector(".pv-del").onclick=function(){if(!PV)return;if(!window.
   var L=PV.list.filter(function(x){return x!==pid});if(!L.length){closePhoto();return}var i=Math.min(PV.i,L.length-1);viewPhoto(L[i],PV.caption,{list:L,i:i,kind:k,id:id})};
 (function(){var im=$("pview").querySelector("img"),sx=null;im.addEventListener("pointerdown",function(e){sx=e.clientX});im.addEventListener("pointerup",function(e){if(sx==null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){pvStep(dx<0?1:-1)}});
   im.addEventListener("click",function(e){e.stopPropagation()})})();
-$("bExport").innerHTML=ico("dl")+"<span>Export</span>";$("bRiver").innerHTML=svgI('<path d="M2 9c3 0 3-2 6-2s3 2 6 2 3-2 6-2M2 15c3 0 3-2 6-2s3 2 6 2 3-2 6-2" '+S+' stroke-width="2.2"/>')+"<span>River mode</span>";$("bRiver").onclick=enterRiver;$("bExport").onclick=openExport;$("xback").onclick=closeExport;
+$("bExport").innerHTML=ico("dl")+"<span>Export</span>";$("bRiver").innerHTML=svgI('<path d="M2 9c3 0 3-2 6-2s3 2 6 2 3-2 6-2M2 15c3 0 3-2 6-2s3 2 6 2 3-2 6-2" '+S+' stroke-width="2.2"/>')+"<span>River<em> mode</em></span>";$("bRiver").onclick=enterRiver;$("bExport").onclick=openExport;$("xback").onclick=closeExport;
 
 /* ---------- Latest briefing: every export is kept with a frozen copy of the plan ---------- */
 var reports=[],lSel=0;
