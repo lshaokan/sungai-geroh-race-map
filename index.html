@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Geroh Map">
+<meta name="apple-mobile-web-app-title" content="Kestrel">
+<meta name="application-name" content="Kestrel">
+<link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <meta name="theme-color" content="#f2f4f7">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}/* ---------- Lifesavers: River Safety board (people on positions and tribes, throw bags and Klymits) ---------- */
 .lbtn{background:var(--safety)}
@@ -18,6 +22,9 @@
 #lsv .lw{max-width:1280px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px))}
 #lsv .lhd{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 #lsv .ltitle{display:flex;align-items:center;gap:10px;min-width:0}
+#lsv .lkes{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 14px 4px 2px;border-right:1px solid var(--line);cursor:pointer;color:var(--ink);flex:none;border-radius:0}
+#lsv .lkes svg{width:34px;height:26px;flex:none}#lsv .lkes b{font:700 17px/1 var(--map);letter-spacing:.17em}
+@media (max-width:520px){#lsv .lkes{padding-right:10px}#lsv .lkes b{display:none}}
 #lsv .lclose{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--l-panel);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
 #lsv .lclose svg{width:22px;height:22px}
 #lsv .lbadge{background:var(--safety);color:#fff;font-family:var(--map);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px}
@@ -163,7 +170,7 @@
 </style>
 </head>
 <body>
-<title>Sungai Geroh Race Map</title>
+<title>Kestrel · Sungai Geroh</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Semi+Condensed:wght@500;600;700&display=swap">
 <style>
@@ -204,10 +211,45 @@ button:disabled{cursor:default}
 #dock{grid-area:3/1/4/4;justify-self:center;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:stretch;padding:6px;gap:0;max-width:100%;box-sizing:border-box}
 
 /* title plate */
-.brand{display:flex;flex-direction:column;line-height:1.05;margin-right:6px}
+.brand{display:flex;align-items:center;gap:9px;margin-right:6px;min-width:0}
+.bmark{width:38px;height:29px;flex:none}
+.btxt{display:flex;flex-direction:column;line-height:1.05;min-width:0}
+.bk{font:700 19px/1 var(--map);letter-spacing:.17em;color:var(--ink);margin-bottom:3px}
+.brand .btxt>b{font:600 12.5px var(--ui)!important;letter-spacing:0;color:var(--ink)}
+#splash{position:fixed;inset:0;z-index:200;background:#0d1117;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;pointer-events:none;transition:opacity .45s ease}
+#splash.out{opacity:0}
+.spc{display:flex;flex-direction:column;align-items:center;gap:14px}
+.splock{display:flex;align-items:center;gap:18px}.splock svg{width:64px;height:49px;flex:none}
+.spc b{font:700 44px/1 var(--map);letter-spacing:.24em;margin-right:-.24em}
+@media (max-width:420px){.splock svg{width:48px;height:37px}.spc b{font-size:34px}}
+.spc span{font:500 14px var(--ui);color:#8d97a5;letter-spacing:.04em}
+.spbar{display:block;width:140px;height:2px;margin-top:10px;background:linear-gradient(90deg,#1b4fd8,#1b4fd8) no-repeat 0 0/30% 100%,#232a35;animation:spbar 1s ease-in-out infinite alternate}
+@keyframes spbar{to{background-position:100% 0}}
+.spf{position:absolute;bottom:calc(28px + env(safe-area-inset-bottom,0px));display:flex;align-items:center;gap:10px;font:600 12px var(--map);letter-spacing:.16em;text-transform:uppercase;color:#8d97a5}
+.spf img{width:30px;height:30px;filter:invert(1)}
+.jbrand{display:flex;align-items:center;gap:12px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.jbrand svg{width:40px;height:31px;flex:none}.jbrand b{display:block;font:700 22px/1 var(--map);letter-spacing:.18em}
+.jbrand small{display:block;font-size:12px;color:var(--muted);margin-top:3px}
+#brand{cursor:pointer;border-radius:8px}#brand:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+/* About Kestrel (tap the logo) */
+#mpanel.about{padding:0;overflow:hidden;gap:0;max-width:400px}
+.abhead{background:#0d1117;color:#fff;padding:26px 22px 20px;display:flex;flex-direction:column;gap:12px;position:relative}
+.abhead:after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#1b4fd8 0 28%,transparent 28%)}
+.ablock{display:flex;align-items:center;gap:14px}.ablock svg{width:46px;height:36px;flex:none}
+.ablock b{font:700 30px/1 var(--map);letter-spacing:.2em}
+.abhead p{margin:0;font:500 14px var(--ui);color:#aeb6c2;letter-spacing:.01em}
+.abrows{display:flex;flex-direction:column;padding:6px 22px 0}
+.abrow{display:grid;grid-template-columns:118px 1fr;align-items:center;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);min-height:28px}
+.abrow>span{font:700 11px var(--map);letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.abrow>b{font:600 15.5px var(--ui);display:flex;align-items:center;gap:10px}
+.abrow img{width:40px;height:40px;flex:none}
+.abnote{margin:14px 22px 0;padding:10px 12px;border-left:3px solid var(--ink);background:#f3f5f8;font-size:13px;color:var(--ink);line-height:1.4}
+.abcopy{margin:10px 22px 0;font-size:11.5px;color:var(--faint);letter-spacing:.02em}
+#mpanel.about .xfoot{padding:14px 22px 18px}
+.mrow img.mwwsc{width:24px;height:24px;flex:none}
 .brand b{font:700 17px var(--map);letter-spacing:.01em;white-space:nowrap}
 .status{white-space:nowrap;min-width:0;max-width:100%}.status span{overflow:hidden;text-overflow:ellipsis;min-width:0}
-@media (max-width:420px){.brand{min-width:0;max-width:150px}}
+@media (max-width:420px){.brand{min-width:0;max-width:185px}}
 .status{display:flex;align-items:center;gap:5px;font-size:11.5px;color:var(--muted);margin-top:2px}
 .status i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
 .status.ok i{background:var(--go)}
@@ -226,7 +268,7 @@ button:disabled{cursor:default}
 .latest b{font-weight:700;white-space:nowrap}.latest span{color:var(--muted);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .latest i{font-style:normal;font-weight:700;color:var(--accent)}
 @media (hover:hover){.latest:hover{background:#e3e8f0}}
-@media (max-width:520px){.tl .ib,.tl .xbtn{width:40px;min-width:40px;height:40px;padding:0}.tl .ib svg{width:20px;height:20px}.brand{margin-right:2px}.brand b{font-size:14px}.status{font-size:10.5px}
+@media (max-width:520px){.tl .ib,.tl .xbtn{width:40px;min-width:40px;height:40px;padding:0}.tl .ib svg{width:20px;height:20px}.brand{margin-right:2px;gap:7px}.bmark{width:30px;height:23px}.bk{font-size:16px;letter-spacing:.14em}.brand b{font-size:14px}.status{font-size:10.5px}
   .latest{min-height:40px;padding:6px 8px;margin:4px 0 0 4px;font-size:12px;flex:1 1 0;min-width:0;order:10}
   .tl::after{content:"";flex-basis:100%;height:0;order:8}
   .tl .rbtn{order:9;margin-top:4px;margin-left:-6px}.tl .mebtn{order:9;margin-top:4px;margin-left:0}}
@@ -821,9 +863,10 @@ body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoi
     <g id="world"><g id="gSat" style="display:none"></g><g id="gRoads"></g><g id="gLines"></g><g id="gRiver"></g><g id="gDeck"></g><g id="gInk"></g><g id="gMarks"></g><g id="gWp"></g><g id="gItems"></g><g id="gNotes"></g><g id="gLive"></g><g id="gMe"></g></g>
   </svg>
 
+  <div id="splash" aria-hidden="true"><div class="spc"><div class="splock"><svg viewBox="1 5 30 23"><polygon points="1,11 12.5,11 16,6.5 19.5,11 31,11 23,17 18.5,17 16,27 13.5,17 9,17" fill="#fff"/><polygon points="16,6.5 19.5,11 12.5,11" fill="#5b8cff"/></svg><b>KESTREL</b></div><span>River safety and operations map</span><i class="spbar"></i></div><div class="spf"><img src="img/wwsc.png" alt="">Pure good fun</div></div>
   <div id="hud">
     <div class="tl plate">
-      <div class="brand"><b>Sungai Geroh</b><div class="status" id="status"><i></i><span>Starting</span></div></div>
+      <div class="brand" id="brand" title="About Kestrel" role="button" tabindex="0" aria-label="About Kestrel"><svg class="bmark" viewBox="1 5 30 23" aria-hidden="true"><polygon points="1,11 12.5,11 16,6.5 19.5,11 31,11 23,17 18.5,17 16,27 13.5,17 9,17" fill="#111418"/><polygon points="16,6.5 19.5,11 12.5,11" fill="#1b4fd8"/></svg><div class="btxt"><strong class="bk">KESTREL</strong><b>Sungai Geroh</b><div class="status" id="status"><i></i><span>Starting</span></div></div></div>
       <button class="ib" id="bLayers" type="button" aria-label="Layers" title="Layers" aria-expanded="false"></button>
       <button class="ib" id="bHelp" type="button" aria-label="How to use" title="How to use" aria-expanded="false"></button>
       <button class="ib" id="bFeed" type="button" aria-label="Recent changes" title="Recent changes: the last 16 hours" hidden></button>
@@ -1883,7 +1926,15 @@ function pdfReady(blob,fname){var m=$("mmodal"),p=$("mpanel");m.hidden=false;p.t
   if(canShare)r.appendChild(row(ico("dl"),"Save to Files or share","Pick Save to Files, WhatsApp, AirDrop, Mail…",function(){navigator.share({files:[file],title:fname}).then(function(){msg.textContent="Done."},function(e){if(!e||e.name!=="AbortError")msg.textContent="Sharing didn’t work. Try Open the PDF instead."})}));
   r.appendChild(row(svgI('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" '+S+'/>'),"Open the PDF","Opens it in a new tab. Tap the share button there, then Save to Files.",function(){var u=URL.createObjectURL(blob),w=window.open(u,"_blank");if(!w)location.href=u}));
   p.appendChild(r);p.appendChild(h("div",{className:"xfoot"},[msg,h("button",{type:"button",className:"btn big",text:"Close",onclick:function(){m.hidden=true}})]))}
-function menuSheet(){var m=$("mmodal"),p=$("mpanel");m.hidden=false;p.textContent="";var seen=0;try{seen=+localStorage.getItem("geroh-feed-seen")||0}catch(_){}
+function aboutSheet(){var m=$("mmodal"),p=$("mpanel");var lv=document.getElementById("lsv");if(lv&&!lv.hidden&&getComputedStyle(lv).display!=="none")m.style.setProperty("z-index","90","important");else m.style.removeProperty("z-index");p.textContent="";p.classList.add("about");p.setAttribute("aria-label","About Kestrel");m.hidden=false;
+  var hd=h("div",{className:"abhead"});hd.innerHTML='<div class="ablock"><svg viewBox="1 5 30 23" aria-hidden="true"><polygon points="1,11 12.5,11 16,6.5 19.5,11 31,11 23,17 18.5,17 16,27 13.5,17 9,17" fill="#fff"/><polygon points="16,6.5 19.5,11 12.5,11" fill="#5b8cff"/></svg><b>KESTREL</b></div><p>River safety and operations map</p>';p.appendChild(hd);
+  function ar(k,v){var b=h("b");if(typeof v==="string")b.textContent=v;else b.appendChild(v);return h("div",{className:"abrow"},[h("span",{text:k}),b])}
+  var own=h("span",{style:"display:flex;align-items:center;gap:10px"});own.innerHTML='<img src="img/wwsc.png" alt="WWSC logo">WWSC';
+  p.appendChild(h("div",{className:"abrows"},[ar("Property of",own),ar("Developed by","Marcus Lim"),ar("Version","1.1 · December 2026")]));
+  p.appendChild(h("div",{className:"abnote",text:"For internal WWSC safety and operations use only. Please don't share the link or screenshots outside the team."}));
+  p.appendChild(h("div",{className:"abcopy",text:"© 2026 WWSC. All rights reserved."}));
+  p.appendChild(h("div",{className:"xfoot"},[h("span",{className:"xmsg"}),h("button",{type:"button",className:"btn big",text:"Close",onclick:function(){m.hidden=true}})]))}
+function menuSheet(){var m=$("mmodal"),p=$("mpanel");m.style.removeProperty("z-index");m.hidden=false;p.textContent="";p.classList.remove("about");p.setAttribute("aria-label","More");var seen=0;try{seen=+localStorage.getItem("geroh-feed-seen")||0}catch(_){}
   var nNew=feedNow().filter(function(f){return f.at>seen&&f.uid!==fbUid}).length;
   function row(icon,t,sub,fn,count){var b=h("button",{type:"button",className:"mrow",html:icon},[h("span",{},[h("b",{text:t}),h("small",{text:sub})])]);if(count)b.appendChild(h("span",{className:"mct",text:String(count)}));b.onclick=function(){m.hidden=true;fn()};return b}
   p.appendChild(h("h2",{text:"More"}));var r=h("div",{className:"mrows"});
@@ -1894,8 +1945,12 @@ function menuSheet(){var m=$("mmodal"),p=$("mpanel");m.hidden=false;p.textConten
   r.appendChild(row(ico("dl"),"Export a briefing","Make the PDF with today’s conditions",function(){$("bExport").click()}));
   r.appendChild(row(ico("help"),"How to use","Tips and the guided tour",function(){$("bHelp").click()}));
   if(fbFs&&canWrite)r.appendChild(row(ico("trash"),"Clear several things","Tap things to pick them, then delete them together",startClear));
+  r.appendChild(row('<img class="mwwsc" src="img/wwsc.png" alt="">',"About Kestrel","Property of WWSC. Who made it, version",function(){setTimeout(aboutSheet,0)}));
   p.appendChild(r);p.appendChild(h("div",{className:"xfoot"},[h("span",{className:"xmsg"}),h("button",{type:"button",className:"btn big",text:"Close",onclick:function(){m.hidden=true}})]))}
 $("bMenu").innerHTML=svgI('<path d="M4 7h16M4 12h16M4 17h16" '+S+'/>')+'<b class="fdot" hidden></b>';$("bMenu").onclick=menuSheet;
+(function(){var sp=$("splash");if(!sp)return;var t0=Date.now(),done=false;function close(){if(done)return;done=true;sp.classList.add("out");setTimeout(function(){sp.remove()},500)}
+  setTimeout(close,2000)})();
+(function(){var br=$("brand");if(!br)return;br.onclick=aboutSheet;br.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();aboutSheet()}}})();
 $("bMe").onclick=function(){if(!fbFs)return;if(!canWrite)joinSheet("code");else accountSheet()};$("bLayers").innerHTML=ico("layers");$("bHelp").innerHTML=ico("help");$("bClear").innerHTML=ico("trash");$("bClear").onclick=startClear;$("bFeed").innerHTML=svgI('<path d="M3.6 12a8.4 8.4 0 1 0 2.5-6" '+S+'/><path d="M3 3.8V8h4.2" '+S+'/><path d="M12 7.6V12l3 2" '+S+'/>')+'<b class="fdot" hidden></b>';$("bFeed").onclick=function(){openFeed()};
 $("bLayers").onclick=function(e){e.stopPropagation();togglePop("pLayers","bLayers")};
 $("bHelp").onclick=function(e){e.stopPropagation();togglePop("pHelp","bHelp")};
@@ -3100,7 +3155,7 @@ function joinSheet(mode,code){if(!fbFs)return;mode=(mode==="withcode"||mode==="a
     catch(e){if(e&&e.code==="permission-denied")fail(mode==="code"?"That code isn't right. Check it with your group.":"Couldn't join right now. Ask an admin to check the setup.");
       else fail("Couldn't join. Try again when you have signal.");return}
     go2.disabled=false};
-  pnl.appendChild(h("h2",{text:mode==="guest"?"Log in":"Log in with your access code"}));
+  var jb=h("div",{className:"jbrand"});jb.innerHTML='<svg viewBox="1 5 30 23" aria-hidden="true"><polygon points="1,11 12.5,11 16,6.5 19.5,11 31,11 23,17 18.5,17 16,27 13.5,17 9,17" fill="#111418"/><polygon points="16,6.5 19.5,11 12.5,11" fill="#1b4fd8"/></svg><div><b>KESTREL</b><small>WWSC river safety and operations map</small></div>';pnl.appendChild(jb);pnl.appendChild(h("h2",{text:mode==="guest"?"Log in":"Log in with your access code"}));
   pnl.appendChild(h("p",{text:mode==="guest"?"Tell us who you are, and you can comment on anything. If your group gave you an access code, tap “I have an access code” to add and change things on the map.":"Enter your name and the code your group gave you. The code lets you add and change things on the map. You only do this once on this device."}));
   pnl.appendChild(h("div",{className:"jnames"},[fn,ln]));if(dp)pnl.appendChild(dp);if(cd)pnl.appendChild(cd);
   pnl.appendChild(h("p",{className:"jnote",text:"Visits and changes are logged for the safety team."}));
@@ -3335,12 +3390,13 @@ function crest(k,name){var col=CAMPCOL[k];var tx=name.replace(/[^A-Za-z]/g,"").s
 function sh(title,right){var h2=E("div","lsh");h2.appendChild(document.createTextNode(title));if(right!=null)h2.appendChild(E("span","",right));return h2}
 
 function build(){root=document.createElement("div");root.id="lsv";root.hidden=true;root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Lifesavers");
-  root.innerHTML='<div class="lw"><div class="lhd"><div class="ltitle"><button class="lclose" type="button" data-act="close" aria-label="Back to the map" title="Back to the map"></button><div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="lbadge">River Safety</span><h1>Lifesavers</h1></div><div class="lst" data-el="st"></div></div></div><div class="ldays" data-el="days" role="group" aria-label="Camp day"></div></div>'
+  root.innerHTML='<div class="lw"><div class="lhd"><div class="ltitle"><button class="lclose" type="button" data-act="close" aria-label="Back to the map" title="Back to the map"></button><button class="lkes" type="button" data-el="kes" aria-label="About Kestrel" title="About Kestrel"><svg viewBox="1 5 30 23" aria-hidden="true"><polygon points="1,11 12.5,11 16,6.5 19.5,11 31,11 23,17 18.5,17 16,27 13.5,17 9,17" fill="#111418"/><polygon points="16,6.5 19.5,11 12.5,11" fill="#1b4fd8"/></svg><b>KESTREL</b></button><div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="lbadge">River Safety</span><h1>Lifesavers</h1></div><div class="lst" data-el="st"></div></div></div><div class="ldays" data-el="days" role="group" aria-label="Camp day"></div></div>'
    +'<div class="ltabs" role="tablist"><button class="ltab" role="tab" type="button" data-tab="people"></button><button class="ltab" role="tab" type="button" data-tab="gear"></button></div>'
    +'<div data-el="ro"></div><section class="lruns" aria-label="River runs"><h2><svg width="26" height="8" viewBox="0 0 40 8" aria-hidden="true">'+PIC.wave+'</svg><span data-el="rt">On the river</span> <small>from the camp schedule (blue rows)</small></h2><div class="lrunl" data-el="runs"></div></section>'
    +'<div class="lsum" data-el="sum"></div><div class="lboard"><aside class="ltray" data-el="drawer" aria-label="Lifesavers and equipment"><button class="lgrip" type="button" data-el="gripb" aria-label="Pull up or down"><span class="lbar"></span><span class="lgt" data-el="grip"></span><span class="lgc" data-el="gripc"></span></button><div class="ltin" data-el="tray"></div></aside><main data-el="main"></main></div>'
    +'<section class="llog" aria-label="Changes"><div class="lsh">Changes on this day</div><ol data-el="log"></ol></section></div><div class="lhint" data-el="hint" hidden></div>';
   q("[data-act=close]").appendChild(svgE("0 0 24 24",PIC.close));
+  q("[data-el=kes]").onclick=function(){if(typeof aboutSheet==="function")aboutSheet()};
   var tp=root.querySelector("[data-tab=people]"),tg=root.querySelector("[data-tab=gear]");tp.appendChild(svgE("0 0 24 24",PIC.people));tp.appendChild(document.createTextNode("Personnel"));
   tg.appendChild(svgE("0 0 30 40",BAG));tg.appendChild(document.createTextNode("Equipment"));
   $("app").appendChild(root);wire();wireGrip()}
