@@ -22,6 +22,9 @@
 #lsv .lw{max-width:1280px;margin:0 auto;padding:calc(12px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 28px max(16px,env(safe-area-inset-left,0px))}
 #lsv .lhd{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;justify-content:space-between}
 #lsv .ltitle{display:flex;align-items:center;gap:10px;min-width:0}
+#lsv .lkes{display:flex;align-items:center;gap:8px;border:0;background:none;padding:4px 14px 4px 2px;border-right:1px solid var(--line);cursor:pointer;color:var(--ink);flex:none;border-radius:0}
+#lsv .lkes svg{width:34px;height:26px;flex:none}#lsv .lkes b{font:700 17px/1 var(--map);letter-spacing:.17em}
+@media (max-width:520px){#lsv .lkes{padding-right:10px}#lsv .lkes b{display:none}}
 #lsv .lclose{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--l-panel);display:grid;place-items:center;cursor:pointer;flex:0 0 auto}
 #lsv .lclose svg{width:22px;height:22px}
 #lsv .lbadge{background:var(--safety);color:#fff;font-family:var(--map);font-weight:700;font-size:13px;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px}
@@ -1923,7 +1926,7 @@ function pdfReady(blob,fname){var m=$("mmodal"),p=$("mpanel");m.hidden=false;p.t
   if(canShare)r.appendChild(row(ico("dl"),"Save to Files or share","Pick Save to Files, WhatsApp, AirDrop, Mail…",function(){navigator.share({files:[file],title:fname}).then(function(){msg.textContent="Done."},function(e){if(!e||e.name!=="AbortError")msg.textContent="Sharing didn’t work. Try Open the PDF instead."})}));
   r.appendChild(row(svgI('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5" '+S+'/>'),"Open the PDF","Opens it in a new tab. Tap the share button there, then Save to Files.",function(){var u=URL.createObjectURL(blob),w=window.open(u,"_blank");if(!w)location.href=u}));
   p.appendChild(r);p.appendChild(h("div",{className:"xfoot"},[msg,h("button",{type:"button",className:"btn big",text:"Close",onclick:function(){m.hidden=true}})]))}
-function aboutSheet(){var m=$("mmodal"),p=$("mpanel");p.textContent="";p.classList.add("about");p.setAttribute("aria-label","About Kestrel");m.hidden=false;
+function aboutSheet(){var m=$("mmodal"),p=$("mpanel");var lv=document.getElementById("lsv");if(lv&&!lv.hidden&&getComputedStyle(lv).display!=="none")m.style.setProperty("z-index","90","important");else m.style.removeProperty("z-index");p.textContent="";p.classList.add("about");p.setAttribute("aria-label","About Kestrel");m.hidden=false;
   var hd=h("div",{className:"abhead"});hd.innerHTML='<div class="ablock"><svg viewBox="1 5 30 23" aria-hidden="true"><polygon points="1,11 12.5,11 16,6.5 19.5,11 31,11 23,17 18.5,17 16,27 13.5,17 9,17" fill="#fff"/><polygon points="16,6.5 19.5,11 12.5,11" fill="#5b8cff"/></svg><b>KESTREL</b></div><p>River safety and operations map</p>';p.appendChild(hd);
   function ar(k,v){var b=h("b");if(typeof v==="string")b.textContent=v;else b.appendChild(v);return h("div",{className:"abrow"},[h("span",{text:k}),b])}
   var own=h("span",{style:"display:flex;align-items:center;gap:10px"});own.innerHTML='<img src="img/wwsc.png" alt="WWSC logo">WWSC';
@@ -1931,7 +1934,7 @@ function aboutSheet(){var m=$("mmodal"),p=$("mpanel");p.textContent="";p.classLi
   p.appendChild(h("div",{className:"abnote",text:"For internal WWSC safety and operations use only. Please don't share the link or screenshots outside the team."}));
   p.appendChild(h("div",{className:"abcopy",text:"© 2026 WWSC. All rights reserved."}));
   p.appendChild(h("div",{className:"xfoot"},[h("span",{className:"xmsg"}),h("button",{type:"button",className:"btn big",text:"Close",onclick:function(){m.hidden=true}})]))}
-function menuSheet(){var m=$("mmodal"),p=$("mpanel");m.hidden=false;p.textContent="";p.classList.remove("about");p.setAttribute("aria-label","More");var seen=0;try{seen=+localStorage.getItem("geroh-feed-seen")||0}catch(_){}
+function menuSheet(){var m=$("mmodal"),p=$("mpanel");m.style.removeProperty("z-index");m.hidden=false;p.textContent="";p.classList.remove("about");p.setAttribute("aria-label","More");var seen=0;try{seen=+localStorage.getItem("geroh-feed-seen")||0}catch(_){}
   var nNew=feedNow().filter(function(f){return f.at>seen&&f.uid!==fbUid}).length;
   function row(icon,t,sub,fn,count){var b=h("button",{type:"button",className:"mrow",html:icon},[h("span",{},[h("b",{text:t}),h("small",{text:sub})])]);if(count)b.appendChild(h("span",{className:"mct",text:String(count)}));b.onclick=function(){m.hidden=true;fn()};return b}
   p.appendChild(h("h2",{text:"More"}));var r=h("div",{className:"mrows"});
@@ -3387,12 +3390,13 @@ function crest(k,name){var col=CAMPCOL[k];var tx=name.replace(/[^A-Za-z]/g,"").s
 function sh(title,right){var h2=E("div","lsh");h2.appendChild(document.createTextNode(title));if(right!=null)h2.appendChild(E("span","",right));return h2}
 
 function build(){root=document.createElement("div");root.id="lsv";root.hidden=true;root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Lifesavers");
-  root.innerHTML='<div class="lw"><div class="lhd"><div class="ltitle"><button class="lclose" type="button" data-act="close" aria-label="Back to the map" title="Back to the map"></button><div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="lbadge">River Safety</span><h1>Lifesavers</h1></div><div class="lst" data-el="st"></div></div></div><div class="ldays" data-el="days" role="group" aria-label="Camp day"></div></div>'
+  root.innerHTML='<div class="lw"><div class="lhd"><div class="ltitle"><button class="lclose" type="button" data-act="close" aria-label="Back to the map" title="Back to the map"></button><button class="lkes" type="button" data-el="kes" aria-label="About Kestrel" title="About Kestrel"><svg viewBox="1 5 30 23" aria-hidden="true"><polygon points="1,11 12.5,11 16,6.5 19.5,11 31,11 23,17 18.5,17 16,27 13.5,17 9,17" fill="#111418"/><polygon points="16,6.5 19.5,11 12.5,11" fill="#1b4fd8"/></svg><b>KESTREL</b></button><div><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><span class="lbadge">River Safety</span><h1>Lifesavers</h1></div><div class="lst" data-el="st"></div></div></div><div class="ldays" data-el="days" role="group" aria-label="Camp day"></div></div>'
    +'<div class="ltabs" role="tablist"><button class="ltab" role="tab" type="button" data-tab="people"></button><button class="ltab" role="tab" type="button" data-tab="gear"></button></div>'
    +'<div data-el="ro"></div><section class="lruns" aria-label="River runs"><h2><svg width="26" height="8" viewBox="0 0 40 8" aria-hidden="true">'+PIC.wave+'</svg><span data-el="rt">On the river</span> <small>from the camp schedule (blue rows)</small></h2><div class="lrunl" data-el="runs"></div></section>'
    +'<div class="lsum" data-el="sum"></div><div class="lboard"><aside class="ltray" data-el="drawer" aria-label="Lifesavers and equipment"><button class="lgrip" type="button" data-el="gripb" aria-label="Pull up or down"><span class="lbar"></span><span class="lgt" data-el="grip"></span><span class="lgc" data-el="gripc"></span></button><div class="ltin" data-el="tray"></div></aside><main data-el="main"></main></div>'
    +'<section class="llog" aria-label="Changes"><div class="lsh">Changes on this day</div><ol data-el="log"></ol></section></div><div class="lhint" data-el="hint" hidden></div>';
   q("[data-act=close]").appendChild(svgE("0 0 24 24",PIC.close));
+  q("[data-el=kes]").onclick=function(){if(typeof aboutSheet==="function")aboutSheet()};
   var tp=root.querySelector("[data-tab=people]"),tg=root.querySelector("[data-tab=gear]");tp.appendChild(svgE("0 0 24 24",PIC.people));tp.appendChild(document.createTextNode("Personnel"));
   tg.appendChild(svgE("0 0 30 40",BAG));tg.appendChild(document.createTextNode("Equipment"));
   $("app").appendChild(root);wire();wireGrip()}
