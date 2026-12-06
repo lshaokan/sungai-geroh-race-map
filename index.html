@@ -2004,9 +2004,9 @@ function aboutSheet(){var m=$("mmodal"),p=$("mpanel");var lv=document.getElement
   var hd=h("div",{className:"abhead"});hd.innerHTML='<div class="ablock"><svg viewBox="1 5 30 23" aria-hidden="true"><polygon points="1,11 12.5,11 16,6.5 19.5,11 31,11 23,17 18.5,17 16,27 13.5,17 9,17" fill="#fff"/><polygon points="16,6.5 19.5,11 12.5,11" fill="#5b8cff"/></svg><b>KESTREL</b></div><p>River safety and operations map</p>';p.appendChild(hd);
   function ar(k,v){var b=h("b");if(typeof v==="string")b.textContent=v;else b.appendChild(v);return h("div",{className:"abrow"},[h("span",{text:k}),b])}
   var own=h("span",{style:"display:flex;align-items:center;gap:10px"});own.innerHTML='<img src="img/wwsc.png" alt="WWSC logo">WWSC';
-  p.appendChild(h("div",{className:"abrows"},[ar("Property of",own),ar("Developed by","Marcus Lim"),ar("Version","1.1 · December 2026")]));
+  p.appendChild(h("div",{className:"abrows"},[ar("Built for",own),ar("Developed by","Marcus Lim"),ar("Version","1.1 · December 2026")]));
   p.appendChild(h("div",{className:"abnote",text:"For internal WWSC safety and operations use only. Please don't share the link or screenshots outside the team."}));
-  p.appendChild(h("div",{className:"abcopy",text:"© 2026 WWSC. All rights reserved."}));
+  p.appendChild(h("div",{className:"abcopy",text:"© 2026 Marcus Lim. All rights reserved."}));
   p.appendChild(h("div",{className:"xfoot"},[h("span",{className:"xmsg"}),h("button",{type:"button",className:"btn big",text:"Close",onclick:function(){m.hidden=true}})]))}
 function menuSheet(){var m=$("mmodal"),p=$("mpanel");m.style.removeProperty("z-index");m.hidden=false;p.textContent="";p.classList.remove("about");p.setAttribute("aria-label","More");var seen=0;try{seen=+localStorage.getItem("geroh-feed-seen")||0}catch(_){}
   var nNew=feedNow().filter(function(f){return f.at>seen&&f.uid!==fbUid}).length;
@@ -2019,7 +2019,7 @@ function menuSheet(){var m=$("mmodal"),p=$("mpanel");m.style.removeProperty("z-i
   r.appendChild(row(ico("dl"),"Export a briefing","Make the PDF with today’s conditions",function(){$("bExport").click()}));
   r.appendChild(row(ico("help"),"How to use","Tips and the guided tour",function(){$("bHelp").click()}));
   if(fbFs&&canWrite)r.appendChild(row(ico("trash"),"Clear several things","Tap things to pick them, then delete them together",startClear));
-  r.appendChild(row('<img class="mwwsc" src="img/wwsc.png" alt="">',"About Kestrel","Property of WWSC. Who made it, version",function(){setTimeout(aboutSheet,0)}));
+  r.appendChild(row('<img class="mwwsc" src="img/wwsc.png" alt="">',"About Kestrel","Built for WWSC. Who made it, version",function(){setTimeout(aboutSheet,0)}));
   p.appendChild(r);p.appendChild(h("div",{className:"xfoot"},[h("span",{className:"xmsg"}),h("button",{type:"button",className:"btn big",text:"Close",onclick:function(){m.hidden=true}})]))}
 $("bMenu").innerHTML=svgI('<path d="M4 7h16M4 12h16M4 17h16" '+S+'/>')+'<b class="fdot" hidden></b>';$("bMenu").onclick=menuSheet;
 (function(){var sp=$("splash");if(!sp)return;var t0=Date.now(),done=false;function close(){if(done)return;done=true;sp.classList.add("out");setTimeout(function(){sp.remove()},500)}
