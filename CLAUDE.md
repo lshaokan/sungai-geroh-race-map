@@ -84,6 +84,18 @@ Also opens from `#lifesavers` in the URL.
 - CSS classes are prefixed (`lchip`, `lsub`...) because the app already uses `.chip`, `.sub`, `.ro`.
 - Test: `tests/lifesavers.js`.
 
+## Schedule + Up next (Dec 2026)
+
+`var sched=(function(){...` (end of the script). Reads the Google Sheet "2026 WWSC Schedule", tab **2026 (3rd Dra)**
+(gid `366734477`, anyone with the link can view) as CSV straight from the browser when the app opens, every 5 minutes,
+and when the tab comes back; keeps the last good copy in localStorage (`kestrel-sched`) for no-signal use.
+If Marcus makes a new draft tab, change `GID`. `parse()` finds the "Day / Time" header row and the two
+"Latest Itinerary" columns (JuYo = Junior & Youngies at Murni, Edge = seniors at Nomad); half-hour rows with the same first line are joined.
+Staff prep days (Sat 12, Sun 13) are typed in `PREP`, lorry times in `LOADS` (from Marcus's screenshots).
+River activities are picked by the `RIVER` keyword test. Up next strip = `#upnext` inside the header plate (hidden on
+screens under 500 px tall); tap it, ☰ → Schedule, or `#schedule` opens the board `#sch`. `sched.mount(el)` draws the
+board into any element (for a future dashboard tab). Test: `tests/schedule.js` (no database needed).
+
 ## Pipeline
 
 1. **Staff ↔ tribe assignments**: built as the Lifesavers board (see above), PR from `claude/project-thread-uandb6`.

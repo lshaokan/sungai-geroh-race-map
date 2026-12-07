@@ -167,6 +167,83 @@
   #lsv .tribe .nm{font-size:16px}
   #lsv .lruns h2 small{display:none}
 }
+/* Up next strip (map) and Schedule board */
+.upnext{flex:1 0 100%;order:99;contain:inline-size;display:flex;align-items:center;gap:10px;margin:6px 0 0 -6px;padding:7px 10px 7px 8px;border:0;border-top:1px solid var(--line);background:none;font:inherit;color:var(--ink);text-align:left;cursor:pointer;min-width:0;border-radius:0 0 10px 10px}
+.upnext[hidden]{display:none}
+@media (hover:hover){.upnext:hover{background:var(--hover)}}
+.upnext .unk{display:flex;align-items:center;gap:5px;flex:none;font:700 11px/1 var(--map);letter-spacing:.08em;text-transform:uppercase;color:#fff;background:#2a6fdb;border-radius:6px;padding:5px 7px}
+.upnext .unk svg{width:15px;height:15px}
+.upnext.load .unk{background:#8a5a2b}
+.upnext.live .unk{background:var(--go);animation:unpulse 1.6s ease-in-out infinite}
+@keyframes unpulse{50%{box-shadow:0 0 0 4px rgba(26,154,75,.22)}}
+.upnext .unw{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;line-height:1.15}
+.upnext .unw b{font:700 14px var(--map);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upnext .unw small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.upnext .unt{flex:none;font:700 13px var(--map);font-variant-numeric:tabular-nums;color:var(--ink);background:var(--hover);border-radius:6px;padding:4px 7px}
+.tl{flex-wrap:wrap!important}
+@media (max-width:760px){.tl .brand{flex:1 1 0!important}.upnext{margin:4px 0 0 -12px;padding:6px 8px 4px 10px}}
+#sch{position:fixed;inset:0;z-index:72;overflow:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;background:#f2f4f7;color:var(--ink);font-family:var(--ui);font-size:15px;line-height:1.35}
+#sch[hidden]{display:none}
+#sch *{box-sizing:border-box}
+#sch .scwrap{max-width:860px;margin:0 auto;padding:calc(4px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+#sch .schd{display:flex;align-items:center;gap:10px;margin:0 -16px 12px;padding:8px 16px;position:sticky;top:0;z-index:2;background:rgba(242,244,247,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+#sch .scclose{width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;flex:none;color:var(--ink)}
+#sch .scclose svg{width:22px;height:22px}
+#sch .sckes{display:flex;align-items:center;gap:8px;padding:4px 12px 4px 2px;border-right:1px solid var(--line);flex:none}
+#sch .sckes svg{width:34px;height:26px}#sch .sckes b{font:700 17px/1 var(--map);letter-spacing:.17em}
+#sch h1{font:700 26px/1.05 var(--map);margin:0}
+#sch .scst{font-size:12px;color:var(--muted);font-weight:600}
+#sch .scsheet{margin-left:auto;font:700 13px var(--map);color:var(--race);text-decoration:none;border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 12px;white-space:nowrap}
+#sch .scup{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+#sch .sccard{display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:var(--ink);background:#fff;border:1px solid var(--line);border-left:5px solid #2a6fdb;border-radius:12px;padding:10px 12px;cursor:pointer;min-width:0}
+#sch .sccard.load{border-left-color:#8a5a2b}#sch .sccard.live{border-left-color:var(--go)}#sch .sccard.none{cursor:default;opacity:.6}
+#sch .sck{display:flex;align-items:center;gap:6px;font:700 11.5px var(--map);letter-spacing:.07em;text-transform:uppercase;color:#2a6fdb}
+#sch .sccard.load .sck{color:#8a5a2b}#sch .sccard.live .sck{color:var(--go)}
+#sch .sck svg{width:16px;height:16px}
+#sch .sccard>b{font:700 18px/1.15 var(--map)}
+#sch .scw{font-size:12.5px;color:var(--muted)}
+#sch .sccd{align-self:flex-start;margin-top:3px;font:700 14px var(--map);font-variant-numeric:tabular-nums;background:#111418;color:#fff;border-radius:6px;padding:3px 8px}
+#sch .sccard.live .sccd{background:var(--go)}
+#sch .sctabs{display:flex;gap:4px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:10px}
+#sch .sctabs button{flex:1;font:700 16px var(--map);border:0;background:none;color:var(--muted);padding:6px 10px;border-radius:9px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;line-height:1.05}
+#sch .sctabs button small{font:600 11.5px var(--ui);opacity:.8}
+#sch .sctabs button svg{width:18px;height:18px}
+#sch .sctabs button[aria-selected="true"]{background:var(--ink);color:#fff}
+#sch .scdays{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px;scrollbar-width:thin}
+#sch .scday{flex:0 0 auto;min-width:64px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;padding:5px 9px;font:inherit;cursor:pointer;text-align:center;line-height:1.1;position:relative}
+#sch .scday small{display:block;font-size:10.5px;color:var(--muted);font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+#sch .scday b{display:block;font:700 15px var(--map)}
+#sch .scday i{display:block;font:700 10px var(--ui);font-style:normal;color:var(--go);text-transform:uppercase}
+#sch .scday.prep{border-style:dashed}
+#sch .scday[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}#sch .scday[aria-pressed="true"] small{color:#c9d1dc}#sch .scday[aria-pressed="true"] i{color:#7ee2a3}
+#sch .scth{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 2px 8px}
+#sch .scth b{font:700 19px var(--map)}#sch .scth span{font-size:12.5px;color:var(--muted);font-weight:600}
+#sch .sclist,#sch .scload{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#sch .scrow,#sch .sclr{display:flex;gap:12px;padding:10px 12px;border-top:1px solid #edf0f4;position:relative}
+#sch .scrow:first-child,#sch .sclr:first-child{border-top:0}
+#sch .scrow[tabindex]{cursor:pointer}
+#sch .sct{flex:0 0 66px;display:flex;flex-direction:column;font-variant-numeric:tabular-nums;line-height:1.2}
+#sch .sct b{font:700 14px var(--map)}#sch .sct span{font-size:12px;color:var(--muted)}
+#sch .scm{flex:1;min-width:0}
+#sch .sch1{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#sch .sch1 b{font-weight:600;font-size:15px}
+#sch .scl{font-size:12.5px;color:var(--muted);margin-top:1px}
+#sch .scx{display:none;font-size:13px;color:#3b4552;margin-top:6px;padding:7px 9px;background:#f5f7fa;border-radius:8px}
+#sch .scrow.open .scx{display:block}
+#sch .scplus{font-style:normal;font-weight:700;color:var(--faint);margin-left:auto;font-size:16px;line-height:1}
+#sch .scrow.open .scplus{transform:rotate(45deg)}
+#sch .scr,#sch .scn,#sch .sclt{display:inline-flex;align-items:center;gap:3px;font:700 10.5px/1 var(--map);font-style:normal;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:3px 6px}
+#sch .scr{background:#e3f1fc;color:#1d5fc4}#sch .scr svg{width:13px;height:13px}
+#sch .scn{background:var(--go);color:#fff}
+#sch .sclt.ld{background:#f3e7da;color:#7a4a1e}#sch .sclt.ul{background:#e8ecf1;color:#3b4552}
+#sch .scrow.riv{background:#f3f9ff}#sch .scrow.riv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#2a6fdb}
+#sch .scrow.now,#sch .sclr.next{background:#eaf8ef}#sch .scrow.now::before,#sch .sclr.next::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--go)}
+#sch .scrow.past,#sch .sclr.past{opacity:.5}
+#sch .scd{font-size:12.5px;color:#3b4552;margin-top:3px}
+#sch .scempty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--muted)}
+@media (max-width:560px){#sch .sckes b,#sch .scsheet{display:none}#sch .sckes{padding-right:8px}#sch h1{font-size:23px}#sch .scup{grid-template-columns:1fr;gap:8px}#sch .sccard>b{font-size:16px}#sch .sctabs button{flex-direction:column;gap:1px;font-size:15px}#sch .sctabs button svg{display:none}#sch .sct{flex-basis:58px}}
+@media (prefers-reduced-motion:reduce){.upnext.live .unk{animation:none}}
+@media (max-height:500px){.upnext{display:none!important}}
 </style>
 </head>
 <body>
@@ -949,6 +1026,7 @@ body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoi
       <button class="xbtn mebtn" id="bMe" type="button" hidden></button>
       <button class="ib" id="bMenu" type="button" aria-label="More: layers, recent changes, export, help" title="More"></button>
       <button class="latest" id="bLatest" type="button" title="Latest briefing"></button>
+      <button class="upnext" id="upnext" type="button" hidden></button>
       <div class="pop plate" id="pLayers" hidden></div>
       <div class="pop plate" id="pHelp" hidden></div>
     </div>
@@ -2012,6 +2090,7 @@ function menuSheet(){var m=$("mmodal"),p=$("mpanel");m.style.removeProperty("z-i
   var nNew=feedNow().filter(function(f){return f.at>seen&&f.uid!==fbUid}).length;
   function row(icon,t,sub,fn,count){var b=h("button",{type:"button",className:"mrow",html:icon},[h("span",{},[h("b",{text:t}),h("small",{text:sub})])]);if(count)b.appendChild(h("span",{className:"mct",text:String(count)}));b.onclick=function(){m.hidden=true;fn()};return b}
   p.appendChild(h("h2",{text:"More"}));var r=h("div",{className:"mrows"});
+  r.appendChild(row(svgI('<rect x="3.5" y="5" width="17" height="15" rx="2" '+S+'/><path d="M3.5 10h17M8 3v4M16 3v4" '+S+'/>'),"Schedule","JuYo and Edge plans, what’s on the river next, lorry times",function(){sched.open()}));
   if(fbFs)r.appendChild(row(svgI('<path d="M3.6 12a8.4 8.4 0 1 0 2.5-6" '+S+'/><path d="M3 3.8V8h4.2" '+S+'/><path d="M12 7.6V12l3 2" '+S+'/>'),"Recent changes","What changed in the last 16 hours",openFeed,nNew));
   if(fbFs&&myRole==="admin")r.appendChild(row(ico("lock"),"Access codes","Make, share, pause or delete the codes for each group",function(){openAdmin("Codes")}));
   r.appendChild(row(ico("layers"),"Layers","Satellite, old markers, routes and more",function(){$("bLayers").click()}));
@@ -3664,6 +3743,164 @@ return{open:open,close:close,refresh:refresh};
 $("bLife").innerHTML=svgI('<circle cx="12" cy="12" r="8.5" '+S+' stroke-width="2.2"/><circle cx="12" cy="12" r="3.6" '+S+' stroke-width="2.2"/><path d="M5.9 5.9l3.5 3.5M18.1 5.9l-3.5 3.5M5.9 18.1l3.5-3.5M18.1 18.1l-3.5-3.5" '+S+' stroke-width="2.2"/>')+"<span>Lifesavers</span>";
 $("bLife").onclick=lsv.open;
 if(location.hash==="#lifesavers")setTimeout(lsv.open,600);
+/* ===== Schedule + Up next =====
+   Read live from the Google Sheet "2026 WWSC Schedule", tab "2026 (3rd Dra)" (anyone with the link can view):
+   the app downloads it as CSV when it opens and every 5 minutes, and keeps the last good copy on the device
+   for when there is no signal. JuYo = Junior & Youngies (Murni), Edge = The Edge, seniors (Nomad).
+   Staff prep days (Sat 12, Sun 13) and lorry times are typed in below (from Marcus's screenshots, 7 Dec).
+   sched.mount(el) draws the board into any element, so it can move into a dashboard tab later. */
+var sched=(function(){
+var SHEET="14fxoOIiczZqpHxFqy1uUbXFQefCmScc6Uh_ZZj3J0XE",GID="366734477";
+var URL_CSV="https://docs.google.com/spreadsheets/d/"+SHEET+"/export?format=csv&gid="+GID;
+var SKEY="kestrel-sched",CKEY="kestrel-sched-camp";
+var CAMPN={jy:"JuYo",ed:"Edge"},CAMPL={jy:"Junior & Youngies · Murni",ed:"Seniors · Nomad"};
+/* the river: keyword test on the activity name */
+var RIVER=/polar bear|river (briefing|test|race)|geroh|geruntum|swim meet|free play|final day race|river & quest|debris|scout/i;
+/* staff prep, typed from the River Safety plan: [start, end (minutes from midnight), what, where, more, side groups] */
+var PREP=[{date:[2026,11,12],tag:"D-1",th:"Staff prep: clear the rivers",it:[
+  [540,600,"Clear debris","Mak Cik Bridge + Murni"],[600,720,"Unloading","Murni & Nomad"],[720,780,"Lunch",""],
+  [780,1020,"Scout Geruntum + clear debris","Sg Geruntum","","Brittany: organise the River Safety packing list"],
+  [1020,1080,"Wash-up and rest",""],[1080,1140,"Dinner",""],[1140,1200,"Travel to Ipoh for church",""],[1200,1320,"Church","Ipoh"],
+  [1320,1380,"Supper",""],[1380,1410,"Travel back to Gopeng",""],[1410,1440,"Rest",""]]},
+ {date:[2026,11,13],tag:"D0",th:"Staff prep: scout Geroh, test race",it:[
+  [480,540,"Wake up and suit up","","","Khai and gang: travel to Ipoh church"],
+  [540,720,"Scout Middle–Lower Geroh + clear debris","Middle & Lower Geroh","Test the Geroh free-play exit points","Khai and gang: church"],
+  [720,780,"Lunch","","","Khai and gang: lunch at Ipoh"],
+  [780,810,"Rest","","","Brittany and Janice: to Ipoh to source more tubes, 1:00–4:00 PM\nKhai and gang: Ipoh to Gopeng"],
+  [810,840,"Suit up",""],[840,1020,"Middle Geroh Race","Middle Geroh","","Brittany: sourcing tubes until 4:00 PM"],
+  [1080,1140,"Wash-up and rest",""],[1140,1200,"Dinner",""],[1200,1380,"Packing",""],[1380,1440,"Rest",""]]}];
+/* lorries ("Key Loading/Unloading Times"): [date, minute, Loading|Unloading, where, lorries, departments] */
+var DA="Activities, Site, Décor, Sherpa, Merchandise, TuckShop, T&H, H&S, Outdoors, QM",DK="Kitchen, Site: TSS, Site",DM="Mix (unused items for Day 6 & 7): racks, stage, décor etc.";
+var LOADS=[[[2026,11,10],1140,"Loading","WWSC Shed Northwest","X3",DA],[[2026,11,11],600,"Unloading","Murni & Nomad","X3",DA],
+ [[2026,11,11],810,"Unloading","Murni & Nomad","X3",DA],[[2026,11,11],1140,"Loading","Central & No. 2","X4",DK],
+ [[2026,11,12],600,"Unloading","Murni & Nomad","X4",DK],[[2026,11,19],600,"Loading","Murni & Nomad","X1",DM],
+ [[2026,11,19],840,"Unloading","WWSC Shed Northwest","X1",DM],[[2026,11,20],300,"Loading","Murni & Nomad","X5",DA+", Kitchen, Site: TSS"],
+ [[2026,11,20],660,"Unloading","WWSC Shed Northwest, Central & No. 2","X5",DA+", Kitchen, Site: TSS"]];
+var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
+function dayMs(d){return Date.UTC(d[0],d[1],d[2])-8*3600e3}            /* midnight in Malaysia (UTC+8) */
+function at(d,m){return dayMs(d)+m*60e3}
+function now(){return window.__schedNow?window.__schedNow():Date.now()}
+function hm(m){m=((m%1440)+1440)%1440;var h=Math.floor(m/60),mm=m%60;return (h%12||12)+(mm?":"+(mm<10?"0":"")+mm:"")+(h<12?" AM":" PM")}
+function hmMs(t){var d=new Date(t+8*3600e3);return hm(d.getUTCHours()*60+d.getUTCMinutes())}
+function dlabel(d){var x=new Date(Date.UTC(d[0],d[1],d[2]));return DOW[x.getUTCDay()]+" "+d[2]}
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function left(ms){var m=Math.max(1,Math.round(ms/60e3));if(m<60)return m+" min";var h=Math.floor(m/60);if(h<24)return h+" h"+(m%60?" "+m%60+" min":"");var d=Math.floor(h/24);return d+" day"+(d>1?"s":"")+(h%24?" "+h%24+" h":"")}
+
+/* ---- reading the sheet ---- */
+function csvRows(t){var rows=[],row=[],f="",q=false,i,c;for(i=0;i<t.length;i++){c=t[i];
+  if(q){if(c==='"'){if(t[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+  else if(c==='"')q=true;else if(c===","){row.push(f);f=""}else if(c==="\n"||c==="\r"){if(c==="\r"&&t[i+1]==="\n")i++;row.push(f);rows.push(row);row=[];f=""}else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}return rows}
+function tmin(s){var m=/^\s*(\d{1,2}):(\d{2})\s*([AP]M)?/i.exec(s||"");if(!m)return -1;var h=+m[1];if(m[3])h=h%12+(/p/i.test(m[3])?12:0);return h*60+ +m[2]}
+var WD=/^(monday|tuesday|wednesday|thursday|friday|saturday|sunday)$/i;
+function clean(s){return String(s||"").replace(/[\w.+-]+@[\w-]+\.[\w.]+/g,"").replace(/ /g," ").replace(/[ \t]+\n/g,"\n").replace(/\n{2,}/g,"\n").trim()}
+/* rows are half-hour slots; a slot with the same first line as the one above (or an empty one) carries on the block above */
+function parse(t){var R=csvRows(t),hi=-1,cols=[],i;
+  for(i=0;i<R.length&&i<20;i++)if(/^day$/i.test((R[i][0]||"").trim())&&/^time/i.test((R[i][1]||"").trim())){hi=i;break}
+  if(hi<0)throw new Error("no Day / Time row");
+  R[hi].forEach(function(c,k){if(/itinerary/i.test(c)&&!/prev/i.test(c))cols.push(k)});
+  if(cols.length<2)throw new Error("no itinerary columns");
+  var days=[],cur=null,open={},last=-1;
+  function close(k){var b=open[k];if(b){cur[k].it.push(b);open[k]=null}}
+  for(i=hi+1;i<R.length;i++){var r=R[i],a=(r[0]||"").trim();
+    if(WD.test(a)){if(cur){close("jy");close("ed")}cur={n:days.length+1,jy:{th:clean(r[cols[0]]),it:[]},ed:{th:clean(r[cols[1]]),it:[]}};days.push(cur);last=-1;continue}
+    if(!cur||!/^\d+$/.test(a))continue;
+    var s=tmin(r[1]);if(s<0)continue;if(s<last-120)s+=1440;last=s;
+    var du=/^(\d+):(\d{2})/.exec(r[2]||""),len=du?(+du[1]*60+ +du[2]):30;if(!len)len=30;
+    [["jy",cols[0]],["ed",cols[1]]].forEach(function(p){var k=p[0],c=p[1],txt=clean(r[c]),loc=clean(r[c+1]),note=clean(r[c+2]),b=open[k];
+      if(!txt){if(b){b[1]=s+len;if(note&&b[5].indexOf(note)<0)b[5].push(note)}return}
+      var lines=txt.split("\n").map(function(x){return x.trim()}).filter(Boolean),head=lines[0],rest=lines.slice(1);
+      var key=head.replace(/[^\w ]/g,"").replace(/\s+/g," ").trim().toLowerCase();
+      if(b&&b._k===key){b[1]=s+len;if(loc&&!b[3])b[3]=loc;rest.forEach(function(x){if(b[4].indexOf(x)<0)b[4].push(x)});if(note&&b[5].indexOf(note)<0)b[5].push(note);return}
+      close(k);b=[s,s+len,head,loc,rest,note?[note]:[]];b._k=key;open[k]=b})}
+  if(cur){close("jy");close("ed")}
+  days.forEach(function(d){["jy","ed"].forEach(function(k){d[k].it=d[k].it.map(function(b){return [b[0],b[1],b[2],b[3],b[4].join("\n"),b[5].join("\n")]})})});
+  if(!days.length)throw new Error("no days");return days}
+
+/* ---- data: live sheet, else the copy on this device ---- */
+var data=null,state="wait",fetched=0,busy=false,subs=[];
+try{var c0=JSON.parse(localStorage.getItem(SKEY)||"null");if(c0&&c0.days){data=c0;state="saved"}}catch(_){}
+function load(){if(busy)return;busy=true;
+  fetch(URL_CSV,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(t){
+    var days=parse(t);data={days:days,at:Date.now()};state="live";fetched=Date.now();try{localStorage.setItem(SKEY,JSON.stringify(data))}catch(_){}
+  }).catch(function(){state=data?"saved":"none"}).then(function(){busy=false;changed()})}
+function changed(){subs.forEach(function(f){try{f()}catch(_){}})}
+/* every day shown on the board: two staff prep days, then camp days 1 to 6 (Mon 14 to Sat 19 Dec) */
+function days(){var out=PREP.map(function(p){return{date:p.date,tag:p.tag,prep:true,th:{jy:p.th,ed:p.th},it:{jy:p.it,ed:p.it}}});
+  for(var n=1;n<=6;n++){var sd=data&&data.days[n-1];out.push({date:[2026,11,13+n],tag:"Day "+n,th:{jy:sd?sd.jy.th:"",ed:sd?sd.ed.th:""},it:{jy:sd?sd.jy.it:[],ed:sd?sd.ed.it:[]}})}
+  return out}
+function isRiver(b){return RIVER.test(b[2])&&!/^(🍳|breakfast)/i.test(b[2])}
+/* what's coming: river activities (both camps, joined when they match) and lorries */
+function events(){var ev=[],seen={};
+  days().forEach(function(d){["jy","ed"].forEach(function(k){d.it[k].forEach(function(b){if(!isRiver(b))return;
+    var t=at(d.date,b[0]),key=t+"|"+b[2].replace(/[^\w]/g,"").toLowerCase();
+    if(seen[key]){if(seen[key].camp!==k&&seen[key].camp!=="staff")seen[key].camp="all";return}
+    var e={kind:"river",t:t,e:at(d.date,b[1]),what:b[2],where:b[3],camp:d.prep?"staff":k};seen[key]=e;ev.push(e)})})});
+  LOADS.forEach(function(l){ev.push({kind:"load",t:at(l[0],l[1]),e:at(l[0],l[1])+60*60e3,what:l[2]+" · "+l[4]+" lorry",where:l[3],dept:l[5]})});
+  return ev.sort(function(a,b){return a.t-b.t})}
+function nextOf(kind){var t=now(),ev=events().filter(function(e){return(!kind||e.kind===kind)&&e.e>t});return ev[0]||null}
+function campTxt(e){return e.camp==="all"?"JuYo + Edge":e.camp==="staff"?"Staff":CAMPN[e.camp]||""}
+function whenTxt(e){var t=now();if(e.t<=t)return "Now · until "+hmMs(e.e);return "in "+left(e.t-t)}
+function startTxt(e){var d=new Date(e.t+8*3600e3);return DOW[d.getUTCDay()]+" "+d.getUTCDate()+" Dec, "+hmMs(e.t)}
+
+var WAVE='<path d="M2 9c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 15c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+var LORRY='<path d="M2 6h11v9H2zM13 9h4.5l3.5 3.5V15h-8z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/><circle cx="6" cy="17" r="1.9" fill="currentColor"/><circle cx="17" cy="17" r="1.9" fill="currentColor"/>';
+var CAL='<rect x="3.5" y="5" width="17" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>';
+function ic(p){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+p+'</svg>'}
+
+/* ---- the Up next strip on the map ---- */
+var bar=null;
+function drawBar(){if(!bar)return;var e=nextOf();if(!e){bar.hidden=true;return}bar.hidden=false;
+  var live=e.t<=now();bar.className="upnext "+e.kind+(live?" live":"");
+  bar.innerHTML='<span class="unk">'+ic(e.kind==="river"?WAVE:LORRY)+(live?"Now":"Up next")+'</span><span class="unw"><b>'+esc(e.what)+'</b><small>'+esc(e.kind==="river"?campTxt(e)+(e.where?" · "+e.where:""):e.where)+'</small></span><span class="unt">'+esc(live?"until "+hmMs(e.e):left(e.t-now()))+'</span>';
+  bar.title=(live?"Now: ":"Up next: ")+e.what+", "+startTxt(e)+". Tap for the full schedule"}
+
+/* ---- the board ---- */
+var root=null,host=null,camp="jy",tab="day",di=null;
+try{camp=localStorage.getItem(CKEY)==="ed"?"ed":"jy"}catch(_){}
+function todayIdx(){var t=now(),ds=days();for(var i=0;i<ds.length;i++){var s=dayMs(ds[i].date)+5*3600e3;if(t>=s&&t<s+24*3600e3)return i}
+  return null}
+function stTxt(){if(state==="live")return "Live from the WWSC schedule sheet · checked "+hmMs(fetched);
+  if(state==="saved")return "No connection · showing the copy saved "+(data?startTxt({t:data.at}):"");
+  if(state==="none")return "Couldn’t reach the schedule sheet. Camp days show once you’re online.";return "Loading the schedule…"}
+function card(kind,label,nowL){var e=nextOf(kind);if(!e)return '<div class="sccard '+kind+' none"><span class="sck">'+ic(kind==="river"?WAVE:LORRY)+label+'</span><b>'+(kind==="river"&&!data?"Waiting for the sheet":"Nothing left")+'</b></div>';
+  var live=e.t<=now();return '<button type="button" class="sccard '+kind+(live?" live":"")+'" data-go="'+e.t+'" data-k="'+kind+'"><span class="sck">'+ic(kind==="river"?WAVE:LORRY)+(live?"Now · ":"")+label+'</span><b>'+esc(e.what)+'</b><span class="scw">'+esc(startTxt(e))+(e.where?" · "+esc(e.where):"")+(kind==="river"?" · "+campTxt(e):"")+'</span><span class="sccd">'+esc(whenTxt(e))+'</span></button>'}
+function rowHtml(b,d,i){var t=now(),s=at(d.date,b[0]),e=at(d.date,b[1]),cls="scrow",riv=isRiver(b);if(riv)cls+=" riv";if(t>=s&&t<e)cls+=" now";else if(t>=e)cls+=" past";
+  var more=(b[4]||"")+(b[5]?(b[4]?"\n":"")+b[5]:"");
+  return '<div class="'+cls+'" data-i="'+i+'"'+(more?' tabindex="0" role="button" aria-expanded="false"':'')+'><div class="sct"><b>'+hm(b[0])+'</b><span>'+hm(b[1])+'</span></div><div class="scm"><div class="sch1">'+(riv?'<i class="scr">'+ic(WAVE)+'River</i>':'')+(t>=s&&t<e?'<i class="scn">Now</i>':'')+'<b>'+esc(b[2])+'</b>'+(more?'<em class="scplus" aria-hidden="true">+</em>':'')+'</div>'+(b[3]?'<div class="scl">'+esc(b[3])+'</div>':'')+(more?'<div class="scx">'+esc(more).replace(/\n/g,"<br>")+'</div>':'')+'</div></div>'}
+function render(){if(!host)return;var ds=days();if(di==null){var ti=todayIdx();di=ti!=null?ti:now()<dayMs(ds[0].date)?0:ds.length-1}
+  var h='<div class="scup">'+card("river","Next on the river","On the river now")+card("load","Next lorry","Lorry now")+'</div>';
+  h+='<div class="sctabs" role="tablist"><button type="button" role="tab" data-camp="jy" aria-selected="'+(tab==="day"&&camp==="jy")+'">JuYo<small>Junior & Youngies</small></button><button type="button" role="tab" data-camp="ed" aria-selected="'+(tab==="day"&&camp==="ed")+'">Edge<small>Seniors</small></button><button type="button" role="tab" data-tab="load" aria-selected="'+(tab==="load")+'">'+ic(LORRY)+'Lorries</button></div>';
+  if(tab==="load"){var t=now(),nx=nextOf("load");h+='<div class="scload">';LOADS.forEach(function(l){var s=at(l[0],l[1]),past=s+3600e3<t,isN=nx&&nx.t===s;
+      h+='<div class="sclr'+(past?" past":"")+(isN?" next":"")+'"><div class="sct"><b>'+dlabel(l[0])+'</b><span>'+hm(l[1])+'</span></div><div class="scm"><div class="sch1"><i class="sclt '+(l[2]==="Loading"?"ld":"ul")+'">'+l[2]+'</i><b>'+l[4]+' lorry</b>'+(isN?'<i class="scn">'+esc(whenTxt(nx))+'</i>':'')+'</div><div class="scl">'+esc(l[3])+'</div><div class="scd">'+esc(l[5])+'</div></div></div>'});
+    h+='</div>'}
+  else{var d=ds[di],ti2=todayIdx();h+='<div class="scdays" role="group" aria-label="Day">';ds.forEach(function(x,i){h+='<button type="button" class="scday'+(x.prep?" prep":"")+'" data-d="'+i+'" aria-pressed="'+(i===di)+'"><small>'+esc(x.tag)+'</small><b>'+dlabel(x.date)+'</b>'+(i===ti2?'<i>Today</i>':'')+'</button>'});h+='</div>';
+    h+='<div class="scth"><b>'+esc(d.th[camp]||(d.prep?"":"Day "+(di-1)))+'</b><span>'+(d.prep?"River Safety staff, Junior + Senior":esc(CAMPL[camp]))+'</span></div>';
+    var it=d.it[camp];if(!it.length)h+='<div class="scempty">'+(state==="wait"?"Loading…":"Nothing here yet. It shows once the schedule sheet loads.")+'</div>';
+    else{h+='<div class="sclist">';it.forEach(function(b,i){h+=rowHtml(b,d,i)});h+='</div>'}}
+  host.innerHTML=h;if(root)root.querySelector(".scst").textContent=stTxt()}
+function scrollNow(){if(!host)return;var n=host.querySelector(".scrow.now")||host.querySelector(".sclr.next");if(n&&n.scrollIntoView)n.scrollIntoView({block:"center"})}
+function onClick(e){var b=e.target.closest("button,[data-i]");if(!b||!host.contains(b))return;
+  if(b.dataset.camp){camp=b.dataset.camp;tab="day";try{localStorage.setItem(CKEY,camp)}catch(_){}render();return}
+  if(b.dataset.tab){tab="load";render();scrollNow();return}
+  if(b.dataset.d){di=+b.dataset.d;render();return}
+  if(b.dataset.go){var t=+b.dataset.go,ds=days();if(b.dataset.k==="load"){tab="load"}else{tab="day";for(var i=0;i<ds.length;i++){var s=dayMs(ds[i].date);if(t>=s&&t<s+30*3600e3){di=i;break}}
+      var ev=nextOf("river");if(ev&&ev.camp!=="all"&&ev.camp!=="staff")camp=ev.camp}render();scrollNow();return}
+  if(b.dataset.i!=null&&b.classList.contains("scrow")&&b.querySelector(".scx")){var o=b.classList.toggle("open");b.setAttribute("aria-expanded",String(o))}}
+function mount(el){host=el;el.addEventListener("click",onClick);el.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches(".scrow[tabindex]")){e.preventDefault();onClick(e)}});subs.push(render);render()}
+function build(){root=document.createElement("div");root.id="sch";root.hidden=true;root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Schedule");
+  root.innerHTML='<div class="scwrap"><div class="schd"><button class="scclose" type="button" aria-label="Back to the map" title="Back to the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sckes" aria-hidden="true"><svg viewBox="1 5 30 23"><polygon points="1,11 12.5,11 16,6.5 19.5,11 31,11 23,17 18.5,17 16,27 13.5,17 9,17" fill="#111418"/><polygon points="16,6.5 19.5,11 12.5,11" fill="#1b4fd8"/></svg><b>KESTREL</b></div><div><h1>Schedule</h1><div class="scst"></div></div><a class="scsheet" href="https://docs.google.com/spreadsheets/d/'+SHEET+'/edit#gid='+GID+'" target="_blank" rel="noopener">Open the sheet</a></div><div class="scbody"></div></div>';
+  document.body.appendChild(root);root.querySelector(".scclose").onclick=close;root.addEventListener("keydown",function(e){if(e.key==="Escape")close()});mount(root.querySelector(".scbody"))}
+function open(){if(!root)build();di=null;root.hidden=false;load();render();scrollNow();try{root.querySelector(".scclose").focus({preventScroll:true})}catch(_){}}
+function close(){if(root)root.hidden=true;if(location.hash==="#schedule")try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}
+function start(el){bar=el;if(bar){bar.onclick=open;subs.push(drawBar);drawBar()}load();
+  setInterval(function(){drawBar();if(root&&!root.hidden)render()},30e3);
+  setInterval(function(){if(!document.hidden)load()},5*60e3);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-fetched>60e3)load()})}
+return{open:open,close:close,mount:mount,start:start,parse:parse,events:events,next:nextOf,load:load};
+})();
+sched.start($("upnext"));
+if(location.hash==="#schedule")setTimeout(sched.open,600);
 
 })();
 </script>
