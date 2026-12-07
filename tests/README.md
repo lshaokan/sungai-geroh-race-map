@@ -45,7 +45,7 @@ If the machine can't reach `www.gstatic.com` (cloud sessions block it), load the
    Browser tests log in with `TEST-<DEPARTMENT>` (filled in by `window.__tc`) unless a code is already in the box.
 
    ```bash
-   python3 rules-test.py "$ADMIN_CODE"   # database rules: expect "145/145 passed"
+   python3 rules-test.py "$ADMIN_CODE"   # database rules: expect "174/174 passed"
    ```
 
    ```bash

@@ -24,7 +24,7 @@ service cloud.firestore {
       return request.resource.data.get('x', null) == resource.data.get('x', null)
           && request.resource.data.get('y', null) == resource.data.get('y', null);
     }
-    function special(col) { return col in ['members', 'log', 'visits', 'leads', 'codes']; }
+    function special(col) { return col in ['members', 'log', 'visits', 'leads', 'codes', 'people']; }
     // A person = first name + last name + department (the same on every device they log in from).
     function myPk() { return get(me()).data.get('pk', ''); }
     // Department leads (set by admins, per person) can change anything their department put down.
@@ -91,6 +91,18 @@ service cloud.firestore {
         && ((request.resource.data.get('role', '') == 'guest' && newCode() == '')
             || (request.resource.data.get('role', '') == 'admin' && rescue(newCode()))
             || codeFits());
+      allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
+    }
+
+    // Who is registered (the People list on the home page): name, department and role only, never the code.
+    // Anyone logged in (guests too) can see it; each person writes only their own line, admins can tidy any line.
+    function personOk() { return request.resource.data.keys().hasOnly(['name', 'dept', 'role', 'at', 'pk'])
+        && goodName() && request.resource.data.get('dept', '') is string && request.resource.data.get('dept', '').size() <= 40
+        && request.resource.data.get('role', '') in ['guest', 'editor', 'lead', 'admin']; }
+    match /people/{uid} {
+      allow read: if isMember();
+      allow create, update: if personOk() && ((isMember() && request.auth.uid == uid
+        && request.resource.data.role == myRole()) || isAdmin());
       allow delete: if signedIn() && (request.auth.uid == uid || isAdmin());
     }
 
