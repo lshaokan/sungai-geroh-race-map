@@ -96,6 +96,15 @@ River activities are picked by the `RIVER` keyword test. Up next strip = `#upnex
 screens under 500 px tall); tap it, ☰ → Schedule, or `#schedule` opens the board `#sch`. `sched.mount(el)` draws the
 board into any element (for a future dashboard tab). Test: `tests/schedule.js` (no database needed).
 
+## Radar (live locations)
+
+Header button **Radar** (also ☰ → Radar, or `#radar` in the URL) opens a dark full-screen view (`body.radarmode`, `#radar`,
+code block `/* ---------- Radar:`): only the rivers and everyone sharing from River mode (`live` collection). Landmarks, icons and the
+map buttons are hidden. A sweep turns every 4 s (`rdFrame`) and pings each dot as it passes; range rings in metres; list of people with
+river + section; tap a name to go to them. No update for 3 min (`LIVE_STALE`) = grey dot with "last seen X min ago"; dots stay 6 h (`LIVE_MAX`)
+unless the person leaves River mode. Anyone who can open the app can view it (rules already allow reading `live` when signed in).
+Test: `tests/radar.js`. Tour step 2 and the River mode tour show a radar sweep (`artRadar`).
+
 ## Pipeline
 
 1. **Staff ↔ tribe assignments**: built as the Lifesavers board (see above), PR from `claude/project-thread-uandb6`.

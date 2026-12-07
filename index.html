@@ -650,6 +650,40 @@ textarea.inp{min-height:80px;resize:vertical;line-height:1.4}
 .rv-share[aria-pressed="true"]{background:#1a9a4b;color:#fff}
 @media (max-width:400px){.rv-exit span{display:none}.rv-exit{padding:0 16px}.rv-top .rv-help{width:50px}.rv-top{gap:6px}}
 .livedot text{paint-order:stroke;stroke:#fff;stroke-width:3px}
+.livedot .ldc{fill:#ff7a00}.livedot.stale .ldc{fill:#8a929c}.livedot.me .ldc{fill:#1b6fd8}.livedot.stale text{fill:#5b6573}
+.livedot .lping{fill:none;stroke:#ff7a00;stroke-width:2.5;opacity:0}.livedot.stale .lping{stroke:#aab3bf}.livedot.me .lping{stroke:#5b8cff}
+/* ---------- Radar: rivers and people only, dark, a sweep pings everyone ---------- */
+.rdbtn{background:#111418}.rdbtn .rdsw{transform-origin:12px 12px;animation:rdspin 4s linear infinite}
+@keyframes rdspin{to{transform:rotate(360deg)}}
+body.radarmode{--land:#070b10;--dot:#0f1a22;--water:#2f8fc4;--water-edge:#123a54;--road:#16212b;--road-edge:#16212b}
+.radarmode #hud,.radarmode #hint,.radarmode #bJoin,.radarmode #mtip{display:none!important}
+.radarmode #gSat,.radarmode #gDeck,.radarmode #gInk,.radarmode #gMarks,.radarmode #gWp,.radarmode #gItems,.radarmode #gNotes,.radarmode #gMe,.radarmode #gLines>g:not(.lay-rivers){display:none}
+.radarmode #gRiver>g:not(.sec),.radarmode #gRiver .glow{display:none}.radarmode #gRiver,.radarmode #gLines,.radarmode #gRoads{pointer-events:none}.radarmode #gLines{opacity:.35}
+.radarmode .livedot text{fill:#e9eef4;stroke:#070b10;font-size:13px}.radarmode .livedot.stale text{fill:#9aa3ae}.radarmode .livedot .ldc{stroke:#070b10}
+#radar{position:fixed;inset:0;z-index:30;pointer-events:none;color:#e9eef4;font-family:var(--ui)}
+#radar>*{pointer-events:auto}#radar .rdfx{pointer-events:none;position:absolute;inset:0;overflow:hidden}
+#rdSweep{position:absolute;border-radius:50%;background:conic-gradient(from 0deg,rgba(79,209,255,0) 0deg,rgba(79,209,255,0) 285deg,rgba(79,209,255,.07) 320deg,rgba(79,209,255,.26) 359deg,rgba(150,232,255,.75) 360deg);will-change:transform}
+#rdRings{position:absolute;inset:0;width:100%;height:100%}#rdRings circle{fill:none;stroke:rgba(79,209,255,.18);stroke-width:1}#rdRings line{stroke:rgba(79,209,255,.12);stroke-width:1}
+#rdRings text{fill:rgba(150,232,255,.55);font:600 11px var(--map);letter-spacing:.04em}
+.rdtop{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:rgba(12,18,25,.88);border:1px solid #1d2a36;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.rdtop button{font:600 14px var(--ui);color:#e9eef4;background:#18222d;border:1px solid #273543;border-radius:10px;min-height:44px;padding:0 14px;display:flex;align-items:center;gap:6px;cursor:pointer}
+.rdtop button:hover{background:#202d3a}.rdtop button svg{width:18px;height:18px}
+.rdtitle{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;line-height:1.1}
+.rdtitle b{font:700 17px var(--ui);letter-spacing:.22em;display:flex;align-items:center;gap:8px}.rdtitle b i{width:8px;height:8px;border-radius:50%;background:#3ddc84;box-shadow:0 0 0 0 rgba(61,220,132,.6);animation:rdlive 1.8s ease-out infinite}
+.rdtitle b i.off{background:#5b6573;animation:none}
+@keyframes rdlive{0%{box-shadow:0 0 0 0 rgba(61,220,132,.6)}100%{box-shadow:0 0 0 9px rgba(61,220,132,0)}}
+.rdtitle span{font:500 12.5px var(--ui);color:#9aa3ae;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#rdList{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));bottom:max(12px,env(safe-area-inset-bottom));max-height:32vh;overflow:auto;border-radius:14px;background:rgba(12,18,25,.9);border:1px solid #1d2a36;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);padding:6px}
+#rdList h4{margin:6px 8px 4px;font:700 11px var(--ui);letter-spacing:.14em;color:#7d8794;text-transform:uppercase}
+.rdrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:0;border-radius:10px;color:inherit;padding:8px;min-height:48px;cursor:pointer;font:inherit}
+.rdrow:hover{background:#18222d}.rdrow>i{width:12px;height:12px;border-radius:50%;background:#ff7a00;flex:none;box-shadow:0 0 0 3px rgba(255,122,0,.2)}
+.rdrow.stale>i{background:#8a929c;box-shadow:0 0 0 3px rgba(138,146,156,.2)}.rdrow.me>i{background:#1b6fd8;box-shadow:0 0 0 3px rgba(27,111,216,.3)}
+.rdrow span{flex:1;min-width:0;display:flex;flex-direction:column}.rdrow b{font:600 15px var(--ui);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rdrow small{font:500 12.5px var(--ui);color:#9aa3ae;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.rdrow em{font:600 12.5px var(--ui);font-style:normal;color:#3ddc84;white-space:nowrap}.rdrow.stale em{color:#9aa3ae}
+.rdempty{padding:12px 10px 14px;color:#9aa3ae;font:500 14px/1.4 var(--ui)}.rdempty b{display:block;color:#e9eef4;font-weight:600;margin-bottom:2px}
+@media (min-width:900px){#rdList{left:auto;top:calc(max(12px,env(safe-area-inset-top)) + 76px);width:300px;max-height:none;bottom:auto}.rdtop{right:max(12px,env(safe-area-inset-right))}}
+@media (max-width:520px){.rdtop button span{display:none}.rdtop button{padding:0 12px}}
+@media (prefers-reduced-motion:reduce){#rdSweep{display:none}.rdbtn .rdsw,.rdtitle b i{animation:none}}
 .rv-rec{width:58px;height:58px;border-radius:16px;background:#1b4fd8;color:#fff;display:grid;place-items:center;flex:none}
 .rv-rec svg{width:28px;height:28px}
 .rv-cross{position:absolute;width:40px;height:40px;pointer-events:none!important}
@@ -970,6 +1004,7 @@ body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoi
   .pophead .popdone{position:static;margin:0;display:block}
 }
 /* narrow phones: shorter River button so the header never squeezes the name */
+@media (max-height:500px){.tl .rbtn em{display:none}.tl{flex-wrap:nowrap}#hud{grid-template-columns:auto minmax(min(240px,100%),1fr) auto}}
 @media (max-width:429px) and (min-height:501px){.tl .rbtn em{display:none}
   #dock .tab span[data-short]{font-size:0;letter-spacing:0}#dock .tab span[data-short]::after{content:attr(data-short);font-size:10.5px}
 }
@@ -1022,6 +1057,7 @@ body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoi
       <button class="ib" id="bFeed" type="button" aria-label="Recent changes" title="Recent changes: the last 16 hours" hidden></button>
       <button class="xbtn" id="bExport" type="button" title="Export a PDF briefing"></button>
       <button class="xbtn rbtn" id="bRiver" type="button" title="River mode: report from the water with GPS"></button>
+      <button class="xbtn rdbtn" id="bRadar" type="button" title="Radar: where everyone on the river is right now"></button>
       <button class="xbtn lbtn" id="bLife" type="button" title="Lifesavers: who is on which tribe and position, and who has the throw bags"></button>
       <button class="xbtn mebtn" id="bMe" type="button" hidden></button>
       <button class="ib" id="bMenu" type="button" aria-label="More: layers, recent changes, export, help" title="More"></button>
@@ -1056,6 +1092,7 @@ body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoi
   <div id="hint" class="plate fade" role="status"></div>
   <button type="button" id="bJoin" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Log in to add things</button>
   <div id="river" hidden></div>
+  <div id="radar" hidden><div class="rdfx"><div id="rdSweep"></div><svg id="rdRings" aria-hidden="true"></svg></div><div class="rdtop" role="toolbar" aria-label="Radar"><button type="button" id="rdExit"></button><div class="rdtitle" aria-live="polite"><b><i></i>RADAR</b><span id="rdSum">Nobody sharing</span></div><button type="button" id="rdFit" title="Fit everyone on screen"></button></div><div id="rdList" aria-label="People on the radar"></div></div>
   <div id="lmodal" hidden><div class="xback" id="lback"></div><div class="xpanel plate" id="lpanel" role="dialog" aria-modal="true" aria-labelledby="ltitle"></div></div>
   <div id="amodal" hidden><div class="xback" onclick="this.parentNode.hidden=true"></div><div class="xpanel plate wide" id="apanel" role="dialog" aria-modal="true" aria-label="Admin"></div></div>
   <div id="mmodal" hidden><div class="xback" onclick="this.parentNode.hidden=true"></div><div class="xpanel plate" id="mpanel" role="dialog" aria-modal="true" aria-label="More"></div></div>
@@ -1373,7 +1410,7 @@ function applyLayers(){if(typeof renderLive==="function")setTimeout(renderLive,0
 }
 
 /* ---------- View ---------- */
-function pads(){if(riverOn&&rvEl("rvGrid"))return rvFree();var r=svg.getBoundingClientRect(),t=16,b=16,l=16,rt=16;
+function pads(){if(radarOn)return rdPads();if(riverOn&&rvEl("rvGrid"))return rvFree();var r=svg.getBoundingClientRect(),t=16,b=16,l=16,rt=16;
   [".tl",".tc"].forEach(function(s){var q=document.querySelector(s).getBoundingClientRect();if(q.height)t=Math.max(t,q.bottom-r.top+8)});
   var d=$("dock").getBoundingClientRect();if(d.height)b=Math.max(b,r.bottom-d.top+8);
   var tr=document.querySelector(".vstack").getBoundingClientRect();if(tr.width&&r.width>=1000)rt=Math.min(r.right-tr.left+8,r.width*.2);
@@ -1395,7 +1432,7 @@ function apply(){
   var rel=view.k/kfit,lv=forceLevel||(rel<1.8?1:rel<4.5?2:3);
   if(lv!==level||!svg.dataset.ready){level=lv;svg.dataset.level=lv;svg.dataset.ready=1;["lv1","lv2","lv3"].forEach(function(id,ix){$(id).setAttribute("aria-pressed",String(ix+1===lv))});renderItems()}
   else if(Math.abs(view.k-clusterK)/view.k>0.05)renderItems();
-  updScale();schedDeclutter();schedSat();if(riverOn)renderMe();if(tip)posTip();
+  updScale();schedDeclutter();schedSat();if(riverOn)renderMe();if(tip)posTip();if(radarOn)rdRings();
 }
 /* ---------- Preset landmarks: a small bubble first ("Rapid from Google Maps"), the full card on a second tap ---------- */
 var tip=null,LINEK={routes:"Extraction route",explore:"Exploration path",rivers:"River"};
@@ -2009,6 +2046,7 @@ document.addEventListener("keydown",function(e){var tag=(e.target.tagName||"").t
   if(e.key==="Escape"&&!$("xmodal").hidden){closeExport();return}
   if(e.key==="Escape"&&!$("lmodal").hidden){closeLatest();return}
   if(!$("pview").hidden){if(e.key==="Escape"){closePhoto();return}if(e.key==="ArrowLeft"){pvStep(-1);return}if(e.key==="ArrowRight"){pvStep(1);return}}
+  if(e.key==="Escape"&&radarOn&&$("mmodal").hidden&&tourI<0){exitRadar();return}
   if(e.key==="Escape"&&riverOn){if(!rvEl("rvSheet").hidden)rvEl("rvSheet").hidden=true;else exitRiver();return}
   if(e.key==="Escape"&&clearOn){endClear();return}
   if(e.key==="Escape"&&spider){spider=null;renderItems();return}
@@ -2093,6 +2131,7 @@ function menuSheet(){var m=$("mmodal"),p=$("mpanel");m.style.removeProperty("z-i
   r.appendChild(row(svgI('<rect x="3.5" y="5" width="17" height="15" rx="2" '+S+'/><path d="M3.5 10h17M8 3v4M16 3v4" '+S+'/>'),"Schedule","JuYo and Edge plans, what’s on the river next, lorry times",function(){sched.open()}));
   if(fbFs)r.appendChild(row(svgI('<path d="M3.6 12a8.4 8.4 0 1 0 2.5-6" '+S+'/><path d="M3 3.8V8h4.2" '+S+'/><path d="M12 7.6V12l3 2" '+S+'/>'),"Recent changes","What changed in the last 16 hours",openFeed,nNew));
   if(fbFs&&myRole==="admin")r.appendChild(row(ico("lock"),"Access codes","Make, share, pause or delete the codes for each group",function(){openAdmin("Codes")}));
+  if(fbFs)r.appendChild(row(svgI('<circle cx="12" cy="12" r="8.6" '+S+'/><path d="M12 12L18.1 5.9" '+S+'/>'),"Radar","Where everyone on the river is right now",enterRadar));
   r.appendChild(row(ico("layers"),"Layers","Satellite, old markers, routes and more",function(){$("bLayers").click()}));
   r.appendChild(row(ico("clock"),"Latest briefing","Open or download the most recent PDF",function(){$("bLatest").click()}));
   r.appendChild(row(ico("dl"),"Export a briefing","Make the PDF with today’s conditions",function(){$("bExport").click()}));
@@ -2120,7 +2159,7 @@ function renderLayers(){var p=$("pLayers");p.textContent="";p.appendChild(popDon
     p.appendChild(lrow(f,'<svg viewBox="-17 -17 34 34">'+token(TYPE[SAMPLE[f]])+'</svg>',FAM[f].name,n+" placed",n?function(){findNext(f)}:null))});
   p.appendChild(lrow("wp",'<svg viewBox="-17 -17 34 34">'+token(TYPE.waypoint)+'</svg>',"Waypoints",wps.size+" placed",wps.size?function(){findNext("wp")}:null));
   p.appendChild(lrow("ink",svgI(IC.pen),"Drawings and notes",ink.size+" on map",ink.size?function(){findNext("ink")}:null));
-  if(fbFs){var nl=liveNow().length;p.appendChild(lrow("live",'<svg viewBox="-12 -12 24 24"><circle r="9" fill="#ff7a00" stroke="#fff" stroke-width="2.5"/><circle r="3" fill="#fff"/></svg>',"Live locations",nl?nl+" sharing now":"Nobody sharing",nl?function(){findNext("live")}:null))}
+  if(fbFs){var nl=liveNow().length;p.appendChild(lrow("live",'<svg viewBox="-12 -12 24 24"><circle r="9" fill="#ff7a00" stroke="#fff" stroke-width="2.5"/><circle r="3" fill="#fff"/></svg>',"Radar · live locations",nl?nl+" on the radar":"Nobody sharing",nl?function(){findNext("live")}:null))}
   if(fbFs&&canWrite){var rb2=h("button",{type:"button",className:"btn",html:ico("undo")+"<span>Recently deleted</span>"});rb2.onclick=function(){closePops();binSheet()};p.appendChild(h("div",{className:"lrow hidrow"},[h("span",{text:"Deleted things stay here for 7 days"}),rb2]))}
   p.appendChild(h("h4",{text:"Background"}));
   p.appendChild(lrow("sat",'<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" fill="#2f5d3a"/><path d="M2 15c5-1 6-6 11-6s6 4 9 3v5a5 5 0 0 1-5 5H7a5 5 0 0 1-5-5z" fill="#4f7d4f"/><path d="M3 18c4-3 7-2 9-6s5-5 9-5" fill="none" stroke="#9fd3ff" stroke-width="2"/></svg>',"Satellite","Esri World Imagery, about 0.6 m per pixel"));
@@ -2645,7 +2684,7 @@ function rvItemSheet(kind,id){var o=kind==="item"?items.get(id):wps.get(id);if(!
 /* ---------- Guided tour ---------- */
 var TKEY="geroh-tour-done-v3",tourI=-1;
 function r3mark(){var L=LAYERS.filter(function(x){return x.id==="rapids"})[0];for(var i=0;i<L.pts.length;i++)if(L.pts[i].n==="Rapid 3")return "rapids:"+i;return null}
-/* The guided tour is five steps, the same for everyone: log in, add things, River mode, live GPS, briefing.
+/* The guided tour is five steps, the same for everyone: log in, the Radar, add things, River mode, briefing.
    Everything else is explained by tooltips and the Help page. */
 var TDOCK=["stop","strainer","station","ambulance","tube"];
 /* the log-in form fills itself in: first name, last name, access code, Log in */
@@ -2672,27 +2711,34 @@ function artDrag(){var a='<rect width="320" height="160" rx="12" fill="#f2f4f7"/
     a+='<circle cx="'+d[1]+'" cy="'+d[2]+'" r="8" fill="none" stroke="#111418" stroke-width="1.6" opacity="0">'+AN("r","8;8;20;20","0;"+t1+";"+(t1+.08).toFixed(2)+";1",D)+AN("opacity","0;0;.7;0;0","0;"+t1+";"+(t1+.01).toFixed(2)+";"+(t1+.08).toFixed(2)+";1",D)+'</circle>'});
   a+='<g>'+TR("translate","72 130;72 130;58 58;58 58;160 130;160 130;176 46;176 46;248 130;248 130;268 50;268 50;72 130","0;.04;.26;.3;.33;.36;.58;.62;.65;.68;.9;.94;1",D)+'<g transform="translate(4,4)">'+cursorG()+'</g></g>';
   return '<svg viewBox="0 0 320 160" aria-hidden="true">'+a+'</svg>'}
-/* live GPS: your dot and the team's dots float down the river */
-function artGps(){var a=ABG,D="9s";a+=rv(10);
-  [["You","#1b6fd8",.1,.55,1],["Aisha","#8a5a2b",.3,.8,0],["Ben","#d6283a",0,.4,0],["Wei","#1b4fd8",.45,.98,0]].forEach(function(p){
-    a+='<g>'+'<animateMotion dur="'+D+'" repeatCount="indefinite" keyPoints="'+p[2]+";"+p[3]+'" keyTimes="0;1" calcMode="linear" path="'+RV+'"/>'+
-      (p[4]?'<circle r="12" fill="#1b6fd8" opacity=".18">'+AN("r","8;14;8","0;.5;1","2s")+'</circle>':'')+
-      '<circle r="'+(p[4]?6:5)+'" fill="'+p[1]+'" stroke="#fff" stroke-width="2"/>'+
-      '<rect x="-17" y="-24" width="34" height="13" rx="6.5" fill="#fff" stroke="#d6dce5"/>'+txt(0,-14.5,p[0],7.5,700,"#111418","middle")+'</g>'});
-  a+='<rect x="236" y="92" width="74" height="20" rx="10" fill="#111418"/><circle cx="249" cy="102" r="4" fill="#3ddc84">'+AN("opacity","1;.3;1","0;.5;1","1.6s")+'</circle>'+txt(258,105.5,"Sharing",8.5,700,"#fff");
+/* the Radar: a sweep goes round and pings each person as it passes; a grey dot was last seen a few minutes ago */
+function artRadar(){var D="4s",cx=160,cy=60,a='<rect width="320" height="120" rx="12" fill="#070b10"/>';
+  a+='<path d="'+RV+'" fill="none" stroke="#123a54" stroke-width="11" stroke-linecap="round"/><path d="'+RV+'" fill="none" stroke="#2f8fc4" stroke-width="7" stroke-linecap="round"/>';
+  [28,56,84,112].forEach(function(r){a+='<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="none" stroke="#4fd1ff" stroke-opacity=".2"/>'});
+  a+='<path d="M'+cx+' 0V120M0 '+cy+'H320" stroke="#4fd1ff" stroke-opacity=".12"/>';
+  /* the beam: thin wedges that fade behind the leading edge (pointing up, turning clockwise) */
+  var bm='';for(var i=0;i<10;i++){var a0=-(i+1)*5,a1=-i*5,R=190,p=function(d){var r=(d-90)*Math.PI/180;return(cx+R*Math.cos(r)).toFixed(1)+" "+(cy+R*Math.sin(r)).toFixed(1)};
+    bm+='<path d="M'+cx+' '+cy+'L'+p(a0)+'L'+p(a1)+'Z" fill="#4fd1ff" opacity="'+(0.3*(1-i/10)).toFixed(3)+'"/>'}
+  bm+='<path d="M'+cx+' '+cy+'V-130" stroke="#96e8ff" stroke-width="1.6" opacity=".85"/>';
+  a+='<g>'+TR("rotate","0 "+cx+" "+cy+";360 "+cx+" "+cy,"0;1",D)+bm+'</g>';
+  [["You",42,85,"#1b6fd8",0],["Aisha",110,47,"#ff7a00",0],["Wei",205,70,"#ff7a00",0],["Ben · 6 min",246,77,"#8a929c",1]].forEach(function(d){
+    var t=((Math.atan2(d[1]-cx,-(d[2]-cy))*180/Math.PI+360)%360)/360,t1=Math.min(.99,t+.22),ring=d[4]?"#aab3bf":d[3]==="#1b6fd8"?"#5b8cff":"#ff7a00";
+    a+='<circle cx="'+d[1]+'" cy="'+d[2]+'" r="5" fill="none" stroke="'+ring+'" stroke-width="2" opacity="0">'+AN("r","5;5;19;19","0;"+t.toFixed(3)+";"+t1.toFixed(3)+";1",D)+AN("opacity","0;0;.95;0;0","0;"+t.toFixed(3)+";"+(t+.005).toFixed(3)+";"+t1.toFixed(3)+";1",D)+'</circle>';
+    a+='<circle cx="'+d[1]+'" cy="'+d[2]+'" r="5.5" fill="'+d[3]+'" stroke="#070b10" stroke-width="2"/><circle cx="'+d[1]+'" cy="'+d[2]+'" r="1.9" fill="#fff"/>'+txt(d[1]+9,d[2]+3.5,d[0],8.5,700,d[4]?"#9aa3ae":"#e9eef4")});
+  a+='<rect x="10" y="9" width="74" height="20" rx="6" fill="#0c1219" stroke="#1d2a36"/><circle cx="22" cy="19" r="3.4" fill="#3ddc84">'+AN("opacity","1;.35;1","0;.5;1","1.6s")+'</circle>'+txt(31,22.5,"RADAR",9,700,"#e9eef4");
   return '<svg viewBox="0 0 320 120" aria-hidden="true">'+a+'</svg>'}
 var TOUR=[];
 function buildTour(){var inn=fbFs&&canWrite;
   return [
   {el:"#bJoin",art:"login",t:"Log in to add things",b:inn?"You’re logged in. On another phone or laptop, log in with the same name and code to change your own things.":"Anyone can look. Tap Log in and type your name and department to comment. To add things, tap “I have an access code” and type the code your group gave you.",enter:function(){select(null);closePops();go(fitView())}},
-  {art:"gps",t:"See everyone on the river",b:"River mode shares your location automatically, so the team sees your dot move down the river. You see theirs too."},
+  {el:"#bRadar",art:"radar",t:"See everyone on the Radar",b:"River mode shares your location automatically. Tap Radar to see where everyone on the river is right now. A grey dot hasn’t updated for a few minutes.",enter:function(){closePops()}},
   {el:"#dock",art:"drag",t:"Drag icons onto the river",b:"Pick an icon from the bar at the bottom and drag it onto the river. It snaps to the nearest bank. Changes show for everyone in real time.",enter:function(){select(null)}},
   {el:"#bRiver",art:99,t:"River mode",b:"On the water, River mode gives you big buttons and follows your GPS. Report a hazard in two taps.",enter:function(){closePops()}},
   {el:"#bMenu",art:13,t:"Briefing PDF",b:"Before race day, open the menu ☰ and tap Export a briefing: the whole river, then one page per section.",enter:function(){closeExport()}}]}
 var RKEY="geroh-river-tour-done-v3";
 var RTOUR=[
  {art:100,wide:true,t:"The map follows you",b:"You’re the blue dot. Drag the map to put a report somewhere else; the blue button brings you back."},
- {el:"#rvShare",art:"gps",wide:true,t:"Your location is shared",b:"While River mode is on, the team sees your dot move down the river. Tap this button to stop sharing."},
+ {el:"#rvShare",art:"radar",wide:true,t:"You’re on the Radar",b:"While River mode is on, the team sees you on the Radar. Tap this button to stop sharing."},
  {el:"#rvGrid",art:101,wide:true,t:"Report in two taps",b:"Tap Hazard and pick the type. It drops where you are. Wrong button? Tap Undo on the banner."},
  {art:null,wide:true,t:"Before you launch",b:"",rows:[["finger","Wake the screen","Phones stop tracking while locked. Tap the screen before you report."],["river","Signal","SYNCNOTE"]]}
 ];
@@ -2705,7 +2751,7 @@ function riverTour(){if(tourI<0)startTour(RTOUR,"river")}
 function maybeRiverTour(){try{if(localStorage.getItem(RKEY))return}catch(_){return}setTimeout(function(){if(riverOn&&tourI<0&&rvEl("rvSheet").hidden)riverTour()},700)}
 function endTour(){clearInterval(tourTimer);document.body.classList.remove("tourjoin");$("tourArrow").hidden=true;$("tour").hidden=true;tourI=-1;if(tourKind==="river"){try{localStorage.setItem(RKEY,"1")}catch(_){}tourKind="main";tourList=TOUR;return}try{localStorage.setItem(TKEY,"1")}catch(_){}closePops();closeExport();select(null);dockShut=true;setTab("act");dockState();go(fitView())}
 function tourGo(i){if(i<0)return;if(i>=tourList.length){endTour();return}tourI=i;var st=tourList[i];document.body.classList.toggle("tourjoin",st.el==="#bJoin");if(st.enter)st.enter();
-  clearInterval(tourTimer);$("tourArrow").hidden=true;var c=$("tourCard");c.textContent="";c.classList.toggle("wide",!!st.wide);var art=h("div",{className:"art",html:st.art==="login"?artLogin():st.art==="drag"?artDrag():st.art==="gps"?artGps():st.art!=null?tourArt(st.art):""});if(st.art!=null)c.appendChild(art);
+  clearInterval(tourTimer);$("tourArrow").hidden=true;var c=$("tourCard");c.textContent="";c.classList.toggle("wide",!!st.wide);var art=h("div",{className:"art",html:st.art==="login"?artLogin():st.art==="drag"?artDrag():st.art==="radar"?artRadar():st.art!=null?tourArt(st.art):""});if(st.art!=null)c.appendChild(art);
   try{var asv=art.querySelector("svg");if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches&&asv.pauseAnimations){asv.setCurrentTime(2.6);asv.pauseAnimations()}}catch(_){}c.appendChild(h("h3",{id:"tourT",text:st.t}));if(st.b)c.appendChild(h("p",{text:st.b}));
   if(st.rows){var ul2=h("div",{className:"tlist"});st.rows.forEach(function(r){var txt2=r[2]==="SYNCNOTE"?(fbFs?"Reports reach everyone within a second or two, and wait on the phone through stretches with no signal.":"Right now reports are saved on this phone. Once the team’s shared plan is switched on, they’ll reach everyone automatically."):r[2];
       ul2.appendChild(h("div",{className:"trow",html:ico(r[0])},[h("div",{},[h("b",{text:r[1]}),h("span",{text:txt2})])]))});c.appendChild(ul2)}
@@ -2901,7 +2947,7 @@ $("pview").querySelector(".pv-del").onclick=function(){if(!PV)return;if(!window.
   var L=PV.list.filter(function(x){return x!==pid});if(!L.length){closePhoto();return}var i=Math.min(PV.i,L.length-1);viewPhoto(L[i],PV.caption,{list:L,i:i,kind:k,id:id})};
 (function(){var im=$("pview").querySelector("img"),sx=null;im.addEventListener("pointerdown",function(e){sx=e.clientX});im.addEventListener("pointerup",function(e){if(sx==null)return;var dx=e.clientX-sx;sx=null;if(Math.abs(dx)>50){pvStep(dx<0?1:-1)}});
   im.addEventListener("click",function(e){e.stopPropagation()})})();
-$("bExport").innerHTML=ico("dl")+"<span>Export</span>";$("bRiver").innerHTML=svgI('<path d="M2 9c3 0 3-2 6-2s3 2 6 2 3-2 6-2M2 15c3 0 3-2 6-2s3 2 6 2 3-2 6-2" '+S+' stroke-width="2.2"/>')+"<span>River<em> mode</em></span>";$("bRiver").onclick=enterRiver;$("bExport").onclick=openExport;$("xback").onclick=closeExport;
+$("bExport").innerHTML=ico("dl")+"<span>Export</span>";$("bRiver").innerHTML=svgI('<path d="M2 9c3 0 3-2 6-2s3 2 6 2 3-2 6-2M2 15c3 0 3-2 6-2s3 2 6 2 3-2 6-2" '+S+' stroke-width="2.2"/>')+"<span>River<em> mode</em></span>";$("bRiver").onclick=enterRiver;$("bRadar").innerHTML=svgI('<circle cx="12" cy="12" r="8.6" '+S+' stroke-width="2"/><circle cx="12" cy="12" r="4.3" '+S+' stroke-width="1.6" opacity=".55"/><g class="rdsw"><path d="M12 12L18.1 5.9" '+S+' stroke-width="2.2"/></g><circle cx="15.6" cy="15.2" r="1.7" fill="#ff7a00"/>')+"<span>Radar</span>";$("bRadar").onclick=enterRadar;$("rdExit").innerHTML=svgI('<path d="M15 6l-6 6 6 6" '+S+'/>')+"<span>Map</span>";$("rdExit").setAttribute("aria-label","Back to the map");$("rdExit").onclick=exitRadar;$("rdFit").innerHTML=svgI('<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" '+S+'/>')+"<span>Fit all</span>";$("rdFit").setAttribute("aria-label","Fit everyone on screen");$("rdFit").onclick=rdFit;$("bExport").onclick=openExport;$("xback").onclick=closeExport;
 
 /* ---------- Latest briefing: every export is kept with a frozen copy of the plan ---------- */
 var reports=[],lSel=0;
@@ -3039,9 +3085,10 @@ function watchLead(){if(leadOff){leadOff();leadOff=null}if(myRole==="lead"&&myLe
 function backfillDept(){if(!fbFs||myRole!=="admin")return;fbFs.collection("members").get().then(function(sn){var dep={},pks={};sn.forEach(function(d){var v=d.data()||{};if(v.dept)dep[d.id]=v.dept;var k=pkOfMember(v);if(k)pks[d.id]=k});var n=0;
   [["items",items],["waypoints",wps],["ink",ink]].forEach(function(p){p[1].forEach(function(o,id){var c=o&&o.cr;if(!c||!c.uid||n>=300)return;var up={};if(!c.dept&&dep[c.uid]){up["cr.dept"]=dep[c.uid];c.dept=dep[c.uid]}if(!c.pk&&pks[c.uid]){up["cr.pk"]=pks[c.uid];c.pk=pks[c.uid]}
     if(!Object.keys(up).length)return;n++;fbFs.doc(p[0]+"/"+id).update(up).catch(function(){})})})},function(){})}
-/* ---------- Live locations: people in River mode can share where they are; everyone with the link sees them ----------
+/* ---------- Live locations (the Radar): people in River mode share where they are; everyone with the link sees them.
+   No update for 3 minutes: the dot turns grey and says when it was last seen. It stays for 6 hours unless they stop sharing. ----------
    live/{uid} = {name,dept,x,y,acc,at}. Sent once a minute (also while standing still), or every 10 s while moving more than ~25 m. */
-var sharing=false,liveHb=null,liveLast=null,liveMap=new Map(),liveOff=null,LIVE_MAX=30*60e3;
+var sharing=false,liveHb=null,liveLast=null,liveMap=new Map(),liveOff=null,LIVE_MAX=6*3600e3,LIVE_STALE=3*60e3;
 function setShare(on,quiet){if(on){if(!fbFs){rvToast("Sharing needs the shared plan",false);return}if(!canWrite&&myRole!=="guest"){joinSheet("code");return}}
   sharing=!!on;try{localStorage.setItem("geroh-share",sharing?"1":"0")}catch(_){}var b=rvEl("rvShare");if(b)b.setAttribute("aria-pressed",String(sharing));
   clearInterval(liveHb);liveHb=null;
@@ -3054,11 +3101,52 @@ function liveNow(){var cut=Date.now()-LIVE_MAX,out=[];liveMap.forEach(function(v
 function startLive(){if(!fbFs)return;if(liveOff)liveOff();liveOff=fbFs.collection("live").where("at",">=",Date.now()-LIVE_MAX).onSnapshot(function(sn){
     sn.docChanges().forEach(function(c){if(c.type==="removed")liveMap.delete(c.doc.id);else{var v=c.doc.data()||{};if(typeof v.x==="number"&&typeof v.y==="number")liveMap.set(c.doc.id,{id:c.doc.id,name:String(v.name||"Someone").slice(0,40),dept:String(v.dept||""),x:v.x,y:v.y,acc:+v.acc||0,at:+v.at||0})}});renderLive()},function(){});
   setInterval(renderLive,30e3);try{if(localStorage.getItem("geroh-share")==="1"&&riverOn)setShare(true,true)}catch(_){}}
-function renderLive(){var g=$("gLive");if(!g)return;g.textContent="";posEls=posEls.filter(function(p){return p.kind!=="live"});if(!layerOn.live)return;var now=Date.now();
-  liveNow().forEach(function(v){var old=now-v.at>5*60e3,el=document.createElementNS(NS,"g");el.setAttribute("class","livedot");el.setAttribute("opacity",old?.45:1);
-    el.innerHTML='<circle r="10" fill="#ff7a00" stroke="#fff" stroke-width="3"/><circle r="3.4" fill="#fff"/><text x="14" y="4" style="font:700 12px var(--map)" fill="#111418"></text>';
-    var t=el.querySelector("text");t.textContent=v.name.split(/\s+/)[0]+" · "+agoTxt(v.at).replace(" ago","");var ti=document.createElementNS(NS,"title");ti.textContent=v.name+(v.dept?" ("+v.dept+")":"")+", last seen "+agoTxt(v.at);el.appendChild(ti);
+function renderLive(){var g=$("gLive");if(!g)return;g.textContent="";posEls=posEls.filter(function(p){return p.kind!=="live"});if(radarOn)rdList();if(!layerOn.live&&!radarOn)return;var now=Date.now();
+  (radarOn?rdAll():liveNow()).forEach(function(v){var old=now-v.at>LIVE_STALE,me=v.id===fbUid,el=document.createElementNS(NS,"g");el.setAttribute("class","livedot"+(old?" stale":"")+(me?" me":""));el.setAttribute("opacity",old?.8:1);el.setAttribute("data-id",v.id);
+    el.innerHTML='<circle class="lping" r="10"/><circle class="ldc" r="10" stroke="#fff" stroke-width="3"/><circle r="3.4" fill="#fff"/><text x="14" y="4" style="font:700 12px var(--map)" fill="#111418"></text>';
+    var t=el.querySelector("text"),first=me?"You":v.name.split(/\s+/)[0];t.textContent=old?first+(radarOn?" · last seen "+agoTxt(v.at):" · "+agoTxt(v.at).replace(" ago","")):first;var ti=document.createElementNS(NS,"title");ti.textContent=v.name+(v.dept?" ("+v.dept+")":"")+(old?", last seen ":", updated ")+agoTxt(v.at);el.appendChild(ti);
     g.appendChild(el);var pe={el:el,x:v.x,y:v.y,kind:"live"};posEls.push(pe);el.setAttribute("transform","translate("+v.x+","+v.y+") scale("+UIS/view.k+")")})}
+/* ---------- Radar: only the rivers and everyone sharing their location (anyone with the link can open it).
+   A sweep goes round every 4 s and pings each person as it passes. Grey = no update for 3 minutes. ---------- */
+var radarOn=false,rdRaf=0,rdT0=0,rdPrev=0,RD_T=4000,rdTick=0,rdBox=null;
+function rdAll(){var cut=Date.now()-LIVE_MAX,out=[];liveMap.forEach(function(v){if(v.at>=cut)out.push(v)});return out.sort(function(a,b){return b.at-a.at})}
+function rdWhere(v){var best=null;RIVER_KEYS.forEach(function(k){var d=distToRiver(RIVERS[k],v.x,v.y);if(!best||d<best.d)best={k:k,d:d}});
+  if(!best||best.d>60)return"Off the river";var Rv=RIVERS[best.k],p=Rv.P,bi=0,bd=1e9;for(var i=0;i<p.length;i++){var d=Math.hypot(p[i][0]-v.x,p[i][1]-v.y);if(d<bd){bd=d;bi=i}}
+  var sc=null;for(var j=0;j<Rv.SECS.length;j++)if(bi>=Rv.SECS[j].a&&bi<=Rv.SECS[j].b){sc=Rv.SECS[j];break}return Rv.name+(sc?" · "+sc.name:"")}
+function rdPads(){var r=svg.getBoundingClientRect(),t=16,b=16,l=16,rt=16,tp=document.querySelector(".rdtop").getBoundingClientRect(),ls=$("rdList").getBoundingClientRect();
+  if(tp.height)t=tp.bottom-r.top+12;if(ls.height){if(ls.left>r.width*.5)rt=r.right-ls.left+12;else b=r.bottom-ls.top+12}return{t:t,b:b,l:l,r:rt,w:r.width||800,h:r.height||600}}
+function rdCentre(){var p=rdPads();return{x:p.l+(p.w-p.l-p.r)/2,y:p.t+(p.h-p.t-p.b)/2,p:p}}
+function rdList(){var L=$("rdList");if(!L)return;var all=rdAll(),now=Date.now(),nLive=0,nOld=0;L.textContent="";
+  all.forEach(function(v){if(now-v.at>LIVE_STALE)nOld++;else nLive++});
+  $("rdSum").textContent=!all.length?"Nobody sharing right now":(nLive?nLive+" live":"Nobody live")+(nOld?" · "+nOld+" last seen":"");
+  document.querySelector(".rdtitle b i").classList.toggle("off",!nLive);
+  if(!all.length){L.appendChild(h("div",{className:"rdempty"},[h("b",{text:"Nobody on the radar yet"}),h("span",{text:"People show up here when they turn on River mode. Their phone shares where they are."})]));return}
+  L.appendChild(h("h4",{text:all.length===1?"1 person":all.length+" people"}));
+  all.forEach(function(v){var old=now-v.at>LIVE_STALE,me=v.id===fbUid;
+    var b=h("button",{type:"button",className:"rdrow"+(old?" stale":"")+(me?" me":""),title:"Show on the radar"},[h("i"),h("span",{},[h("b",{text:(me?"You · ":"")+v.name}),h("small",{text:(v.dept?v.dept+" · ":"")+rdWhere(v)})]),h("em",{text:old?agoTxt(v.at):"live"})]);
+    b.onclick=function(){go(rdCentreOn(v.x,v.y,Math.max(view.k,kfit*3)))};L.appendChild(b)})}
+function rdCentreOn(x,y,k){var c=rdCentre();return{k:k,tx:c.x-x*k,ty:c.y-y*k}}
+function rdFit(){var all=rdAll();if(!all.length){var f=fitView(),c=rdCentre(),k=f.k;go(rdCentreOn(BX+BW/2,BY+BH/2,Math.min(k,(c.p.w-c.p.l-c.p.r)/BW,(c.p.h-c.p.t-c.p.b)/BH)));return}
+  var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;all.forEach(function(v){x0=Math.min(x0,v.x);y0=Math.min(y0,v.y);x1=Math.max(x1,v.x);y1=Math.max(y1,v.y)});
+  var c=rdCentre(),aw=c.p.w-c.p.l-c.p.r,ah=c.p.h-c.p.t-c.p.b,k=Math.min(aw/(x1-x0+280),ah/(y1-y0+180));k=Math.max(kfit*.8,Math.min(kfit*6,k));go(rdCentreOn((x0+x1)/2,(y0+y1)/2,k))}
+/* range rings in metres around the middle of the screen */
+function rdRings(){var g=$("rdRings");if(!g||!radarOn)return;var c=rdCentre(),mpp=MPU/view.k,R=Math.hypot(c.p.w,c.p.h),want=Math.min(c.p.w-c.p.l-c.p.r,c.p.h-c.p.t-c.p.b)/5*mpp,step=25;
+  [25,50,100,200,250,500,1000,2000,5000].forEach(function(s){if(s<=want*1.25)step=s});var px=step/mpp,a='<line x1="'+c.x+'" y1="0" x2="'+c.x+'" y2="'+c.p.h+'"/><line x1="0" y1="'+c.y+'" x2="'+c.p.w+'" y2="'+c.y+'"/>';
+  for(var i=1;i*px<R&&i<40;i++){a+='<circle cx="'+c.x+'" cy="'+c.y+'" r="'+(i*px).toFixed(1)+'"/>';if(i<=6)a+='<text x="'+(c.x+4)+'" y="'+(c.y-i*px-4).toFixed(1)+'">'+(step*i>=1000?(step*i/1000)+" km":step*i+" m")+'</text>'}
+  g.innerHTML=a;var sw=$("rdSweep");sw.style.width=sw.style.height=2*R+"px";sw.style.left=(c.x-R)+"px";sw.style.top=(c.y-R)+"px";rdBox=c}
+/* each frame: turn the sweep, and ping anyone the beam just passed */
+function rdFrame(now){if(!radarOn)return;rdRaf=requestAnimationFrame(rdFrame);if(!rdBox)return;var ang=((now-rdT0)%RD_T)/RD_T*360,prev=rdPrev;rdPrev=ang;$("rdSweep").style.transform="rotate("+ang+"deg)";
+  if(rdReduce())return;var r=svg.getBoundingClientRect();
+  posEls.forEach(function(pe){if(pe.kind!=="live")return;var sx=view.tx+pe.x*view.k,sy=view.ty+pe.y*view.k,a=(Math.atan2(sx-rdBox.x,-(sy-rdBox.y))*180/Math.PI+360)%360;
+    if(prev<=ang?(a>prev&&a<=ang):(a>prev||a<=ang)){var c=pe.el.querySelector(".lping");if(c&&c.animate)c.animate([{transform:"scale(1)",opacity:.95},{transform:"scale(3.6)",opacity:0}],{duration:1500,easing:"cubic-bezier(.2,.7,.3,1)"})}})}
+function rdReduce(){return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}
+function enterRadar(){if(radarOn)return;if(riverOn)exitRiver();if(typeof lsv!=="undefined"&&lsv.close)try{lsv.close()}catch(_){}radarOn=true;closePops();closeExport();select(null);setArmed(null);setTool(null);hideTip();
+  document.body.classList.add("radarmode");$("radar").hidden=false;try{document.querySelector('meta[name="theme-color"]').setAttribute("content","#070b10")}catch(_){}
+  renderLive();requestAnimationFrame(function(){rdRings();rdFit();rdT0=performance.now();rdPrev=0;cancelAnimationFrame(rdRaf);rdRaf=requestAnimationFrame(rdFrame)});
+  clearInterval(rdTick);rdTick=setInterval(renderLive,5e3);try{$("rdExit").focus({preventScroll:true})}catch(_){}if(location.hash!=="#radar")try{history.replaceState(null,"","#radar")}catch(_){}}
+function exitRadar(){if(!radarOn)return;radarOn=false;cancelAnimationFrame(rdRaf);clearInterval(rdTick);rdBox=null;document.body.classList.remove("radarmode");$("radar").hidden=true;
+  try{document.querySelector('meta[name="theme-color"]').setAttribute("content","#f2f4f7")}catch(_){}if(location.hash==="#radar")try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}
+  renderLive();go(fitView());try{$("bRadar").focus({preventScroll:true})}catch(_){}}
 function startComments(){if(!fbFs)return;fbFs.collection("ccount").doc("all").onSnapshot(function(d){var n=(d.exists&&d.data().n)||{};var ch=JSON.stringify(n)!==JSON.stringify(cmCount);cmCount=n;if(ch){renderItems();renderPins();cmPaint()}},function(){})}
 function cmBump(key,v){if(!fbFs)return;var o={};o[key]=v;fbFs.collection("ccount").doc("all").set({n:o},{merge:true}).catch(function(){})}
 function cmWatch(key){if(cmSub&&cmSub.key===key)return cmSub;cmStop();var me=cmSub={key:key,list:null,off:null};
@@ -3901,6 +3989,8 @@ return{open:open,close:close,mount:mount,start:start,parse:parse,events:events,n
 })();
 sched.start($("upnext"));
 if(location.hash==="#schedule")setTimeout(sched.open,600);
+if(location.hash==="#radar")setTimeout(enterRadar,600);
+addEventListener("resize",function(){if(radarOn)rdRings()});
 
 })();
 </script>

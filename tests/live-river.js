@@ -1,7 +1,7 @@
 // Live GPS on the river: three people from different departments share from River mode while one drifts downstream,
 // one stands still at a rapid and one is on Geruntum. A laptop and a phone (not logged in) watch.
 // Checks: everyone's named dot shows, the moving dot follows the person, a person standing still stays "live",
-// old dots fade after 5 min and vanish after 30, and leaving River mode removes your dot.
+// old dots turn grey after 3 min and vanish after 6 hours, and leaving River mode removes your dot.
 //   NODE_OPTIONS="--require ./cdn-shim.js" node live-river.js      (takes ~2 minutes)
 const {chromium,devices}=require('playwright');
 const http=require('http');
@@ -18,7 +18,7 @@ let fails=0;const ok=(n,c,i)=>{if(!c)fails++;console.log((c?'PASS ':'FAIL ')+n+(
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 (async()=>{
 await rq('DELETE','/emulator'+BASE);await require('./emu/seed-codes.js').seed();
-const now=Date.now();await put('live/old6',{name:'Faded Five',dept:'Logistics',x:700,y:82,acc:5,at:now-6*60e3});await put('live/old31',{name:'Gone Thirty',dept:'H&S',x:650,y:100,acc:5,at:now-31*60e3});
+const now=Date.now();await put('live/old6',{name:'Faded Five',dept:'Logistics',x:700,y:82,acc:5,at:now-6*60e3});await put('live/old7h',{name:'Gone Seven',dept:'H&S',x:650,y:100,acc:5,at:now-7*3600e3});await put('live/old31',{name:'Grey Thirty',dept:'H&S',x:640,y:110,acc:5,at:now-31*60e3});
 const b=await chromium.launch();const errs=[];
 const sharer=async(first,last,dept,pos)=>{const ctx=await b.newContext({...devices['iPhone 13'],geolocation:ll(...pos),permissions:['geolocation']});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(first+': '+e.message));
   await p.addInitScript(init);await p.goto('http://localhost:8765/#join');await p.waitForTimeout(3800);
@@ -33,8 +33,8 @@ const viewer=async(n,opt)=>{const p=await (await b.newContext(opt)).newPage();p.
 const L=await viewer('laptop',{viewport:{width:1280,height:800}}),Ph=await viewer('phone',devices['iPhone 13']);
 const dots=p=>p.evaluate(()=>[...document.querySelectorAll('#gLive .livedot')].map(e=>{const m=/translate\(([-\d.]+),([-\d.]+)\)/.exec(e.getAttribute('transform'));return{name:e.querySelector('text').textContent.split(' · ')[0],x:+m[1],y:+m[2],op:+e.getAttribute('opacity')}}));
 for(const [n,p] of [['laptop',L],['phone',Ph]]){const d=await dots(p),names=d.map(x=>x.name).sort().join(',');
-  ok(n+' (not logged in) sees Pat, Sam, Siti and the 6-min-old dot',names==='Faded,Pat,Sam,Siti',names);
-  const f=d.find(x=>x.name==='Faded');ok(n+': 6-min-old dot is faded, 30-min-old one is hidden',f&&f.op<1&&!d.some(x=>x.name==='Gone'),d.map(x=>x.name+':'+x.op).join(' '));
+  ok(n+' (not logged in) sees Pat, Sam, Siti and the 6- and 31-min-old dots',names==='Faded,Grey,Pat,Sam,Siti',names);
+  const f=d.find(x=>x.name==='Faded');ok(n+': 6-min-old dot is grey and says when it was last seen, 7-hour-old one is hidden',f&&f.op<1&&!d.some(x=>x.name==='Gone'),d.map(x=>x.name+':'+x.op).join(' '));
   const s=d.find(x=>x.name==='Siti');ok(n+': Siti\'s dot is on Geruntum',s&&Math.hypot(s.x-1941,s.y+374)<3,s)}
 await L.screenshot({path:'live-river-laptop.png'});
 // Sam drifts downstream, one step every 11 s (~45-130 m each)
@@ -50,6 +50,6 @@ await sam.p.locator('#rvExit').tap();await sleep(2500);
 ok('Sam leaves River mode: his dot disappears for others',!(await dots(L)).some(x=>x.name==='Sam')&&!(await dots(Ph)).some(x=>x.name==='Sam'));
 ok('Sam\'s own phone shows that sharing stopped',await sam.p.evaluate(()=>localStorage.getItem('geroh-share'))==='0');
 // Siti's phone dies (tab closed without stopping)
-await siti.ctx.close();await sleep(2000);ok('Siti\'s phone dies: her dot stays as last seen (fades after 5 min, gone after 30)',(await dots(L)).some(x=>x.name==='Siti'));
+await siti.ctx.close();await sleep(2000);ok('Siti\'s phone dies: her dot stays as last seen (grey after 3 min, gone after 6 hours)',(await dots(L)).some(x=>x.name==='Siti'));
 ok('no page errors',errs.length===0,errs.slice(0,5));
 console.log('\n'+(fails?fails+' FAILED':'all passed'));await b.close();process.exit(fails?1:0)})();
