@@ -108,7 +108,7 @@ Test: `tests/radar.js`. Tour step 2 and the River mode tour show a radar sweep (
 ## Home page (dashboard, Dec 2026)
 
 Opens first after the loading screen (`var home=(function(){...`, end of the script, CSS `#home`, `.hview`). Dark, hard lines.
-Big **Open map** tile (mini map of both rivers, hazards, live dots), stats (Up next from `sched.next()`, people live on the river,
+Big **Open map** tile (mini map of both rivers, hazards, entry (blue) and exit (yellow) arrows, live dots), stats (Up next from `sched.next()`, people live on the river,
 hazards), then tiles: Lifesavers, Schedule, Radar, Latest briefing (newest `reports` doc), Gallery (`#hgal`: every photo on icons,
 waypoints and marker notes; tap = photo viewer, pin = show on map), People (`#hppl`), Recent changes, Admin. Profile button top right.
 Locked tiles are dashed with a lock: People needs a login, Admin needs an admin. `#map` in the URL skips home; the map header's **Home**

@@ -19,8 +19,8 @@ const pg=await b.newPage();await pg.goto('about:blank');
 const photos=await pg.evaluate(()=>[['#2f6d4f','#9bc7a8'],['#38506b','#a4c3dc'],['#5b4a33','#c9b28a'],['#2c5c6e','#8fd0dc'],['#47603a','#b6cf8f'],['#3a3f58','#9aa3d6']].map(([a,c],i)=>{const cv=document.createElement('canvas');cv.width=480;cv.height=360;const x=cv.getContext('2d');
   const g=x.createLinearGradient(0,0,0,360);g.addColorStop(0,c);g.addColorStop(1,a);x.fillStyle=g;x.fillRect(0,0,480,360);x.fillStyle='rgba(120,170,220,.75)';x.beginPath();x.moveTo(0,250+i*6);x.bezierCurveTo(160,190,300,320,480,230);x.lineTo(480,360);x.lineTo(0,360);x.fill();
   x.fillStyle='rgba(255,255,255,.85)';x.font='bold 26px sans-serif';x.fillText('Photo '+(i+1),20,40);return cv.toDataURL('image/jpeg',.8)}));await pg.close();
-const things=[['h1','strainer',1100,380,'Fallen tree'],['h2','wires',1010,140,'Low wire'],['h3','debris',930,90,''],['i1','firstaid',1060,300,'First aid tent'],['i2','stop',1150,410,''],['i3','tube',1000,110,'Tube drop']];
-for(const [i,[id,type,x,y,label]] of things.entries())await put('items/'+id,{type,x,y,label,photo:'p'+i,photos:['p'+i],cr:{by:'Aisha Rahman',at:now-i*36e5,uid:'u0',dept:'River Safety'}});
+const things=[['e1','entry',255,935,'In'],['e2','exit',455,420,'Out'],['h1','strainer',1100,380,'Fallen tree'],['h2','wires',1010,140,'Low wire'],['h3','debris',930,90,''],['i1','firstaid',1060,300,'First aid tent'],['i2','stop',1150,410,''],['i3','tube',1000,110,'Tube drop']];
+for(const [i,[id,type,x,y,label]] of things.entries())await put('items/'+id,id[0]==='e'?{type,x,y,label}:{type,x,y,label,photo:'p'+(i-2),photos:['p'+(i-2)],cr:{by:'Aisha Rahman',at:now-i*36e5,uid:'u0',dept:'River Safety'}});
 for(const [i,d] of photos.entries())await put('photos/p'+i,{data:d,at:now});
 const ppl=[['Aisha Rahman','River Safety',1097,385,0.2],['Ben Tan','River Safety',1064,320,0.5],['Wei Ling','H&S',1011,122,1],['Daniel Ong','Activities',902,78,7],['Siti Noor','River Safety',1941,-374,0.3]];
 for(const [i,p] of ppl.entries())await put('live/u'+i,{name:p[0],dept:p[1],x:p[2],y:p[3],acc:5,at:now-p[4]*60e3});
@@ -34,13 +34,14 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:13
   await p.addInitScript(w=>{window.__HOME=1;window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__schedNow=()=>Date.parse(w);try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}},WHEN);
   await p.goto('http://localhost:8765/');await p.addStyleTag({content:'.firebase-emulator-warning{display:none!important}'});await p.waitForTimeout(5000);
   const st=await p.evaluate(()=>{const H=document.getElementById('home');const q=s=>H.querySelector(s);return{vis:!!H&&!H.hidden,day:q('.hday').textContent,next:q('.hnext').innerText.replace(/\s+/g,' '),
-    live:q('.hlive .hbig').textContent,haz:q('.hhaz .hbig').textContent,riv:H.querySelectorAll('.hmm .hmr').length,dots:H.querySelectorAll('.hmm .hmlv').length,
+    live:q('.hlive .hbig').textContent,haz:q('.hhaz .hbig').textContent,riv:H.querySelectorAll('.hmm .hmr').length,dots:H.querySelectorAll('.hmm .hmlv').length,ex:[...H.querySelectorAll('.hmm .hmx')].map(e=>e.getAttribute('class')),
     tiles:[...H.querySelectorAll('.htile')].map(t=>t.dataset.go+(t.classList.contains('locked')?':locked':'')),me:q('.hme').innerText.replace(/\s+/g,' '),
     brief:q('[data-go="brief"]').innerText.replace(/\s+/g,' '),over:document.documentElement.scrollWidth>innerWidth||H.scrollWidth>H.clientWidth}});
   ok(n+': home opens first',st.vis);
   ok(n+': day line says camp day 2',/Camp day 2 of 6/.test(st.day),st.day);
   ok(n+': up next shows a countdown',/Up next|Happening now/i.test(st.next)&&!/Waiting/.test(st.next),st.next);
   ok(n+': 4 live on the river, 3 hazards',st.live==='4'&&st.haz==='3',[st.live,st.haz]);
+  ok(n+': mini map shows one entry and one exit arrow',JSON.stringify(st.ex)==='["hmx entry","hmx exit"]',st.ex);
   ok(n+': mini map draws both rivers and 5 people',st.riv===2&&st.dots===5,[st.riv,st.dots]);
   ok(n+': 8 tiles; People and Admin locked before login',st.tiles.length===8&&st.tiles.includes('people:locked')&&st.tiles.includes('admin:locked')&&st.tiles.includes('gallery')&&st.tiles.includes('radar'),st.tiles);
   ok(n+': briefing tile shows the latest conditions',/Marcus Lim/.test(st.brief)&&/River Medium/.test(st.brief),st.brief);
