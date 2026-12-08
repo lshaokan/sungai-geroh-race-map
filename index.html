@@ -4337,7 +4337,7 @@ function render(){if(!root||root.hidden)return;applyTheme();var li=loggedIn(),ad
    {go:"radar",icon:"radar",title:"Radar",sub:lc.live?lc.live+" on the river right now":"Where everyone on the river is",val:lc.live||null,cls:"orange"},
    {go:"brief",icon:"brief",title:"Latest briefing",subHtml:brSub},
    {go:"gallery",icon:"photo",title:"Gallery",sub:nph?"Every photo added on the map":"No photos yet. Add them on any icon or pin",val:nph||null},
-   {go:"people",icon:"ppl",title:"People",sub:li?(pplErr==="rules"?"Waiting for the new database rules":pp.length?"Everyone who has logged in, by department":"Who has logged in, by department"):"",val:li&&pp.length?pp.length:null,lock:!li,why:fbFs?"Log in to see who is registered":"Needs a connection"},
+   {go:"people",icon:"ppl",title:"People",sub:li?(pplErr==="rules"?"Waiting for the new database rules":"Other WWSC staff logged in to Kestrel"):"",val:li&&pp.length?pp.length:null,lock:!li,why:fbFs?"Log in to see who is registered":"Needs a connection"},
    {go:"feed",icon:"feed",title:"Recent changes",sub:nf?nf+" in the last 16 hours":"What changed in the last 16 hours",val:nf||null,lock:!fbFs,why:"Needs a connection"},
    {go:"admin",icon:"admin",title:"Admin",sub:"Access codes, activity, visits, people",lock:!adm,why:li?"Admins only":"Admins only · log in with an admin code"}];
   root.querySelector(".hnav").innerHTML=T.map(tile).join("")}
@@ -4403,7 +4403,7 @@ function mkView(id,title,sub){var v=document.createElement("div");v.id=id;v.clas
   v.innerHTML='<div class="hvw"><div class="hvhd"><button type="button" class="hvback" aria-label="Back to home" title="Back to home">'+ic("back")+'</button><div class="hvt"><b>'+esc(title)+'</b><small class="hvsub">'+esc(sub)+'</small></div></div><div class="hvbody"></div></div>';
   v.querySelector(".hvback").onclick=function(){v.hidden=true};v.classList.toggle("light",!isDark());v.addEventListener("keydown",function(e){if(e.key==="Escape"&&$("pview").hidden)v.hidden=true});document.body.appendChild(v);return v}
 function ago(t){if(!t)return"";var m=Math.round((Date.now()-t)/60e3);if(m<2)return"active now";if(m<60)return"active "+m+" min ago";var hh=Math.round(m/60);if(hh<24)return"active "+hh+" h ago";var d=Math.round(hh/24);return"active "+d+" day"+(d>1?"s":"")+" ago"}
-function peopleView(){if(!pv){pv=mkView("hppl","People","Everyone who has logged in");var b=pv.querySelector(".hvbody");
+function peopleView(){if(!pv){pv=mkView("hppl","People","Other WWSC staff logged in to Kestrel");var b=pv.querySelector(".hvbody");
     b.innerHTML='<input type="search" class="hsearch" placeholder="Search names or departments" aria-label="Search people"><div class="hplist"></div>';b.querySelector("input").addEventListener("input",paintPeople)}
   pv.hidden=false;paintPeople();try{pv.querySelector(".hvback").focus({preventScroll:true})}catch(_){}}
 function paintPeople(){if(!pv)return;var q=pv.querySelector(".hsearch").value.trim().toLowerCase(),all=people1(),L=pv.querySelector(".hplist");
