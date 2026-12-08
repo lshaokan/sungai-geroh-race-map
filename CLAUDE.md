@@ -103,6 +103,7 @@ code block `/* ---------- Radar:`): only the rivers and everyone sharing from Ri
 map buttons are hidden. A sweep turns every 4 s (`rdFrame`) and pings each dot as it passes; range rings in metres; list of people with
 river + section; tap a name to go to them. No update for 3 min (`LIVE_STALE`) = grey dot with "last seen X min ago"; dots stay 6 h (`LIVE_MAX`)
 unless the person leaves River mode. Anyone who can open the app can view it (rules already allow reading `live` when signed in).
+**Hazards view** (8 Dec): the home Hazards tile (or `#hazards`) opens the same radar with `body.radarhaz` (`enterRadar("haz")`, `rdHaz`): hazards are yellow diamonds in `#gRdHaz` (taps go through `endPtr`, because the svg captures the pointer), a card with type, place, note, photo, Show on map (`exitRadar(true)` stays on the map), the hazard list, and a Strainer photos link (`home.gallery("Strainer")`). Test: `tests/hazards-gallery.js`.
 Test: `tests/radar.js`. Tour step 2 and the River mode tour show a radar sweep (`artRadar`).
 
 ## Home page (dashboard, Dec 2026)
@@ -110,7 +111,7 @@ Test: `tests/radar.js`. Tour step 2 and the River mode tour show a radar sweep (
 Opens first after the loading screen (`var home=(function(){...`, end of the script, CSS `#home`, `.hview`). Dark, hard lines.
 Big **Open map** tile (mini map of both rivers and the entry (blue) and exit (yellow) arrows, hazards and live dots; no "things placed" count (Marcus, 8 Dec), plus a River mode button that opens the map in River mode), stats (Up next from `sched.next()`, people live on the river,
 hazards), then tiles: Lifesavers, Schedule, Radar, Latest briefing (newest `reports` doc), Gallery (`#hgal`: every photo on icons,
-waypoints and marker notes; tap = photo viewer, pin = show on map), People (`#hppl`), Recent changes, Admin. Profile button top right.
+waypoints and marker notes; tap = photo viewer, pin = show on map; type chips All / All hazards / each type, `gallery(filter)`), People (`#hppl`), Recent changes, Admin. Profile button top right.
 Locked tiles are dashed with a lock: People needs a login, Admin needs an admin. `#map` in the URL skips home; the map header's **Home**
 button (`#bHome`, it replaced the Radar button, 8 Dec), the logo and ☰ → Home bring it back. Radar is opened from home or ☰.
 Theme: home, Gallery and People are light by day and dark after sunset at Gopeng (`sunTimes`, `isDark`); the Auto / Light / Dark button
