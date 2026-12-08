@@ -4237,12 +4237,12 @@ function miniMap(){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;RIVER_KEYS.forEach(function
   RIVER_KEYS.forEach(function(k){var d="M"+RIVERS[k].P.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join("L");
     a+='<path d="'+d+'" class="hmr0" stroke-width="'+(sw*5).toFixed(1)+'"/><path d="'+d+'" class="hmr" stroke-width="'+(sw*1.6).toFixed(1)+'"/>'});
   RIVER_KEYS.forEach(function(k){var p=RIVERS[k].P,s=p[0],e=p[p.length-1];a+='<circle cx="'+s[0]+'" cy="'+s[1]+'" r="'+(sw*3)+'" class="hmend"/><rect x="'+(e[0]-sw*3)+'" y="'+(e[1]-sw*3)+'" width="'+(sw*6)+'" height="'+(sw*6)+'" class="hmend"/>'});
-  /* only the rivers and the entry / exit arrows here (Marcus, 8 Dec): nothing else placed on the map */
+  items.forEach(function(it){var t=TYPE[it.type];if(t&&t.fam==="hazard"){var r=sw*6;a+='<path class="hmhz" d="M'+it.x+' '+(it.y-r)+'L'+(it.x+r)+' '+it.y+'L'+it.x+' '+(it.y+r)+'L'+(it.x-r)+' '+it.y+'Z"/>'}});
   /* entry and exit points: the same slim arrows as on the full map (entry cyan-blue pointing left, exit yellow pointing right) */
   items.forEach(function(it){if(it.type!=="entry"&&it.type!=="exit")return;var ad=it.type==="entry"?"M12 0H-11M-3.5-7.5L-11.5 0-3.5 7.5":"M-12 0H11M3.5-7.5L11.5 0 3.5 7.5",sc=(sw*0.62).toFixed(2);
     a+='<g class="hmx '+it.type+'" transform="translate('+it.x+','+it.y+') scale('+sc+')"><path d="'+ad+'" class="hmxo"/><path d="'+ad+'" class="hmxc"/></g>'});
+  var t0=Date.now();liveMap.forEach(function(v){if(t0-v.at>LIVE_MAX)return;var old=t0-v.at>LIVE_STALE;a+='<g class="hmlv'+(old?" old":"")+'" transform="translate('+v.x+','+v.y+')"><circle r="'+(sw*7)+'" class="hmping"/><circle r="'+(sw*3.2)+'" class="hmdot"/></g>'});
   return a+'</svg>'}
-function placed(){var n=0;items.forEach(function(){n++});wps.forEach(function(){n++});return n}
 function liveCounts(){var t=Date.now(),a=0,o=0;liveMap.forEach(function(v){if(t-v.at>LIVE_MAX)return;if(t-v.at>LIVE_STALE)o++;else a++});return{live:a,old:o}}
 function leftTxt(ms){var m=Math.max(1,Math.round(ms/60e3));if(m<60)return m+" min";var h2=Math.floor(m/60);if(h2<24)return h2+" h"+(m%60?" "+m%60+" min":"");var d=Math.floor(h2/24);return d+" day"+(d>1?"s":"")+(h2%24?" "+h2%24+" h":"")}
 function campOf(e){return e.camp==="all"?"JuYo + Edge":e.camp==="staff"?"Staff":e.camp==="jy"?"JuYo":e.camp==="ed"?"Edge":""}

@@ -48,7 +48,9 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:13
     ok(n+': moving the exit on the map moves it on the home map too',t0!==t1&&/translate\(470,690\)/.test(t1),[t0,t1]);
     await put('items/e2',{type:'exit',x:448.2,y:669,label:''});await p.waitForTimeout(800)}
   ok(n+': no "Main feature" tag',!(await p.evaluate(()=>/main feature/i.test(document.querySelector('#home .hmap').textContent))));
-  ok(n+': mini map draws both rivers, no hazards or people',st.riv===2&&st.dots===0&&await p.evaluate(()=>!document.querySelector('#home .hmm .hmhz')),[st.riv,st.dots]);
+  const nhz=await p.evaluate(()=>document.querySelectorAll('#home .hmm .hmhz').length),sub=await p.evaluate(()=>document.querySelector('#home .hmapx small').textContent);
+  ok(n+': mini map draws both rivers, 3 hazards and the live people',st.riv===2&&st.dots>=4&&nhz===3,[st.riv,st.dots,nhz]);
+  ok(n+': no "things placed" words on the tile',!/placed/i.test(sub),sub);
   ok(n+': 8 tiles; People and Admin locked before login',st.tiles.length===8&&st.tiles.includes('people:locked')&&st.tiles.includes('admin:locked')&&st.tiles.includes('gallery')&&st.tiles.includes('radar'),st.tiles);
   ok(n+': briefing tile shows the latest conditions',/Marcus Lim/.test(st.brief)&&/River Medium/.test(st.brief),st.brief);
   ok(n+': nothing sticks out sideways',!st.over);
