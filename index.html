@@ -287,7 +287,7 @@
 .hmr{fill:none;stroke:#7fb0ff;stroke-linecap:round;stroke-linejoin:round}
 .hmend{fill:#0b1220;stroke:#7fb0ff;stroke-width:3}
 .hmhz{fill:var(--hy);stroke:#0b1220;stroke-width:2}
-.hmx path{stroke-linecap:round;stroke-linejoin:round}.hmx path:first-child{fill:none}.hmx.entry path{stroke:#4d8dff}.hmx.entry path+path{fill:#4d8dff;stroke:#4d8dff}.hmx.exit path{stroke:#ffc300}.hmx.exit path+path{fill:#ffc300;stroke:#ffc300}
+.hmx path{fill:none;stroke-linecap:round;stroke-linejoin:round}.hmxo{stroke:#0b1220;stroke-opacity:.8;stroke-width:7}.hmxc{stroke-width:4.2}.hmx.entry .hmxc{stroke:#22d3ee}.hmx.exit .hmxc{stroke:#ffc300}
 .hmdot{fill:var(--ho);stroke:#fff;stroke-width:2.5}.hmlv.old .hmdot{fill:#8a929c}
 .hmping{fill:none;stroke:var(--ho);stroke-width:2;opacity:0;transform-box:fill-box;transform-origin:center;animation:hping 2.4s ease-out infinite}
 .hmlv.old .hmping{display:none}
@@ -337,7 +337,7 @@
 @media (max-width:620px){.hhd{gap:10px;min-height:50px;margin-bottom:12px}.hbrand{padding-right:10px}.hbrand b{font-size:16px;letter-spacing:.17em}.hbrand svg{width:28px;height:22px}
   .hctx b{display:none}.hctx .hday{font-size:13px;white-space:normal;line-height:1.2}.hst{display:none}
   .hme{padding:4px;border-radius:6px}.hme span{display:none}
-  .hgrid,.hnav{gap:10px}.hmap{min-height:236px}.hmmw{inset:72px 14px 64px 14px}.hmapx{left:16px;top:16px;right:16px;gap:5px}.hmapx b{font-size:30px}.hmapx small{display:none}
+  .hgrid,.hnav{gap:10px}.hmap{min-height:236px}.hmmw{inset:58px 14px 64px 14px}.hmapx{left:16px;top:16px;right:16px;gap:5px}.hmapx b{font-size:30px}.hmapx small{display:none}
   .hmapgo{left:16px;right:16px;bottom:16px;justify-content:center;padding:13px}
   .hstat{min-height:112px;padding:13px}.hbig{font-size:32px}.hsub{font-size:13px}
   .htile{min-height:136px;padding:13px}.hti{width:36px;height:36px;margin-bottom:4px}.htile b{font-size:17px}.htile small{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -4196,12 +4196,9 @@ function miniMap(){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;RIVER_KEYS.forEach(function
     a+='<path d="'+d+'" class="hmr0" stroke-width="'+(sw*5).toFixed(1)+'"/><path d="'+d+'" class="hmr" stroke-width="'+(sw*1.6).toFixed(1)+'"/>'});
   RIVER_KEYS.forEach(function(k){var p=RIVERS[k].P,s=p[0],e=p[p.length-1];a+='<circle cx="'+s[0]+'" cy="'+s[1]+'" r="'+(sw*3)+'" class="hmend"/><rect x="'+(e[0]-sw*3)+'" y="'+(e[1]-sw*3)+'" width="'+(sw*6)+'" height="'+(sw*6)+'" class="hmend"/>'});
   items.forEach(function(it){var t=TYPE[it.type];if(t&&t.fam==="hazard"){var r=sw*6;a+='<path class="hmhz" d="M'+it.x+' '+(it.y-r)+'L'+(it.x+r)+' '+it.y+'L'+it.x+' '+(it.y+r)+'L'+(it.x-r)+' '+it.y+'Z"/>'}});
-  /* entry and exit points: slim arrows, blue pointing into the river, yellow pointing out of it */
-  items.forEach(function(it){if(it.type!=="entry"&&it.type!=="exit")return;var bx=null,bd=1e18;RIVER_KEYS.forEach(function(k){RIVERS[k].P.forEach(function(p){var d=(p[0]-it.x)*(p[0]-it.x)+(p[1]-it.y)*(p[1]-it.y);if(d<bd){bd=d;bx=p}})});
-    var dx=bx?bx[0]-it.x:0,dy=bx?bx[1]-it.y:1,L=Math.hypot(dx,dy)||1;dx/=L;dy/=L;if(it.type==="exit"){dx=-dx;dy=-dy}
-    var len=sw*14,cx=it.x,cy=it.y,x0=cx-dx*len/2,y0=cy-dy*len/2,x1=cx+dx*len/2,y1=cy+dy*len/2,hw=sw*3.4,hl=sw*5,
-      hx=x1-dx*hl,hy=y1-dy*hl,px=-dy*hw,py=dx*hw,f=function(n){return n.toFixed(1)};
-    a+='<g class="hmx '+it.type+'"><path d="M'+f(x0)+' '+f(y0)+'L'+f(hx)+' '+f(hy)+'" stroke-width="'+f(sw*1.9)+'"/><path d="M'+f(x1)+' '+f(y1)+'L'+f(hx+px)+' '+f(hy+py)+'L'+f(hx-px)+' '+f(hy-py)+'Z" stroke-width="'+f(sw*1.2)+'"/></g>'});
+  /* entry and exit points: the same slim arrows as on the full map (entry cyan-blue pointing left, exit yellow pointing right) */
+  items.forEach(function(it){if(it.type!=="entry"&&it.type!=="exit")return;var ad=it.type==="entry"?"M12 0H-11M-3.5-7.5L-11.5 0-3.5 7.5":"M-12 0H11M3.5-7.5L11.5 0 3.5 7.5",sc=(sw*0.62).toFixed(2);
+    a+='<g class="hmx '+it.type+'" transform="translate('+it.x+','+it.y+') scale('+sc+')"><path d="'+ad+'" class="hmxo"/><path d="'+ad+'" class="hmxc"/></g>'});
   var t0=Date.now();liveMap.forEach(function(v){if(t0-v.at>LIVE_MAX)return;var old=t0-v.at>LIVE_STALE;a+='<g class="hmlv'+(old?" old":"")+'" transform="translate('+v.x+','+v.y+')"><circle r="'+(sw*7)+'" class="hmping"/><circle r="'+(sw*3.2)+'" class="hmdot"/></g>'});
   return a+'</svg>'}
 function placed(){var n=0;items.forEach(function(){n++});wps.forEach(function(){n++});return n}
@@ -4253,7 +4250,7 @@ function build(){root=document.createElement("div");root.id="home";root.hidden=t
    '<div class="hctx"><b>WWSC 2026 · River operations</b><span class="hday"></span></div><span class="hst"><i></i><span></span></span><button type="button" class="hthm" data-go="theme"></button>'+
    '<button type="button" class="hme" data-go="me"></button></header>'+
    '<div class="hgrid"><button type="button" class="hmap" data-go="map" aria-label="Open the map"><span class="hcrn" aria-hidden="true"></span><div class="hmmw"></div>'+
-   '<div class="hmapx"><span class="hk">'+ic("map")+'Main feature</span><b>Open the map</b><small></small></div><span class="hmapgo">Open map'+ic("arrow")+'</span></button>'+
+   '<div class="hmapx"><b>Open the map</b><small></small></div><span class="hmapgo">Open map'+ic("arrow")+'</span></button>'+
    '<button type="button" class="hstat hnext" data-go="schedule"><span class="hk"></span><b class="hbig"></b><span class="hsub"></span></button>'+
    '<button type="button" class="hstat hlive" data-go="radar"><span class="hk"><i class="hpulse"></i>On the river</span><b class="hbig"></b><span class="hsub"></span></button>'+
    '<button type="button" class="hstat hhaz" data-go="hazards"><span class="hk">'+ic("haz")+'Hazards</span><b class="hbig"></b><span class="hsub"></span></button></div>'+

@@ -19,7 +19,7 @@ const pg=await b.newPage();await pg.goto('about:blank');
 const photos=await pg.evaluate(()=>[['#2f6d4f','#9bc7a8'],['#38506b','#a4c3dc'],['#5b4a33','#c9b28a'],['#2c5c6e','#8fd0dc'],['#47603a','#b6cf8f'],['#3a3f58','#9aa3d6']].map(([a,c],i)=>{const cv=document.createElement('canvas');cv.width=480;cv.height=360;const x=cv.getContext('2d');
   const g=x.createLinearGradient(0,0,0,360);g.addColorStop(0,c);g.addColorStop(1,a);x.fillStyle=g;x.fillRect(0,0,480,360);x.fillStyle='rgba(120,170,220,.75)';x.beginPath();x.moveTo(0,250+i*6);x.bezierCurveTo(160,190,300,320,480,230);x.lineTo(480,360);x.lineTo(0,360);x.fill();
   x.fillStyle='rgba(255,255,255,.85)';x.font='bold 26px sans-serif';x.fillText('Photo '+(i+1),20,40);return cv.toDataURL('image/jpeg',.8)}));await pg.close();
-const things=[['e1','entry',255,935,'In'],['e2','exit',455,420,'Out'],['h1','strainer',1100,380,'Fallen tree'],['h2','wires',1010,140,'Low wire'],['h3','debris',930,90,''],['i1','firstaid',1060,300,'First aid tent'],['i2','stop',1150,410,''],['i3','tube',1000,110,'Tube drop']];
+const things=[['e1','entry',1205,416.4,''],['e2','exit',448.2,669,''],['h1','strainer',1100,380,'Fallen tree'],['h2','wires',1010,140,'Low wire'],['h3','debris',930,90,''],['i1','firstaid',1060,300,'First aid tent'],['i2','stop',1150,410,''],['i3','tube',1000,110,'Tube drop']];
 for(const [i,[id,type,x,y,label]] of things.entries())await put('items/'+id,id[0]==='e'?{type,x,y,label}:{type,x,y,label,photo:'p'+(i-2),photos:['p'+(i-2)],cr:{by:'Aisha Rahman',at:now-i*36e5,uid:'u0',dept:'River Safety'}});
 for(const [i,d] of photos.entries())await put('photos/p'+i,{data:d,at:now});
 const ppl=[['Aisha Rahman','River Safety',1097,385,0.2],['Ben Tan','River Safety',1064,320,0.5],['Wei Ling','H&S',1011,122,1],['Daniel Ong','Activities',902,78,7],['Siti Noor','River Safety',1941,-374,0.3]];
@@ -42,6 +42,12 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:13
   ok(n+': up next shows a countdown',/Up next|Happening now/i.test(st.next)&&!/Waiting/.test(st.next),st.next);
   ok(n+': 4 live on the river, 3 hazards',st.live==='4'&&st.haz==='3',[st.live,st.haz]);
   ok(n+': mini map shows one entry and one exit arrow',JSON.stringify(st.ex)==='["hmx entry","hmx exit"]',st.ex);
+  if(n==='phone'){const t0=await p.evaluate(()=>document.querySelector('#home .hmx.exit').getAttribute('transform'));
+    await put('items/e2',{type:'exit',x:470,y:690,label:''});await p.waitForTimeout(1500);
+    const t1=await p.evaluate(()=>document.querySelector('#home .hmx.exit').getAttribute('transform'));
+    ok(n+': moving the exit on the map moves it on the home map too',t0!==t1&&/translate\(470,690\)/.test(t1),[t0,t1]);
+    await put('items/e2',{type:'exit',x:448.2,y:669,label:''});await p.waitForTimeout(800)}
+  ok(n+': no "Main feature" tag',!(await p.evaluate(()=>/main feature/i.test(document.querySelector('#home .hmap').textContent))));
   ok(n+': mini map draws both rivers and 5 people',st.riv===2&&st.dots===5,[st.riv,st.dots]);
   ok(n+': 8 tiles; People and Admin locked before login',st.tiles.length===8&&st.tiles.includes('people:locked')&&st.tiles.includes('admin:locked')&&st.tiles.includes('gallery')&&st.tiles.includes('radar'),st.tiles);
   ok(n+': briefing tile shows the latest conditions',/Marcus Lim/.test(st.brief)&&/River Medium/.test(st.brief),st.brief);
