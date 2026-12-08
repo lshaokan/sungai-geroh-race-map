@@ -339,6 +339,8 @@
 .hlive.on .hpulse{background:var(--ho);box-shadow:0 0 0 0 rgba(255,122,0,.6);animation:hpl 1.8s infinite}.hlive.on .hbig{color:var(--ho)}
 @keyframes hpl{70%{box-shadow:0 0 0 8px rgba(255,122,0,0)}100%{box-shadow:0 0 0 0 rgba(255,122,0,0)}}
 .hhaz .hk svg{color:var(--hy)}.hhaz.on .hbig{color:var(--hy)}
+/* Marcus 8 Dec: Up next / On the river / Hazards text solid (not grey) and heavier */
+.hstat .hk{color:var(--ht);font-weight:700}.hstat .hsub{color:var(--ht);font-weight:600}
 .hsec{font:600 12px/1 var(--map);letter-spacing:.16em;text-transform:uppercase;color:var(--hm);margin:26px 0 10px;display:flex;align-items:center;gap:12px}
 .hsec::after{content:"";flex:1;height:1px;background:var(--hl)}
 .hnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
@@ -843,7 +845,6 @@ body.radarmode{--land:#070b10;--dot:#0f1a22;--water:#2f8fc4;--water-edge:#123a54
 .radarmode .livedot text{fill:#e9eef4;stroke:#070b10;font-size:13px}.radarmode .livedot.stale text{fill:#9aa3ae}.radarmode .livedot .ldc{stroke:#070b10}
 #radar{position:fixed;inset:0;z-index:30;pointer-events:none;color:#e9eef4;font-family:var(--ui)}
 #radar>*{pointer-events:auto}#radar .rdfx{pointer-events:none;position:absolute;inset:0;overflow:hidden}
-#rdSweep{position:absolute;border-radius:50%;background:conic-gradient(from 0deg,rgba(79,209,255,0) 0deg,rgba(79,209,255,0) 285deg,rgba(79,209,255,.07) 320deg,rgba(79,209,255,.26) 359deg,rgba(150,232,255,.75) 360deg);will-change:transform}
 #rdRings{display:none;pointer-events:none}.radarmode #rdRings{display:inline}#rdRings circle{fill:none;stroke:rgba(79,209,255,.09);stroke-width:1}#rdRings line{stroke:rgba(79,209,255,.06);stroke-width:1}
 #rdRings text{fill:rgba(150,232,255,.32);font:600 11px var(--map);letter-spacing:.04em}
 .rdtop{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:rgba(12,18,25,.88);border:1px solid #1d2a36;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
@@ -3310,7 +3311,7 @@ function renderLive(){if(typeof home!=="undefined"&&home)home.poke();var g=$("gL
     g.appendChild(el);var pe={el:el,x:v.x,y:v.y,kind:"live"};posEls.push(pe);el.setAttribute("transform","translate("+v.x+","+v.y+") scale("+UIS/view.k+")")})}
 /* ---------- Radar: only the rivers and everyone sharing their location (anyone with the link can open it).
    A sweep goes round every 4 s and pings each person as it passes. Grey = no update for 3 minutes. ---------- */
-var radarOn=false,rdRaf=0,rdT0=0,rdPrev=0,RD_T=4000,rdTick=0,rdBox=null;
+var radarOn=false,rdRaf=0,rdT0=0,rdPrev=0,RD_T=8000,rdTick=0,rdBox=null;
 function rdAll(){var cut=Date.now()-LIVE_MAX,out=[];liveMap.forEach(function(v){if(v.at>=cut)out.push(v)});return out.sort(function(a,b){return b.at-a.at})}
 function rdWhere(v){var best=null;RIVER_KEYS.forEach(function(k){var d=distToRiver(RIVERS[k],v.x,v.y);if(!best||d<best.d)best={k:k,d:d}});
   if(!best||best.d>60)return"Off the river";var Rv=RIVERS[best.k],p=Rv.P,bi=0,bd=1e9;for(var i=0;i<p.length;i++){var d=Math.hypot(p[i][0]-v.x,p[i][1]-v.y);if(d<bd){bd=d;bi=i}}
@@ -3365,16 +3366,18 @@ function rdFit(){var all=rdHaz?rdHazards():rdAll();if(!all.length){var f=fitView
 function rdRings(){var g=$("rdRings");if(!g||!radarOn)return;var c=rdCentre(),mpp=MPU/view.k,R=Math.hypot(c.p.w,c.p.h),want=Math.min(c.p.w-c.p.l-c.p.r,c.p.h-c.p.t-c.p.b)/5*mpp,step=25;
   [25,50,100,200,250,500,1000,2000,5000].forEach(function(s){if(s<=want*1.25)step=s});var px=step/mpp,a='<line x1="'+c.x+'" y1="0" x2="'+c.x+'" y2="'+c.p.h+'"/><line x1="0" y1="'+c.y+'" x2="'+c.p.w+'" y2="'+c.y+'"/>';
   for(var i=1;i*px<R&&i<40;i++){a+='<circle cx="'+c.x+'" cy="'+c.y+'" r="'+(i*px).toFixed(1)+'"/>';if(i<=6)a+='<text x="'+(c.x+4)+'" y="'+(c.y-i*px-4).toFixed(1)+'">'+(step*i>=1000?(step*i/1000)+" km":step*i+" m")+'</text>'}
-  g.innerHTML=a;rdBox=c}
+  var wd="";for(var j=0;j<10;j++){var a0=(-40+j*4)*Math.PI/180,a1=(-36+j*4)*Math.PI/180;wd+='<path d="M0 0L'+(R*Math.sin(a0)).toFixed(1)+' '+(-R*Math.cos(a0)).toFixed(1)+'L'+(R*Math.sin(a1)).toFixed(1)+' '+(-R*Math.cos(a1)).toFixed(1)+'Z" fill="rgba(79,209,255,'+(0.006+j*j*0.0009).toFixed(4)+')"/>'}
+  wd+='<line x1="0" y1="0" x2="0" y2="'+(-R).toFixed(1)+'" stroke="rgba(150,232,255,.22)" stroke-width="1"/>';
+  g.innerHTML=a+'<g id="rdSweep" transform="translate('+c.x+','+c.y+')"><g class="rdsw">'+wd+'</g></g>';rdBox=c}
 /* each frame: turn the sweep, and ping anyone the beam just passed */
-function rdFrame(now){if(!radarOn)return;rdRaf=requestAnimationFrame(rdFrame);if(!rdBox)return;var ang=((now-rdT0)%RD_T)/RD_T*360,prev=rdPrev;rdPrev=ang;$("rdSweep").style.transform="rotate("+ang+"deg)";
+function rdFrame(now){if(!radarOn)return;rdRaf=requestAnimationFrame(rdFrame);if(!rdBox)return;var ang=((now-rdT0)%RD_T)/RD_T*360,prev=rdPrev;rdPrev=ang;var sw=document.querySelector("#rdSweep .rdsw");if(sw)sw.setAttribute("transform","rotate("+ang.toFixed(2)+")");
   if(rdReduce())return;var r=svg.getBoundingClientRect();
   posEls.forEach(function(pe){if(pe.kind!=="live"&&pe.kind!=="rdhaz")return;var sx=view.tx+pe.x*view.k,sy=view.ty+pe.y*view.k,a=(Math.atan2(sx-rdBox.x,-(sy-rdBox.y))*180/Math.PI+360)%360;
-    if(prev<=ang?(a>prev&&a<=ang):(a>prev||a<=ang)){var c=pe.el.querySelector(pe.kind==="rdhaz"?".hzp":".lping");if(c&&c.animate)c.animate([{transform:"scale(1)",opacity:.95},{transform:"scale(3.6)",opacity:0}],{duration:1500,easing:"cubic-bezier(.2,.7,.3,1)"})}})}
+    if(prev<=ang?(a>prev&&a<=ang):(a>prev||a<=ang)){var c=pe.el.querySelector(pe.kind==="rdhaz"?".hzp":".lping");if(c&&c.animate)c.animate([{transform:"scale(1)",opacity:.45},{transform:"scale(2.4)",opacity:0}],{duration:1600,easing:"cubic-bezier(.2,.7,.3,1)"})}})}
 function rdReduce(){return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}
 function enterRadar(mode){if(radarOn)return;rdHaz=mode==="haz";rdSel=null;document.body.classList.toggle("radarhaz",rdHaz);var tb=document.querySelector(".rdtitle b");if(tb)tb.lastChild.nodeValue=rdHaz?"HAZARDS":"RADAR";if(riverOn)exitRiver();if(typeof lsv!=="undefined"&&lsv.close)try{lsv.close()}catch(_){}radarOn=true;closePops();closeExport();select(null);setArmed(null);setTool(null);hideTip();
   document.body.classList.add("radarmode");$("radar").hidden=false;try{document.querySelector('meta[name="theme-color"]').setAttribute("content","#070b10")}catch(_){}
-  renderLive();requestAnimationFrame(function(){rdRings();rdFit();rdT0=performance.now();rdPrev=0;cancelAnimationFrame(rdRaf)});
+  renderLive();requestAnimationFrame(function(){rdRings();rdFit();rdT0=performance.now();rdPrev=0;cancelAnimationFrame(rdRaf);rdRaf=requestAnimationFrame(rdFrame)});
   clearInterval(rdTick);rdTick=setInterval(renderLive,5e3);try{$("rdExit").focus({preventScroll:true})}catch(_){}var hs=rdHaz?"#hazards":"#radar";if(location.hash!==hs)try{history.replaceState(null,"",hs)}catch(_){}}
 function exitRadar(stay){if(!radarOn)return;radarOn=false;var wasHaz=rdHaz;rdHaz=false;rdSel=null;document.body.classList.remove("radarhaz");rdHazDraw();cancelAnimationFrame(rdRaf);clearInterval(rdTick);rdBox=null;document.body.classList.remove("radarmode");$("radar").hidden=true;
   try{document.querySelector('meta[name="theme-color"]').setAttribute("content","#f2f4f7")}catch(_){}if(location.hash==="#radar"||location.hash==="#hazards")try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}
