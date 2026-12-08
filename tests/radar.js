@@ -1,7 +1,7 @@
 // Radar: rivers and people only. Four people are live, two were last seen a while ago, one is 7 hours old.
 // Checks, on a phone and a laptop (not logged in) and an iPad: the Radar button opens it, landmarks and icons are hidden,
 // live dots are orange, last-seen dots are grey and say when, the list shows everyone with their river and section,
-// the sweep turns and pings people, a new person appears live, Esc and the Map button go back, #radar opens it, ☰ → Radar opens it.
+// the range rings are static and behind the rivers, a new person appears live, Esc and the Map button go back, #radar opens it, ☰ → Radar opens it.
 //   NODE_OPTIONS="--require ./cdn-shim.js" node radar.js        SHOTS=<folder> saves screenshots
 const {chromium,devices}=require('playwright');const http=require('http');
 const BASE='/v1/projects/wwsc-river-map-7ab35/databases/(default)/documents';
@@ -31,10 +31,10 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:12
   ok(n+': summary counts live and last seen',st.sum==='4 live · 2 last seen',st.sum);
   ok(n+': list shows everyone with river and section',st.rows.length===6&&st.rows.some(r=>/Siti Noor.*Geruntum/.test(r))&&st.rows.some(r=>/Daniel Ong.*[78] min ago/.test(r)),st.rows);
   ok(n+': address bar shows #radar',st.hash==='#radar');
-  const a1=await p.evaluate(()=>document.getElementById('rdSweep').style.transform);await p.waitForTimeout(700);const a2=await p.evaluate(()=>document.getElementById('rdSweep').style.transform);
-  ok(n+': the sweep turns',a1&&a2&&a1!==a2,[a1,a2]);
-  const pinged=await p.evaluate(()=>new Promise(r=>{const seen=new Set();const t=setInterval(()=>{document.querySelectorAll('#gLive .livedot').forEach(e=>{if(e.querySelector('.lping').getAnimations().length)seen.add(e.getAttribute('data-id'))})},50);setTimeout(()=>{clearInterval(t);r([...seen])},4300)}));
-  ok(n+': one full turn pings people on screen',pinged.length>=4,pinged);
+  const rg=await p.evaluate(()=>{const g=document.getElementById('rdRings'),m=document.getElementById('map'),w=document.getElementById('world');return{inMap:g&&g.parentNode===m&&!!(g.compareDocumentPosition(w)&Node.DOCUMENT_POSITION_FOLLOWING),rings:g?g.querySelectorAll('circle').length:0,sweep:!!document.getElementById('rdSweep')}});
+  ok(n+': range rings sit behind the rivers, no moving sweep (Marcus: static, faint)',rg.inMap&&rg.rings>0&&!rg.sweep,rg);
+  const pinged=await p.evaluate(()=>new Promise(r=>{let n=0;const t=setInterval(()=>{document.querySelectorAll('#gLive .livedot .lping').forEach(e=>{n+=e.getAnimations().length})},50);setTimeout(()=>{clearInterval(t);r(n)},1500)}));
+  ok(n+': nothing pings (static)',pinged===0,pinged);
   const vis=await p.evaluate(()=>{const W=innerWidth,H=innerHeight;return [...document.querySelectorAll('#gLive .livedot .ldc')].filter(c=>{const q=c.getBoundingClientRect();return q.left>=0&&q.right<=W&&q.top>=0&&q.bottom<=H}).length});
   ok(n+': Fit shows everyone on screen',vis===6,vis);
   if(SHOTS)await p.screenshot({path:SHOTS+'/radar-'+n+'.png'});

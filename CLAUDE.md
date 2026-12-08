@@ -100,7 +100,7 @@ board into any element (for a future dashboard tab). Test: `tests/schedule.js` (
 
 Header button **Radar** (also ☰ → Radar, or `#radar` in the URL) opens a dark full-screen view (`body.radarmode`, `#radar`,
 code block `/* ---------- Radar:`): only the rivers and everyone sharing from River mode (`live` collection). Landmarks, icons and the
-map buttons are hidden. A sweep turns every 4 s (`rdFrame`) and pings each dot as it passes; range rings in metres; list of people with
+map buttons are hidden. Range rings in metres, static and faint, drawn inside the map svg behind the rivers (`#rdRings`; Marcus, 8 Dec: no sweep, it took too much attention); list of people with
 river + section; tap a name to go to them. No update for 3 min (`LIVE_STALE`) = grey dot with "last seen X min ago"; dots stay 6 h (`LIVE_MAX`)
 unless the person leaves River mode. Anyone who can open the app can view it (rules already allow reading `live` when signed in).
 **Hazards view** (8 Dec): the home Hazards tile (or `#hazards`) opens the same radar with `body.radarhaz` (`enterRadar("haz")`, `rdHaz`): hazards are yellow diamonds in `#gRdHaz` (taps go through `endPtr`, because the svg captures the pointer), a card with type, place, note, photo, Show on map (`exitRadar(true)` stays on the map), the hazard list, and a Strainer photos link (`home.gallery("Strainer")`). Test: `tests/hazards-gallery.js`.

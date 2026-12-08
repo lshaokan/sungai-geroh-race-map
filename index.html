@@ -844,8 +844,8 @@ body.radarmode{--land:#070b10;--dot:#0f1a22;--water:#2f8fc4;--water-edge:#123a54
 #radar{position:fixed;inset:0;z-index:30;pointer-events:none;color:#e9eef4;font-family:var(--ui)}
 #radar>*{pointer-events:auto}#radar .rdfx{pointer-events:none;position:absolute;inset:0;overflow:hidden}
 #rdSweep{position:absolute;border-radius:50%;background:conic-gradient(from 0deg,rgba(79,209,255,0) 0deg,rgba(79,209,255,0) 285deg,rgba(79,209,255,.07) 320deg,rgba(79,209,255,.26) 359deg,rgba(150,232,255,.75) 360deg);will-change:transform}
-#rdRings{position:absolute;inset:0;width:100%;height:100%}#rdRings circle{fill:none;stroke:rgba(79,209,255,.18);stroke-width:1}#rdRings line{stroke:rgba(79,209,255,.12);stroke-width:1}
-#rdRings text{fill:rgba(150,232,255,.55);font:600 11px var(--map);letter-spacing:.04em}
+#rdRings{display:none;pointer-events:none}.radarmode #rdRings{display:inline}#rdRings circle{fill:none;stroke:rgba(79,209,255,.09);stroke-width:1}#rdRings line{stroke:rgba(79,209,255,.06);stroke-width:1}
+#rdRings text{fill:rgba(150,232,255,.32);font:600 11px var(--map);letter-spacing:.04em}
 .rdtop{position:absolute;left:max(12px,env(safe-area-inset-left));right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;padding:8px;border-radius:14px;background:rgba(12,18,25,.88);border:1px solid #1d2a36;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
 .rdtop button{font:600 14px var(--ui);color:#e9eef4;background:#18222d;border:1px solid #273543;border-radius:10px;min-height:44px;padding:0 14px;display:flex;align-items:center;gap:6px;cursor:pointer}
 .rdtop button:hover{background:#202d3a}.rdtop button svg{width:18px;height:18px}
@@ -1239,7 +1239,7 @@ body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoi
       <filter id="noglow" x="-60%" y="-60%" width="220%" height="220%"><feMorphology in="SourceAlpha" operator="dilate" radius="5" result="d"/><feFlood flood-color="#d7263d" flood-opacity=".85"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
       <filter id="selglow" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="2" result="d"/><feFlood flood-color="#ffc300"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
     </defs>
-    <rect width="100%" height="100%" fill="url(#dots)"/>
+    <rect width="100%" height="100%" fill="url(#dots)"/><g id="rdRings" aria-hidden="true"></g>
     <g id="world"><g id="gSat" style="display:none"></g><g id="gRoads"></g><g id="gLines"></g><g id="gRiver"></g><g id="gDeck"></g><g id="gInk"></g><g id="gMarks"></g><g id="gWp"></g><g id="gItems"></g><g id="gNotes"></g><g id="gLive"></g><g id="gRdHaz"></g><g id="gMe"></g></g>
   </svg>
 
@@ -1287,7 +1287,7 @@ body.viewer:has(#card:not([hidden])) #bJoin,body:has(#river:not([hidden])) #bJoi
   <div id="hint" class="plate fade" role="status"></div>
   <button type="button" id="bJoin" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>Log in to add things</button>
   <div id="river" hidden></div>
-  <div id="radar" hidden><div class="rdfx"><div id="rdSweep"></div><svg id="rdRings" aria-hidden="true"></svg></div><div class="rdtop" role="toolbar" aria-label="Radar"><button type="button" id="rdExit"></button><div class="rdtitle" aria-live="polite"><b><i></i>RADAR</b><span id="rdSum">Nobody sharing</span></div><button type="button" id="rdFit" title="Fit everyone on screen"></button></div><div id="rdList" aria-label="People on the radar"></div></div>
+  <div id="radar" hidden><div class="rdfx"></div><div class="rdtop" role="toolbar" aria-label="Radar"><button type="button" id="rdExit"></button><div class="rdtitle" aria-live="polite"><b><i></i>RADAR</b><span id="rdSum">Nobody sharing</span></div><button type="button" id="rdFit" title="Fit everyone on screen"></button></div><div id="rdList" aria-label="People on the radar"></div></div>
   <div id="lmodal" hidden><div class="xback" id="lback"></div><div class="xpanel plate" id="lpanel" role="dialog" aria-modal="true" aria-labelledby="ltitle"></div></div>
   <div id="amodal" hidden><div class="xback" onclick="this.parentNode.hidden=true"></div><div class="xpanel plate wide" id="apanel" role="dialog" aria-modal="true" aria-label="Admin"></div></div>
   <div id="mmodal" hidden><div class="xback" onclick="this.parentNode.hidden=true"></div><div class="xpanel plate" id="mpanel" role="dialog" aria-modal="true" aria-label="More"></div></div>
@@ -3365,7 +3365,7 @@ function rdFit(){var all=rdHaz?rdHazards():rdAll();if(!all.length){var f=fitView
 function rdRings(){var g=$("rdRings");if(!g||!radarOn)return;var c=rdCentre(),mpp=MPU/view.k,R=Math.hypot(c.p.w,c.p.h),want=Math.min(c.p.w-c.p.l-c.p.r,c.p.h-c.p.t-c.p.b)/5*mpp,step=25;
   [25,50,100,200,250,500,1000,2000,5000].forEach(function(s){if(s<=want*1.25)step=s});var px=step/mpp,a='<line x1="'+c.x+'" y1="0" x2="'+c.x+'" y2="'+c.p.h+'"/><line x1="0" y1="'+c.y+'" x2="'+c.p.w+'" y2="'+c.y+'"/>';
   for(var i=1;i*px<R&&i<40;i++){a+='<circle cx="'+c.x+'" cy="'+c.y+'" r="'+(i*px).toFixed(1)+'"/>';if(i<=6)a+='<text x="'+(c.x+4)+'" y="'+(c.y-i*px-4).toFixed(1)+'">'+(step*i>=1000?(step*i/1000)+" km":step*i+" m")+'</text>'}
-  g.innerHTML=a;var sw=$("rdSweep");sw.style.width=sw.style.height=2*R+"px";sw.style.left=(c.x-R)+"px";sw.style.top=(c.y-R)+"px";rdBox=c}
+  g.innerHTML=a;rdBox=c}
 /* each frame: turn the sweep, and ping anyone the beam just passed */
 function rdFrame(now){if(!radarOn)return;rdRaf=requestAnimationFrame(rdFrame);if(!rdBox)return;var ang=((now-rdT0)%RD_T)/RD_T*360,prev=rdPrev;rdPrev=ang;$("rdSweep").style.transform="rotate("+ang+"deg)";
   if(rdReduce())return;var r=svg.getBoundingClientRect();
@@ -3374,7 +3374,7 @@ function rdFrame(now){if(!radarOn)return;rdRaf=requestAnimationFrame(rdFrame);if
 function rdReduce(){return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches)}
 function enterRadar(mode){if(radarOn)return;rdHaz=mode==="haz";rdSel=null;document.body.classList.toggle("radarhaz",rdHaz);var tb=document.querySelector(".rdtitle b");if(tb)tb.lastChild.nodeValue=rdHaz?"HAZARDS":"RADAR";if(riverOn)exitRiver();if(typeof lsv!=="undefined"&&lsv.close)try{lsv.close()}catch(_){}radarOn=true;closePops();closeExport();select(null);setArmed(null);setTool(null);hideTip();
   document.body.classList.add("radarmode");$("radar").hidden=false;try{document.querySelector('meta[name="theme-color"]').setAttribute("content","#070b10")}catch(_){}
-  renderLive();requestAnimationFrame(function(){rdRings();rdFit();rdT0=performance.now();rdPrev=0;cancelAnimationFrame(rdRaf);rdRaf=requestAnimationFrame(rdFrame)});
+  renderLive();requestAnimationFrame(function(){rdRings();rdFit();rdT0=performance.now();rdPrev=0;cancelAnimationFrame(rdRaf)});
   clearInterval(rdTick);rdTick=setInterval(renderLive,5e3);try{$("rdExit").focus({preventScroll:true})}catch(_){}var hs=rdHaz?"#hazards":"#radar";if(location.hash!==hs)try{history.replaceState(null,"",hs)}catch(_){}}
 function exitRadar(stay){if(!radarOn)return;radarOn=false;var wasHaz=rdHaz;rdHaz=false;rdSel=null;document.body.classList.remove("radarhaz");rdHazDraw();cancelAnimationFrame(rdRaf);clearInterval(rdTick);rdBox=null;document.body.classList.remove("radarmode");$("radar").hidden=true;
   try{document.querySelector('meta[name="theme-color"]').setAttribute("content","#f2f4f7")}catch(_){}if(location.hash==="#radar"||location.hash==="#hazards")try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}
