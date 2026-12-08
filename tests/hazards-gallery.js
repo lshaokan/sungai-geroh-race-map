@@ -1,4 +1,4 @@
-// Hazards view (home -> Hazards tile) and the Gallery filter by type (Marcus, 8 Dec).
+// Hazards view (home -> Hazards tile) and the Gallery Filter menu (type, department, sort) (Marcus, 8 Dec).
 // Hazards opens the dark radar with hazards as yellow diamonds you can tap (card with type, place, note, photo),
 // a list of hazards, and a "Strainer photos" link that opens the Gallery filtered to strainers. Gallery has type chips.
 //   NODE_OPTIONS="--require ./cdn-shim.js" node hazards-gallery.js        SHOTS=<folder> saves screenshots
@@ -18,7 +18,7 @@ const photos=await pg.evaluate(()=>[['#3b4a2a','#9bb27a'],['#2c3e50','#8fb0cc'],
   x.fillStyle='rgba(255,255,255,.9)';x.font='bold 26px sans-serif';x.fillText('Photo '+(i+1),20,40);return cv.toDataURL('image/jpeg',.8)}));await pg.close();
 const things=[['h1','strainer',1100,380,'Fallen tree','Whole tree across river left. Portage on the right bank.',['p0']],['h2','strainer',1010,150,'Bamboo jam','',['p1','p2']],['h3','wires',1010,140,'Low wire','Head height at low water',[]],
   ['h4','debris',930,90,'','',['p3']],['i1','firstaid',1060,300,'First aid tent','',['p4']],['e1','entry',1205,416.4,'','',[]]];
-for(const [i,[id,type,x,y,label,notes,ph]] of things.entries())await put('items/'+id,Object.assign({type,x,y,label,notes,cr:{by:'Aisha Rahman',at:now-i*36e5,uid:'u0',dept:'River Safety'}},ph.length?{photo:ph[0],photos:ph}:{}));
+for(const [i,[id,type,x,y,label,notes,ph]] of things.entries())await put('items/'+id,Object.assign({type,x,y,label,notes,cr:{by:id==='i1'?'Wei Ling':'Aisha Rahman',at:now-i*36e5,uid:'u0',dept:id==='i1'?'H&S':'River Safety'}},ph.length?{photo:ph[0],photos:ph}:{}));
 for(const [i,d] of photos.entries())await put('photos/p'+i,{data:d,at:now});
 await put('live/u0',{name:'Aisha Rahman',dept:'River Safety',x:1097,y:385,acc:5,at:now-20e3});
 const errs=[];
@@ -50,15 +50,24 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:13
   ok(n+': tapping a list row selects that hazard',await p.evaluate(()=>/Low wire/.test(document.querySelector('#rdList .rdcard').innerText)&&!!document.querySelector('#gRdHaz .rdhz.on[data-id="h3"]')));
   /* Strainer photos -> gallery filtered */
   await p.click('#rdList .rdgal');await p.waitForTimeout(900);
-  const g=await p.evaluate(()=>{const G=document.getElementById('hgal');return{vis:G&&!G.hidden,n:G.querySelectorAll('.hph').length,sub:G.querySelector('.hvsub').textContent,on:(G.querySelector('.hgchip.on')||{}).innerText,
-    chips:[...G.querySelectorAll('.hgchip')].map(c=>c.innerText.replace(/\s+/g,' ')),caps:[...G.querySelectorAll('.hph figcaption small')].map(s=>s.textContent)}});
-  ok(n+': Strainer photos opens the Gallery filtered to 3 strainer photos',g.vis&&g.n===3&&/Strainer/.test(g.on||'')&&g.caps.every(c=>/^Strainer/.test(c)),g);
-  ok(n+': chips: All 5, All hazards 4, Strainer 3, one chip per type',g.chips[0]==='All 5'&&g.chips.includes('All hazards 4')&&g.chips.includes('Strainer 3')&&g.chips.includes('First aid post 1')&&g.chips.includes('Debris 1'),g.chips);
+  const g=await p.evaluate(()=>{const G=document.getElementById('hgal');return{vis:G&&!G.hidden,n:G.querySelectorAll('.hph').length,sub:G.querySelector('.hvsub').textContent,btn:G.querySelector('.hgfbtn').innerText,sum:G.querySelector('.hgsum').textContent,
+    caps:[...G.querySelectorAll('.hph figcaption small')].map(s=>s.textContent)}});
+  ok(n+': Strainer photos opens the Gallery filtered to 3 strainer photos',g.vis&&g.n===3&&/Filter · 1/.test(g.btn)&&/Strainer/.test(g.sum)&&g.caps.every(c=>/^Strainer/.test(c)),g);
   if(SHOTS){await p.waitForTimeout(800);await p.screenshot({path:SHOTS+'/gallery-strainers-'+n+'.png'})}
-  await p.click('#hgal .hgchip[data-f=""]');await p.waitForTimeout(400);
-  ok(n+': All chip shows every photo',await p.evaluate(()=>document.querySelectorAll('#hgal .hph').length===5));
-  await p.click('#hgal .hgchip[data-f="@hazard"]');await p.waitForTimeout(400);
-  ok(n+': All hazards chip shows 4',await p.evaluate(()=>document.querySelectorAll('#hgal .hph').length===4));
+  /* Filter menu: sort, type, department */
+  await p.click('#hgal .hgfbtn');await p.waitForTimeout(300);
+  const gm=await p.evaluate(()=>{const M=document.querySelector('#hgal .hgmenu');const o=k=>[...M.querySelectorAll('[data-k="'+k+'"]')].map(b=>[...b.children].map(c=>c.textContent).join(' '));return{vis:!M.hidden,sort:o('sort'),type:o('type'),dept:o('dept')}});
+  ok(n+': Filter opens a menu with sort, type and department',gm.vis&&gm.sort.join('|')==='Newest first|Oldest first|By type|By department'&&gm.type.includes('All types 5')&&gm.type.includes('All hazards 4')&&gm.type.includes('Strainer 3')&&gm.type.includes('First aid post 1')&&gm.dept.includes('River Safety 4')&&gm.dept.includes('H&S 1'),gm);
+  if(SHOTS){await p.screenshot({path:SHOTS+'/gallery-menu-'+n+'.png'})}
+  await p.click('#hgal .hgopt[data-k="type"][data-v=""]');await p.waitForTimeout(250);
+  ok(n+': All types shows every photo',await p.evaluate(()=>document.querySelectorAll('#hgal .hph').length===5));
+  await p.click('#hgal .hgopt[data-k="dept"][data-v="H&S"]');await p.waitForTimeout(250);
+  ok(n+': department H&S shows its 1 photo',await p.evaluate(()=>document.querySelectorAll('#hgal .hph').length===1&&/First aid/.test(document.querySelector('#hgal .hph small').textContent)));
+  await p.click('#hgal .hgopt[data-k="dept"][data-v=""]');await p.click('#hgal .hgopt[data-k="type"][data-v="@hazard"]');await p.click('#hgal .hgopt[data-k="sort"][data-v="old"]');await p.waitForTimeout(250);
+  const ord=await p.evaluate(()=>[...document.querySelectorAll('#hgal .hph b')].map(b=>b.textContent));
+  ok(n+': All hazards, oldest first: 4 photos, Debris first and Fallen tree (newest) last',ord.length===4&&ord[0]==='Debris'&&ord[3]==='Fallen tree',ord);
+  await p.click('#hgal .hgdone');await p.waitForTimeout(250);
+  ok(n+': Done closes the menu',await p.evaluate(()=>document.querySelector('#hgal .hgmenu').hidden));
   /* back to the radar, then Show on map */
   await p.click('#hgal .hvback');await p.waitForTimeout(400);
   await p.click('#rdList .rdcbtns button >> text=Show on map');await p.waitForTimeout(900);
@@ -74,8 +83,8 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:13
   ok(n+': leaving the radar goes back home',lv.home,lv);
   /* gallery from home: chips there too */
   await p.click('#home [data-go="gallery"]');await p.waitForTimeout(700);
-  ok(n+': Gallery from home opens unfiltered',await p.evaluate(()=>document.querySelectorAll('#hgal .hph').length===5&&document.querySelector('#hgal .hgchip.on').dataset.f===''));
-  if(SHOTS&&n==='phone'){await p.click('#hgal .hgchip[data-f="@hazard"]');await p.waitForTimeout(800);await p.screenshot({path:SHOTS+'/gallery-chips-phone.png'})}
+  ok(n+': Gallery from home opens unfiltered',await p.evaluate(()=>document.querySelectorAll('#hgal .hph').length===5&&/^Filter$/.test(document.querySelector('#hgal .hgfbtn').innerText.trim())));
+  
   await ctx.close()}
 ok('no page errors',!errs.length,errs);
 await b.close();console.log(fails?fails+' failed':'all passed');process.exit(fails?1:0)})();

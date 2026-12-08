@@ -100,8 +100,8 @@ board into any element (for a future dashboard tab). Test: `tests/schedule.js` (
 
 Header button **Radar** (also ☰ → Radar, or `#radar` in the URL) opens a dark full-screen view (`body.radarmode`, `#radar`,
 code block `/* ---------- Radar:`): only the rivers and everyone sharing from River mode (`live` collection). Landmarks, icons and the
-map buttons are hidden. Range rings in metres and a faint sweep that turns every 8 s (`rdFrame`, wedge `#rdSweep .rdsw`), both drawn inside the map svg behind the rivers (`#rdRings`; Marcus, 8 Dec: subtle, it took too much attention), soft pings as it passes; list of people with
-river + section; tap a name to go to them. No update for 3 min (`LIVE_STALE`) = grey dot with "last seen X min ago"; dots stay 6 h (`LIVE_MAX`)
+map buttons are hidden. Range rings in metres and a faint sweep that turns every 8 s (`rdFrame`, wedge `#rdSweep .rdsw`), both drawn inside the map svg behind the rivers (`#rdRings`; Marcus, 8 Dec: subtle, it took too much attention) and pinned to the middle of both rivers (`rdWC`), so they move with the map, never with the screen or a phone; soft pings as it passes. The list (`#rdList`) folds into a bar: tap its header (`rdHead`, saved as `kestrel-rdlist`) or swipe it down/up on phones; list of people with
+river + section; tap a name to go to them. Dots fade in steps by time since the last update (`liveAge`, classes `a0`..`a4`: under 5 min bright, 5-10 a little dimmer, 10-15 greyer, 15-30 darker, 30+ fully grey); from 5 min (`LIVE_STALE`) they say "last seen X min ago"; dots stay 6 h (`LIVE_MAX`)
 unless the person leaves River mode. Anyone who can open the app can view it (rules already allow reading `live` when signed in).
 **Hazards view** (8 Dec): the home Hazards tile (or `#hazards`) opens the same radar with `body.radarhaz` (`enterRadar("haz")`, `rdHaz`): hazards are yellow diamonds in `#gRdHaz` (taps go through `endPtr`, because the svg captures the pointer), a card with type, place, note, photo, Show on map (`exitRadar(true)` stays on the map), the hazard list, and a Strainer photos link (`home.gallery("Strainer")`). Test: `tests/hazards-gallery.js`.
 Test: `tests/radar.js`. Tour step 2 and the River mode tour show a radar sweep (`artRadar`).
@@ -116,6 +116,7 @@ Locked tiles are dashed with a lock: People needs a login, Admin needs an admin.
 button (`#bHome`, it replaced the Radar button, 8 Dec), the logo and ☰ → Home bring it back. Radar is opened from home or ☰.
 Theme: home, Gallery and People are light by day and dark after sunset at Gopeng (`sunTimes`, `isDark`); the Auto / Light / Dark button
 (`.hthm`, kept in localStorage `kestrel-theme`) overrides it. The map, boards and Radar keep their own looks. Lifesavers / Schedule / Gallery / People lie on top of home; Radar hides it and comes back to it.
+**River mode is remembered**: left on, Kestrel reopens straight into River mode, skipping home (`geroh-river` timestamp, 12 h; test `tests/river-resume.js`). **Swipe-down** closes the phone item card (`swipeSheet`, test `tests/swipe-drawers.js`). Gallery has one **Filter** button with a menu: sort (newest, oldest, type, department), type, department.
 **People list** = Firestore `people/{uid}` = `{name, dept, role, at, pk}` (never the code). Each device writes its own line when the app
 opens and on login (`pubMe`), deletes it on logout; Admin → Remove deletes it; admins fill in older members (`backfillPeople`).
 Rules: readable by members (guests too), not by viewers. Test: `tests/home.js`. Older tests skip home (`window.__noHome` from `cdn-shim.js`).
