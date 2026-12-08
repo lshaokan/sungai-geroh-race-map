@@ -6,7 +6,8 @@ let pass=0,fail=0;function ok(c,m){if(c){pass++;console.log('ok   '+m)}else{fail
 async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{width:390,height:844},hasTouch:true});const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.route(/docs\.google\.com/,r=>opt.offline?r.abort():r.fulfill({status:200,contentType:'text/csv',body:CSV,headers:{'access-control-allow-origin':'*'}}));
   await p.addInitScript(([w,c])=>{window.__schedNow=()=>Date.parse(w);try{localStorage.setItem('geroh-tour-done-v3','1');if(c)localStorage.setItem('kestrel-sched',c)}catch(_){}},[when,opt.cache||null]);
-  await p.goto('http://127.0.0.1:8765/'+(opt.hash||''));await p.waitForTimeout(2800);p.errs=errs;return p}
+  await p.goto('http://127.0.0.1:8765/'+(opt.hash||''));await p.waitForTimeout(2800);
+  if(!opt.hash)await p.evaluate(()=>{const g=document.querySelector('#home [data-go=map]');if(g&&!document.getElementById('home').hidden)g.click()});await p.waitForTimeout(400);p.errs=errs;return p}
 (async()=>{const b=await chromium.launch();
   /* before camp: the next thing is the first lorry */
   let p=await page(b,'2026-12-07T22:40:00+08:00');
@@ -16,7 +17,12 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   ok((await p.$$eval('.scday i',x=>x.length))===0,'no day marked Today before the trip');
   ok(/Live from/.test(await p.textContent('.scst')),'status says live');
   const cache=await p.evaluate(()=>localStorage.getItem('kestrel-sched'));ok(cache&&JSON.parse(cache).days.length===6,'sheet parsed into 6 camp days and saved on the device');
-  await p.click('[data-tab=load]');ok((await p.$$('.sclr')).length===9,'Lorries tab lists 9 lorry moves');
+  await p.click('[data-tab=load]');ok((await p.$$('.sclr')).length===10,'Lorries tab lists 9 lorry moves + 1 camp trip from the sheet');
+  ok((await p.$$('.sclr.n2')).length===2&&(await p.$$('.sclr.n2 mark')).length===2,'No. 2 rows highlighted (2)');
+  ok((await p.$$('.sclr.riv')).length===1&&/Rock Garden/.test(await p.textContent('.sclr.riv')),'river trip highlighted (Lorry to Rock Garden)');
+  await p.click('[data-lf=n2]');ok((await p.$$('.sclr')).length===2,'No. 2 filter shows only No. 2 rows');
+  await p.click('[data-lf=riv]');ok((await p.$$('.sclr')).length===1,'River filter shows only river trips');
+  await p.click('[data-lf=all]');
   await p.click('.scclose');ok(!(await p.isVisible('#sch')),'back button closes');
   ok(p.errs.length===0,'no page errors '+p.errs.join('|'));await p.close();
   /* during a race: Now, highlighted row, both camps */

@@ -92,7 +92,7 @@ and when the tab comes back; keeps the last good copy in localStorage (`kestrel-
 If Marcus makes a new draft tab, change `GID`. `parse()` finds the "Day / Time" header row and the two
 "Latest Itinerary" columns (JuYo = Junior & Youngies at Murni, Edge = seniors at Nomad); half-hour rows with the same first line are joined.
 Staff prep days (Sat 12, Sun 13) are typed in `PREP`, lorry times in `LOADS` (from Marcus's screenshots).
-River activities are picked by the `RIVER` keyword test. Up next strip = `#upnext` inside the header plate (hidden on
+River activities are picked by the `RIVER` keyword test. Lorries tab = `lorries()`: `LOADS` plus the sheet's camp-week lorry rows; rows to do with No. 2 (`N2`) are purple, trips to/from the river (`RIVLORRY`) blue, with All / No. 2 / River filters. Up next strip = `#upnext` inside the header plate (hidden on
 screens under 500 px tall); tap it, ☰ → Schedule, or `#schedule` opens the board `#sch`. `sched.mount(el)` draws the
 board into any element (for a future dashboard tab). Test: `tests/schedule.js` (no database needed).
 

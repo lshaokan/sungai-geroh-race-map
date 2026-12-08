@@ -239,10 +239,27 @@
 #sch .scrow.riv{background:#f3f9ff}#sch .scrow.riv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#2a6fdb}
 #sch .scrow.now,#sch .sclr.next{background:#eaf8ef}#sch .scrow.now::before,#sch .sclr.next::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--go)}
 #sch .scrow.past,#sch .sclr.past{opacity:.5}
-#sch .sclr.n2{background:#eef3ff}#sch .sclr.n2::after{content:"";position:absolute;right:0;top:0;bottom:0;width:4px;background:var(--accent)}
-#sch .scn2{font:700 11px/1 var(--map);font-style:normal;letter-spacing:.08em;text-transform:uppercase;background:var(--accent);color:#fff;padding:4px 6px;border-radius:4px}
-#sch .scl mark{background:#dfe7ff;color:var(--accent);font-weight:700;padding:0 3px;border-radius:3px}
 #sch .scd{font-size:12.5px;color:#3b4552;margin-top:3px}
+#sch .scflt{display:flex;gap:6px;margin-bottom:10px}
+#sch .scflt button{display:flex;align-items:center;gap:6px;font:700 14px var(--map);border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:38px}
+#sch .scflt button svg{width:15px;height:15px}
+#sch .scflt button small{font:700 11px var(--ui);background:#eef1f5;color:var(--muted);border-radius:99px;padding:1px 7px}
+#sch .scflt button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}#sch .scflt button[aria-pressed="true"] small{background:rgba(255,255,255,.2);color:#fff}
+#sch .scflt .f-n2[aria-pressed="true"]{background:#6b35b8;border-color:#6b35b8}#sch .scflt .f-riv[aria-pressed="true"]{background:#2a6fdb;border-color:#2a6fdb}
+#sch .scldh{font:700 12px var(--map);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:#f7f8fa;padding:7px 12px;border-top:1px solid #edf0f4}
+#sch .scldh:first-child{border-top:0}
+#sch .sclr .sct b{font-size:16px}
+#sch .sclr .sch1 b{font:700 16px var(--map)}
+#sch .scwh{font-size:14px;font-weight:600;color:var(--ink);margin-top:2px}
+#sch .scwh mark{background:#ece2fa;color:#5a2a9e;border-radius:4px;padding:0 3px}
+#sch .sctag{display:inline-flex;align-items:center;gap:3px;font:700 10.5px/1 var(--map);font-style:normal;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:3px 6px}
+#sch .sctag svg{width:13px;height:13px}
+#sch .sctag.n2{background:#6b35b8;color:#fff}#sch .sctag.rv{background:#2a6fdb;color:#fff}
+#sch .sclt.tr{background:#e8ecf1;color:#3b4552}
+#sch .sclr.riv{background:#f1f7ff}#sch .sclr.riv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#2a6fdb}
+#sch .sclr.n2{background:#f7f2fe}#sch .sclr.n2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#6b35b8}
+#sch .sclr.n2.riv::before{background:linear-gradient(#6b35b8 50%,#2a6fdb 50%)}
+#sch .sclr.next{box-shadow:inset 0 0 0 2px var(--go)}
 #sch .scempty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--muted)}
 @media (max-width:560px){#sch .sckes b,#sch .scsheet{display:none}#sch .sckes{padding-right:8px}#sch h1{font-size:23px}#sch .scup{grid-template-columns:1fr;gap:8px}#sch .sccard>b{font-size:16px}#sch .sctabs button{flex-direction:column;gap:1px;font-size:15px}#sch .sctabs button svg{display:none}#sch .sct{flex-basis:58px}}
 @media (prefers-reduced-motion:reduce){.upnext.live .unk{animation:none}}
@@ -4092,8 +4109,18 @@ function events(){var ev=[],seen={};
     var t=at(d.date,b[0]),key=t+"|"+b[2].replace(/[^\w]/g,"").toLowerCase();
     if(seen[key]){if(seen[key].camp!==k&&seen[key].camp!=="staff")seen[key].camp="all";return}
     var e={kind:"river",t:t,e:at(d.date,b[1]),what:b[2],where:b[3],camp:d.prep?"staff":k};seen[key]=e;ev.push(e)})})});
-  LOADS.forEach(function(l){ev.push({kind:"load",t:at(l[0],l[1]),e:at(l[0],l[1])+60*60e3,what:l[2]+" · "+l[4]+" lorry",where:l[3],dept:l[5]})});
+  lorries().forEach(function(l){ev.push({kind:"load",t:l.t,e:l.t+60*60e3,what:l.kind==="Trip"?l.what:l.kind+" · "+l.what,where:l.where,dept:l.dept,camp:l.camp})});
   return ev.sort(function(a,b){return a.t-b.t})}
+/* every lorry move: the typed-in loading table plus the camp-week lorry rows of the sheet (both camps, joined when they match).
+   n2 = to do with No. 2 (Central & No. 2), riv = a trip to or from the river */
+var N2=/no\.?\s*2\b/i,RIVLORRY=/rock garden|razila|hussin|hussein|geroh|geruntum|river|bridge/i;
+function lorries(){var out=[],seen={};
+  LOADS.forEach(function(l){var w=l[3]+" "+l[5];out.push({t:at(l[0],l[1]),date:l[0],m:l[1],kind:l[2],what:l[4]+" lorry",where:l[3],dept:l[5],n2:N2.test(w),riv:RIVLORRY.test(w)})});
+  days().forEach(function(d){if(d.prep)return;["jy","ed"].forEach(function(k){d.it[k].forEach(function(b){if(!/lorry|🚚/i.test(b[2]))return;
+    var what=b[2].replace(/🚚/g,"").replace(/\s+/g," ").trim(),t=at(d.date,b[0]),key=t+"|"+what.toLowerCase();
+    if(seen[key]){if(seen[key].camp!==k)seen[key].camp="all";return}
+    var w=what+" "+b[3];var o={t:t,date:d.date,m:b[0],kind:"Trip",what:what,where:b[3].replace(/^pick ?up:\s*/i,"Pick up: "),dept:"",camp:k,n2:N2.test(w),riv:RIVLORRY.test(w)};seen[key]=o;out.push(o)})})});
+  return out.sort(function(a,b){return a.t-b.t})}
 function nextOf(kind){var t=now(),ev=events().filter(function(e){return(!kind||e.kind===kind)&&e.e>t});return ev[0]||null}
 function campTxt(e){return e.camp==="all"?"JuYo + Edge":e.camp==="staff"?"Staff":CAMPN[e.camp]||""}
 function whenTxt(e){var t=now();if(e.t<=t)return "Now · until "+hmMs(e.e);return "in "+left(e.t-t)}
@@ -4112,7 +4139,7 @@ function drawBar(){if(!bar)return;var e=nextOf();if(!e){bar.hidden=true;return}b
   bar.title=(live?"Now: ":"Up next: ")+e.what+", "+startTxt(e)+". Tap for the full schedule"}
 
 /* ---- the board ---- */
-var root=null,host=null,camp="jy",tab="day",di=null;
+var root=null,host=null,camp="jy",tab="day",di=null,lf="all";
 try{camp=localStorage.getItem(CKEY)==="ed"?"ed":"jy"}catch(_){}
 function todayIdx(){var t=now(),ds=days();for(var i=0;i<ds.length;i++){var s=dayMs(ds[i].date)+5*3600e3;if(t>=s&&t<s+24*3600e3)return i}
   return null}
@@ -4127,8 +4154,14 @@ function rowHtml(b,d,i){var t=now(),s=at(d.date,b[0]),e=at(d.date,b[1]),cls="scr
 function render(){if(!host)return;var ds=days();if(di==null){var ti=todayIdx();di=ti!=null?ti:now()<dayMs(ds[0].date)?0:ds.length-1}
   var h='<div class="scup">'+card("river","Next on the river","On the river now")+card("load","Next lorry","Lorry now")+'</div>';
   h+='<div class="sctabs" role="tablist"><button type="button" role="tab" data-camp="jy" aria-selected="'+(tab==="day"&&camp==="jy")+'">JuYo<small>Junior & Youngies</small></button><button type="button" role="tab" data-camp="ed" aria-selected="'+(tab==="day"&&camp==="ed")+'">Edge<small>Seniors</small></button><button type="button" role="tab" data-tab="load" aria-selected="'+(tab==="load")+'">'+ic(LORRY)+'Lorries</button></div>';
-  if(tab==="load"){var t=now(),nx=nextOf("load");h+='<div class="scload">';LOADS.forEach(function(l){var s=at(l[0],l[1]),past=s+3600e3<t,isN=nx&&nx.t===s;
-      var n2=/no\.?\s*2\b/i.test(l[3]);h+='<div class="sclr'+(past?" past":"")+(isN?" next":"")+(n2?" n2":"")+'"><div class="sct"><b>'+dlabel(l[0])+'</b><span>'+hm(l[1])+'</span></div><div class="scm"><div class="sch1"><i class="sclt '+(l[2]==="Loading"?"ld":"ul")+'">'+l[2]+'</i><b>'+l[4]+' lorry</b>'+(n2?'<i class="scn2">No. 2</i>':'')+(isN?'<i class="scn">'+esc(whenTxt(nx))+'</i>':'')+'</div><div class="scl">'+esc(l[3]).replace(/(No\.?\s*2)/i,'<mark>$1</mark>')+'</div><div class="scd">'+esc(l[5])+'</div></div></div>'});
+  if(tab==="load"){var t=now(),nx=nextOf("load"),L=lorries(),cnt={all:L.length,n2:0,riv:0};L.forEach(function(l){if(l.n2)cnt.n2++;if(l.riv)cnt.riv++});
+    h+='<div class="scflt" role="group" aria-label="Show">'+[["all","All"],["n2","No. 2"],["riv","River"]].map(function(f){return '<button type="button" class="f-'+f[0]+'" data-lf="'+f[0]+'" aria-pressed="'+(lf===f[0])+'">'+(f[0]==="riv"?ic(WAVE):"")+f[1]+'<small>'+cnt[f[0]]+'</small></button>'}).join("")+'</div>';
+    h+='<div class="scload">';var lastD="";L.forEach(function(l){if(lf!=="all"&&!l[lf])return;var dk=l.date.join("-");
+      if(dk!==lastD){lastD=dk;h+='<div class="scldh">'+dlabel(l.date)+' Dec'+(l.date[2]>=14&&l.date[2]<=19?' · Day '+(l.date[2]-13):'')+'</div>'}
+      var past=l.t+3600e3<t,isN=nx&&nx.t===l.t&&nx.what.indexOf(l.what)>=0,cls="sclr"+(l.riv?" riv":"")+(l.n2?" n2":"")+(past?" past":"")+(isN?" next":"");
+      var where=esc(l.where).replace(/(no\.?\s*2\b)/ig,'<mark>$1</mark>');
+      h+='<div class="'+cls+'"><div class="sct"><b>'+hm(l.m)+'</b></div><div class="scm"><div class="sch1"><i class="sclt '+(l.kind==="Loading"?"ld":l.kind==="Unloading"?"ul":"tr")+'">'+(l.kind==="Trip"?"Lorry":l.kind)+'</i><b>'+esc(l.what)+'</b>'+(l.n2?'<i class="sctag n2">No. 2</i>':'')+(l.riv?'<i class="sctag rv">'+ic(WAVE)+'River</i>':'')+(isN?'<i class="scn">'+esc(whenTxt(nx))+'</i>':'')+'</div>'+(l.where?'<div class="scwh">'+where+'</div>':'')+(l.camp?'<div class="scd">'+(l.camp==="all"?"JuYo + Edge":CAMPN[l.camp])+'</div>':'')+(l.dept?'<div class="scd">'+esc(l.dept)+'</div>':'')+'</div></div>'});
+    if(!lastD)h+='<div class="scempty">Nothing to show.</div>';
     h+='</div>'}
   else{var d=ds[di],ti2=todayIdx();h+='<div class="scdays" role="group" aria-label="Day">';ds.forEach(function(x,i){h+='<button type="button" class="scday'+(x.prep?" prep":"")+'" data-d="'+i+'" aria-pressed="'+(i===di)+'"><small>'+esc(x.tag)+'</small><b>'+dlabel(x.date)+'</b>'+(i===ti2?'<i>Today</i>':'')+'</button>'});h+='</div>';
     h+='<div class="scth"><b>'+esc(d.th[camp]||(d.prep?"":"Day "+(di-1)))+'</b><span>'+(d.prep?"River Safety staff, Junior + Senior":esc(CAMPL[camp]))+'</span></div>';
@@ -4139,6 +4172,7 @@ function scrollNow(){if(!host)return;var n=host.querySelector(".scrow.now")||hos
 function onClick(e){var b=e.target.closest("button,[data-i]");if(!b||!host.contains(b))return;
   if(b.dataset.camp){camp=b.dataset.camp;tab="day";try{localStorage.setItem(CKEY,camp)}catch(_){}render();return}
   if(b.dataset.tab){tab="load";render();scrollNow();return}
+  if(b.dataset.lf){lf=b.dataset.lf;render();return}
   if(b.dataset.d){di=+b.dataset.d;render();return}
   if(b.dataset.go){var t=+b.dataset.go,ds=days();if(b.dataset.k==="load"){tab="load"}else{tab="day";for(var i=0;i<ds.length;i++){var s=dayMs(ds[i].date);if(t>=s&&t<s+30*3600e3){di=i;break}}
       var ev=nextOf("river");if(ev&&ev.camp!=="all"&&ev.camp!=="staff")camp=ev.camp}render();scrollNow();return}
