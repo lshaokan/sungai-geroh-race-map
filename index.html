@@ -357,6 +357,8 @@
 .htile.locked .hti,.htile.locked b{opacity:.42}.htile.locked small{color:var(--hf)}
 .htile.locked:hover{border-color:var(--hl2)}
 .hbr{display:block}.hchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+/* phones: no room for the briefing chips in the tile, they got cut off (Marcus, 8 Dec) */
+@media (max-width:620px){#home .hchips{display:none}}
 .hchip{font-style:normal;font-size:12px;color:var(--hm);border:1px solid var(--hl2);border-left:3px solid var(--c);border-radius:3px;padding:2px 6px}
 .htile .hchip b{font:600 12px/1 var(--ui);color:var(--ht)}
 .hft{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;margin-top:28px;color:var(--hf);font-size:12px;letter-spacing:.04em}
