@@ -2296,7 +2296,7 @@ function aboutSheet(){var m=$("mmodal"),p=$("mpanel");var lv=document.getElement
   var hd=h("div",{className:"abhead"});hd.innerHTML='<div class="ablock"><svg viewBox="1 5 30 23" aria-hidden="true"><polygon points="1,11 12.5,11 16,6.5 19.5,11 31,11 23,17 18.5,17 16,27 13.5,17 9,17" fill="#fff"/><polygon points="16,6.5 19.5,11 12.5,11" fill="#5b8cff"/></svg><b>KESTREL</b></div><p>River safety and operations map</p>';p.appendChild(hd);
   function ar(k,v){var b=h("b");if(typeof v==="string")b.textContent=v;else b.appendChild(v);return h("div",{className:"abrow"},[h("span",{text:k}),b])}
   var own=h("span",{style:"display:flex;align-items:center;gap:10px"});own.innerHTML='<img src="img/wwsc.png" alt="WWSC logo">WWSC';
-  p.appendChild(h("div",{className:"abrows"},[ar("Built for",own),ar("Developed by","Marcus Lim"),ar("Version","1.1 · December 2026")]));
+  p.appendChild(h("div",{className:"abrows"},[ar("Built for",own),ar("Developed by","Marcus Lim"),ar("Version","1.2.1 · December 2026")]));
   p.appendChild(h("div",{className:"abnote",text:"For internal WWSC safety and operations use only. Please don't share the link or screenshots outside the team."}));
   p.appendChild(h("div",{className:"abcopy",text:"© 2026 Marcus Lim. All rights reserved."}));
   p.appendChild(h("div",{className:"xfoot"},[h("span",{className:"xmsg"}),h("button",{type:"button",className:"btn big",text:"Close",onclick:function(){m.hidden=true}})]))}
@@ -3555,7 +3555,7 @@ function joinSheet(mode,code){if(!fbFs)return;mode=(mode==="withcode"||mode==="a
       if(mode==="guest"){data.role="guest";data.dept=dp.value;got="guest"}
       else{var c=normCode(cd.value),cv=null;
         if(c.length>=6){try{var cs=await fbFs.doc("codes/"+c).get({source:"server"});if(cs.exists)cv=cs.data()||{}}catch(e0){if(!e0||(e0.code!=="permission-denied"&&e0.code!=="invalid-argument"))throw e0}}
-        if(cv){var st=codeState(cv);if(st!=="ok"){fail(st==="paused"?"That code is paused. Ask an admin to turn it back on.":"That code has expired. Ask an admin for a new one.");return}
+        if(cv){var st=codeState(cv);if(st!=="ok"){fail(st==="paused"?"That code is paused. Check with Marcus or your HOD.":"That code has expired. Check with Marcus or your HOD for a new one.");return}
           data.role=codeRole(cv);data.dept=String(cv.dept||"").slice(0,40);data.code=c;fams=codeFams(cv);got=data.role}
       }
       /* what to try, in order: the code from the list; then the emergency admin code kept in the database rules
@@ -3575,7 +3575,7 @@ function joinSheet(mode,code){if(!fbFs)return;mode=(mode==="withcode"||mode==="a
       showHint(ico("ok"),got==="admin"?"You're in as admin":got==="lead"?"You're in as lead of "+data.dept+". You can change anything "+data.dept+" put down.":
         got==="guest"?"You're in. You can comment on anything. To add or change things, ask your group for its code.":"You're in with the "+data.dept+" code. "+deptMsg(),false);
       try{if(got!=="guest"&&!localStorage.getItem(TKEY))setTimeout(function(){if(tourI<0)startTour()},900)}catch(_){}}
-    catch(e){if(e&&e.code==="permission-denied")fail(mode==="code"?"That code isn't right. Check it with your group.":"Couldn't join right now. Ask an admin to check the setup.");
+    catch(e){if(e&&e.code==="permission-denied")fail(mode==="code"?"That code isn't right. Check with Marcus or your HOD.":"Couldn't join right now. Ask an admin to check the setup.");
       else fail("Couldn't join. Try again when you have signal.");return}
     go2.disabled=false};
   var jb=h("div",{className:"jbrand"});jb.innerHTML='<svg viewBox="1 5 30 23" aria-hidden="true"><polygon points="1,11 12.5,11 16,6.5 19.5,11 31,11 23,17 18.5,17 16,27 13.5,17 9,17" fill="#111418"/><polygon points="16,6.5 19.5,11 12.5,11" fill="#1b4fd8"/></svg><div><b>KESTREL</b><small>WWSC river safety and operations map</small></div>';pnl.appendChild(jb);pnl.appendChild(h("h2",{text:mode==="guest"?"Log in":"Log in with your access code"}));
