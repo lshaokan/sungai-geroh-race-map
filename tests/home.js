@@ -31,7 +31,7 @@ const errs=[];
 for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:1366,height:860}}],['ipad',devices['iPad (gen 7)']]]){
   const ctx=await b.newContext({...o,deviceScaleFactor:SHOTS?2:1});const p=await ctx.newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));
   await p.route(/docs\.google\.com/,r=>r.fulfill({status:200,contentType:'text/csv',body:CSV,headers:{'access-control-allow-origin':'*'}}));
-  await p.addInitScript(w=>{window.__HOME=1;window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__schedNow=()=>Date.parse(w);try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}},WHEN);
+  await p.addInitScript(w=>{window.__HOME=1;window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__schedNow=()=>Date.parse(w);try{localStorage.setItem('geroh-tour-done-v3','1');localStorage.setItem('geroh-river-tour-done-v3','1')}catch(_){}},WHEN);
   await p.goto('http://localhost:8765/');await p.addStyleTag({content:'.firebase-emulator-warning{display:none!important}'});await p.waitForTimeout(5000);
   const st=await p.evaluate(()=>{const H=document.getElementById('home');const q=s=>H.querySelector(s);return{vis:!!H&&!H.hidden,day:q('.hday').textContent,next:q('.hnext').innerText.replace(/\s+/g,' '),
     live:q('.hlive .hbig').textContent,haz:q('.hhaz .hbig').textContent,riv:H.querySelectorAll('.hmm .hmr').length,dots:H.querySelectorAll('.hmm .hmlv').length,ex:[...H.querySelectorAll('.hmm .hmx')].map(e=>e.getAttribute('class')),
@@ -48,7 +48,7 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:13
     ok(n+': moving the exit on the map moves it on the home map too',t0!==t1&&/translate\(470,690\)/.test(t1),[t0,t1]);
     await put('items/e2',{type:'exit',x:448.2,y:669,label:''});await p.waitForTimeout(800)}
   ok(n+': no "Main feature" tag',!(await p.evaluate(()=>/main feature/i.test(document.querySelector('#home .hmap').textContent))));
-  ok(n+': mini map draws both rivers and 5 people',st.riv===2&&st.dots===5,[st.riv,st.dots]);
+  ok(n+': mini map draws both rivers, no hazards or people',st.riv===2&&st.dots===0&&await p.evaluate(()=>!document.querySelector('#home .hmm .hmhz')),[st.riv,st.dots]);
   ok(n+': 8 tiles; People and Admin locked before login',st.tiles.length===8&&st.tiles.includes('people:locked')&&st.tiles.includes('admin:locked')&&st.tiles.includes('gallery')&&st.tiles.includes('radar'),st.tiles);
   ok(n+': briefing tile shows the latest conditions',/Marcus Lim/.test(st.brief)&&/River Medium/.test(st.brief),st.brief);
   ok(n+': nothing sticks out sideways',!st.over);
@@ -94,6 +94,14 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:13
   await p.click('#home .hthm');await p.waitForTimeout(150);const t2=await p.evaluate(()=>document.getElementById('home').classList.contains('light'));
   await p.click('#home .hthm');await p.waitForTimeout(150);const t3=await p.evaluate(()=>document.querySelector('#home .hthm').textContent);
   ok(n+': theme button goes Light, Dark, then back to Auto',t1===true&&t2===false&&/Auto/.test(t3),[t1,t2,t3]);
+  /* River mode straight from the map tile */
+  ok(n+': River mode button on the map tile',await p.isVisible('#home .hrvgo'));
+  await p.click('#home .hrvgo');await p.waitForTimeout(800);
+  ok(n+': River mode button opens the map in River mode',await p.evaluate(()=>document.getElementById('home').hidden&&document.body.classList.contains('rivermode')));
+  if(SHOTS)await p.screenshot({path:SHOTS+'/river-from-home-'+n+'.png'});
+  await p.evaluate(()=>{const s=document.getElementById('rvSheet');if(s&&!s.hidden)s.hidden=true});await p.click('#rvExit');await p.waitForTimeout(600);
+  ok(n+': River mode closes again',await p.evaluate(()=>!document.body.classList.contains('rivermode')));
+  await p.click('#bHome');await p.waitForTimeout(300);
   /* radar from home comes back home */
   await p.click('#home [data-go="radar"]');await p.waitForTimeout(800);
   ok(n+': Radar opens from home',await p.evaluate(()=>document.body.classList.contains('radarmode')&&document.getElementById('home').hidden));

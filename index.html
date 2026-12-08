@@ -318,7 +318,11 @@
 .hmap .hk{color:#9dc0ff}
 .hmapx b{font:600 40px/1 var(--map);letter-spacing:-.005em}
 .hmapx small{color:#a8b6c8;font-size:14px;max-width:260px}
-.hmapgo{position:absolute;left:24px;bottom:24px;display:flex;align-items:center;gap:10px;background:var(--ha);color:#fff;font:700 15px/1 var(--map);letter-spacing:.12em;text-transform:uppercase;padding:14px 18px;border-radius:4px}
+.hmapbtns{position:absolute;left:24px;bottom:24px;display:flex;gap:10px;align-items:stretch}
+.hmapgo,.hrvgo{display:flex;align-items:center;justify-content:center;gap:10px;font:700 15px/1 var(--map)!important;letter-spacing:.12em;text-transform:uppercase;padding:14px 18px;border-radius:4px}
+.hmapgo{background:var(--ha);color:#fff}
+.hrvgo{color:#cfe0ff!important;background:rgba(10,18,34,.55);border:1px solid rgba(127,176,255,.45);cursor:pointer;transition:border-color .15s,background .15s}
+.hrvgo:hover{border-color:#7fb0ff;background:rgba(61,123,255,.18)}.hrvgo svg{width:20px;height:20px}
 .hmapgo svg{width:20px;height:20px}
 .hstat{position:relative;display:flex;flex-direction:column;gap:6px;padding:16px;border:1px solid var(--hl);border-radius:6px;background:var(--hp);min-height:150px;cursor:pointer;transition:border-color .15s,background .15s}
 .hstat:hover,.htile:not(.locked):hover{border-color:var(--hl2);background:var(--hp2)}
@@ -358,7 +362,7 @@
   .hctx b{display:none}.hctx .hday{font-size:13px;white-space:normal;line-height:1.2}.hst{display:none}
   .hme{padding:4px;border-radius:6px}.hme span{display:none}
   .hgrid,.hnav{gap:10px}.hmap{min-height:236px}.hmmw{inset:58px 14px 64px 14px}.hmapx{left:16px;top:16px;right:16px;gap:5px}.hmapx b{font-size:30px}.hmapx small{display:none}
-  .hmapgo{left:16px;right:16px;bottom:16px;justify-content:center;padding:13px}
+  .hmapbtns{left:16px;right:16px;bottom:16px}.hmapgo{flex:1.3;padding:13px 8px}.hrvgo{flex:1;padding:13px 8px;gap:7px}
   .hstat{min-height:112px;padding:13px}.hbig{font-size:32px}.hsub{font-size:13px}
   .htile{min-height:136px;padding:13px}.hti{width:36px;height:36px;margin-bottom:4px}.htile b{font-size:17px}.htile small{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
   .htv{right:13px;top:13px;font-size:22px}.hsec{margin-top:20px}}
@@ -375,7 +379,7 @@
 #home.light .hti{color:#2b333d}
 #home.light .htile.red .hti{color:#fff}
 #home.light .hmap{box-shadow:0 18px 40px -22px rgba(27,79,216,.55)}
-#home.light .hmapgo{background:#3d7bff}
+#home.light .hmapgo{background:#3d7bff}#home.light .hrvgo{color:#cfe0ff!important}
 #home.light .hmap{color:#e6edf3;--ha:#3d7bff}
 .hview.light .hvhd{background:rgba(238,241,245,.94)}
 .hview.light .hphimg{background-color:#e3e8ee}
@@ -4209,6 +4213,7 @@ var ICN={
  arrow:'<path d="M5 12h14M13 6l6 6-6 6" '+S+'/>',
  back:'<path d="M15 5l-7 7 7 7" '+S+'/>',
  haz:'<path d="M12 3l9 9-9 9-9-9z" '+S+'/><path d="M12 8.5v4.5M12 16v.2" '+S+'/>',
+ wave:'<path d="M2 9c3 0 3-2 6-2s3 2 6 2 3-2 6-2M2 15c3 0 3-2 6-2s3 2 6 2 3-2 6-2" '+S+'/>',
  pin:'<path d="M12 21s-6.5-6.2-6.5-11a6.5 6.5 0 0 1 13 0c0 4.8-6.5 11-6.5 11z" '+S+'/><circle cx="12" cy="10" r="2.3" '+S+'/>',
  sun:'<circle cx="12" cy="12" r="4" '+S+'/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" '+S+'/>',
  moon:'<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z" '+S+'/>',
@@ -4232,11 +4237,10 @@ function miniMap(){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;RIVER_KEYS.forEach(function
   RIVER_KEYS.forEach(function(k){var d="M"+RIVERS[k].P.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join("L");
     a+='<path d="'+d+'" class="hmr0" stroke-width="'+(sw*5).toFixed(1)+'"/><path d="'+d+'" class="hmr" stroke-width="'+(sw*1.6).toFixed(1)+'"/>'});
   RIVER_KEYS.forEach(function(k){var p=RIVERS[k].P,s=p[0],e=p[p.length-1];a+='<circle cx="'+s[0]+'" cy="'+s[1]+'" r="'+(sw*3)+'" class="hmend"/><rect x="'+(e[0]-sw*3)+'" y="'+(e[1]-sw*3)+'" width="'+(sw*6)+'" height="'+(sw*6)+'" class="hmend"/>'});
-  items.forEach(function(it){var t=TYPE[it.type];if(t&&t.fam==="hazard"){var r=sw*6;a+='<path class="hmhz" d="M'+it.x+' '+(it.y-r)+'L'+(it.x+r)+' '+it.y+'L'+it.x+' '+(it.y+r)+'L'+(it.x-r)+' '+it.y+'Z"/>'}});
+  /* only the rivers and the entry / exit arrows here (Marcus, 8 Dec): nothing else placed on the map */
   /* entry and exit points: the same slim arrows as on the full map (entry cyan-blue pointing left, exit yellow pointing right) */
   items.forEach(function(it){if(it.type!=="entry"&&it.type!=="exit")return;var ad=it.type==="entry"?"M12 0H-11M-3.5-7.5L-11.5 0-3.5 7.5":"M-12 0H11M3.5-7.5L11.5 0 3.5 7.5",sc=(sw*0.62).toFixed(2);
     a+='<g class="hmx '+it.type+'" transform="translate('+it.x+','+it.y+') scale('+sc+')"><path d="'+ad+'" class="hmxo"/><path d="'+ad+'" class="hmxc"/></g>'});
-  var t0=Date.now();liveMap.forEach(function(v){if(t0-v.at>LIVE_MAX)return;var old=t0-v.at>LIVE_STALE;a+='<g class="hmlv'+(old?" old":"")+'" transform="translate('+v.x+','+v.y+')"><circle r="'+(sw*7)+'" class="hmping"/><circle r="'+(sw*3.2)+'" class="hmdot"/></g>'});
   return a+'</svg>'}
 function placed(){var n=0;items.forEach(function(){n++});wps.forEach(function(){n++});return n}
 function liveCounts(){var t=Date.now(),a=0,o=0;liveMap.forEach(function(v){if(t-v.at>LIVE_MAX)return;if(t-v.at>LIVE_STALE)o++;else a++});return{live:a,old:o}}
@@ -4259,7 +4263,7 @@ function render(){if(!root||root.hidden)return;applyTheme();var li=loggedIn(),ad
   else{me.className="hme";me.innerHTML='<i class="hav">'+ic("lock")+'</i><span><b>Log in</b><small>'+(fbFs?"Viewing only":"No connection")+'</small></span>';me.title="Log in"}
   /* map tile */
   root.querySelector(".hmmw").innerHTML=miniMap();
-  root.querySelector(".hmapx small").textContent="Sungai Geroh + Geruntum · "+placed()+" things placed"+(nz?" · "+nz+" hazard"+(nz>1?"s":""):"");
+  root.querySelector(".hmapx small").textContent="Sungai Geroh + Geruntum";
   /* up next */
   var e=typeof sched!=="undefined"&&sched.next?sched.next():null,nx=root.querySelector(".hnext");
   if(e){var lv=e.t<=now();nx.classList.toggle("live",lv);nx.querySelector(".hk").innerHTML=ic(e.kind==="river"?"radar":"cal")+(lv?"Happening now":"Up next");
@@ -4286,17 +4290,19 @@ function build(){root=document.createElement("div");root.id="home";root.hidden=t
   root.innerHTML='<div class="hw"><header class="hhd"><button type="button" class="hbrand" data-go="about" aria-label="About Kestrel" title="About Kestrel">'+MARK+'<b>KESTREL</b></button>'+
    '<div class="hctx"><b>WWSC 2026 · River operations</b><span class="hday"></span></div><span class="hst"><i></i><span></span></span><button type="button" class="hthm" data-go="theme"></button>'+
    '<button type="button" class="hme" data-go="me"></button></header>'+
-   '<div class="hgrid"><button type="button" class="hmap" data-go="map" aria-label="Open the map"><span class="hcrn" aria-hidden="true"></span><div class="hmmw"></div>'+
-   '<div class="hmapx"><b>Open the map</b><small></small></div><span class="hmapgo">Open map'+ic("arrow")+'</span></button>'+
+   '<div class="hgrid"><div class="hmap" data-go="map" role="button" tabindex="0" aria-label="Open the map"><span class="hcrn" aria-hidden="true"></span><div class="hmmw"></div>'+
+   '<div class="hmapx"><b>Open the map</b><small></small></div><div class="hmapbtns"><span class="hmapgo">Open map'+ic("arrow")+'</span><button type="button" class="hrvgo" data-go="river" title="River mode: big buttons and GPS for when you are on the water">'+ic("wave")+'River mode</button></div></div>'+
    '<button type="button" class="hstat hnext" data-go="schedule"><span class="hk"></span><b class="hbig"></b><span class="hsub"></span></button>'+
    '<button type="button" class="hstat hlive" data-go="radar"><span class="hk"><i class="hpulse"></i>On the river</span><b class="hbig"></b><span class="hsub"></span></button>'+
    '<button type="button" class="hstat hhaz" data-go="hazards"><span class="hk">'+ic("haz")+'Hazards</span><b class="hbig"></b><span class="hsub"></span></button></div>'+
    '<h3 class="hsec">Go to</h3><div class="hnav"></div>'+
    '<footer class="hft"><span>Built for WWSC</span><span>© 2026 Marcus Lim</span><span>Internal use only</span></footer></div>';
-  document.getElementById("app").appendChild(root);root.addEventListener("click",onClick)}
+  document.getElementById("app").appendChild(root);root.addEventListener("click",onClick);
+  root.querySelector(".hmap").addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target===e.currentTarget){e.preventDefault();openMap()}})}
 function onClick(ev){var b=ev.target.closest("[data-go]");if(!b||!root.contains(b))return;var g=b.dataset.go;
   if(b.classList.contains("locked")){if(g!=="admin"||!loggedIn()){if(fbFs&&!loggedIn())joinSheet(g==="admin"?"withcode":"guest");else showHint(ico("lock"),b.title,false)}else showHint(ico("lock"),"Only admins can open the admin page.",false);return}
   if(g==="map")return openMap();
+  if(g==="river"){openMap();setTimeout(function(){if(!riverOn)enterRiver()},80);return}
   if(g==="hazards"){openMap();try{if(teamView!=="haz"){teamView="haz";applyTeam(true)}go(fitView())}catch(_){}showHint(ico("ok"),"Showing hazards only. Tap All teams at the top to see everything again.",false);return}
   if(g==="about")return aboutSheet();
   if(g==="theme")return cycleTheme();
