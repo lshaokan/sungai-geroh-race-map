@@ -45,6 +45,7 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:13
   ok(n+': 8 tiles; People and Admin locked before login',st.tiles.length===8&&st.tiles.includes('people:locked')&&st.tiles.includes('admin:locked')&&st.tiles.includes('gallery')&&st.tiles.includes('radar'),st.tiles);
   ok(n+': briefing tile shows the latest conditions',/Marcus Lim/.test(st.brief)&&/River Medium/.test(st.brief),st.brief);
   ok(n+': nothing sticks out sideways',!st.over);
+  ok(n+': 9 AM is daytime, so home is light (Auto)',await p.evaluate(()=>document.getElementById('home').classList.contains('light')&&/Auto/.test(document.querySelector('#home .hthm').textContent)));
   if(SHOTS){await p.screenshot({path:SHOTS+'/home-'+n+'-viewer.png'});if(n==='phone')await p.screenshot({path:SHOTS+'/home-phone-viewer-full.png',fullPage:false})}
   /* locked tile asks to log in */
   await p.click('#home [data-go="people"]');await p.waitForTimeout(400);
@@ -78,7 +79,14 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:13
   ok(n+': the header logo brings home back',await p.evaluate(()=>!document.getElementById('home').hidden));
   await p.click('#home .hmap');await p.waitForTimeout(300);
   ok(n+': Open map hides home',await p.evaluate(()=>document.getElementById('home').hidden));
-  await p.click('#brand');await p.waitForTimeout(300);
+  ok(n+': the map header has Home instead of Radar',await p.isVisible('#bHome')&&!(await p.$('#bRadar')));
+  await p.click('#bHome');await p.waitForTimeout(300);
+  ok(n+': Home button brings home back',await p.evaluate(()=>!document.getElementById('home').hidden));
+  /* theme button: Auto -> Light -> Dark -> Auto */
+  await p.click('#home .hthm');await p.waitForTimeout(150);const t1=await p.evaluate(()=>document.getElementById('home').classList.contains('light'));
+  await p.click('#home .hthm');await p.waitForTimeout(150);const t2=await p.evaluate(()=>document.getElementById('home').classList.contains('light'));
+  await p.click('#home .hthm');await p.waitForTimeout(150);const t3=await p.evaluate(()=>document.querySelector('#home .hthm').textContent);
+  ok(n+': theme button goes Light, Dark, then back to Auto',t1===true&&t2===false&&/Auto/.test(t3),[t1,t2,t3]);
   /* radar from home comes back home */
   await p.click('#home [data-go="radar"]');await p.waitForTimeout(800);
   ok(n+': Radar opens from home',await p.evaluate(()=>document.body.classList.contains('radarmode')&&document.getElementById('home').hidden));
@@ -95,5 +103,13 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:13
   await p2.goto('http://localhost:8765/#map');await p2.waitForTimeout(3500);
   ok(n+': #map opens straight to the map',await p2.evaluate(()=>{const H=document.getElementById('home');return !H||H.hidden}));await c2.close();
 }
+/* after sunset the home page is dark */
+for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:1366,height:860}}],['ipad',devices['iPad (gen 7)']]]){
+  const c3=await b.newContext({...o,deviceScaleFactor:SHOTS?2:1});const p3=await c3.newPage();p3.on('pageerror',e=>errs.push(n+' night: '+e.message));
+  await p3.route(/docs\.google\.com/,r=>r.fulfill({status:200,contentType:'text/csv',body:CSV,headers:{'access-control-allow-origin':'*'}}));
+  await p3.addInitScript(()=>{window.__HOME=1;window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__schedNow=()=>Date.parse('2026-12-15T19:40:00+08:00');try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}});
+  await p3.goto('http://localhost:8765/');await p3.addStyleTag({content:'.firebase-emulator-warning{display:none!important}'});await p3.waitForTimeout(4500);
+  ok(n+': 7:40 PM is after sunset, so home is dark',await p3.evaluate(()=>!document.getElementById('home').classList.contains('light')));
+  if(SHOTS)await p3.screenshot({path:SHOTS+'/home-'+n+'-night.png'});await c3.close()}
 ok('no page errors',!errs.length,errs);
 await b.close();console.log(fails?fails+' failed':'all passed');process.exit(fails?1:0)})();

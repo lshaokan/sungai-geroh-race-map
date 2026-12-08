@@ -18,8 +18,8 @@ const b=await chromium.launch();const errs=[];
 for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:1280,height:800}}],['ipad',devices['iPad (gen 7)']]]){
   const p=await (await b.newContext({...o,deviceScaleFactor:SHOTS?2:1})).newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));await p.addInitScript(init);
   await p.goto('http://localhost:8765/');await p.waitForTimeout(4500);
-  ok(n+': Radar button in the header',await p.isVisible('#bRadar'));
-  await p.click('#bRadar');await p.waitForTimeout(2200);
+  ok(n+': Home button in the header (Radar lives on the home page)',await p.isVisible('#bHome')&&!(await p.$('#bRadar')));
+  await p.click('#bMenu');await p.waitForTimeout(300);await p.locator('.mrow',{hasText:'Radar'}).click();await p.waitForTimeout(2200);
   const st=await p.evaluate(()=>({on:document.body.classList.contains('radarmode'),hud:getComputedStyle(document.getElementById('hud')).display,
     marks:getComputedStyle(document.getElementById('gMarks')).display,items:getComputedStyle(document.getElementById('gItems')).display,river:getComputedStyle(document.getElementById('gRiver')).display,
     dots:[...document.querySelectorAll('#gLive .livedot')].map(e=>({t:e.querySelector('text').textContent,stale:e.classList.contains('stale'),fill:getComputedStyle(e.querySelector('.ldc')).fill})),
