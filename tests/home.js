@@ -40,6 +40,8 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:13
   ok(n+': home opens first',st.vis);
   ok(n+': day line says camp day 2',/Camp day 2 of 6/.test(st.day),st.day);
   ok(n+': up next shows a countdown',/Up next|Happening now/i.test(st.next)&&!/Waiting/.test(st.next),st.next);
+  const chipsVis=await p.evaluate(()=>{const c=document.querySelector('#home [data-go="brief"] .hchips');return !!c&&getComputedStyle(c).display!=='none'});
+  ok(n+': briefing chips '+(n==='phone'?'hidden on phones':'shown'),n==='phone'?!chipsVis:chipsVis,chipsVis);
   ok(n+': 4 live on the river, 3 hazards',st.live==='4'&&st.haz==='3',[st.live,st.haz]);
   ok(n+': mini map shows one entry and one exit arrow',JSON.stringify(st.ex)==='["hmx entry","hmx exit"]',st.ex);
   if(n==='phone'){const t0=await p.evaluate(()=>document.querySelector('#home .hmx.exit').getAttribute('transform'));
@@ -52,7 +54,7 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:13
   ok(n+': mini map draws both rivers, 3 hazards and the live people',st.riv===2&&st.dots>=4&&nhz===3,[st.riv,st.dots,nhz]);
   ok(n+': no "things placed" words on the tile',!/placed/i.test(sub),sub);
   ok(n+': 8 tiles; People and Admin locked before login',st.tiles.length===8&&st.tiles.includes('people:locked')&&st.tiles.includes('admin:locked')&&st.tiles.includes('gallery')&&st.tiles.includes('radar'),st.tiles);
-  ok(n+': briefing tile shows the latest conditions',/Marcus Lim/.test(st.brief)&&/River Medium/.test(st.brief),st.brief);
+  ok(n+': briefing tile shows the latest conditions',/Marcus Lim/.test(st.brief)&&(n==='phone'||/River Medium/.test(st.brief)),st.brief);
   ok(n+': nothing sticks out sideways',!st.over);
   ok(n+': 9 AM is daytime, so home is light (Auto)',await p.evaluate(()=>document.getElementById('home').classList.contains('light')&&/Auto/.test(document.querySelector('#home .hthm').textContent)));
   if(SHOTS){await p.screenshot({path:SHOTS+'/home-'+n+'-viewer.png'});if(n==='phone')await p.screenshot({path:SHOTS+'/home-phone-viewer-full.png',fullPage:false})}
