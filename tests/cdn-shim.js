@@ -4,7 +4,8 @@
 const fs=require('fs'),path=require('path');
 const DIR=path.join(__dirname,'emu','node_modules','firebase');
 const pw=require('playwright');
-async function addRoute(ctx){await ctx.route(/^https:\/\/www\.gstatic\.com\/firebasejs\/10\.12\.2\/(.+\.js)$/,r=>{
+async function addRoute(ctx){await ctx.addInitScript(()=>{window.__noHome=1});/* old tests start on the map, not the home page */
+  await ctx.route(/^https:\/\/www\.gstatic\.com\/firebasejs\/10\.12\.2\/(.+\.js)$/,r=>{
   const f=path.join(DIR,path.basename(new URL(r.request().url()).pathname));
   if(!fs.existsSync(f))return r.abort();r.fulfill({status:200,contentType:'application/javascript',body:fs.readFileSync(f)})});
   await ctx.route(/^https:\/\/fonts\.(googleapis|gstatic)\.com\//,r=>r.fulfill({status:200,contentType:'text/css',body:''}))}

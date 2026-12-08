@@ -45,7 +45,7 @@ If the machine can't reach `www.gstatic.com` (cloud sessions block it), load the
    Browser tests log in with `TEST-<DEPARTMENT>` (filled in by `window.__tc`) unless a code is already in the box.
 
    ```bash
-   python3 rules-test.py "$ADMIN_CODE"   # database rules: expect "145/145 passed"
+   python3 rules-test.py "$ADMIN_CODE"   # database rules: expect "174/174 passed"
    ```
 
    ```bash
@@ -77,6 +77,7 @@ Screenshots and PDFs the tests write land in `tests/` and are git-ignored.
 | login-keeps-name.js | Switching between the code login and the comment login keeps the name and department; the emergency admin code keeps the department you picked (needs emulator rules with ADMIN_CODE=ADMINTEST1) |
 | hand-made-codes.js | Codes typed into the Firebase console by hand (no ticks, role "Admin" in capitals) still work; the emergency admin code works in small letters; River Safety places a hazard in River mode (needs emulator rules with ADMIN_CODE=ADMINTEST1) |
 | admin-codes-path.js | Where admins find Access codes (name button and ☰ menu); an emergency-admin login whose code was changed goes back to view only and asks for the new code. SHOTS=<folder> saves phone screenshots |
+| radar.js | Radar: opens from the header, ☰ and `#radar`; landmarks hidden; live dots orange, dots not updated for 3 min grey with "last seen"; list with river and section; sweep turns and pings; someone new shows up; Esc and Map go back; empty state. SHOTS=<folder> saves screenshots |
 | tour.js | Guided tour: the same 5 steps for everyone (log in, drag icons, River mode, live GPS, briefing), on phone and laptop, card on screen; first visit only; screenshots of every step |
 | river-share-default.js | River mode shares location by default; Off sticks through a reload; re-entering turns it on; viewers aren't asked to log in |
 | v11-ui.js | 1.1 layout: viewers get one Log in button and no dock, team tabs filter icons (hazards always show), sections fold away |

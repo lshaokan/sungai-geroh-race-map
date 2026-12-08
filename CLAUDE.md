@@ -9,7 +9,7 @@ pushing to `main` goes straight to the live site.
 The app is called **Kestrel** (Dec 2026). Logo = option B "Hover" (bird with flat wings, blue head): `img/kestrel-logo.svg`
 (white version `kestrel-logo-white.svg`), tab icon `img/favicon.svg` (turns white in dark mode) + `favicon-32.png`,
 home-screen icon `img/apple-touch-icon.png`, big square `img/kestrel-512.png`. Header: mark + KESTREL as the title, river name and status under it (`.brand`, `.bmark`, `.bk`). Marcus wants the name prominent so people call the app Kestrel.
-Tap the header logo (or ☰ → About Kestrel) for the About panel (`aboutSheet()`, reuses `#mpanel` with class `about`): Built for WWSC (`img/wwsc.png`), © 2026 Marcus Lim (he owns it, not WWSC),
+Tap the logo on the home page (or ☰ → About Kestrel) for the About panel; the logo in the map header goes back to the home page (`aboutSheet()`, reuses `#mpanel` with class `about`): Built for WWSC (`img/wwsc.png`), © 2026 Marcus Lim (he owns it, not WWSC),
 Developed by Marcus Lim, version, internal-use note. Loading screen `#splash` (dark, mark + KESTREL, WWSC logo + "Pure good fun" at the bottom; `pointer-events:none`) shows for 2 seconds
 (Marcus, 5 Dec), then fades out. The login panel starts with a KESTREL strip (`.jbrand`). The Lifesavers board header has the mark + KESTREL too (`.lkes`, word hidden on phones); tapping it opens About above the board.
 
@@ -83,6 +83,41 @@ Also opens from `#lifesavers` in the URL.
   board's own log and the admin log (`act: "lifesavers"`), not to Recent changes.
 - CSS classes are prefixed (`lchip`, `lsub`...) because the app already uses `.chip`, `.sub`, `.ro`.
 - Test: `tests/lifesavers.js`.
+
+## Schedule + Up next (Dec 2026)
+
+`var sched=(function(){...` (end of the script). Reads the Google Sheet "2026 WWSC Schedule", tab **2026 (3rd Dra)**
+(gid `366734477`, anyone with the link can view) as CSV straight from the browser when the app opens, every 5 minutes,
+and when the tab comes back; keeps the last good copy in localStorage (`kestrel-sched`) for no-signal use.
+If Marcus makes a new draft tab, change `GID`. `parse()` finds the "Day / Time" header row and the two
+"Latest Itinerary" columns (JuYo = Junior & Youngies at Murni, Edge = seniors at Nomad); half-hour rows with the same first line are joined.
+Staff prep days (Sat 12, Sun 13) are typed in `PREP`, lorry times in `LOADS` (from Marcus's screenshots).
+River activities are picked by the `RIVER` keyword test. Up next strip = `#upnext` inside the header plate (hidden on
+screens under 500 px tall); tap it, ☰ → Schedule, or `#schedule` opens the board `#sch`. `sched.mount(el)` draws the
+board into any element (for a future dashboard tab). Test: `tests/schedule.js` (no database needed).
+
+## Radar (live locations)
+
+Header button **Radar** (also ☰ → Radar, or `#radar` in the URL) opens a dark full-screen view (`body.radarmode`, `#radar`,
+code block `/* ---------- Radar:`): only the rivers and everyone sharing from River mode (`live` collection). Landmarks, icons and the
+map buttons are hidden. A sweep turns every 4 s (`rdFrame`) and pings each dot as it passes; range rings in metres; list of people with
+river + section; tap a name to go to them. No update for 3 min (`LIVE_STALE`) = grey dot with "last seen X min ago"; dots stay 6 h (`LIVE_MAX`)
+unless the person leaves River mode. Anyone who can open the app can view it (rules already allow reading `live` when signed in).
+Test: `tests/radar.js`. Tour step 2 and the River mode tour show a radar sweep (`artRadar`).
+
+## Home page (dashboard, Dec 2026)
+
+Opens first after the loading screen (`var home=(function(){...`, end of the script, CSS `#home`, `.hview`). Dark, hard lines.
+Big **Open map** tile (mini map of both rivers, hazards, entry (blue) and exit (yellow) arrows, live dots), stats (Up next from `sched.next()`, people live on the river,
+hazards), then tiles: Lifesavers, Schedule, Radar, Latest briefing (newest `reports` doc), Gallery (`#hgal`: every photo on icons,
+waypoints and marker notes; tap = photo viewer, pin = show on map), People (`#hppl`), Recent changes, Admin. Profile button top right.
+Locked tiles are dashed with a lock: People needs a login, Admin needs an admin. `#map` in the URL skips home; the map header's **Home**
+button (`#bHome`, it replaced the Radar button, 8 Dec), the logo and ☰ → Home bring it back. Radar is opened from home or ☰.
+Theme: home, Gallery and People are light by day and dark after sunset at Gopeng (`sunTimes`, `isDark`); the Auto / Light / Dark button
+(`.hthm`, kept in localStorage `kestrel-theme`) overrides it. The map, boards and Radar keep their own looks. Lifesavers / Schedule / Gallery / People lie on top of home; Radar hides it and comes back to it.
+**People list** = Firestore `people/{uid}` = `{name, dept, role, at, pk}` (never the code). Each device writes its own line when the app
+opens and on login (`pubMe`), deletes it on logout; Admin → Remove deletes it; admins fill in older members (`backfillPeople`).
+Rules: readable by members (guests too), not by viewers. Test: `tests/home.js`. Older tests skip home (`window.__noHome` from `cdn-shim.js`).
 
 ## Pipeline
 
