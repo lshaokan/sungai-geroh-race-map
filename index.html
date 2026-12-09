@@ -261,12 +261,16 @@
 #sch .rsk svg{width:17px;height:17px}#sch .rsk span{margin-left:auto;color:#c9d1dc;letter-spacing:.05em}
 #sch .rssum{font-weight:600;font-size:14.5px;line-height:1.4;margin-top:6px}
 #sch .rsmeal{font-size:12.5px;color:#b9c3d1;margin-top:4px}#sch .rsmeal b{color:#fff;font-weight:700}
-#sch .rsflt{flex-wrap:wrap}
-#sch .rsflt .f-m[aria-pressed="true"]{background:#0f8a83;border-color:#0f8a83}#sch .rsflt .f-n[aria-pressed="true"]{background:#7a3fc4;border-color:#7a3fc4}
 #sch .scrow.rsr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#c9d8f5}
 #sch .scrow.rsr.now::before{width:4px;background:var(--go)}
 #sch .rsp{display:inline-flex;align-items:center;font:700 10.5px/1 var(--map);font-style:normal;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:3px 6px}
 #sch .rsp.m{background:#dff3f1;color:#0b6e68}#sch .rsp.n{background:#efe6fb;color:#5b2aa0}#sch .rsp.g{background:#fff1dc;color:#8a4b00}
+#sch .rsi+.rsi{margin-top:7px;padding-top:7px;border-top:1px dashed #e3e8ef}
+#sch .rsi.cont b{color:var(--muted);font-weight:600}
+#sch .rst{font-size:12px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
+#sch .rsfree{font:700 13px var(--map);letter-spacing:.08em;text-transform:uppercase;color:#a3acb8;padding-top:1px}
+#sch .scrow.rsr.free::before{background:#eef1f5}
+#sch .scm>.scn{margin-bottom:4px}
 #sch .rsppl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;margin-top:10px}
 #sch .rspph{display:flex;align-items:baseline;gap:8px}#sch .rspph b{font:700 15px var(--map)}#sch .rspph span{font-size:12.5px;color:var(--muted);font-weight:600}
 #sch .rspg{margin-top:8px}#sch .rspg small{display:block;font:700 10.5px var(--map);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
@@ -4358,7 +4362,7 @@ function drawBar(){if(!bar)return;var e=nextOf();if(!e){bar.hidden=true;return}b
   bar.title=(live?"Now: ":"Up next: ")+e.what+", "+startTxt(e)+". Tap for the full schedule"}
 
 /* ---- the board ---- */
-var root=null,host=null,camp="jy",face="camp",rf="all",di=null,anim=false,FKEY="kestrel-sched-face";
+var root=null,host=null,camp="jy",face="camp",di=null,anim=false,FKEY="kestrel-sched-face";
 try{camp=localStorage.getItem(CKEY)==="ed"?"ed":"jy";face=localStorage.getItem(FKEY)==="rs"?"rs":"camp"}catch(_){}
 function todayIdx(){var t=now(),ds=days();for(var i=0;i<ds.length;i++){var s=dayMs(ds[i].date)+5*3600e3;if(t>=s&&t<s+24*3600e3)return i}
   return null}
@@ -4370,28 +4374,29 @@ function card(kind,label,nowL){var e=nextOf(kind);if(!e)return '<div class="scca
 function rowHtml(b,d,i){var t=now(),s=at(d.date,b[0]),e=at(d.date,b[1]),cls="scrow",riv=isRiver(b);if(riv)cls+=" riv";if(t>=s&&t<e)cls+=" now";else if(t>=e)cls+=" past";
   var more=(b[4]||"")+(b[5]?(b[4]?"\n":"")+b[5]:"");
   return '<div class="'+cls+'" data-i="'+i+'"'+(more?' tabindex="0" role="button" aria-expanded="false"':'')+'><div class="sct"><b>'+hm(b[0])+'</b><span>'+hm(b[1])+'</span></div><div class="scm"><div class="sch1">'+(riv?'<i class="scr">'+ic(WAVE)+'River</i>':'')+(t>=s&&t<e?'<i class="scn">Now</i>':'')+'<b>'+esc(b[2])+'</b>'+(more?'<em class="scplus" aria-hidden="true">+</em>':'')+'</div>'+(b[3]?'<div class="scl">'+esc(b[3])+'</div>':'')+(more?'<div class="scx">'+esc(more).replace(/\n/g,"<br>")+'</div>':'')+'</div></div>'}
-/* River Safety side: the plan for one date, filtered to Murni / Nomad, plus who is there that day */
-var RSWHO={m:"Murni · JuYo",n:"Nomad · Edge"};
-function rsRow(b,d){var t=now(),s=at(d.date,b[0]),e=at(d.date,b[1]),cls="scrow rsr",grp=RSD[d.date[2]].grp||{},w=b[2];
-  if(t>=s&&t<e)cls+=" now";else if(t>=e)cls+=" past";
-  var pill=w==="m"||w==="n"?'<i class="rsp '+w+'">'+RSWHO[w]+'</i>':grp[w]?'<i class="rsp g">'+esc(grp[w])+'</i>':'';
-  return '<div class="'+cls+'"><div class="sct"><b>'+hm(b[0])+'</b><span>'+hm(b[1])+'</span></div><div class="scm"><div class="sch1">'+(t>=s&&t<e?'<i class="scn">Now</i>':'')+pill+'<b>'+esc(b[3])+'</b></div>'+(b[4]?'<div class="scl">'+esc(b[4])+'</div>':'')+'</div></div>'}
+/* River Safety side: lined up slot for slot with the camp schedule underneath. JuYo pairs with River Safety at Murni,
+   Edge with River Safety at Nomad; a slot with nothing for River Safety says Free */
+var RSAT={jy:"m",ed:"n"},RSWHERE={jy:"Murni · with JuYo",ed:"Nomad · with Edge"};
+function rsItems(d){var R=RSD[d.date[2]];if(!R)return [];var k=RSAT[camp];return R.it.filter(function(b){return b[2]==="b"||b[2]===k||(d.prep&&R.grp&&R.grp[b[2]])})}
+function rsItemHtml(b,d,s0){var grp=RSD[d.date[2]].grp||{},cont=b[0]<s0;
+  return '<div class="rsi'+(cont?' cont':'')+'"><div class="sch1">'+(grp[b[2]]?'<i class="rsp g">'+esc(grp[b[2]])+'</i>':'')+'<b>'+(cont?'↳ ':'')+esc(b[3])+'</b>'+(b[0]!==s0||b[1]>s0+30?'<span class="rst">'+hm(b[0])+'–'+hm(b[1])+'</span>':'')+'</div>'+(b[4]&&!cont?'<div class="scl">'+esc(b[4])+'</div>':'')+'</div>'}
+function rsSlot(s0,e0,list,d){var t=now(),s=at(d.date,s0),e=at(d.date,e0),cls="scrow rsr"+(list.length?"":" free");if(t>=s&&t<e)cls+=" now";else if(t>=e)cls+=" past";
+  return '<div class="'+cls+'"><div class="sct"><b>'+hm(s0)+'</b><span>'+hm(e0)+'</span></div><div class="scm">'+(t>=s&&t<e?'<i class="scn">Now</i>':'')+
+    (list.length?list.map(function(b){return rsItemHtml(b,d,s0)}).join(""):'<div class="rsfree">Free</div>')+'</div></div>'}
 function rsPane(d){var R=RSD[d.date[2]],di0=d.date[2]-12;if(!R)return '<div class="scempty">No River Safety plan for this day.</div>';
-  var hasMN=R.it.some(function(b){return b[2]==="m"||b[2]==="n"}),f=hasMN?rf:"all";
-  var h='<div class="rshd"><div class="rsk">'+ic(WAVE)+'River Safety<span>'+esc(d.tag)+' · '+dlabel(d.date)+' Dec</span></div><div class="rssum">'+esc(R.sum)+'</div>'+
+  var h='<div class="rshd"><div class="rsk">'+ic(WAVE)+'River Safety<span>'+(d.prep?'Staff day':esc(RSWHERE[camp]))+'</span></div><div class="rssum">'+esc(R.sum)+'</div>'+
     '<div class="rsmeal"><b>Meals (RSVP)</b> '+esc(R.meals)+(R.note?' · '+esc(R.note):'')+'</div></div>';
-  if(hasMN)h+='<div class="scflt rsflt" role="group" aria-label="Show">'+[["all","All"],["m","Murni · JuYo"],["n","Nomad · Edge"]].map(function(x){return '<button type="button" class="f-'+x[0]+'" data-rf="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';
-  var it=R.it.filter(function(b){return f==="all"||b[2]===f||b[2]==="b"}).sort(function(a,b){return a[0]-b[0]||(a[2]==="b"?-1:b[2]==="b"?1:a[2]<b[2]?-1:1)});
-  h+='<div class="sclist rslist">'+it.map(function(b){return rsRow(b,d)}).join("")+'</div>';
+  var its=rsItems(d),slots=d.it[camp];
+  if(!slots.length)slots=its.map(function(b){return [b[0],b[1]]});
+  h+='<div class="sclist rslist">'+slots.map(function(r){return rsSlot(r[0],r[1],its.filter(function(b){return b[0]<r[1]&&b[1]>r[0]}),d)}).join("")+'</div>';
   /* who is there: the River Safety roster for this date */
-  var g={};RSR.forEach(function(r){var c=r[1].charAt(di0);if(RSRK[c])(g[c]=g[c]||[]).push(r[0].replace(/ \(.*\)$/,""))});
-  var n=0;Object.keys(g).forEach(function(k){n+=g[k].length});
-  h+='<div class="rsppl"><div class="rspph"><b>Who’s here</b><span>'+n+' River Safety</span></div>'+"OHPALDU".split("").filter(function(k){return g[k]}).map(function(k){return '<div class="rspg '+k+'"><small>'+RSRK[k]+' · '+g[k].length+'</small><div>'+g[k].map(function(x){return '<i>'+esc(x)+'</i>'}).join("")+'</div></div>'}).join("")+'</div>';
-  if(d.date[2]===19){var s20={};RSR.forEach(function(r){var c=r[1].charAt(8);if(RSRK[c])(s20[c]=s20[c]||[]).push(r[0].replace(/ \(.*\)$/,""))});
-    h+='<div class="rsppl"><div class="rspph"><b>Sun 20 Dec</b><span>Loading and unloading</span></div>'+"LDU".split("").filter(function(k){return s20[k]}).map(function(k){return '<div class="rspg '+k+'"><small>'+RSRK[k]+' · '+s20[k].length+'</small><div>'+s20[k].map(function(x){return '<i>'+esc(x)+'</i>'}).join("")+'</div></div>'}).join("")+'</div>'}
+  function grp(col){var g={};RSR.forEach(function(r){var c=r[1].charAt(col);if(RSRK[c])(g[c]=g[c]||[]).push(r[0].replace(/ \(.*\)$/,""))});return g}
+  function box(g,keys,title,sub){return '<div class="rsppl"><div class="rspph"><b>'+title+'</b><span>'+sub+'</span></div>'+keys.split("").filter(function(k){return g[k]}).map(function(k){return '<div class="rspg '+k+'"><small>'+RSRK[k]+' · '+g[k].length+'</small><div>'+g[k].map(function(x){return '<i>'+esc(x)+'</i>'}).join("")+'</div></div>'}).join("")+'</div>'}
+  var g=grp(di0),n=0;Object.keys(g).forEach(function(k){n+=g[k].length});
+  h+=box(g,"OHPALDU","Who’s here",n+" River Safety");
+  if(d.date[2]===19)h+=box(grp(8),"LDU","Sun 20 Dec","Loading and unloading");
   return h}
-function campPane(d){var h='<div class="sctabs" role="tablist"><button type="button" role="tab" data-camp="jy" aria-selected="'+(camp==="jy")+'">JuYo<small>Junior & Youngies</small></button><button type="button" role="tab" data-camp="ed" aria-selected="'+(camp==="ed")+'">Edge<small>Seniors</small></button></div>';
-  h+='<div class="scth"><b>'+esc(d.th[camp]||(d.prep?"":d.tag))+'</b><span>'+(d.prep?"River Safety staff, Junior + Senior":esc(CAMPL[camp]))+'</span></div>';
+function campPane(d){var h='<div class="scth"><b>'+esc(d.th[camp]||(d.prep?"":d.tag))+'</b><span>'+(d.prep?"River Safety staff, Junior + Senior":esc(CAMPL[camp]))+'</span></div>';
   var it=d.it[camp];if(!it.length)h+='<div class="scempty">'+(state==="wait"?"Loading…":"Nothing here yet. It shows once the schedule sheet loads.")+'</div>';
   else{h+='<div class="sclist">';it.forEach(function(b,i){h+=rowHtml(b,d,i)});h+='</div>'}
   return h}
@@ -4401,6 +4406,7 @@ function render(){if(!host||anim)return;var ds=days();if(di==null){var ti=todayI
   /* the switch: camp schedule underneath, the River Safety plan slides over it */
   h+='<div class="scface'+(face==="rs"?" rs":"")+'" role="tablist" aria-label="Which schedule"><i class="scthumb" aria-hidden="true"></i><button type="button" role="tab" data-face="camp" aria-selected="'+(face==="camp")+'">'+ic(CAL)+'Camp schedule</button><button type="button" role="tab" data-face="rs" aria-selected="'+(face==="rs")+'">'+ic(WAVE)+'River Safety</button></div>';
   h+='<div class="scdays" role="group" aria-label="Day">';ds.forEach(function(x,i){h+='<button type="button" class="scday'+(x.prep?" prep":"")+'" data-d="'+i+'" aria-pressed="'+(i===di)+'"><small>'+esc(x.tag)+'</small><b>'+dlabel(x.date)+'</b>'+(i===ti2?'<i>Today</i>':'')+'</button>'});h+='</div>';
+  h+='<div class="sctabs" role="tablist"><button type="button" role="tab" data-camp="jy" aria-selected="'+(camp==="jy")+'">JuYo<small>'+(face==="rs"?"River Safety at Murni":"Junior & Youngies")+'</small></button><button type="button" role="tab" data-camp="ed" aria-selected="'+(camp==="ed")+'">Edge<small>'+(face==="rs"?"River Safety at Nomad":"Seniors")+'</small></button></div>';
   h+='<div class="scstage"><div class="scpane camp"'+(face==="camp"?'':' hidden')+'>'+campPane(d)+'</div><div class="scpane rs"'+(face==="rs"?'':' hidden')+'>'+rsPane(d)+'</div></div>';
   host.innerHTML=h;if(root)root.querySelector(".scst").textContent=face==="rs"?"River Safety plan · 9 Dec":stTxt()}
 /* flip between the camp schedule and the River Safety plan: the River Safety sheet comes in from the left and settles
@@ -4421,7 +4427,6 @@ function scrollNow(){if(!host)return;var n=host.querySelector(".scpane:not([hidd
 function onClick(e){var b=e.target.closest("button,[data-i]");if(!b||!host.contains(b))return;
   if(b.dataset.face){setFace(b.dataset.face);return}
   if(b.dataset.camp){camp=b.dataset.camp;try{localStorage.setItem(CKEY,camp)}catch(_){}render();return}
-  if(b.dataset.rf){rf=b.dataset.rf;render();return}
   if(b.dataset.d){di=+b.dataset.d;render();return}
   if(b.dataset.go){var t=+b.dataset.go,ds=days();for(var i=0;i<ds.length;i++){var s=dayMs(ds[i].date);if(t>=s&&t<s+30*3600e3){di=i;break}}
     if(b.dataset.k!=="load"){var ev=nextOf("river");if(ev&&ev.camp!=="all"&&ev.camp!=="staff")camp=ev.camp}
