@@ -31,6 +31,7 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   const slots=await p.$$eval('.scpane.rs .rsr .sct b',x=>x.map(e=>e.textContent));
   await p.click('[data-camp=ed]');t=await p.textContent('.scpane.rs');ok(/Edge Geruntum River Race/.test(t)&&!/JuYo Lower River Race/.test(t),'Tue 15 Edge: River Safety at Nomad only');
   ok(/Free/.test(t),'slots with nothing for River Safety say Free');
+  const cs=await p.$$eval('.scpane.rs .rscamp',x=>x.map(e=>e.textContent));ok(cs.length>5&&cs.every(c=>c.split(' ').length<=3),'each slot shows the camp activity faintly, at most 3 words ('+cs.slice(0,6).join(' / ')+')');
   await p.click('[data-face=camp]');await p.waitForTimeout(800);const campT=await p.$$eval('.scpane.camp .scrow .sct b',x=>x.map(e=>e.textContent));
   await p.click('[data-face=rs]');await p.waitForTimeout(900);const rsT=await p.$$eval('.scpane.rs .rsr .sct b',x=>x.map(e=>e.textContent));
   ok(campT.length>5&&campT.join()===rsT.join(),'River Safety slots line up exactly with the camp schedule ('+rsT.length+' slots)');
