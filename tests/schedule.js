@@ -17,12 +17,25 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   ok((await p.$$eval('.scday i',x=>x.length))===0,'no day marked Today before the trip');
   ok(/Live from/.test(await p.textContent('.scst')),'status says live');
   const cache=await p.evaluate(()=>localStorage.getItem('kestrel-sched'));ok(cache&&JSON.parse(cache).days.length===6,'sheet parsed into 6 camp days and saved on the device');
-  await p.click('[data-tab=load]');ok((await p.$$('.sclr')).length===10,'Lorries tab lists 9 lorry moves + 1 camp trip from the sheet');
-  ok((await p.$$('.sclr.n2')).length===2&&(await p.$$('.sclr.n2 mark')).length===2,'No. 2 rows highlighted (2)');
-  ok((await p.$$('.sclr.riv')).length===1&&/Rock Garden/.test(await p.textContent('.sclr.riv')),'river trip highlighted (Lorry to Rock Garden)');
-  await p.click('[data-lf=n2]');ok((await p.$$('.sclr')).length===2,'No. 2 filter shows only No. 2 rows');
-  await p.click('[data-lf=riv]');ok((await p.$$('.sclr')).length===1,'River filter shows only river trips');
-  await p.click('[data-lf=all]');
+  ok((await p.$$('[data-tab=load]')).length===0,'no Lorries tab any more');
+  /* Camp schedule / River Safety switch */
+  await p.click('.scday[data-d="0"]');
+  await p.click('[data-face=rs]');await p.waitForTimeout(80);
+  ok(await p.evaluate(()=>document.querySelector('#sch .scstage').classList.contains('moving')),'River Safety slides in over the camp schedule (animating)');
+  await p.waitForTimeout(900);
+  ok(await p.isVisible('.scpane.rs')&&await p.isHidden('.scpane.camp'),'after the slide only the River Safety plan shows');
+  t=await p.textContent('.scpane.rs');ok(/13 pax/.test(t)&&/Source for tubes/.test(t)&&/Brittany, Janice, Isaac/.test(t),'Sat 12: River Safety plan with the tube-sourcing side group');
+  ok((await p.$$('.rspg.O i')).length===13,'Sat 12: 13 River Safety overnight');
+  await p.click('.scday[data-d="3"]');t=await p.textContent('.scpane.rs');ok(/Edge Geruntum River Race/.test(t)&&/JuYo Lower River Race/.test(t),'Tue 15: both camps on the River Safety plan');
+  const all=(await p.$$('.rsr')).length;await p.click('[data-rf=m]');const mur=await p.$$eval('.rsr',r=>r.map(x=>x.textContent).join('|'));
+  ok((await p.$$('.rsr')).length<all&&!/Nomad · Edge/.test(mur)&&/Murni · JuYo/.test(mur),'Murni filter hides the Nomad-only rows');
+  await p.click('[data-rf=all]');
+  const heads=[];for(let i=0;i<8;i++){await p.click('.scday[data-d="'+i+'"]');heads.push(await p.$eval('.rsppl',e=>e.querySelectorAll('.rspg i').length))}
+  ok(heads.join(',')==='13,18,18,20,19,16,15,16','headcount per day matches the roster ('+heads.join(',')+')');
+  ok(/Sun 20 Dec/.test(await p.textContent('.scpane.rs'))&&(await p.$$eval('.rsppl:last-child .rspg i',x=>x.length))===17,'Sat 19 also lists the 17 loading / unloading on Sun 20');
+  ok(await p.evaluate(()=>localStorage.getItem('kestrel-sched-face'))==='rs','remembers the River Safety side');
+  await p.click('[data-face=camp]');await p.waitForTimeout(800);
+  ok(await p.isVisible('.scpane.camp')&&await p.isHidden('.scpane.rs')&&(await p.$$('[data-camp]')).length===2,'back to the camp schedule (JuYo / Edge)');
   await p.click('.scclose');ok(!(await p.isVisible('#sch')),'back button closes');
   ok(p.errs.length===0,'no page errors '+p.errs.join('|'));await p.close();
   /* during a race: Now, highlighted row, both camps */
@@ -31,7 +44,7 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   t=await p.textContent('#upnext');ok(/Now/.test(t)&&/Middle Geroh Race/.test(t)&&/4:30 PM/.test(t),'Wed 16, 2:10 PM: strip shows Now, Middle Geroh Race until 4:30 PM');
   ok(/Wed 16/.test(await p.textContent('.scday[aria-pressed=true]'))&&/Today/.test(await p.textContent('.scday[aria-pressed=true]')),'opens on today (Day 3, Wed 16)');
   let now=await p.textContent('.scrow.now');ok(/Middle Geroh Race/.test(now)&&/River/.test(now),'JuYo: the race row is marked Now and River');
-  const merged=await p.$$eval('.scrow',r=>r.filter(x=>/Middle Geroh Race/.test(x.textContent)).length);ok(merged===1,'half-hour rows of the same activity are joined into one block');
+  const merged=await p.$$eval('.scpane.camp .scrow',r=>r.filter(x=>/Middle Geroh Race/.test(x.textContent)).length);ok(merged===1,'half-hour rows of the same activity are joined into one block');
   await p.click('.scrow.now');const more=await p.textContent('.scrow.now .scx');ok(/game to eat snack/.test(more)&&!/@/.test(more),'tap a row for details; email addresses are stripped');
   await p.click('[data-camp=ed]');ok(/Geruntum River Race/.test(await p.textContent('.scrow.now')),'Edge tab shows the Edge plan (Geruntum race now)');
   ok(await p.evaluate(()=>localStorage.getItem('kestrel-sched-camp'))==='ed','remembers JuYo / Edge');

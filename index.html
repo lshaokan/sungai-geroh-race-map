@@ -218,9 +218,9 @@
 #sch .scday[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}#sch .scday[aria-pressed="true"] small{color:#c9d1dc}#sch .scday[aria-pressed="true"] i{color:#7ee2a3}
 #sch .scth{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:6px 2px 8px}
 #sch .scth b{font:700 19px var(--map)}#sch .scth span{font-size:12.5px;color:var(--muted);font-weight:600}
-#sch .sclist,#sch .scload{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-#sch .scrow,#sch .sclr{display:flex;gap:12px;padding:10px 12px;border-top:1px solid #edf0f4;position:relative}
-#sch .scrow:first-child,#sch .sclr:first-child{border-top:0}
+#sch .sclist{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+#sch .scrow{display:flex;gap:12px;padding:10px 12px;border-top:1px solid #edf0f4;position:relative}
+#sch .scrow:first-child{border-top:0}
 #sch .scrow[tabindex]{cursor:pointer}
 #sch .sct{flex:0 0 66px;display:flex;flex-direction:column;font-variant-numeric:tabular-nums;line-height:1.2}
 #sch .sct b{font:700 14px var(--map)}#sch .sct span{font-size:12px;color:var(--muted)}
@@ -232,34 +232,48 @@
 #sch .scrow.open .scx{display:block}
 #sch .scplus{font-style:normal;font-weight:700;color:var(--faint);margin-left:auto;font-size:16px;line-height:1}
 #sch .scrow.open .scplus{transform:rotate(45deg)}
-#sch .scr,#sch .scn,#sch .sclt{display:inline-flex;align-items:center;gap:3px;font:700 10.5px/1 var(--map);font-style:normal;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:3px 6px}
+#sch .scr,#sch .scn{display:inline-flex;align-items:center;gap:3px;font:700 10.5px/1 var(--map);font-style:normal;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:3px 6px}
 #sch .scr{background:#e3f1fc;color:#1d5fc4}#sch .scr svg{width:13px;height:13px}
 #sch .scn{background:var(--go);color:#fff}
-#sch .sclt.ld{background:#f3e7da;color:#7a4a1e}#sch .sclt.ul{background:#e8ecf1;color:#3b4552}
 #sch .scrow.riv{background:#f3f9ff}#sch .scrow.riv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#2a6fdb}
-#sch .scrow.now,#sch .sclr.next{background:#eaf8ef}#sch .scrow.now::before,#sch .sclr.next::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--go)}
-#sch .scrow.past,#sch .sclr.past{opacity:.5}
+#sch .scrow.now{background:#eaf8ef}#sch .scrow.now::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--go)}
+#sch .scrow.past{opacity:.5}
 #sch .scd{font-size:12.5px;color:#3b4552;margin-top:3px}
 #sch .scflt{display:flex;gap:6px;margin-bottom:10px}
 #sch .scflt button{display:flex;align-items:center;gap:6px;font:700 14px var(--map);border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:7px 13px;cursor:pointer;min-height:38px}
 #sch .scflt button svg{width:15px;height:15px}
 #sch .scflt button small{font:700 11px var(--ui);background:#eef1f5;color:var(--muted);border-radius:99px;padding:1px 7px}
 #sch .scflt button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}#sch .scflt button[aria-pressed="true"] small{background:rgba(255,255,255,.2);color:#fff}
-#sch .scflt .f-n2[aria-pressed="true"]{background:#6b35b8;border-color:#6b35b8}#sch .scflt .f-riv[aria-pressed="true"]{background:#2a6fdb;border-color:#2a6fdb}
-#sch .scldh{font:700 12px var(--map);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:#f7f8fa;padding:7px 12px;border-top:1px solid #edf0f4}
-#sch .scldh:first-child{border-top:0}
-#sch .sclr .sct b{font-size:16px}
-#sch .sclr .sch1 b{font:700 16px var(--map)}
-#sch .scwh{font-size:14px;font-weight:600;color:var(--ink);margin-top:2px}
-#sch .scwh mark{background:#ece2fa;color:#5a2a9e;border-radius:4px;padding:0 3px}
-#sch .sctag{display:inline-flex;align-items:center;gap:3px;font:700 10.5px/1 var(--map);font-style:normal;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:3px 6px}
-#sch .sctag svg{width:13px;height:13px}
-#sch .sctag.n2{background:#6b35b8;color:#fff}#sch .sctag.rv{background:#2a6fdb;color:#fff}
-#sch .sclt.tr{background:#e8ecf1;color:#3b4552}
-#sch .sclr.riv{background:#f1f7ff}#sch .sclr.riv::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#2a6fdb}
-#sch .sclr.n2{background:#f7f2fe}#sch .sclr.n2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#6b35b8}
-#sch .sclr.n2.riv::before{background:linear-gradient(#6b35b8 50%,#2a6fdb 50%)}
-#sch .sclr.next{box-shadow:inset 0 0 0 2px var(--go)}
+/* Camp schedule / River Safety switch; the River Safety plan slides in over the camp schedule */
+#sch .scface{position:relative;display:grid;grid-template-columns:1fr 1fr;background:#111418;border-radius:12px;padding:4px;margin-bottom:10px;isolation:isolate}
+#sch .scthumb{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:9px;background:#fff;transition:transform .42s cubic-bezier(.16,.84,.24,1),background-color .3s}
+#sch .scface.rs .scthumb{transform:translateX(100%);background:#1b4fd8}
+#sch .scface button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:0;background:none;font:700 15px var(--map);letter-spacing:.02em;color:#8d97a5;cursor:pointer;border-radius:9px;transition:color .3s}
+#sch .scface button svg{width:18px;height:18px}
+#sch .scface button[aria-selected="true"]{color:var(--ink)}#sch .scface.rs button[aria-selected="true"]{color:#fff}
+#sch .scstage{position:relative}
+#sch .scstage.moving{overflow:hidden}
+#sch .scpane.over{position:absolute;top:0;left:0;right:0;z-index:3;background:#f2f4f7}
+#sch .scstage.landing .scpane.rs.over::after{content:"";position:absolute;top:0;bottom:0;right:0;width:3px;background:#5b8cff;box-shadow:0 0 16px 3px rgba(91,140,255,.55);animation:rsedge .52s ease-out forwards}
+@keyframes rsedge{0%,65%{opacity:1}100%{opacity:0}}
+#sch .rshd{background:#0d1b33;color:#fff;border-radius:12px;padding:11px 14px 12px;margin-bottom:10px;border-left:5px solid #5b8cff}
+#sch .rsk{display:flex;align-items:center;gap:7px;font:700 12px var(--map);letter-spacing:.12em;text-transform:uppercase;color:#8fb0ff}
+#sch .rsk svg{width:17px;height:17px}#sch .rsk span{margin-left:auto;color:#c9d1dc;letter-spacing:.05em}
+#sch .rssum{font-weight:600;font-size:14.5px;line-height:1.4;margin-top:6px}
+#sch .rsmeal{font-size:12.5px;color:#b9c3d1;margin-top:4px}#sch .rsmeal b{color:#fff;font-weight:700}
+#sch .rsflt{flex-wrap:wrap}
+#sch .rsflt .f-m[aria-pressed="true"]{background:#0f8a83;border-color:#0f8a83}#sch .rsflt .f-n[aria-pressed="true"]{background:#7a3fc4;border-color:#7a3fc4}
+#sch .scrow.rsr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#c9d8f5}
+#sch .scrow.rsr.now::before{width:4px;background:var(--go)}
+#sch .rsp{display:inline-flex;align-items:center;font:700 10.5px/1 var(--map);font-style:normal;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:3px 6px}
+#sch .rsp.m{background:#dff3f1;color:#0b6e68}#sch .rsp.n{background:#efe6fb;color:#5b2aa0}#sch .rsp.g{background:#fff1dc;color:#8a4b00}
+#sch .rsppl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;margin-top:10px}
+#sch .rspph{display:flex;align-items:baseline;gap:8px}#sch .rspph b{font:700 15px var(--map)}#sch .rspph span{font-size:12.5px;color:var(--muted);font-weight:600}
+#sch .rspg{margin-top:8px}#sch .rspg small{display:block;font:700 10.5px var(--map);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+#sch .rspg div{display:flex;flex-wrap:wrap;gap:4px}
+#sch .rspg i{font-style:normal;font-size:13px;font-weight:600;background:#e5f4ea;color:#1d5c34;border-radius:6px;padding:3px 8px}
+#sch .rspg.H i,#sch .rspg.A i{background:#fff1dc;color:#8a4b00}
+@media (prefers-reduced-motion:reduce){#sch .scthumb,#sch .scface button{transition:none}}
 #sch .scempty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--muted)}
 @media (max-width:560px){#sch .sckes b,#sch .scsheet{display:none}#sch .sckes{padding-right:8px}#sch h1{font-size:23px}#sch .scup{grid-template-columns:1fr;gap:8px}#sch .sccard>b{font-size:16px}#sch .sctabs button{flex-direction:column;gap:1px;font-size:15px}#sch .sctabs button svg{display:none}#sch .sct{flex-basis:58px}}
 @media (prefers-reduced-motion:reduce){.upnext.live .unk{animation:none}}
@@ -3834,11 +3848,11 @@ var DAYS=[["Day 1","Mon 14"],["Day 2","Tue 15"],["Day 3","Wed 16"],["Day 4","Thu
 var DAY0=Date.UTC(2026,11,14)-8*3600e3;
 /* the blue (river) rows of "2026 WWSC Schedule", Draft 3 (1 Dec): [time, what, where, camp, until, river optional] */
 var RUNS=[[],
- [["7:30","Polar Bear Dip","Murni + Nomad riverside","all"],["10:30","River briefing + River test","Murni riverside","jy","till 12:30"],["10:30","River briefing + River test","Razila","ol","till 12:30"],["1:30","Lower Geroh Race","Lower Geroh","jy","1:30–2:30, 4:30–5:30"],["1:30","Geruntum River Race","Sg Geruntum (sumo, hike up, float down)","ol","till 4:00"]],
- [["6:30","Polar Bear Dip","Murni + Nomad riverside","all"],["1:30","Middle Geroh Race","Middle Geroh","jy","till 5:00"]],
+ [["7:30","Polar Bear Dip","Nomad riverside","ol"],["8:00","Polar Bear Dip","Murni riverside","jy"],["9:30","River briefing + River test","Murni riverside","jy","till 12:00"],["10:30","River briefing + River test","Razila","ol","till 1:00"],["12:00","Lower Geroh Race","Lower Geroh","jy","12:00–12:30, 1:30–5:00"],["2:00","Geruntum River Race","Sg Geruntum (hike, fire, float down)","ol","till 4:30"]],
+ [["1:30","Middle Geroh Race","Middle Geroh","jy","till 5:00"]],
  [["6:30","Polar Bear Dip","Murni + Nomad riverside","all"],["11:00","Swim Meet","Hussin Bridge","ol","till 1:00"],["2:30","Championship (river open)","Nomad","ol","till 4:30",1]],
- [["6:30","Polar Bear Dip","Riverside","all"],["1:30","Championship (river open)","Nomad","ol","till 4:00",1]],
- []];
+ [["6:30","Polar Bear Dip","Riverside","all"],["10:30","Championship (river open)","Nomad","ol","till 1:00",1],["2:00","Championship (river open)","Nomad","ol","till 4:00",1]],
+ [["10:00","Final Day Race","Edge from 10:00, JuYo from 10:30","all","till 12:30"]]];
 var CAMPS=[{k:"jr",name:"Junior",tribes:["Athens","Sparta","Sioux","Mongols","Amazon","Cheyenne","Celts","Aizu"]},
   {k:"yg",name:"Youngies",tribes:["Vikings (M)","Vikings (F)","Anglo","Gauls","Romans","Scots","Han","Korean"]},
   {k:"od",name:"Oldies",tribes:["Guardian","Consular","Sentinel","Bounty Hunter","Or-tel-quessir","High Elves","Dark Elves"]}];
@@ -3849,8 +3863,8 @@ var GEAR=[];for(var gi=1;gi<=9;gi++)GEAR.push({id:"TB"+gi,kind:"bag",label:"Thro
 GEAR.push({id:"K1",kind:"kly",label:"Klymit 1",short:"K1"},{id:"K2",kind:"kly",label:"Klymit 2",short:"K2"});
 /* River Safety people from the All Staff RSVP (camp sheet). away = camp days they said No (1 = Day 1). */
 var BASE=[["Luke Chiang","M",[],"hod"],["Barnabas Liew","M",[]],["Brittany Tan","F",[]],["Edenius Woon","M",[]],["Emil Kong","M",[]],
- ["Glenn Lim","M",[]],["Isaac Ng","M",[]],["Janice Ling","F",[4,5,6]],["Jeremiah Tay","M",[1,5,6]],["Joshua Tay","M",[4,5,6]],
- ["Joo Xian Lim","F",[]],["Julius Ho","M",[]],["Katya Yong","F",[]],["Kianna Teo","F",[]],["Kok Khai Tan","M",[]],
+ ["Glenn Lim","M",[]],["Isaac Ng","M",[]],["Janice Ling","F",[4,5,6]],["Jeremiah Tay","M",[1,4,5,6]],["Joshua Tay","M",[4,5,6]],
+ ["Joo Xian Lim","F",[]],["Julius Ho","M",[5]],["Katya Yong","F",[]],["Kianna Teo","F",[]],["Kok Khai Tan","M",[]],
  ["Marcus Lim","M",[]],["Muna Geraji","F",[]],["Rainier William","M",[]],["Tory Yew","M",[1,2,3,4,5]],["Yennie Lee","F",[3,4,5,6]],
  ["Yong Shiuan","M",[1,5,6]],["Wei Wei Yeoh","F",[],"extra"],["Ian Chung","M",[1],"extra"],["Eunice Yong","F",[],"extra"]];
 var PAL=["#2a6fdb","#0f8a83","#7a3fc4","#c2410c","#be185d","#4d7c0f","#0369a1","#9333ea","#b45309","#0e7490"];
@@ -4107,18 +4121,17 @@ var CAMPN={jy:"JuYo",ed:"Edge"},CAMPL={jy:"Junior & Youngies · Murni",ed:"Senio
 /* the river: keyword test on the activity name */
 var RIVER=/polar bear|river (briefing|test|race)|geroh|geruntum|swim meet|free play|final day race|river & quest|debris|scout/i;
 /* staff prep, typed from the River Safety plan: [start, end (minutes from midnight), what, where, more, side groups] */
-var PREP=[{date:[2026,11,12],tag:"D-1",th:"Staff prep: clear the rivers",it:[
-  [540,600,"Clear debris","Mak Cik Bridge + Murni"],[600,720,"Unloading","Murni & Nomad"],[720,780,"Lunch",""],
-  [780,1020,"Scout Geruntum + clear debris","Sg Geruntum","","Brittany: organise the River Safety packing list"],
-  [1020,1080,"Wash-up and rest",""],[1080,1140,"Dinner",""],[1140,1200,"Travel to Ipoh for church",""],[1200,1320,"Church","Ipoh"],
-  [1320,1380,"Supper",""],[1380,1410,"Travel back to Gopeng",""],[1410,1440,"Rest",""]]},
- {date:[2026,11,13],tag:"D0",th:"Staff prep: scout Geroh, test race",it:[
-  [480,540,"Wake up and suit up","","","Khai and gang: travel to Ipoh church"],
-  [540,720,"Scout Middle–Lower Geroh + clear debris","Middle & Lower Geroh","Test the Geroh free-play exit points","Khai and gang: church"],
-  [720,780,"Lunch","","","Khai and gang: lunch at Ipoh"],
-  [780,810,"Rest","","","Brittany and Janice: to Ipoh to source more tubes, 1:00–4:00 PM\nKhai and gang: Ipoh to Gopeng"],
-  [810,840,"Suit up",""],[840,1020,"Middle Geroh Race","Middle Geroh","","Brittany: sourcing tubes until 4:00 PM"],
-  [1080,1140,"Wash-up and rest",""],[1140,1200,"Dinner",""],[1200,1380,"Packing",""],[1380,1440,"Rest",""]]}];
+var PREP=[{date:[2026,11,12],tag:"D-1",th:"Staff prep: clear debris, train on Geruntum",it:[
+  [540,600,"Clear debris","Mak Cik Bridge + Murni"],[600,690,"Arrival for River Safety + Tlauncles","Murni","Suit up, PFDs + helmets · lunch 12 pax @ Murni"],
+  [690,930,"Travel to Geruntum + training","Sg Geruntum","10 pax","Brittany, Janice and Isaac: source tubes @ Ipoh"],
+  [945,990,"Wash-up",""],[990,1020,"Travel to Ipoh for church",""],[1020,1140,"Church","Ipoh"],[1140,1230,"Dinner","Ipoh"],
+  [1260,1290,"Travel back to Murni",""],[1290,1410,"Packing PFDs, helmets + tubes","Murni"],[1410,1440,"Rest",""]]},
+ {date:[2026,11,13],tag:"D0",th:"Staff prep: scout Lower Geroh, train on Middle Geroh",it:[
+  [450,510,"Wake up, breakfast and suit up","Nomad","","Khai and gang: travel to Ipoh church"],[510,540,"River Safety transported to Murni",""],
+  [540,720,"Scout Lower Geroh + clear debris","Lower Geroh","8 pax · test the Geroh free-play exit points","Brittany + packing team: pack PFDs, helmets + tubes @ Murni\nKhai and gang: church in Ipoh"],
+  [720,780,"Lunch","Nomad","","Khai and gang: lunch at Ipoh"],[780,810,"Rest","","","Khai and gang: Ipoh to Gopeng"],[810,840,"Suit up",""],
+  [840,1080,"Travel to Middle Geroh + training","Middle Geroh","18 pax · end at Nomad","Brittany + packing team: planning for packing @ Nomad"],
+  [1080,1110,"Wash-up and rest",""],[1140,1200,"Dinner","Nomad"],[1200,1380,"Packing","Nomad"],[1380,1440,"Rest",""]]}];
 /* lorries ("Key Loading/Unloading Times"): [date, minute, Loading|Unloading, where, lorries, departments] */
 var DA="Activities, Site, Décor, Sherpa, Merchandise, TuckShop, T&H, H&S, Outdoors, QM",DK="Kitchen, Site: TSS, Site",DM="Mix (unused items for Day 6 & 7): racks, stage, décor etc.";
 var LOADS=[[[2026,11,10],1140,"Loading","WWSC Shed Northwest","X3",DA],[[2026,11,11],600,"Unloading","Murni & Nomad","X3",DA],
@@ -4126,6 +4139,135 @@ var LOADS=[[[2026,11,10],1140,"Loading","WWSC Shed Northwest","X3",DA],[[2026,11
  [[2026,11,12],600,"Unloading","Murni & Nomad","X4",DK],[[2026,11,19],600,"Loading","Murni & Nomad","X1",DM],
  [[2026,11,19],840,"Unloading","WWSC Shed Northwest","X1",DM],[[2026,11,20],300,"Loading","Murni & Nomad","X5",DA+", Kitchen, Site: TSS"],
  [[2026,11,20],660,"Unloading","WWSC Shed Northwest, Central & No. 2","X5",DA+", Kitchen, Site: TSS"]];
+/* River Safety plan (Marcus's River Safety schedule, 9 Dec): per date, [start, end, who, what, more].
+   who: b = all River Safety (or the main group on staff days), m = at Murni (with JuYo), n = at Nomad (with Edge), or a side group key from grp */
+var RSD={
+ 12:{sum:"13 pax · 13 overnight",meals:"B 2 · L 12 · D 13",note:"Lunch: not Brittany · Breakfast: Joo Xian + Julius only",grp:{t:"Brittany, Janice, Isaac"},it:[
+  [540,600,"b","Clear debris","Mak Cik Bridge + Murni"],
+  [600,690,"b","Arrival for River Safety + Tlauncles: suit up, PFDs + helmets","Lunch · 12 pax @ Murni (Brittany not eating) · Brittany, Janice and Isaac + QM carry down equipment and pump 30 tubes"],
+  [690,930,"b","Travel to Geruntum + training","10 pax"],
+  [690,930,"t","Source for tubes @ Ipoh","3 pax · Logistics to provide 1 car for Brittany, Janice and Isaac"],
+  [945,990,"b","Wash-up",""],[990,1020,"b","Travel to Ipoh for church","13 pax"],[1020,1140,"b","Church","Ipoh"],
+  [1140,1230,"b","Dinner · 13 pax @ Ipoh",""],[1260,1290,"b","Travel back to Murni","13 pax"],
+  [1290,1410,"b","Packing PFDs, helmets + tubes","Murni"],[1410,1440,"b","Rest",""]]},
+ 13:{sum:"18 pax · 17 overnight · Arriving: Emil, Katya, Kok Khai, Muna, Yennie · Going home: Tory",meals:"B 12 · L 13 Nomad + 5 Ipoh · D 17",note:"",grp:{p:"Brittany + packing team",k:"Khai and gang"},it:[
+  [450,510,"b","Wake up, breakfast and suit up","Breakfast · 12 pax @ Nomad"],
+  [450,510,"k","Travel to Ipoh church","5 pax"],
+  [510,540,"b","River Safety transported to Murni","13 pax, packing team too"],
+  [540,720,"b","Scout Lower Geroh + clear debris","8 pax · test the Geroh free-play exit points"],
+  [540,720,"p","Pack PFDs, helmets + tubes @ Murni","5 pax: Brittany, Janice, Tory, Marcus, Julius · 9:00–11:15 AM · fetch all 5 to Nomad at 11:30 AM"],
+  [540,720,"k","Church","Ipoh"],
+  [720,780,"b","Lunch · 13 pax @ Nomad",""],[720,780,"k","Lunch · 5 pax @ Ipoh",""],
+  [780,810,"b","Rest",""],[780,810,"k","Travel Ipoh to Gopeng","5 pax"],
+  [810,840,"b","Suit up","Khai and gang too"],
+  [840,1080,"b","Travel to Middle Geroh + training","18 pax · end at Nomad"],
+  [840,1080,"p","Planning for packing @ Nomad",""],
+  [1080,1110,"b","Wash-up and rest",""],[1140,1200,"b","Dinner · 17 pax @ Nomad","Tory not eating (going home)"],
+  [1200,1380,"b","Packing @ Nomad","17 pax"],[1380,1440,"b","Rest",""]]},
+ 14:{sum:"18 pax · 18 overnight · Arriving: Joshua (in time for dinner)",meals:"B 17 · L 17 · D 18",note:"",it:[
+  [420,600,"b","Breakfast · 17 pax @ Nomad","7:30 AM · plan dept orientation 8:30–10:00 AM (2 groups: Murni + Nomad)"],
+  [600,630,"m","9 River Safety at Murni","Transport: 2 cars Nomad → Murni (Logistics) · some in the opening ceremony rehearsal"],
+  [600,630,"n","8 River Safety at Nomad","Joshua joins later · some in the opening ceremony rehearsal"],
+  [630,660,"m","Rehearse",""],[630,660,"n","Rehearse",""],
+  [690,750,"m","Lunch · 8 pax @ Murni","With JuYo from 11:30 AM"],
+  [690,720,"n","Welcome orientation","Edge @ The Sacred Place"],
+  [720,750,"n","Lunch · 8 pax @ Nomad","Joshua not eating lunch"],
+  [930,1050,"m","Opening Ceremony rehearsal",""],
+  [930,1020,"n","Opening Ceremony rehearsal",""],
+  [1020,1050,"n","Lorry to Murni · 9 pax","With Edge campers"],
+  [1050,1170,"b","Opening Ceremony","Murni Half Circle"],
+  [1170,1230,"b","Dinner · 18 pax @ Murni","River Staff dinner, incl. Joshua (arriving)"],
+  [1230,1320,"b","Barn Night","Murni Half Circle"],
+  [1320,1350,"m","2 cars back to Nomad · 9 pax",""],
+  [1320,1350,"n","Lorry to Nomad · 9 pax","With Edge campers"],
+  [1380,1440,"b","River Staff debrief + planning for next day","11:00 PM onwards"]]},
+ 15:{sum:"20 pax · 19 overnight · Arriving: Jeremiah, Yong Shiuan · Going home: Yennie",meals:"B 20 · L 20 · D 19",note:"",it:[
+  [390,450,"m","10 River Safety: Nomad → Murni","2 cars · at Murni by 7:30 AM for the JuYo Polar Bear Dip"],
+  [450,480,"m","All River Safety suit up",""],
+  [450,480,"n","Polar Bear Dip cover","Edge 7:30 AM @ Nomad Riverside · other River Safety: breakfast"],
+  [480,510,"m","Polar Bear Dip cover","JuYo 8:00 AM @ Murni Riverside"],
+  [510,540,"m","Breakfast · 10 pax @ Murni","With campers"],
+  [510,540,"n","Breakfast · 10 pax @ Nomad","With campers · incl. Jeremiah + Yong Shiuan if arrived"],
+  [540,570,"b","Suit up + help campers suit up",""],
+  [570,600,"m","JuYo river briefing","Murni Riverside"],
+  [570,630,"n","Travel to Razila with Edge · 10 pax","Lorry 9:45 AM"],
+  [600,720,"m","JuYo river test","Murni Riverside"],
+  [630,660,"n","Edge river briefing","Razila"],
+  [660,780,"n","Edge river test","Razila · wet RS (12) + tubes (12)"],
+  [720,750,"m","JuYo Lower River Race","Travel to Rivora"],
+  [750,810,"m","Lunch · 10 pax @ Rivora",""],
+  [780,840,"n","Lunch · 10 pax @ Razila",""],
+  [810,1020,"m","JuYo Lower River Race","Lower Geroh · Rugby Field games, Nomad Invasion at 4:00 PM, finish at the bridge 4:30 PM"],
+  [840,990,"n","Edge Geruntum River Race","Geruntum"],
+  [990,1020,"n","Edge pick-up · 10 pax","4:30 PM lorry @ Razila · dry RS (12) + tubes (12)"],
+  [1020,1050,"m","JuYo pick-up + send 9 River Safety to Nomad","5:00 PM lorry @ Hussin Bridge · transport for 9 pax → Nomad"],
+  [1050,1080,"b","Shower + rest","Get ready for Prom Night"],
+  [1080,1140,"b","Dinner · 19 pax @ Nomad","Yennie not eating (going home)"],
+  [1140,1170,"b","Travel to Rivora · 19 pax","Prom Night 7:00–10:00 PM · Logistics transport"],
+  [1170,1320,"b","Prom Night","Dinner · Rivora"],
+  [1320,1350,"b","Travel back to Nomad · 19 pax","Logistics transport"],
+  [1350,1380,"b","Shower",""],
+  [1380,1440,"b","River Staff debrief + planning for next day","11:00 PM onwards"]]},
+ 16:{sum:"19 pax · 16 overnight · Going home: Janice, Jeremiah, Joshua",meals:"B 19 · L 19 · D 18",note:"",it:[
+  [420,630,"b","Middle Geroh recce (with Activities)","Bring hailer · Logistics to transport 20+ pax to Middle Geroh, incl. tubes"],
+  [450,480,"b","Breakfast · 19 pax @ Nomad","Incl. the Middle Geroh recce team"],
+  [510,540,"n","Standby: Edge Sports with a Twist","Riverside / river"],
+  [690,720,"m","JuYo suit up",""],
+  [720,780,"b","Lunch · 19 pax @ Nomad",""],
+  [780,810,"m","Lorry to Rock Garden","Middle Geroh · 19 River Safety + TBC"],
+  [810,1020,"m","JuYo Middle Geroh Race","Middle Geroh"],
+  [1020,1110,"b","Shower + rest",""],
+  [1170,1230,"b","Dinner · 18 pax @ Nomad","River Staff dinner · Janice not eating (going home) · Jeremiah + Joshua eat, then go home"],
+  [1230,1290,"b","River Staff debrief + planning for next day","8:30 PM onwards"]]},
+ 17:{sum:"16 pax · 14 overnight · Going home: Julius (no meals), Yong Shiuan",meals:"B 15 · L 15 · D 15",note:"",it:[
+  [390,420,"m","Polar Bear Dip cover","Murni Riverside · Transport: 2 pax Nomad → Murni, here by 6:15 AM"],
+  [390,420,"n","Polar Bear Dip cover","Nomad Riverside"],
+  [420,450,"b","Briefing","7:15 AM"],[450,510,"b","Sleep",""],
+  [510,570,"b","Breakfast · 15 pax @ Nomad","Julius not eating"],
+  [600,630,"b","Suit up",""],
+  [630,660,"n","Help Edge campers suit up","Hussin Bridge"],
+  [660,780,"n","Edge Swim Meet","Hussin Bridge"],
+  [780,810,"n","Edge lorry back to Nomad","From Hussin Bridge"],
+  [810,840,"b","Lunch · 15 pax @ Nomad","Julius not eating"],
+  [840,870,"n","Lorry to Rock Garden","With Edge · river gear"],
+  [870,990,"n","Edge Middle Geroh Free Play + Championship Activities","River option 2:30–4:30 PM"],
+  [900,990,"b","Championship Activities","River + Quest available · whole camp"],
+  [990,1110,"b","Shower + rest",""],
+  [1170,1200,"b","Dinner · 15 pax @ Nomad","River Staff dinner · Yong Shiuan eats, then goes home · Julius not eating"],
+  [1200,1260,"b","River Staff debrief + planning for next day","8:00 PM onwards"]]},
+ 18:{sum:"15 pax · 14 overnight · Julius away (no meals)",meals:"B 14 · L 14 · D 14",note:"",it:[
+  [390,420,"m","Polar Bear Dip cover","Murni Riverside · Transport: 2 pax Nomad → Murni, here by 6:15 AM"],
+  [390,420,"n","Polar Bear Dip cover","Nomad Riverside"],
+  [420,450,"b","Briefing","7:15 AM"],
+  [450,570,"b","Breakfast · 14 pax @ Nomad","Julius not eating"],
+  [630,780,"n","Edge Championship Activities","River option"],
+  [780,840,"b","Lunch · 14 pax @ Nomad","Julius not eating"],
+  [840,960,"n","Edge Championship Activities","River option"],
+  [960,1110,"b","Shower + rest / help with Electives",""],
+  [1170,1260,"b","Dinner · 14 pax @ Nomad","River Staff dinner + debrief + planning · Julius not eating"]]},
+ 19:{sum:"16 pax · Packing (10): Luke, Brittany, Glenn, Joo Xian, Julius, Katya, Kianna, Kok Khai, Rainier, Tory · After camp (6): Barnabas, Edenius, Emil, Isaac, Marcus, Muna · Sun 20 Dec: 17 pax loading / unloading",meals:"B 15 · L 15 · D 0",note:"Tory: no meals",it:[
+  [390,420,"m","Graduation cover","The Rock (JuYo)"],
+  [390,420,"n","Graduation cover","Cabin (Edge)"],
+  [420,450,"b","Lower Geroh recce (with Activities)","Bring hailer"],
+  [450,570,"b","Breakfast · 15 pax @ Nomad","Tory not eating"],
+  [570,600,"b","Suit up","Both camps"],
+  [600,750,"n","Final Day Race","Edge from 10:00 AM"],
+  [630,750,"m","Final Day Race","JuYo from 10:30 AM (after the lorry to Nomad)"],
+  [750,840,"b","Wash + count river gear","RS + tubes"],
+  [840,870,"b","Lorry to Nomad · 16 pax","With river gear"],
+  [870,930,"b","Lunch · 15 pax @ Nomad","Tory not eating"],
+  [930,1050,"b","Closing Ceremony @ Nomad",""],
+  [1050,1080,"b","Farewell",""],
+  [1080,1320,"b","Travel back to KL · 6 pax","After camp: Barnabas, Edenius, Emil, Isaac, Marcus, Muna · 10 stay for packing · no dinner in RSVP"],
+  [1320,1350,"b","Arrive at KL · 6 pax",""]]}};
+/* River Safety roster, Sat 12 to Sun 20 Dec, one letter a day:
+   O overnight, H goes home that day, P packing, A after camp (goes home), L loading + unloading, D loading, U unloading, - not there, ? not given */
+var RSR=[["Luke Chiang (HOD)","OOOOOOOPL"],["Jade Lee (AHOD)","---------"],["Barnabas Liew","OOOOOOOA-"],["Brittany Tan","OOOOOOOPL"],
+ ["Cheryl Tan","--------?"],["Edenius Woon","OOOOOOOA-"],["Emil Kong","-OOOOOOAU"],["Glenn Lim","OOOOOOOPD"],["Isaac Ng","OOOOOOOAU"],
+ ["Janice Ling","OOOOH---U"],["Jeremiah Tay","---OH----"],["Joshua Tay","--OOH---U"],["Joo Xian Lim","OOOOOOOPD"],["Julius Ho","OOOOOHHPL"],
+ ["Katya Yong","-OOOOOOPD"],["Kianna Teo","OOOOOOOPD"],["Kok Khai Tan","-OOOOOOPD"],["Marcus Lim","OOOOOOOA-"],["Muna Geraji","-OOOOOOAU"],
+ ["Rainier William","OOOOOOOPL"],["Tory Yew","OH-----PD"],["Yennie Lee","-OOH----U"],["Yong Shiuan","---OOH--U"]];
+var RSRK={O:"Overnight",H:"Goes home",P:"Packing",A:"After camp",L:"Load + unload",D:"Loading",U:"Unloading"};
 var DOW=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 function dayMs(d){return Date.UTC(d[0],d[1],d[2])-8*3600e3}            /* midnight in Malaysia (UTC+8) */
 function at(d,m){return dayMs(d)+m*60e3}
@@ -4216,8 +4358,8 @@ function drawBar(){if(!bar)return;var e=nextOf();if(!e){bar.hidden=true;return}b
   bar.title=(live?"Now: ":"Up next: ")+e.what+", "+startTxt(e)+". Tap for the full schedule"}
 
 /* ---- the board ---- */
-var root=null,host=null,camp="jy",tab="day",di=null,lf="all";
-try{camp=localStorage.getItem(CKEY)==="ed"?"ed":"jy"}catch(_){}
+var root=null,host=null,camp="jy",face="camp",rf="all",di=null,anim=false,FKEY="kestrel-sched-face";
+try{camp=localStorage.getItem(CKEY)==="ed"?"ed":"jy";face=localStorage.getItem(FKEY)==="rs"?"rs":"camp"}catch(_){}
 function todayIdx(){var t=now(),ds=days();for(var i=0;i<ds.length;i++){var s=dayMs(ds[i].date)+5*3600e3;if(t>=s&&t<s+24*3600e3)return i}
   return null}
 function stTxt(){if(state==="live")return "Live from the WWSC schedule sheet · checked "+hmMs(fetched);
@@ -4228,31 +4370,62 @@ function card(kind,label,nowL){var e=nextOf(kind);if(!e)return '<div class="scca
 function rowHtml(b,d,i){var t=now(),s=at(d.date,b[0]),e=at(d.date,b[1]),cls="scrow",riv=isRiver(b);if(riv)cls+=" riv";if(t>=s&&t<e)cls+=" now";else if(t>=e)cls+=" past";
   var more=(b[4]||"")+(b[5]?(b[4]?"\n":"")+b[5]:"");
   return '<div class="'+cls+'" data-i="'+i+'"'+(more?' tabindex="0" role="button" aria-expanded="false"':'')+'><div class="sct"><b>'+hm(b[0])+'</b><span>'+hm(b[1])+'</span></div><div class="scm"><div class="sch1">'+(riv?'<i class="scr">'+ic(WAVE)+'River</i>':'')+(t>=s&&t<e?'<i class="scn">Now</i>':'')+'<b>'+esc(b[2])+'</b>'+(more?'<em class="scplus" aria-hidden="true">+</em>':'')+'</div>'+(b[3]?'<div class="scl">'+esc(b[3])+'</div>':'')+(more?'<div class="scx">'+esc(more).replace(/\n/g,"<br>")+'</div>':'')+'</div></div>'}
-function render(){if(!host)return;var ds=days();if(di==null){var ti=todayIdx();di=ti!=null?ti:now()<dayMs(ds[0].date)?0:ds.length-1}
+/* River Safety side: the plan for one date, filtered to Murni / Nomad, plus who is there that day */
+var RSWHO={m:"Murni · JuYo",n:"Nomad · Edge"};
+function rsRow(b,d){var t=now(),s=at(d.date,b[0]),e=at(d.date,b[1]),cls="scrow rsr",grp=RSD[d.date[2]].grp||{},w=b[2];
+  if(t>=s&&t<e)cls+=" now";else if(t>=e)cls+=" past";
+  var pill=w==="m"||w==="n"?'<i class="rsp '+w+'">'+RSWHO[w]+'</i>':grp[w]?'<i class="rsp g">'+esc(grp[w])+'</i>':'';
+  return '<div class="'+cls+'"><div class="sct"><b>'+hm(b[0])+'</b><span>'+hm(b[1])+'</span></div><div class="scm"><div class="sch1">'+(t>=s&&t<e?'<i class="scn">Now</i>':'')+pill+'<b>'+esc(b[3])+'</b></div>'+(b[4]?'<div class="scl">'+esc(b[4])+'</div>':'')+'</div></div>'}
+function rsPane(d){var R=RSD[d.date[2]],di0=d.date[2]-12;if(!R)return '<div class="scempty">No River Safety plan for this day.</div>';
+  var hasMN=R.it.some(function(b){return b[2]==="m"||b[2]==="n"}),f=hasMN?rf:"all";
+  var h='<div class="rshd"><div class="rsk">'+ic(WAVE)+'River Safety<span>'+esc(d.tag)+' · '+dlabel(d.date)+' Dec</span></div><div class="rssum">'+esc(R.sum)+'</div>'+
+    '<div class="rsmeal"><b>Meals (RSVP)</b> '+esc(R.meals)+(R.note?' · '+esc(R.note):'')+'</div></div>';
+  if(hasMN)h+='<div class="scflt rsflt" role="group" aria-label="Show">'+[["all","All"],["m","Murni · JuYo"],["n","Nomad · Edge"]].map(function(x){return '<button type="button" class="f-'+x[0]+'" data-rf="'+x[0]+'" aria-pressed="'+(f===x[0])+'">'+x[1]+'</button>'}).join("")+'</div>';
+  var it=R.it.filter(function(b){return f==="all"||b[2]===f||b[2]==="b"}).sort(function(a,b){return a[0]-b[0]||(a[2]==="b"?-1:b[2]==="b"?1:a[2]<b[2]?-1:1)});
+  h+='<div class="sclist rslist">'+it.map(function(b){return rsRow(b,d)}).join("")+'</div>';
+  /* who is there: the River Safety roster for this date */
+  var g={};RSR.forEach(function(r){var c=r[1].charAt(di0);if(RSRK[c])(g[c]=g[c]||[]).push(r[0].replace(/ \(.*\)$/,""))});
+  var n=0;Object.keys(g).forEach(function(k){n+=g[k].length});
+  h+='<div class="rsppl"><div class="rspph"><b>Who’s here</b><span>'+n+' River Safety</span></div>'+"OHPALDU".split("").filter(function(k){return g[k]}).map(function(k){return '<div class="rspg '+k+'"><small>'+RSRK[k]+' · '+g[k].length+'</small><div>'+g[k].map(function(x){return '<i>'+esc(x)+'</i>'}).join("")+'</div></div>'}).join("")+'</div>';
+  if(d.date[2]===19){var s20={};RSR.forEach(function(r){var c=r[1].charAt(8);if(RSRK[c])(s20[c]=s20[c]||[]).push(r[0].replace(/ \(.*\)$/,""))});
+    h+='<div class="rsppl"><div class="rspph"><b>Sun 20 Dec</b><span>Loading and unloading</span></div>'+"LDU".split("").filter(function(k){return s20[k]}).map(function(k){return '<div class="rspg '+k+'"><small>'+RSRK[k]+' · '+s20[k].length+'</small><div>'+s20[k].map(function(x){return '<i>'+esc(x)+'</i>'}).join("")+'</div></div>'}).join("")+'</div>'}
+  return h}
+function campPane(d){var h='<div class="sctabs" role="tablist"><button type="button" role="tab" data-camp="jy" aria-selected="'+(camp==="jy")+'">JuYo<small>Junior & Youngies</small></button><button type="button" role="tab" data-camp="ed" aria-selected="'+(camp==="ed")+'">Edge<small>Seniors</small></button></div>';
+  h+='<div class="scth"><b>'+esc(d.th[camp]||(d.prep?"":d.tag))+'</b><span>'+(d.prep?"River Safety staff, Junior + Senior":esc(CAMPL[camp]))+'</span></div>';
+  var it=d.it[camp];if(!it.length)h+='<div class="scempty">'+(state==="wait"?"Loading…":"Nothing here yet. It shows once the schedule sheet loads.")+'</div>';
+  else{h+='<div class="sclist">';it.forEach(function(b,i){h+=rowHtml(b,d,i)});h+='</div>'}
+  return h}
+function render(){if(!host||anim)return;var ds=days();if(di==null){var ti=todayIdx();di=ti!=null?ti:now()<dayMs(ds[0].date)?0:ds.length-1}
+  var d=ds[di],ti2=todayIdx();
   var h='<div class="scup">'+card("river","Next on the river","On the river now")+card("load","Next lorry","Lorry now")+'</div>';
-  h+='<div class="sctabs" role="tablist"><button type="button" role="tab" data-camp="jy" aria-selected="'+(tab==="day"&&camp==="jy")+'">JuYo<small>Junior & Youngies</small></button><button type="button" role="tab" data-camp="ed" aria-selected="'+(tab==="day"&&camp==="ed")+'">Edge<small>Seniors</small></button><button type="button" role="tab" data-tab="load" aria-selected="'+(tab==="load")+'">'+ic(LORRY)+'Lorries</button></div>';
-  if(tab==="load"){var t=now(),nx=nextOf("load"),L=lorries(),cnt={all:L.length,n2:0,riv:0};L.forEach(function(l){if(l.n2)cnt.n2++;if(l.riv)cnt.riv++});
-    h+='<div class="scflt" role="group" aria-label="Show">'+[["all","All"],["n2","No. 2"],["riv","River"]].map(function(f){return '<button type="button" class="f-'+f[0]+'" data-lf="'+f[0]+'" aria-pressed="'+(lf===f[0])+'">'+(f[0]==="riv"?ic(WAVE):"")+f[1]+'<small>'+cnt[f[0]]+'</small></button>'}).join("")+'</div>';
-    h+='<div class="scload">';var lastD="";L.forEach(function(l){if(lf!=="all"&&!l[lf])return;var dk=l.date.join("-");
-      if(dk!==lastD){lastD=dk;h+='<div class="scldh">'+dlabel(l.date)+' Dec'+(l.date[2]>=14&&l.date[2]<=19?' · Day '+(l.date[2]-13):'')+'</div>'}
-      var past=l.t+3600e3<t,isN=nx&&nx.t===l.t&&nx.what.indexOf(l.what)>=0,cls="sclr"+(l.riv?" riv":"")+(l.n2?" n2":"")+(past?" past":"")+(isN?" next":"");
-      var where=esc(l.where).replace(/(no\.?\s*2\b)/ig,'<mark>$1</mark>');
-      h+='<div class="'+cls+'"><div class="sct"><b>'+hm(l.m)+'</b></div><div class="scm"><div class="sch1"><i class="sclt '+(l.kind==="Loading"?"ld":l.kind==="Unloading"?"ul":"tr")+'">'+(l.kind==="Trip"?"Lorry":l.kind)+'</i><b>'+esc(l.what)+'</b>'+(l.n2?'<i class="sctag n2">No. 2</i>':'')+(l.riv?'<i class="sctag rv">'+ic(WAVE)+'River</i>':'')+(isN?'<i class="scn">'+esc(whenTxt(nx))+'</i>':'')+'</div>'+(l.where?'<div class="scwh">'+where+'</div>':'')+(l.camp?'<div class="scd">'+(l.camp==="all"?"JuYo + Edge":CAMPN[l.camp])+'</div>':'')+(l.dept?'<div class="scd">'+esc(l.dept)+'</div>':'')+'</div></div>'});
-    if(!lastD)h+='<div class="scempty">Nothing to show.</div>';
-    h+='</div>'}
-  else{var d=ds[di],ti2=todayIdx();h+='<div class="scdays" role="group" aria-label="Day">';ds.forEach(function(x,i){h+='<button type="button" class="scday'+(x.prep?" prep":"")+'" data-d="'+i+'" aria-pressed="'+(i===di)+'"><small>'+esc(x.tag)+'</small><b>'+dlabel(x.date)+'</b>'+(i===ti2?'<i>Today</i>':'')+'</button>'});h+='</div>';
-    h+='<div class="scth"><b>'+esc(d.th[camp]||(d.prep?"":"Day "+(di-1)))+'</b><span>'+(d.prep?"River Safety staff, Junior + Senior":esc(CAMPL[camp]))+'</span></div>';
-    var it=d.it[camp];if(!it.length)h+='<div class="scempty">'+(state==="wait"?"Loading…":"Nothing here yet. It shows once the schedule sheet loads.")+'</div>';
-    else{h+='<div class="sclist">';it.forEach(function(b,i){h+=rowHtml(b,d,i)});h+='</div>'}}
-  host.innerHTML=h;if(root)root.querySelector(".scst").textContent=stTxt()}
-function scrollNow(){if(!host)return;var n=host.querySelector(".scrow.now")||host.querySelector(".sclr.next");if(n&&n.scrollIntoView)n.scrollIntoView({block:"center"})}
+  /* the switch: camp schedule underneath, the River Safety plan slides over it */
+  h+='<div class="scface'+(face==="rs"?" rs":"")+'" role="tablist" aria-label="Which schedule"><i class="scthumb" aria-hidden="true"></i><button type="button" role="tab" data-face="camp" aria-selected="'+(face==="camp")+'">'+ic(CAL)+'Camp schedule</button><button type="button" role="tab" data-face="rs" aria-selected="'+(face==="rs")+'">'+ic(WAVE)+'River Safety</button></div>';
+  h+='<div class="scdays" role="group" aria-label="Day">';ds.forEach(function(x,i){h+='<button type="button" class="scday'+(x.prep?" prep":"")+'" data-d="'+i+'" aria-pressed="'+(i===di)+'"><small>'+esc(x.tag)+'</small><b>'+dlabel(x.date)+'</b>'+(i===ti2?'<i>Today</i>':'')+'</button>'});h+='</div>';
+  h+='<div class="scstage"><div class="scpane camp"'+(face==="camp"?'':' hidden')+'>'+campPane(d)+'</div><div class="scpane rs"'+(face==="rs"?'':' hidden')+'>'+rsPane(d)+'</div></div>';
+  host.innerHTML=h;if(root)root.querySelector(".scst").textContent=face==="rs"?"River Safety plan · 9 Dec":stTxt()}
+/* flip between the camp schedule and the River Safety plan: the River Safety sheet comes in from the left and settles
+   over the camp schedule (like a plane touching down), and slides back out to the left */
+function setFace(f){if(f===face||anim)return;face=f;try{localStorage.setItem(FKEY,f)}catch(_){}
+  var st=host.querySelector(".scstage"),sw=host.querySelector(".scface"),cp=st&&st.querySelector(".scpane.camp"),rp=st&&st.querySelector(".scpane.rs");
+  var still=!st||!rp.animate||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
+  if(still){render();return}
+  sw.classList.toggle("rs",f==="rs");sw.querySelectorAll("[data-face]").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.face===f))});
+  if(root)root.querySelector(".scst").textContent=f==="rs"?"River Safety plan · 9 Dec":stTxt();
+  anim=true;cp.hidden=false;rp.hidden=false;st.style.height=Math.max(cp.offsetHeight,rp.offsetHeight)+"px";st.classList.add("moving");rp.classList.add("over");
+  var into=f==="rs",a=rp.animate(into?[{transform:"translateX(-100%)"},{transform:"translateX(0)"}]:[{transform:"translateX(0)"},{transform:"translateX(-100%)"}],
+    {duration:into?520:380,easing:into?"cubic-bezier(.16,.84,.24,1)":"cubic-bezier(.5,0,.75,.4)",fill:"forwards"});
+  if(into)st.classList.add("landing");
+  function done(){anim=false;render()}
+  a.onfinish=done;setTimeout(function(){if(anim)done()},900)}
+function scrollNow(){if(!host)return;var n=host.querySelector(".scpane:not([hidden]) .scrow.now");if(n&&n.scrollIntoView)n.scrollIntoView({block:"center"})}
 function onClick(e){var b=e.target.closest("button,[data-i]");if(!b||!host.contains(b))return;
-  if(b.dataset.camp){camp=b.dataset.camp;tab="day";try{localStorage.setItem(CKEY,camp)}catch(_){}render();return}
-  if(b.dataset.tab){tab="load";render();scrollNow();return}
-  if(b.dataset.lf){lf=b.dataset.lf;render();return}
+  if(b.dataset.face){setFace(b.dataset.face);return}
+  if(b.dataset.camp){camp=b.dataset.camp;try{localStorage.setItem(CKEY,camp)}catch(_){}render();return}
+  if(b.dataset.rf){rf=b.dataset.rf;render();return}
   if(b.dataset.d){di=+b.dataset.d;render();return}
-  if(b.dataset.go){var t=+b.dataset.go,ds=days();if(b.dataset.k==="load"){tab="load"}else{tab="day";for(var i=0;i<ds.length;i++){var s=dayMs(ds[i].date);if(t>=s&&t<s+30*3600e3){di=i;break}}
-      var ev=nextOf("river");if(ev&&ev.camp!=="all"&&ev.camp!=="staff")camp=ev.camp}render();scrollNow();return}
+  if(b.dataset.go){var t=+b.dataset.go,ds=days();for(var i=0;i<ds.length;i++){var s=dayMs(ds[i].date);if(t>=s&&t<s+30*3600e3){di=i;break}}
+    if(b.dataset.k!=="load"){var ev=nextOf("river");if(ev&&ev.camp!=="all"&&ev.camp!=="staff")camp=ev.camp}
+    if(face!=="camp"&&b.dataset.k!=="load"){face="camp";try{localStorage.setItem(FKEY,face)}catch(_){}}render();scrollNow();return}
   if(b.dataset.i!=null&&b.classList.contains("scrow")&&b.querySelector(".scx")){var o=b.classList.toggle("open");b.setAttribute("aria-expanded",String(o))}}
 function mount(el){host=el;el.addEventListener("click",onClick);el.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches(".scrow[tabindex]")){e.preventDefault();onClick(e)}});subs.push(render);render()}
 function build(){root=document.createElement("div");root.id="sch";root.hidden=true;root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Schedule");
@@ -4356,7 +4529,7 @@ function render(){if(!root||root.hidden)return;applyTheme();var li=loggedIn(),ad
   var pp=people1(),nf=fbFs?feedNow().length:0,ev=e&&e.kind==="river"?e:(typeof sched!=="undefined"&&sched.next?sched.next("river"):null);
   var T=[
    {go:"life",icon:"life",title:"Lifesavers",sub:"River Safety board: who is on which tribe and position, and who has the throw bags",cls:"red"},
-   {go:"schedule",icon:"cal",title:"Schedule",sub:ev?"Next on the river: "+ev.what:"JuYo and Edge plans, river runs, lorry times"},
+   {go:"schedule",icon:"cal",title:"Schedule",sub:ev?"Next on the river: "+ev.what:"JuYo and Edge plans and the River Safety plan"},
    {go:"radar",icon:"radar",title:"Radar",sub:lc.live?lc.live+" on the river right now":"Where everyone on the river is",val:lc.live||null,cls:"orange"},
    {go:"brief",icon:"brief",title:"Latest briefing",subHtml:brSub},
    {go:"gallery",icon:"photo",title:"Gallery",sub:nph?"Every photo added on the map":"No photos yet. Add them on any icon or pin",val:nph||null},
