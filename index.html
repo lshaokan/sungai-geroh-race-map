@@ -4380,11 +4380,11 @@ function rowHtml(b,d,i){var t=now(),s=at(d.date,b[0]),e=at(d.date,b[1]),cls="scr
 /* the camp activity in at most 3 words, shown faintly beside each River Safety slot */
 var SUMK=[[/polar bear/i,"Polar Bear Dip"],[/breakfast challenge/i,"Breakfast Challenge"],[/breakfast/i,"Breakfast"],[/lunch/i,"Lunch"],[/dinner/i,"Dinner"],[/supper/i,"Supper"],[/shower/i,"Shower"],
  [/river briefing/i,"River briefing"],[/river test/i,"River test"],[/suit ?up/i,"Suit up"],[/lights out/i,"Lights out"],[/tribal huddle/i,"Tribal huddle"],
- [/swim meet/i,"Swim Meet"],[/championship/i,"Championship"],[/free play/i,"Free play"],[/war games/i,"War Games"],[/performance night/i,"Performance Night"],
+ [/swim meet/i,"Swim Meet"],[/championship/i,"Championship"],[/free play/i,"Free play"],[/war games/i,"War Games"],[/planning for performance/i,"Performance prep"],[/planning/i,"Planning"],[/performance night/i,"Performance Night"],
  [/opening ceremony/i,"Opening Ceremony"],[/closing ceremony/i,"Closing Ceremony"],[/barn night/i,"Barn Night"],[/prom night/i,"Prom Night"],[/graduation/i,"Graduation"],
  [/elective/i,"Elective"],[/siesta/i,"Siesta"],[/wake up/i,"Wake up"],[/late start/i,"Late start"],[/tribal sorting/i,"Tribal Sorting"],[/check-?in/i,"Check-in"],
  [/sports with a twist/i,"Sports"],[/kampunglympics/i,"Kampunglympics"],[/photoshoot/i,"Photoshoot"],[/farewell/i,"Farewell"],[/arrive at kl/i,"Arrive KL"],
- [/lorry/i,"Lorry"],[/bus departure/i,"Bus to camp"],[/travel/i,"Travel"],[/meeting/i,"Staff meeting"],[/planning/i,"Planning"],[/packing|pack up/i,"Pack up"]];
+ [/lorry/i,"Lorry"],[/bus departure/i,"Bus to camp"],[/travel/i,"Travel"],[/meeting/i,"Staff meeting"],[/packing|pack up/i,"Pack up"]];
 function sum3(x){x=String(x||"").replace(/[^\x20-\x7e\u00c0-\u024f]/g," ").replace(/\s+/g," ").trim();var k=/^KFL ?(\d+)/i.exec(x);if(k)return "KFL "+k[1];
   var r=/\b(lower|middle|geruntum|final day)\b.*\brace\b/i.exec(x);if(r)return x.slice(r.index).replace(/\s*(\(|-|@).*$/,"").split(" ").slice(0,3).join(" ");
   for(var i=0;i<SUMK.length;i++)if(SUMK[i][0].test(x))return SUMK[i][1];
