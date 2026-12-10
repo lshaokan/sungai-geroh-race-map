@@ -36,6 +36,8 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   ok(/Free/.test(t),'slots with nothing for River Safety say Free');
   const sd=await p.$$eval('.scfc>.rsr',r=>({same:r.filter(x=>x.classList.contains('same')).length,diff:r.filter(x=>x.classList.contains('diff')).length}));
   const nf=await p.$$eval('.scfc>.rsr:not(.free)',x=>x.length);ok(sd.diff>0&&sd.same+sd.diff===nf,'same as campers = blue, different = yellow ('+sd.same+' blue, '+sd.diff+' yellow)');
+  {const mv=await p.evaluate(()=>{const S=window.__sched;if(!S)return null;return [S.sameAs([570,630,'n','Travel to Razila (10)'],[570,600,'🚚 Lorry leaves 9:45 AM','']),S.sameAs([1320,1350,'b','Travel to Nomad (19)'],[1320,1350,'Bus back to Nomad','']),!S.sameAs([570,630,'n','Travel to Razila (10)'],[570,600,'Sports with a twist',''])]});
+   ok(mv&&mv.every(Boolean),'River Safety travel during a camp lorry / travel / bus slot counts as the same (blue)')}
   const cs=await p.$$eval('.scfc>.rsr .rscamp',x=>x.map(e=>e.textContent));ok(cs.length>3&&cs.every(c=>c.split(' ').length<=3),'yellow slots show the camp activity faintly, at most 3 words ('+cs.slice(0,5).join(' / ')+')');
   ok(/River Race: Kuala Razila → Geruntum/.test(t),'Tue 15 Edge: the Edge race reads River Race: Kuala Razila → Geruntum');
   {let ft=[];for(const [d,k] of [[3,'ed'],[3,'jy'],[4,'jy'],[4,'ed'],[5,'jy'],[5,'ed'],[6,'jy'],[6,'ed'],[7,'jy'],[7,'ed']]){await p.click('.scday[data-d="'+d+'"]');await p.click('[data-camp='+k+']');ft=ft.concat(await p.$$eval('.scfc>.rsr.free',r=>r.map(x=>x.textContent)))}
