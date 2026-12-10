@@ -31,6 +31,9 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   const slots=await p.$$eval('.scpane.rs .rsr .sct b',x=>x.map(e=>e.textContent));
   await p.click('[data-camp=ed]');t=await p.textContent('.scpane.rs');ok(/Edge Geruntum River Race/.test(t)&&!/JuYo Lower River Race/.test(t),'Tue 15 Edge: River Safety at Nomad only');
   ok(/Free/.test(t),'slots with nothing for River Safety say Free');
+  await p.evaluate(()=>{});
+  const sd=await p.$$eval('.scpane.rs .rsr',r=>({same:r.filter(x=>x.classList.contains('same')).map(x=>x.querySelector('.rsi b').textContent),diff:r.filter(x=>x.classList.contains('diff')).length}));
+  const nf=await p.$$eval('.scpane.rs .rsr:not(.free)',x=>x.length);ok(sd.diff>0&&sd.same.length+sd.diff===nf,'same as campers = blue with the camp wording, different = yellow ('+sd.same.length+' blue, '+sd.diff+' yellow)');
   const cs=await p.$$eval('.scpane.rs .rscamp',x=>x.map(e=>e.textContent));ok(cs.length>5&&cs.every(c=>c.split(' ').length<=3),'each slot shows the camp activity faintly, at most 3 words ('+cs.slice(0,6).join(' / ')+')');
   await p.click('[data-face=camp]');await p.waitForTimeout(800);const campT=await p.$$eval('.scpane.camp .scrow .sct b',x=>x.map(e=>e.textContent));
   await p.click('[data-face=rs]');await p.waitForTimeout(900);const rsT=await p.$$eval('.scpane.rs .rsr .sct b',x=>x.map(e=>e.textContent));
