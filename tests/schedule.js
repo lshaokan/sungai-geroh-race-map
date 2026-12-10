@@ -17,12 +17,29 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   ok((await p.$$eval('.scday i',x=>x.length))===0,'no day marked Today before the trip');
   ok(/Live from/.test(await p.textContent('.scst')),'status says live');
   const cache=await p.evaluate(()=>localStorage.getItem('kestrel-sched'));ok(cache&&JSON.parse(cache).days.length===6,'sheet parsed into 6 camp days and saved on the device');
-  await p.click('[data-tab=load]');ok((await p.$$('.sclr')).length===10,'Lorries tab lists 9 lorry moves + 1 camp trip from the sheet');
-  ok((await p.$$('.sclr.n2')).length===2&&(await p.$$('.sclr.n2 mark')).length===2,'No. 2 rows highlighted (2)');
-  ok((await p.$$('.sclr.riv')).length===1&&/Rock Garden/.test(await p.textContent('.sclr.riv')),'river trip highlighted (Lorry to Rock Garden)');
-  await p.click('[data-lf=n2]');ok((await p.$$('.sclr')).length===2,'No. 2 filter shows only No. 2 rows');
-  await p.click('[data-lf=riv]');ok((await p.$$('.sclr')).length===1,'River filter shows only river trips');
-  await p.click('[data-lf=all]');
+  ok((await p.$$('[data-tab=load]')).length===0,'no Lorries tab any more');
+  /* Camp schedule / River Safety switch: a flip card, River Safety on the back, slot for slot */
+  await p.click('.scday[data-d="0"]');
+  await p.click('[data-face=rs]');await p.waitForTimeout(150);
+  const casc=await p.evaluate(()=>{const c=[...document.querySelectorAll('#sch .scfc')];return {n:c.length,fl:c.every(x=>x.classList.contains('fl')),d:c.map(x=>parseInt(x.style.getPropertyValue('--d'))),mid:getComputedStyle(c[c.length-1].lastElementChild).transform}});
+  ok(casc.n>3&&casc.fl&&casc.d.every((v,i)=>i===0||v>casc.d[i-1])&&casc.d[casc.d.length-1]<=600,'cascade flip: every slot flips on its own, one after another top to bottom (last starts at '+casc.d[casc.d.length-1]+' ms)');
+  await p.waitForTimeout(800);
+  t=await p.$$eval('.scfc>:last-child',x=>x.map(e=>e.textContent).join('|'));ok(/Source for tubes/.test(t)&&/Brittany, Janice, Isaac/.test(t),'Sat 12: River Safety plan with the tube-sourcing side group');
+  ok(!/overnight|Who’s here|Meals \(RSVP\)/.test(t)&&(await p.$$('.rsppl,.rshd')).length===0,'no attendance strip at the top or bottom');
+  await p.click('.scday[data-d="3"]');await p.click('[data-camp=jy]');
+  t=await p.$$eval('.scfc>:last-child',x=>x.map(e=>e.textContent).join('|'));ok(/Lower River Race/.test(t)&&!/Edge Geruntum River Race/.test(t),'Tue 15 JuYo: River Safety at Murni only, no Edge rows');
+  await p.click('[data-camp=ed]');t=await p.$$eval('.scfc>:last-child',x=>x.map(e=>e.textContent).join('|'));ok(/Geruntum River Race/.test(t)&&!/JuYo Lower River Race/.test(t),'Tue 15 Edge: River Safety at Nomad only');
+  ok(/Free/.test(t),'slots with nothing for River Safety say Free');
+  const sd=await p.$$eval('.scfc>.rsr',r=>({same:r.filter(x=>x.classList.contains('same')).length,diff:r.filter(x=>x.classList.contains('diff')).length}));
+  const nf=await p.$$eval('.scfc>.rsr:not(.free)',x=>x.length);ok(sd.diff>0&&sd.same+sd.diff===nf,'same as campers = blue, different = yellow ('+sd.same+' blue, '+sd.diff+' yellow)');
+  const cs=await p.$$eval('.scfc>.rsr .rscamp',x=>x.map(e=>e.textContent));ok(cs.length>3&&cs.every(c=>c.split(' ').length<=3),'yellow slots show the camp activity faintly, at most 3 words ('+cs.slice(0,5).join(' / ')+')');
+  for(const [d,k] of [[3,'ed'],[4,'jy'],[5,'ed'],[0,'jy']]){await p.click('.scday[data-d="'+d+'"]');await p.click('[data-camp='+k+']');
+    const g=await p.evaluate(()=>{const tb=x=>{const b=x.querySelector('.sct b');return b?b.textContent:''};const cells=[...document.querySelectorAll('#sch .scfc')];
+      return {n:cells.length,same:cells.every(x=>{const f=x.firstElementChild,b=x.lastElementChild;return f.offsetTop===b.offsetTop&&f.offsetHeight===b.offsetHeight&&tb(f)===tb(b)})}});
+    ok(g.n>3&&g.same,'day '+d+' '+k+': every River Safety slot sits exactly behind its camp slot (same time, place, height; '+g.n+' rows)')}
+  ok(await p.evaluate(()=>localStorage.getItem('kestrel-sched-face'))==='rs','remembers the River Safety side');
+  await p.click('[data-face=camp]');await p.waitForTimeout(800);
+  ok(!(await p.evaluate(()=>[...document.querySelectorAll('#sch .scfc')].some(x=>x.classList.contains('fl'))))&&(await p.$$('[data-camp]')).length===2,'flips back to the camp schedule (JuYo / Edge)');
   await p.click('.scclose');ok(!(await p.isVisible('#sch')),'back button closes');
   ok(p.errs.length===0,'no page errors '+p.errs.join('|'));await p.close();
   /* during a race: Now, highlighted row, both camps */
@@ -31,7 +48,7 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   t=await p.textContent('#upnext');ok(/Now/.test(t)&&/Middle Geroh Race/.test(t)&&/4:30 PM/.test(t),'Wed 16, 2:10 PM: strip shows Now, Middle Geroh Race until 4:30 PM');
   ok(/Wed 16/.test(await p.textContent('.scday[aria-pressed=true]'))&&/Today/.test(await p.textContent('.scday[aria-pressed=true]')),'opens on today (Day 3, Wed 16)');
   let now=await p.textContent('.scrow.now');ok(/Middle Geroh Race/.test(now)&&/River/.test(now),'JuYo: the race row is marked Now and River');
-  const merged=await p.$$eval('.scrow',r=>r.filter(x=>/Middle Geroh Race/.test(x.textContent)).length);ok(merged===1,'half-hour rows of the same activity are joined into one block');
+  const merged=await p.$$eval('.scfc>.scrow:not(.rsr)',r=>r.filter(x=>/Middle Geroh Race/.test(x.textContent)).length);ok(merged===1,'half-hour rows of the same activity are joined into one block');
   await p.click('.scrow.now');const more=await p.textContent('.scrow.now .scx');ok(/game to eat snack/.test(more)&&!/@/.test(more),'tap a row for details; email addresses are stripped');
   await p.click('[data-camp=ed]');ok(/Geruntum River Race/.test(await p.textContent('.scrow.now')),'Edge tab shows the Edge plan (Geruntum race now)');
   ok(await p.evaluate(()=>localStorage.getItem('kestrel-sched-camp'))==='ed','remembers JuYo / Edge');
