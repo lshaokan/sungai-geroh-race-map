@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="preconnect" href="https://www.gstatic.com" crossorigin><link rel="preconnect" href="https://firestore.googleapis.com" crossorigin><link rel="preconnect" href="https://identitytoolkit.googleapis.com" crossorigin><link rel="preconnect" href="https://docs.google.com">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -2370,8 +2371,17 @@ function menuSheet(){var m=$("mmodal"),p=$("mpanel");m.style.removeProperty("z-i
   r.appendChild(row('<img class="mwwsc" src="img/wwsc.png" alt="">',"About Kestrel","Built for WWSC. Who made it, version",function(){setTimeout(aboutSheet,0)}));
   p.appendChild(r);p.appendChild(h("div",{className:"xfoot"},[h("span",{className:"xmsg"}),h("button",{type:"button",className:"btn big",text:"Close",onclick:function(){m.hidden=true}})]))}
 $("bMenu").innerHTML=svgI('<path d="M4 7h16M4 12h16M4 17h16" '+S+'/>');$("bMenu").onclick=menuSheet;
-(function(){var sp=$("splash");if(!sp)return;var t0=Date.now(),done=false;function close(){if(done)return;done=true;sp.classList.add("out");setTimeout(function(){sp.remove()},500)}
-  setTimeout(close,2000)})();
+/* the loading screen stays until the first data has arrived (plan from the database, schedule sheet), at least 2 s, at most BOOT_MAX.
+   Each loader takes a hold (boot.hold("name")) and calls the returned function once when its first answer (or error) is in. */
+var BOOT_MIN=2000,BOOT_MAX=8000;
+var boot=(function(){var t0=Date.now(),wait={},n=0,shut=false,cbs=[],log=[];
+  function check(){if(shut||n>0)return;var left=BOOT_MIN-(Date.now()-t0);if(left>0){setTimeout(check,left);return}finish("ready")}
+  function finish(why){if(shut)return;shut=true;boot.why=why;boot.ms=Date.now()-t0;cbs.forEach(function(f){try{f(why)}catch(_){}})}
+  function hold(k){if(shut)return function(){};if(wait[k])return wait[k];n++;var d=false;
+    return wait[k]=function(){if(d)return;d=true;n--;log.push(k+" "+(Date.now()-t0)+"ms");setTimeout(check,0)}}
+  setTimeout(function(){finish("timeout")},BOOT_MAX);setTimeout(check,0);
+  return{hold:hold,done:function(f){if(shut)f(boot.why);else cbs.push(f)},log:log,get open(){return!shut}}})();window.__boot=boot;
+(function(){var sp=$("splash");if(!sp)return;boot.done(function(){sp.classList.add("out");setTimeout(function(){sp.remove()},500)})})();
 (function(){var br=$("brand");if(!br)return;br.title="Home";br.setAttribute("aria-label","Kestrel home");br.onclick=function(){home.show()};br.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();home.show()}}})();
 $("bMe").onclick=function(){if(!fbFs)return;if(!canWrite)joinSheet("code");else accountSheet()};$("bLayers").innerHTML=ico("layers");$("bHelp").innerHTML=ico("help");$("bClear").innerHTML=ico("trash");$("bClear").onclick=startClear;$("bFeed").innerHTML=svgI('<path d="M3.6 12a8.4 8.4 0 1 0 2.5-6" '+S+'/><path d="M3 3.8V8h4.2" '+S+'/><path d="M12 7.6V12l3 2" '+S+'/>')+'<b class="fdot" hidden></b>';$("bFeed").onclick=function(){openFeed()};
 $("bLayers").onclick=function(e){e.stopPropagation();togglePop("pLayers","bLayers")};
@@ -3335,8 +3345,8 @@ function liveTick(){if(!sharing||!gps||!fbFs||!fbUid)return;var now=Date.now(),m
   if(liveLast&&!(now-liveLast.at>60e3||(moved>11&&now-liveLast.at>10e3)))return;liveLast={x:gps.x,y:gps.y,at:now};
   fbFs.doc("live/"+fbUid).set({name:myName||"Someone",dept:myDept||"",x:Math.round(gps.x*10)/10,y:Math.round(gps.y*10)/10,acc:Math.round(gps.acc||0),at:now}).catch(function(){})}
 function liveNow(){var cut=Date.now()-LIVE_MAX,out=[];liveMap.forEach(function(v,id){if(v.at>=cut&&id!==fbUid)out.push(v)});return out}
-function startLive(){if(!fbFs)return;if(liveOff)liveOff();liveOff=fbFs.collection("live").where("at",">=",Date.now()-LIVE_MAX).onSnapshot(function(sn){
-    sn.docChanges().forEach(function(c){if(c.type==="removed")liveMap.delete(c.doc.id);else{var v=c.doc.data()||{};if(typeof v.x==="number"&&typeof v.y==="number")liveMap.set(c.doc.id,{id:c.doc.id,name:String(v.name||"Someone").slice(0,40),dept:String(v.dept||""),x:v.x,y:v.y,acc:+v.acc||0,at:+v.at||0})}});renderLive()},function(){});
+function startLive(){if(!fbFs)return;if(liveOff)liveOff();var bL=boot.hold("live");liveOff=fbFs.collection("live").where("at",">=",Date.now()-LIVE_MAX).onSnapshot(function(sn){bL();
+    sn.docChanges().forEach(function(c){if(c.type==="removed")liveMap.delete(c.doc.id);else{var v=c.doc.data()||{};if(typeof v.x==="number"&&typeof v.y==="number")liveMap.set(c.doc.id,{id:c.doc.id,name:String(v.name||"Someone").slice(0,40),dept:String(v.dept||""),x:v.x,y:v.y,acc:+v.acc||0,at:+v.at||0})}});renderLive()},bL);
   setInterval(renderLive,30e3);try{if(localStorage.getItem("geroh-share")==="1"&&riverOn)setShare(true,true)}catch(_){}}
 function renderLive(){if(typeof home!=="undefined"&&home)home.poke();var g=$("gLive");if(!g)return;g.textContent="";posEls=posEls.filter(function(p){return p.kind!=="live"});if(radarOn)rdList();if(!layerOn.live&&!radarOn)return;var now=Date.now();
   (radarOn?rdAll():liveNow()).forEach(function(v){var old=now-v.at>LIVE_STALE,ag=liveAge(v.at),me=v.id===fbUid,el=document.createElementNS(NS,"g");el.setAttribute("class","livedot a"+ag+(old?" stale":"")+(me?" me":""));el.setAttribute("opacity",[1,.92,.82,.72,.6][ag]);el.setAttribute("data-id",v.id);
@@ -3553,31 +3563,32 @@ function cleanInk(v){if(!v||["pen","hl","arrow","text"].indexOf(v.kind)<0)return
   if(!Array.isArray(v.pts)||v.pts.length<3||v.pts.length>9000||v.pts.length%3)return null;for(var i=0;i<v.pts.length;i++)if(typeof v.pts[i]!=="number"||!isFinite(v.pts[i]))return null;
   var o3={kind:v.kind,color:c,w:Math.max(.05,Math.min(80,num(v.w,2))),pts:v.pts};if(cr)o3.cr=cr;return o3}
 function startShared(store_){db=store_;items=new Map();notes={};ink=new Map();wps=new Map();mo={};renderItems();renderInk();renderPins();renderCard();setStatus("Loading plan","");
+  var bI=boot.hold("items"),bW=boot.hold("waypoints"),bM=boot.hold("markx"),bR=boot.hold("reports"),bK=boot.hold("ink");
   var timer=setTimeout(function(){setStatus("Plan not reached yet","warn")},10000);
   db.collection("notes").onSnapshot(function(snap){snap.docs.forEach(function(d){lastBody["notes/"+d.id]=d.data()})},function(){});
-  var _ic=db.collection("items"),_ion=function(f,e){return db===fbFs?_ic.onSnapshot({includeMetadataChanges:true},f,e):_ic.onSnapshot(f,e)};_ion(function(snap){var next=new Map();snap.docs.forEach(function(d){lastBody["items/"+d.id]=d.data();var cur=items.get(d.id);if(drag===d.id&&cur){next.set(d.id,cur);return}var v=cleanItem(d.id,d.data());if(v)next.set(d.id,v)});
+  var _ic=db.collection("items"),_ion=function(f,e){return db===fbFs?_ic.onSnapshot({includeMetadataChanges:true},f,e):_ic.onSnapshot(f,e)};_ion(function(snap){bI();var next=new Map();snap.docs.forEach(function(d){lastBody["items/"+d.id]=d.data();var cur=items.get(d.id);if(drag===d.id&&cur){next.set(d.id,cur);return}var v=cleanItem(d.id,d.data());if(v)next.set(d.id,v)});
     items=next;if(sel&&sel.kind==="item"&&!items.has(sel.id))sel=null;renderItems();var ae=document.activeElement;if(!(ae&&ae.id==="item-label"))renderCard();
-    if(!snap.metadata.fromCache){clearTimeout(timer);setStatus(canWrite?"Live":"View only",canWrite?"ok":"warn")}},function(){clearTimeout(timer);setStatus("Plan unavailable","warn")});
+    if(!snap.metadata.fromCache){clearTimeout(timer);setStatus(canWrite?"Live":"View only",canWrite?"ok":"warn")}},function(){bI();clearTimeout(timer);setStatus("Plan unavailable","warn")});
   db.collection("notes").onSnapshot(function(snap){var n={};snap.docs.forEach(function(d){var v=d.data()||{};if(typeof v.text==="string")n[d.id]=v.text});
     var ae=document.activeElement;if(ae&&ae.id==="sec-note"&&sel&&sel.kind==="sec")n[sel.id]=notes[sel.id];notes=n;if(!(ae&&(ae.id==="sec-note"||ae.id==="item-label")))renderCard()},function(){});
   function editing(){var ae=document.activeElement;return ae&&(ae.id==="pin-note"||ae.id==="wp-name")}
-  db.collection("waypoints").onSnapshot(function(snap){var n=new Map();snap.docs.forEach(function(d){lastBody["waypoints/"+d.id]=d.data();var cur=wps.get(d.id);if(dragWp===d.id&&cur){n.set(d.id,cur);return}var v=cleanWp(d.id,d.data());if(v)n.set(d.id,v)});
+  db.collection("waypoints").onSnapshot(function(snap){bW();var n=new Map();snap.docs.forEach(function(d){lastBody["waypoints/"+d.id]=d.data();var cur=wps.get(d.id);if(dragWp===d.id&&cur){n.set(d.id,cur);return}var v=cleanWp(d.id,d.data());if(v)n.set(d.id,v)});
     if(editing()&&sel&&sel.kind==="wp"&&wps.get(sel.id)&&n.get(sel.id)){var a=wps.get(sel.id),b2=n.get(sel.id);b2.notes=a.notes;b2.name=a.name}
-    wps=n;if(sel&&sel.kind==="wp"&&!wps.has(sel.id))sel=null;renderPins();if(!editing())renderCard()},function(){});
-  db.collection("markx").onSnapshot(function(snap){var n={};snap.docs.forEach(function(d){lastBody["markx/"+d.id]=d.data();var v=cleanMx(d.data());if(v)n[d.id]=v});
-    if(editing()&&sel&&sel.kind==="mark"&&mo[sel.id]&&n[sel.id])n[sel.id].notes=mo[sel.id].notes;mo=n;renderPins();if(!editing())renderCard()},function(){});
+    wps=n;if(sel&&sel.kind==="wp"&&!wps.has(sel.id))sel=null;renderPins();if(!editing())renderCard()},bW);
+  db.collection("markx").onSnapshot(function(snap){bM();var n={};snap.docs.forEach(function(d){lastBody["markx/"+d.id]=d.data();var v=cleanMx(d.data());if(v)n[d.id]=v});
+    if(editing()&&sel&&sel.kind==="mark"&&mo[sel.id]&&n[sel.id])n[sel.id].notes=mo[sel.id].notes;mo=n;renderPins();if(!editing())renderCard()},bM);
   db.doc("brief/current").onSnapshot(function(d){if(d.exists){var ae=document.activeElement,nb=cleanBrief(d.data());if(ae&&ae.id==="wx-note")nb.note=brief.note;brief=nb;if(!$("xmodal").hidden)renderExport()}},function(){});
-  try{db.collection("reports").orderBy("at","desc").limit(6).onSnapshot(function(snap){var n2=[];snap.docs.forEach(function(d){var c=cleanReport(d.id,d.data());if(c)n2.push(c)});
-    if(n2.length||!reports.length)reports=n2;renderLatestBar()},function(){})}catch(_){}
-  db.collection("ink").onSnapshot(function(snap){var n=new Map();snap.docs.forEach(function(d){lastBody["ink/"+d.id]=d.data();var v=cleanInk(d.data());if(v)n.set(d.id,v)});ink=n;if(sel&&sel.kind==="ink"&&!ink.has(sel.id)){sel=null;renderCard()}renderInk()},function(){});
+  try{db.collection("reports").orderBy("at","desc").limit(6).onSnapshot(function(snap){bR();var n2=[];snap.docs.forEach(function(d){var c=cleanReport(d.id,d.data());if(c)n2.push(c)});
+    if(n2.length||!reports.length)reports=n2;renderLatestBar()},bR)}catch(_){bR()}
+  db.collection("ink").onSnapshot(function(snap){bK();var n=new Map();snap.docs.forEach(function(d){lastBody["ink/"+d.id]=d.data();var v=cleanInk(d.data());if(v)n.set(d.id,v)});ink=n;if(sel&&sel.kind==="ink"&&!ink.has(sel.id)){sel=null;renderCard()}renderInk()},bK);
 }
 
 /* ---------- Shared plan on the website: Firebase (on once FB_CONFIG is set) ---------- */
 var FB_CONFIG={apiKey:"AIzaSyAIpfVd3TLd_X3fpVntBW8liaQTgKGyTDk",authDomain:"wwsc-river-map-7ab35.firebaseapp.com",projectId:"wwsc-river-map-7ab35",storageBucket:"wwsc-river-map-7ab35.firebasestorage.app",messagingSenderId:"811248411085",appId:"1:811248411085:web:994ec26b88494194ca6484"};
 var fbUid=null,fbFs=null;
-function loadJs(src){return new Promise(function(res,rej){var sc=document.createElement("script");sc.src=src;sc.onload=function(){res()};sc.onerror=function(){rej(new Error("Could not load "+src))};document.head.appendChild(sc)})}
-async function startFirebase(){var B="https://www.gstatic.com/firebasejs/10.12.2/";setStatus("Connecting…","");
-  try{await loadJs(B+"firebase-app-compat.js");await loadJs(B+"firebase-auth-compat.js");await loadJs(B+"firebase-firestore-compat.js");
+function loadJs(src){return new Promise(function(res,rej){var sc=document.createElement("script");sc.async=false;sc.src=src;sc.onload=function(){res()};sc.onerror=function(){rej(new Error("Could not load "+src))};document.head.appendChild(sc)})}
+async function startFirebase(){var B="https://www.gstatic.com/firebasejs/10.12.2/";setStatus("Connecting…","");var bootFb=boot.hold("firebase");
+  try{await Promise.all([loadJs(B+"firebase-app-compat.js"),loadJs(B+"firebase-auth-compat.js"),loadJs(B+"firebase-firestore-compat.js")]);/* downloaded side by side, run in this order (async=false) */
     firebase.initializeApp(FB_CONFIG);fbFs=firebase.firestore();
     if(window.__EMU){firebase.auth().useEmulator(window.__EMU.auth);fbFs.useEmulator("127.0.0.1",window.__EMU.fs)}
     try{await fbFs.enablePersistence({synchronizeTabs:true})}catch(_){}
@@ -3588,8 +3599,8 @@ async function startFirebase(){var B="https://www.gstatic.com/firebasejs/10.12.2
       myCode=typeof md.code==="string"?md.code:"";myRescue=md.rescue===true;if(myRole!=="guest")needCode=await checkMyCode();if(typeof md.name==="string"&&md.name)myName=md.name.slice(0,40);if(typeof md.dept==="string")myDept=md.dept.slice(0,40);
       myPk=pkOfMember(md);if(myPk&&md.pk!==myPk)fbFs.doc("members/"+fbUid).update({pk:myPk}).catch(function(){});pubMe(md.role)}else myRole="viewer";
     setWrite(myRole!=="viewer"&&myRole!=="guest");startShared(fbFs);startComments();startFeed();startLive();watchLead();watchCode();
-    if(needCode)setTimeout(function(){codeHint(needCode)},1200);if(myRole==="admin")setTimeout(backfillDept,6000);if(myRole==="admin"&&myRescue)checkRescue();logVisit();handleInvite();
-  }catch(e){setStatus("Offline · on this device","warn")}}
+    if(needCode)setTimeout(function(){codeHint(needCode)},1200);if(myRole==="admin")setTimeout(backfillDept,6000);if(myRole==="admin"&&myRescue)checkRescue();logVisit();handleInvite();bootFb();
+  }catch(e){setStatus("Offline · on this device","warn");bootFb()}}
 /* an emergency-admin login stops working when the code in the rules is changed: a harmless write tells us, and the device goes back to view only */
 function checkRescue(){fbFs.doc("members/"+fbUid).update({chk:Date.now()}).catch(function(e){if(e&&e.code==="permission-denied"&&myRole==="admin"&&myRescue)rescueGone()})}
 function rescueGone(){myRole="viewer";myRescue=false;myCode="";myFams=null;heldRole="";watchCode();setWrite(false);
@@ -4316,10 +4327,10 @@ function parse(t){var R=csvRows(t),hi=-1,cols=[],i;
 /* ---- data: live sheet, else the copy on this device ---- */
 var data=null,state="wait",fetched=0,busy=false,subs=[];
 try{var c0=JSON.parse(localStorage.getItem(SKEY)||"null");if(c0&&c0.days){data=c0;state="saved"}}catch(_){}
-function load(){if(busy)return;busy=true;
+function load(){if(busy)return;busy=true;var bS=data?function(){}:boot.hold("schedule");
   fetch(URL_CSV,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(t){
     var days=parse(t);data={days:days,at:Date.now()};state="live";fetched=Date.now();try{localStorage.setItem(SKEY,JSON.stringify(data))}catch(_){}
-  }).catch(function(){state=data?"saved":"none"}).then(function(){busy=false;changed()})}
+  }).catch(function(){state=data?"saved":"none"}).then(function(){busy=false;changed();bS()})}
 function changed(){subs.forEach(function(f){try{f()}catch(_){}})}
 /* every day shown on the board: two staff prep days, then camp days 1 to 6 (Mon 14 to Sat 19 Dec) */
 function days(){var out=PREP.map(function(p){return{date:p.date,tag:p.tag,prep:true,th:{jy:p.th,ed:p.th},it:{jy:p.it,ed:p.it}}});
@@ -4476,7 +4487,7 @@ function start(el){bar=el;if(bar){bar.onclick=open;subs.push(drawBar);drawBar()}
   setInterval(function(){drawBar();if(root&&!root.hidden)render()},30e3);
   setInterval(function(){if(!document.hidden)load()},5*60e3);
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-fetched>60e3)load()})}
-return{open:open,close:close,mount:mount,start:start,parse:parse,events:events,next:nextOf,load:load,sameAs:sameAs,isRiver:isRiver};
+return{open:open,close:close,mount:mount,start:start,parse:parse,events:events,next:nextOf,load:load,sameAs:sameAs,isRiver:isRiver,on:function(f){subs.push(f)}};
 })();
 if(window.__schedNow)window.__sched=sched;
 sched.start($("upnext"));
@@ -4704,6 +4715,8 @@ return{poke:poke,show:show,hide:hide,isOpen:isOpen,openMap:openMap,refresh:refre
 /* older browser tests start on the map (window.__noHome is set by tests/cdn-shim.js; tests/home.js sets __HOME) */
 /* River mode left on (within 12 h) reopens straight into River mode, not the dashboard (Marcus, 8 Dec) */
 (function(){var hs=location.hash,rv=rvBack&&Date.now()-rvBack<12*3600e3&&!inviteHash;if(!rv&&!/^#(map|radar|hazards|lifesavers|schedule)$/.test(hs)&&!(window.__noHome&&!window.__HOME))home.show();home.refresh()})();
+/* home follows a new schedule straight away, and is drawn fresh the moment the loading screen lifts */
+sched.on(home.poke);boot.done(function(){if(home.isOpen())home.refresh()});
 
 addEventListener("resize",function(){if(radarOn)rdRings()});
 /* bottom drawers follow the finger (Marcus, 8 Dec): swipe the item card down to close it; swipe the Radar list down to fold it, up to open it.

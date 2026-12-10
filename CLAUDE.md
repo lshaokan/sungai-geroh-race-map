@@ -10,8 +10,8 @@ The app is called **Kestrel** (Dec 2026). Logo = option B "Hover" (bird with fla
 (white version `kestrel-logo-white.svg`), tab icon `img/favicon.svg` (turns white in dark mode) + `favicon-32.png`,
 home-screen icon `img/apple-touch-icon.png`, big square `img/kestrel-512.png`. Header: mark + KESTREL as the title, river name and status under it (`.brand`, `.bmark`, `.bk`). Marcus wants the name prominent so people call the app Kestrel.
 Tap the logo on the home page (or ☰ → About Kestrel) for the About panel; the logo in the map header goes back to the home page (`aboutSheet()`, reuses `#mpanel` with class `about`): Built for WWSC (`img/wwsc.png`), © 2026 Marcus Lim (he owns it, not WWSC),
-Developed by Marcus Lim, version, internal-use note. Loading screen `#splash` (dark, mark + KESTREL, WWSC logo + "Pure good fun" at the bottom; `pointer-events:none`) shows for 2 seconds
-(Marcus, 5 Dec), then fades out. The login panel starts with a KESTREL strip (`.jbrand`). The Lifesavers board header has the mark + KESTREL too (`.lkes`, word hidden on phones); tapping it opens About above the board.
+Developed by Marcus Lim, version, internal-use note. Loading screen `#splash` (dark, mark + KESTREL, WWSC logo + "Pure good fun" at the bottom; `pointer-events:none`) shows for at least 2 seconds
+(Marcus, 5 Dec) and until the first data is in (`boot.hold(name)` / `boot.done`: Firebase login, items, waypoints, markx, ink, reports, live, schedule sheet when not cached), at most 8 s (`BOOT_MAX`), then fades out (Marcus, 10 Dec: no pop-in after the splash). Test: `tests/boot-splash.js`. The login panel starts with a KESTREL strip (`.jbrand`). The Lifesavers board header has the mark + KESTREL too (`.lkes`, word hidden on phones); tapping it opens About above the board.
 
 ## Versions
 
