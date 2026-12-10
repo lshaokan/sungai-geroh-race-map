@@ -13,7 +13,7 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   let p=await page(b,'2026-12-07T22:40:00+08:00');
   let t=await p.textContent('#upnext');ok(/Loading · X3 lorry/.test(t)&&/2 days 20 h/.test(t),'7 Dec: Up next = Thu 10 Dec loading, in 2 days 20 h ('+t.trim()+')');
   await p.click('#upnext');ok(await p.isVisible('#sch'),'tapping Up next opens the Schedule');
-  ok(/Clear debris/.test(await p.textContent('.sccard.river')),'next on the river = Sat 12 Clear debris (staff prep)');
+  {const c=await p.$$eval('.scup .sccard',x=>x.map(e=>e.textContent));ok(c.length===2&&/Next for River Safety/.test(c[0])&&/Clear debris/.test(c[0])&&/Next for the campers/.test(c[1])&&!/lorry/i.test(c.join('')),'top boxes: next for River Safety (Sat 12 Clear debris) + next for the campers, no lorry box ('+c.join(' / ')+')')}
   ok((await p.$$eval('.scday i',x=>x.length))===0,'no day marked Today before the trip');
   ok(/Live from/.test(await p.textContent('.scst')),'status says live');
   const cache=await p.evaluate(()=>localStorage.getItem('kestrel-sched'));ok(cache&&JSON.parse(cache).days.length===6,'sheet parsed into 6 camp days and saved on the device');
@@ -36,6 +36,16 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   const sd=await p.$$eval('.scfc>.rsr',r=>({same:r.filter(x=>x.classList.contains('same')).length,diff:r.filter(x=>x.classList.contains('diff')).length}));
   const nf=await p.$$eval('.scfc>.rsr:not(.free)',x=>x.length);ok(sd.diff>0&&sd.same+sd.diff===nf,'same as campers = blue, different = yellow ('+sd.same+' blue, '+sd.diff+' yellow)');
   const cs=await p.$$eval('.scfc>.rsr .rscamp',x=>x.map(e=>e.textContent));ok(cs.length>3&&cs.every(c=>c.split(' ').length<=3),'yellow slots show the camp activity faintly, at most 3 words ('+cs.slice(0,5).join(' / ')+')');
+  ok(/River Race: Kuala Razila → Geruntum/.test(t),'Tue 15 Edge: the Edge race reads River Race: Kuala Razila → Geruntum');
+  {let ft=[];for(const [d,k] of [[3,'ed'],[3,'jy'],[4,'jy'],[4,'ed'],[5,'jy'],[5,'ed'],[6,'jy'],[6,'ed'],[7,'jy'],[7,'ed']]){await p.click('.scday[data-d="'+d+'"]');await p.click('[data-camp='+k+']');ft=ft.concat(await p.$$eval('.scfc>.rsr.free',r=>r.map(x=>x.textContent)))}
+   await p.click('.scday[data-d="3"]');await p.click('[data-camp=ed]');ok(ft.some(x=>/Free time/.test(x)&&/Receive tasking from Luke \/ other departments/.test(x)),'free while campers are busy: Free time, receive tasking from Luke / other departments')}
+  {const st=await p.$$eval('#sch .scfc:not(.hd)',c=>c.map(x=>[!!x.firstElementChild.classList.contains('riv'),!!x.lastElementChild.classList.contains('cr'),!!x.lastElementChild.querySelector('.rsx')]));
+   ok(st.some(x=>x[1])&&st.every(x=>x[0]===x[1]&&x[1]===x[2]),'two diagonal stripes exactly on the slots where campers are in the river ('+st.filter(x=>x[1]).length+')')}
+  await p.click('.scday[data-d="5"]');await p.click('[data-camp=jy]');
+  {const tg=await p.$$eval('.scfc>.rsr .rsi',r=>r.filter(x=>{const g=x.querySelector('.rsp.n');return g&&g.textContent==='Edge'}).map(x=>x.querySelector('b').textContent));
+   ok(tg.length>0&&tg.every(x=>!/^Edge /.test(x)),'Thu 17 JuYo: River Safety busy at the Edge camp shows the item with an Edge tag ('+tg.join(' / ')+')')}
+  t=await p.$$eval('.scfc>:last-child',x=>x.map(e=>e.textContent).join('|'));ok(/River Safety team (breakfast|lunch|dinner) \(\d+\)/.test(t)&&!/pax @/.test(t)&&!/Briefing/.test(t),'meals read River Safety team … (headcount), no 7:15 briefing on Thu 17');
+  await p.click('.scday[data-d="3"]');await p.click('[data-camp=ed]');
   for(const [d,k] of [[3,'ed'],[4,'jy'],[5,'ed'],[0,'jy']]){await p.click('.scday[data-d="'+d+'"]');await p.click('[data-camp='+k+']');
     const g=await p.evaluate(()=>{const tb=x=>{const b=x.querySelector('.sct b');return b?b.textContent:''};const cells=[...document.querySelectorAll('#sch .scfc')];
       return {n:cells.length,same:cells.every(x=>{const f=x.firstElementChild,b=x.lastElementChild;return f.offsetTop===b.offsetTop&&f.offsetHeight===b.offsetHeight&&tb(f)===tb(b)})}});
@@ -52,6 +62,7 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   t=await p.textContent('#upnext');ok(/Now/.test(t)&&/Middle Geroh Race/.test(t)&&/4:30 PM/.test(t),'Wed 16, 2:10 PM: strip shows Now, Middle Geroh Race until 4:30 PM');
   ok(/Wed 16/.test(await p.textContent('.scday[aria-pressed=true]'))&&/Today/.test(await p.textContent('.scday[aria-pressed=true]')),'opens on today (Day 3, Wed 16)');
   let now=await p.textContent('.scrow.now');ok(/Middle Geroh Race/.test(now)&&/River/.test(now),'JuYo: the race row is marked Now and River');
+  {const j=await p.evaluate(()=>{const u=document.querySelector('#sch .scup');return{join:u.classList.contains('join'),t:u.textContent}});ok(j.join&&/(Next|Now) for River Safety/.test(j.t)&&/Middle Geroh Race/.test(j.t),'same thing for River Safety and the campers: the two top boxes join into one')}
   const merged=await p.$$eval('.scfc>.scrow:not(.rsr)',r=>r.filter(x=>/Middle Geroh Race/.test(x.textContent)).length);ok(merged===1,'half-hour rows of the same activity are joined into one block');
   await p.click('.scrow.now');const more=await p.textContent('.scrow.now .scx');ok(/game to eat snack/.test(more)&&!/@/.test(more),'tap a row for details; email addresses are stripped');
   await p.click('[data-camp=ed]');ok(/Geruntum River Race/.test(await p.textContent('.scrow.now')),'Edge tab shows the Edge plan (Geruntum race now)');
@@ -59,7 +70,7 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   ok(p.errs.length===0,'no page errors '+p.errs.join('|'));await p.close();
   /* no signal: falls back to the saved copy */
   p=await page(b,'2026-12-16T09:00:00+08:00',{offline:true,cache:cache});
-  t=await p.textContent('#upnext');ok(/Middle Geroh Race/.test(t)&&/4 h 30 min/.test(t),'offline: Up next still works from the saved copy ('+t.trim()+')');
+  t=await p.textContent('#upnext');ok(/Sports with a twist/i.test(t)&&/until 11:30 AM/.test(t),'offline: Up next still works from the saved copy (Sports with a Twist now counts as river; '+t.trim()+')');
   await p.click('#upnext');ok(/No connection/.test(await p.textContent('.scst')),'offline: status says it is the saved copy');
   await p.close();
   /* laptop: strip sits inside the header plate */
