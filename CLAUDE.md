@@ -15,8 +15,8 @@ Developed by Marcus Lim, version, internal-use note. Loading screen `#splash` (d
 
 ## Map ☰ menu (10 Dec)
 
-Keeps map tools only: Layers, Latest briefing, Export a briefing, How to use, Clear several things, About Kestrel (`menuSheet`).
-Home, Gallery, Schedule, Recent changes, Access codes and Radar were taken out because the home page reaches them (Marcus).
+Keeps Home at the top, then map tools only: Layers, Latest briefing, Export a briefing, How to use, Clear several things, About Kestrel (`menuSheet`).
+Gallery, Schedule, Recent changes, Access codes and Radar were taken out because the home page reaches them (Marcus).
 The ☰ button no longer carries the red new-changes count.
 
 ## Shape of the app
@@ -119,7 +119,7 @@ Big **Open map** tile (mini map of both rivers and the entry (blue) and exit (ye
 hazards), then tiles: Lifesavers, Schedule, Radar, Latest briefing (newest `reports` doc), Gallery (`#hgal`: every photo on icons,
 waypoints and marker notes; tap = photo viewer, pin = show on map; type chips All / All hazards / each type, `gallery(filter)`), People (`#hppl`), Recent changes, Admin. Profile button top right.
 Locked tiles are dashed with a lock: People needs a login, Admin needs an admin. `#map` in the URL skips home; the map header's **Home**
-button (`#bHome`, it replaced the Radar button, 8 Dec), and the logo bring it back. Radar is opened from home.
+button (`#bHome`, it replaced the Radar button, 8 Dec), the logo and ☰ → Home bring it back. Radar is opened from home.
 Theme: home, Gallery and People are light by day and dark after sunset at Gopeng (`sunTimes`, `isDark`); the Auto / Light / Dark button
 (`.hthm`, kept in localStorage `kestrel-theme`) overrides it. The map, boards and Radar keep their own looks. Lifesavers / Schedule / Gallery / People lie on top of home; Radar hides it and comes back to it.
 **River mode is remembered**: left on, Kestrel reopens straight into River mode, skipping home (`geroh-river` timestamp, 12 h; test `tests/river-resume.js`). **Swipe-down** closes the phone item card (`swipeSheet`, test `tests/swipe-drawers.js`). Gallery has one **Filter** button with a menu: sort (newest, oldest, type, department), type, department.

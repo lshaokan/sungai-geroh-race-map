@@ -2336,6 +2336,7 @@ function aboutSheet(){var m=$("mmodal"),p=$("mpanel");var lv=document.getElement
 function menuSheet(){var m=$("mmodal"),p=$("mpanel");m.style.removeProperty("z-index");m.hidden=false;p.textContent="";p.classList.remove("about");p.setAttribute("aria-label","More");
   function row(icon,t,sub,fn,count){var b=h("button",{type:"button",className:"mrow",html:icon},[h("span",{},[h("b",{text:t}),h("small",{text:sub})])]);if(count)b.appendChild(h("span",{className:"mct",text:String(count)}));b.onclick=function(){m.hidden=true;fn()};return b}
   p.appendChild(h("h2",{text:"More"}));var r=h("div",{className:"mrows"});
+  r.appendChild(row(svgI('<path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z" '+S+'/>'),"Home","The Kestrel dashboard: schedule, radar, people, gallery and more",function(){home.show()}));
   r.appendChild(row(ico("layers"),"Layers","Satellite, old markers, routes and more",function(){$("bLayers").click()}));
   r.appendChild(row(ico("clock"),"Latest briefing","Open or download the most recent PDF",function(){$("bLatest").click()}));
   r.appendChild(row(ico("dl"),"Export a briefing","Make the PDF with today’s conditions",function(){$("bExport").click()}));
