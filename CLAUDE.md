@@ -13,6 +13,12 @@ Tap the logo on the home page (or ☰ → About Kestrel) for the About panel; th
 Developed by Marcus Lim, version, internal-use note. Loading screen `#splash` (dark, mark + KESTREL, WWSC logo + "Pure good fun" at the bottom; `pointer-events:none`) shows for 2 seconds
 (Marcus, 5 Dec), then fades out. The login panel starts with a KESTREL strip (`.jbrand`). The Lifesavers board header has the mark + KESTREL too (`.lkes`, word hidden on phones); tapping it opens About above the board.
 
+## Versions
+
+Shown in About (`aboutSheet`, the only place). big.feature.fix; Marcus picks the number.
+- **1.2.4** (10 Dec): Schedule's River Safety side flips in slot by slot (cascade); Lorries tab and the attendance strip / Who's here removed; map ☰ menu trimmed to Home + map tools.
+- 1.2.3 (8 Dec): hazard radar, Gallery Filter, pinned radar, folding drawers, River mode resume.
+
 ## Map ☰ menu (10 Dec)
 
 Keeps Home at the top, then map tools only: Layers, Latest briefing, Export a briefing, How to use, Clear several things, About Kestrel (`menuSheet`).
