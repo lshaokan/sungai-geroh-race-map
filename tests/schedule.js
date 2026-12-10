@@ -13,7 +13,7 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   let p=await page(b,'2026-12-07T22:40:00+08:00');
   let t=await p.textContent('#upnext');ok(/Loading · X3 lorry/.test(t)&&/2 days 20 h/.test(t),'7 Dec: Up next = Thu 10 Dec loading, in 2 days 20 h ('+t.trim()+')');
   await p.click('#upnext');ok(await p.isVisible('#sch'),'tapping Up next opens the Schedule');
-  {const c=await p.$$eval('.scup .sccard',x=>x.map(e=>e.textContent));ok(c.length===2&&/Next for River Safety/.test(c[0])&&/Clear debris/.test(c[0])&&/Next for the campers/.test(c[1])&&!/lorry/i.test(c.join('')),'top boxes: next for River Safety (Sat 12 Clear debris) + next for the campers, no lorry box ('+c.join(' / ')+')')}
+  {const c=await p.$$eval('.scup .sccard',x=>x.map(e=>e.textContent));ok(c.length===2&&/Next for River Safety/.test(c[0])&&/Clear debris/i.test(c[0])&&/Next for the campers/.test(c[1])&&!/lorry/i.test(c.join('')),'top boxes: next for River Safety (Sat 12 Clear debris) + next for the campers, no lorry box ('+c.join(' / ')+')')}
   ok((await p.$$eval('.scday i',x=>x.length))===0,'no day marked Today before the trip');
   ok(/Live from/.test(await p.textContent('.scst')),'status says live');
   const cache=await p.evaluate(()=>localStorage.getItem('kestrel-sched'));ok(cache&&JSON.parse(cache).days.length===6,'sheet parsed into 6 camp days and saved on the device');
@@ -27,7 +27,8 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   const casc=await p.evaluate(()=>{const c=[...document.querySelectorAll('#sch .scfc')];return {n:c.length,fl:c.every(x=>x.classList.contains('fl')),d:c.map(x=>parseInt(x.style.getPropertyValue('--d'))),mid:getComputedStyle(c[c.length-1].lastElementChild).transform}});
   ok(casc.n>3&&casc.fl&&casc.d.every((v,i)=>i===0||v>casc.d[i-1])&&casc.d[casc.d.length-1]<=600,'cascade flip: every slot flips on its own, one after another top to bottom (last starts at '+casc.d[casc.d.length-1]+' ms)');
   await p.waitForTimeout(800);
-  t=await p.$$eval('.scfc>:last-child',x=>x.map(e=>e.textContent).join('|'));ok(/Source for tubes/.test(t)&&/Brittany, Janice, Isaac/.test(t),'Sat 12: River Safety plan with the tube-sourcing side group');
+  t=await p.$$eval('.scfc>:last-child',x=>x.map(e=>e.textContent).join('|'));ok(/Source for tubes/i.test(t)&&/Brittany, Janice, Isaac/.test(t),'Sat 12: River Safety plan with the tube-sourcing side group');
+  ok((await p.$$('#sch .rsx')).length===0,'Sat 12 (prep day): no river stripes');
   ok(!/overnight|Who’s here|Meals \(RSVP\)/.test(t)&&(await p.$$('.rsppl,.rshd')).length===0,'no attendance strip at the top or bottom');
   await p.click('.scday[data-d="3"]');await p.click('[data-camp=jy]');
   t=await p.$$eval('.scfc>:last-child',x=>x.map(e=>e.textContent).join('|'));ok(/Lower River Race/.test(t)&&!/Edge Geruntum River Race/.test(t),'Tue 15 JuYo: River Safety at Murni only, no Edge rows');
@@ -38,13 +39,13 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   const cs=await p.$$eval('.scfc>.rsr .rscamp',x=>x.map(e=>e.textContent));ok(cs.length>3&&cs.every(c=>c.split(' ').length<=3),'yellow slots show the camp activity faintly, at most 3 words ('+cs.slice(0,5).join(' / ')+')');
   ok(/River Race: Kuala Razila → Geruntum/.test(t),'Tue 15 Edge: the Edge race reads River Race: Kuala Razila → Geruntum');
   {let ft=[];for(const [d,k] of [[3,'ed'],[3,'jy'],[4,'jy'],[4,'ed'],[5,'jy'],[5,'ed'],[6,'jy'],[6,'ed'],[7,'jy'],[7,'ed']]){await p.click('.scday[data-d="'+d+'"]');await p.click('[data-camp='+k+']');ft=ft.concat(await p.$$eval('.scfc>.rsr.free',r=>r.map(x=>x.textContent)))}
-   await p.click('.scday[data-d="3"]');await p.click('[data-camp=ed]');ok(ft.some(x=>/Free time/.test(x)&&/Receive tasking from Luke \/ other departments/.test(x)),'free while campers are busy: Free time, receive tasking from Luke / other departments')}
+   await p.click('.scday[data-d="3"]');await p.click('[data-camp=ed]');ok(ft.some(x=>/Free Time/.test(x)&&/Receive tasking from Luke \/ other departments/.test(x)),'free while campers are busy: Free time, receive tasking from Luke / other departments')}
   {const st=await p.$$eval('#sch .scfc:not(.hd)',c=>c.map(x=>[!!x.firstElementChild.classList.contains('riv'),!!x.lastElementChild.classList.contains('cr'),!!x.lastElementChild.querySelector('.rsx')]));
-   ok(st.some(x=>x[1])&&st.every(x=>x[0]===x[1]&&x[1]===x[2]),'two diagonal stripes exactly on the slots where campers are in the river ('+st.filter(x=>x[1]).length+')')}
+   ok(st.some(x=>x[1])&&st.every(x=>x[0]===x[1]&&x[1]===x[2])&&await p.evaluate(()=>{const r=document.querySelector('#sch .rsx');if(!r)return false;const b=r.getBoundingClientRect(),q=r.closest('.scrow').getBoundingClientRect();return Math.abs(b.top-q.top)<1&&Math.abs(b.right-q.right)<1&&b.height<=47}),'two diagonal stripes across the top-right corner, exactly on the slots where campers are in the river ('+st.filter(x=>x[1]).length+')')}
   await p.click('.scday[data-d="5"]');await p.click('[data-camp=jy]');
   {const tg=await p.$$eval('.scfc>.rsr .rsi',r=>r.filter(x=>{const g=x.querySelector('.rsp.n');return g&&g.textContent==='Edge'}).map(x=>x.querySelector('b').textContent));
    ok(tg.length>0&&tg.every(x=>!/^Edge /.test(x)),'Thu 17 JuYo: River Safety busy at the Edge camp shows the item with an Edge tag ('+tg.join(' / ')+')')}
-  t=await p.$$eval('.scfc>:last-child',x=>x.map(e=>e.textContent).join('|'));ok(/River Safety team (breakfast|lunch|dinner) \(\d+\)/.test(t)&&!/pax @/.test(t)&&!/Briefing/.test(t),'meals read River Safety team … (headcount), no 7:15 briefing on Thu 17');
+  t=await p.$$eval('.scfc>:last-child',x=>x.map(e=>e.textContent).join('|'));ok(/River Safety Team (Breakfast|Lunch|Dinner) \(\d+\)/.test(t)&&!/pax @/.test(t)&&!/Briefing/.test(t),'meals read River Safety team … (headcount), no 7:15 briefing on Thu 17');
   await p.click('.scday[data-d="3"]');await p.click('[data-camp=ed]');
   for(const [d,k] of [[3,'ed'],[4,'jy'],[5,'ed'],[0,'jy']]){await p.click('.scday[data-d="'+d+'"]');await p.click('[data-camp='+k+']');
     const g=await p.evaluate(()=>{const tb=x=>{const b=x.querySelector('.sct b');return b?b.textContent:''};const cells=[...document.querySelectorAll('#sch .scfc')];
