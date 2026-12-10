@@ -271,7 +271,7 @@
 #sch .scrow.rsr.now::before{width:4px;background:var(--go)}
 #sch .rsp{display:inline-flex;align-items:center;font:700 10.5px/1 var(--map);font-style:normal;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:3px 6px}
 #sch .rsp.m{background:#dff3f1;color:#0b6e68}#sch .rsi .sch1>.rsp{margin-right:6px}#sch .rstask{margin-top:2px}
-#sch .scrow.rsr{overflow:hidden}#sch .scrow.rsr.cr{padding-right:44px}
+#sch .scrow.rsr,#sch .scrow.cr{overflow:hidden}#sch .scrow.cr{padding-right:44px}
 #sch .rsx{position:absolute;top:0;right:0;width:46px;height:46px;pointer-events:none;overflow:hidden}
 #sch .rsx path{fill:none;stroke-linecap:butt}#sch .rsx .o{stroke:rgba(16,42,110,.42);stroke-width:9.5}#sch .rsx .w{stroke:#fff;stroke-width:6.5}#sch .rsp.n{background:#efe6fb;color:#5b2aa0}#sch .rsp.g{background:#fff1dc;color:#8a4b00}
 #sch .rsi+.rsi{margin-top:7px;padding-top:7px;border-top:1px dashed #e3e8ef}
@@ -4124,7 +4124,7 @@ var URL_CSV="https://docs.google.com/spreadsheets/d/"+SHEET+"/export?format=csv&
 var SKEY="kestrel-sched",CKEY="kestrel-sched-camp";
 var CAMPN={jy:"JuYo",ed:"Edge"},CAMPL={jy:"Junior & Youngies · Murni",ed:"Seniors · Nomad"};
 /* the river: keyword test on the activity name */
-var RIVER=/polar bear|river (briefing|test|race)|sports with a twist|championship|geroh|geruntum|swim meet|free play|final day race|river & quest|debris|scout/i;
+var RIVER=/egg race|polar bear|river (briefing|test|race)|sports with a twist|championship|geroh|geruntum|swim meet|free play|final day race|river & quest|debris|scout/i;
 /* staff prep, typed from the River Safety plan: [start, end (minutes from midnight), what, where, more, side groups] */
 var PREP=[{date:[2026,11,12],tag:"D-1",th:"Staff prep: clear debris, train on Geruntum",it:[
   [540,600,"Clear debris","Mak Cik Bridge + Murni"],[600,690,"Arrival for River Safety + Tlauncles","Murni","Suit up, PFDs + helmets · lunch 12 pax @ Murni"],
@@ -4203,7 +4203,7 @@ var RSD={
   [750,810,"m","River Safety team lunch (10)","Rivora"],
   [780,840,"n","River Safety team lunch (10)","Razila"],
   [810,1020,"m","JuYo Lower River Race","Lower Geroh · Rugby Field games, Nomad Invasion at 4:00 PM, finish at the bridge 4:30 PM"],
-  [840,990,"n","River Race: Kuala Razila → Geruntum","Edge · down the river from Kuala Razila to Geruntum"],
+  [840,990,"n","Egg Race / Geruntum River Race (10)","Edge · down the river from Kuala Razila to Geruntum"],
   [990,1020,"n","Travel to Nomad (10)","4:30 PM lorry @ Razila · dry RS (12) + tubes (12)"],
   [1020,1050,"m","Travel to Nomad (9)","5:00 PM lorry @ Hussin Bridge, after the JuYo pick-up"],
   [1050,1080,"b","Shower + rest","Get ready for Prom Night"],
@@ -4391,13 +4391,13 @@ function topCards(){var r=pick(rsTimeline()),c=pick(campTimeline()),t=now(),cs=c
 var TCSMALL=/^(a|an|and|at|as|by|for|from|in|incl\.?|into|of|on|or|the|to|vs\.?|via|with|w\/)$/i;
 function tc(x){var first=true;return String(x||"").replace(/[A-Za-z\u00c0-\u024f][\w\u00c0-\u024f'’.\/-]*/g,function(w,i,all){var pre=all.slice(0,i),start=first||/[:·(→\-–—]\s*$/.test(pre);first=false;
   if(/[A-Z0-9]/.test(w.slice(1))||/^[A-Z]{2,}$/.test(w))return w;if(!start&&TCSMALL.test(w))return w.toLowerCase();return w.charAt(0).toUpperCase()+w.slice(1)})}
-function rowHtml(b,d,i){var t=now(),s=at(d.date,b[0]),e=at(d.date,b[1]),cls="scrow",riv=isRiver(b);if(riv)cls+=" riv";if(t>=s&&t<e)cls+=" now";else if(t>=e)cls+=" past";
+function rowHtml(b,d,i){var t=now(),s=at(d.date,b[0]),e=at(d.date,b[1]),cls="scrow",riv=isRiver(b);if(riv)cls+=" riv"+(d.prep?"":" cr");if(t>=s&&t<e)cls+=" now";else if(t>=e)cls+=" past";
   var more=(b[4]||"")+(b[5]?(b[4]?"\n":"")+b[5]:"");
-  return '<div class="'+cls+'" data-i="'+i+'"'+(more?' tabindex="0" role="button" aria-expanded="false"':'')+'><div class="sct"><b>'+hm(b[0])+'</b><span>'+hm(b[1])+'</span></div><div class="scm"><div class="sch1">'+(riv?'<i class="scr">'+ic(WAVE)+'River</i>':'')+(t>=s&&t<e?'<i class="scn">Now</i>':'')+'<b>'+esc(tc(b[2]))+'</b>'+(more?'<em class="scplus" aria-hidden="true">+</em>':'')+'</div>'+(b[3]?'<div class="scl">'+esc(b[3])+'</div>':'')+(more?'<div class="scx">'+esc(more).replace(/\n/g,"<br>")+'</div>':'')+'</div></div>'}
+  return '<div class="'+cls+'" data-i="'+i+'"'+(more?' tabindex="0" role="button" aria-expanded="false"':'')+'><div class="sct"><b>'+hm(b[0])+'</b><span>'+hm(b[1])+'</span></div><div class="scm"><div class="sch1">'+(riv?'<i class="scr">'+ic(WAVE)+'River</i>':'')+(t>=s&&t<e?'<i class="scn">Now</i>':'')+'<b>'+esc(tc(b[2]))+'</b>'+(more?'<em class="scplus" aria-hidden="true">+</em>':'')+'</div>'+(b[3]?'<div class="scl">'+esc(b[3])+'</div>':'')+(more?'<div class="scx">'+esc(more).replace(/\n/g,"<br>")+'</div>':'')+'</div>'+(riv&&!d.prep?RSX:'')+'</div>'}
 /* River Safety side: lined up slot for slot with the camp schedule underneath. JuYo pairs with River Safety at Murni,
    Edge with River Safety at Nomad; a slot with nothing for River Safety says Free */
 /* the camp activity in at most 3 words, shown faintly beside each River Safety slot */
-var SUMK=[[/prom night/i,"Prom Night"],[/polar bear/i,"Polar Bear Dip"],[/breakfast challenge/i,"Breakfast Challenge"],[/breakfast/i,"Breakfast"],[/lunch/i,"Lunch"],[/dinner/i,"Dinner"],[/supper/i,"Supper"],[/shower/i,"Shower"],
+var SUMK=[[/egg race/i,"Geruntum River Race"],[/prom night/i,"Prom Night"],[/polar bear/i,"Polar Bear Dip"],[/breakfast challenge/i,"Breakfast Challenge"],[/breakfast/i,"Breakfast"],[/lunch/i,"Lunch"],[/dinner/i,"Dinner"],[/supper/i,"Supper"],[/shower/i,"Shower"],
  [/river briefing/i,"River briefing"],[/river test/i,"River test"],[/suit ?up/i,"Suit up"],[/lights out/i,"Lights out"],[/tribal huddle/i,"Tribal huddle"],
  [/swim meet/i,"Swim Meet"],[/championship/i,"Championship"],[/free play/i,"Free play"],[/war games/i,"War Games"],[/planning for performance/i,"Performance prep"],[/planning/i,"Planning"],[/performance night/i,"Performance Night"],
  [/opening ceremony/i,"Opening Ceremony"],[/closing ceremony/i,"Closing Ceremony"],[/barn night/i,"Barn Night"],[/graduation/i,"Graduation"],
@@ -4476,7 +4476,7 @@ function start(el){bar=el;if(bar){bar.onclick=open;subs.push(drawBar);drawBar()}
   setInterval(function(){drawBar();if(root&&!root.hidden)render()},30e3);
   setInterval(function(){if(!document.hidden)load()},5*60e3);
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-fetched>60e3)load()})}
-return{open:open,close:close,mount:mount,start:start,parse:parse,events:events,next:nextOf,load:load,sameAs:sameAs};
+return{open:open,close:close,mount:mount,start:start,parse:parse,events:events,next:nextOf,load:load,sameAs:sameAs,isRiver:isRiver};
 })();
 if(window.__schedNow)window.__sched=sched;
 sched.start($("upnext"));
