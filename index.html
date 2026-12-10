@@ -275,7 +275,7 @@
 #sch .rsx{position:absolute;top:0;right:0;width:46px;height:46px;pointer-events:none;overflow:hidden}
 #sch .rsx path{fill:none;stroke-linecap:butt}#sch .rsx .o{stroke:rgba(16,42,110,.42);stroke-width:9.5}#sch .rsx .w{stroke:#fff;stroke-width:6.5}#sch .rsp.n{background:#efe6fb;color:#5b2aa0}#sch .rsp.g{background:#fff1dc;color:#8a4b00}
 #sch .rsi+.rsi{margin-top:7px;padding-top:7px;border-top:1px dashed #e3e8ef}
-#sch .rsi.cont b{color:var(--muted);font-weight:600}
+#sch .rsi.nest{margin-left:12px;padding-left:10px;border-left:2px solid rgba(16,42,110,.2)}#sch .rsi+.rsi.nest{border-top:0;margin-top:6px;padding-top:0}
 #sch .rst{font-size:12px;color:var(--muted);font-weight:600;font-variant-numeric:tabular-nums}
 #sch .rsfree{font:700 13px var(--map);letter-spacing:.08em;text-transform:uppercase;color:#a3acb8;padding-top:1px}
 #sch .scrow.rsr.free::before{background:#eef1f5}
@@ -4411,9 +4411,14 @@ function sum3(x){x=String(x||"").replace(/[^\x20-\x7e\u00c0-\u024f]/g," ").repla
 var RSAT={jy:"m",ed:"n"},RSWHERE={jy:"Murni · with JuYo",ed:"Nomad · with Edge"};
 function rsItems(d){var R=RSD[d.date[2]];if(!R)return [];var k=RSAT[camp];return R.it.filter(function(b){return b[2]==="b"||b[2]===k||(d.prep&&R.grp&&R.grp[b[2]])})}
 var CTAG=/^(JuYo|Edge)\s+(?=\S)/;
-function rsItemHtml(b,d,s0,tag){var grp=RSD[d.date[2]].grp||{},cont=b[0]<s0,w=b[3]==="="?"Same as campers":b[3],m=CTAG.exec(w);
+/* items still going from an earlier slot are not repeated (Marcus, 10 Dec); items that happen during a longer one are indented under it */
+var rsSeen=[];
+function rsList(list,d,s0,tag){var cont=list.filter(function(b){return b[0]<s0&&rsSeen.indexOf(b)>=0}),rest=list.filter(function(b){return cont.indexOf(b)<0}),show=rest.length?rest:cont;
+  show.forEach(function(b){if(rsSeen.indexOf(b)<0)rsSeen.push(b)});
+  return show.map(function(b,i){var nest=(rest.length?cont:[]).concat(show.slice(0,i)).some(function(p){return p!==b&&p[0]<=b[0]&&p[1]>=b[1]&&p[1]-p[0]>b[1]-b[0]});return rsItemHtml(b,d,s0,tag,nest)}).join("")}
+function rsItemHtml(b,d,s0,tag,nest){var grp=RSD[d.date[2]].grp||{},cont=false,w=b[3]==="="?"Same as campers":b[3],m=CTAG.exec(w);
   if(m){tag=tag||m[1];w=w.slice(m[0].length);w=w.charAt(0).toUpperCase()+w.slice(1)}
-  return '<div class="rsi'+(cont?' cont':'')+'"><div class="sch1">'+(grp[b[2]]?'<i class="rsp g">'+esc(grp[b[2]])+'</i>':'')+(tag?'<i class="rsp '+(tag==="Edge"?"n":"m")+'">'+tag+'</i>':'')+'<b>'+(cont?'↳ ':'')+esc(tc(w))+'</b>'+(b[0]!==s0||b[1]>s0+30?'<span class="rst">'+hm(b[0])+'–'+hm(b[1])+'</span>':'')+'</div>'+(b[4]&&!cont?'<div class="scl">'+esc(b[4])+'</div>':'')+'</div>'}
+  return '<div class="rsi'+(nest?' nest':'')+'"><div class="sch1">'+(grp[b[2]]?'<i class="rsp g">'+esc(grp[b[2]])+'</i>':'')+(tag?'<i class="rsp '+(tag==="Edge"?"n":"m")+'">'+tag+'</i>':'')+'<b>'+(cont?'↳ ':'')+esc(tc(w))+'</b>'+(b[0]!==s0||b[1]>s0+30?'<span class="rst">'+hm(b[0])+'–'+hm(b[1])+'</span>':'')+'</div>'+(b[4]&&!cont?'<div class="scl">'+esc(b[4])+'</div>':'')+'</div>'}
 /* same = every River Safety item in the slot is what the campers are doing (blue, camp wording); otherwise different (yellow, River Safety wording) */
 function sameAs(b,cb){if(b[3]==="=")return true;var x=sum3(b[3]).toLowerCase(),y=sum3(cb[2]).toLowerCase();return x===y}
 var RSX='<svg class="rsx" viewBox="0 0 46 46" aria-hidden="true"><title>Campers in the river</title><path class="o" d="M8-8L54 38M23-8L54 23"/><path class="w" d="M8-8L54 38M23-8L54 23"/></svg>';
@@ -4422,12 +4427,12 @@ function rsSlot(s0,e0,list,d,cb,oth){var t=now(),s=at(d.date,s0),e=at(d.date,e0)
   if(!list.length&&oth&&oth.length){list=oth;tag=CAMPOF[oth[0][2]]||""}
   var same=!!(!tag&&cb&&list.length&&list.every(function(b){return sameAs(b,cb)})),own=same&&list.some(function(b){return b[3]!=="="&&/\(\d+/.test(b[3])});
   var cls="scrow rsr"+(!list.length?" free":same?" same":cb?" diff":"")+(cb&&isRiver(cb)&&!d.prep?" cr":"");if(t>=s&&t<e)cls+=" now";else if(t>=e)cls+=" past";
-  var body=!list.length?(cb?'<div class="rsfree">Free Time</div><div class="scl rstask">'+FREE_TASK+'</div>':'<div class="rsfree">Free</div>'):tag?list.map(function(b){return rsItemHtml(b,d,s0,tag)}).join(""):own?list.map(function(b){return rsItemHtml(b,d,s0)}).join(""):same?'<div class="rsi"><div class="sch1"><b>'+esc(tc(cb[2]))+'</b></div>'+(cb[3]?'<div class="scl">'+esc(cb[3])+'</div>':'')+'</div>':list.map(function(b){return rsItemHtml(b,d,s0)}).join("");
+  var body=!list.length?(cb?'<div class="rsfree">Free Time</div><div class="scl rstask">'+FREE_TASK+'</div>':'<div class="rsfree">Free</div>'):tag?rsList(list,d,s0,tag):own?rsList(list,d,s0):same?'<div class="rsi"><div class="sch1"><b>'+esc(tc(cb[2]))+'</b></div>'+(cb[3]?'<div class="scl">'+esc(cb[3])+'</div>':'')+'</div>':rsList(list,d,s0);
   return '<div class="'+cls+'"><div class="sct"><b>'+hm(s0)+'</b><span>'+hm(e0)+'</span></div><div class="scm">'+(t>=s&&t<e?'<i class="scn">Now</i>':'')+body+'</div>'+(cb&&!same?'<div class="rscamp" title="'+esc(cb[2])+'">'+esc(tc(sum3(cb[2])))+'</div>':'')+(cb&&isRiver(cb)&&!d.prep?RSX:'')+'</div>'}
 /* the schedule as a stack of small cards: each slot has the camp row on the front and River Safety on the back,
    so the two always share one slot (same time, same place, same height) and flip one after another */
 var RSLEG='<span class="rsleg" aria-label="Colour key"><i class="lg same"></i>Same as campers<i class="lg diff"></i>Different<i class="lg free"></i>Free</span>';
-function stageHtml(d){var R=RSD[d.date[2]],its=rsItems(d),ok=RSAT[camp==="jy"?"ed":"jy"],oth=R&&!d.prep?R.it.filter(function(b){return b[2]===ok}):[],slots=d.it[camp],fl=face==="rs"?" fl":"",h="";
+function stageHtml(d){rsSeen=[];var R=RSD[d.date[2]],its=rsItems(d),ok=RSAT[camp==="jy"?"ed":"jy"],oth=R&&!d.prep?R.it.filter(function(b){return b[2]===ok}):[],slots=d.it[camp],fl=face==="rs"?" fl":"",h="";
   var thC='<div class="scth"><b>'+esc(d.th[camp]||(d.prep?"":d.tag))+'</b><span>'+(d.prep?"River Safety staff, Junior + Senior":esc(CAMPL[camp]))+'</span></div>',
       thR='<div class="scth rsth"><b>River Safety</b><span>'+(d.prep?'Staff day':esc(RSWHERE[camp]))+'</span>'+RSLEG+'</div>';
   var rows=slots.length?slots:its.map(function(b){return [b[0],b[1]]});

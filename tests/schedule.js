@@ -45,6 +45,8 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   await p.click('.scday[data-d="5"]');await p.click('[data-camp=jy]');
   {const tg=await p.$$eval('.scfc>.rsr .rsi',r=>r.filter(x=>{const g=x.querySelector('.rsp.n');return g&&g.textContent==='Edge'}).map(x=>x.querySelector('b').textContent));
    ok(tg.length>0&&tg.every(x=>!/^Edge /.test(x)),'Thu 17 JuYo: River Safety busy at the Edge camp shows the item with an Edge tag ('+tg.join(' / ')+')')}
+  await p.click('.scday[data-d="4"]');await p.click('[data-camp=ed]');  const nn0=await p.evaluate(()=>document.querySelectorAll('#sch .rsi.nest').length);{const nn=await p.evaluate(()=>({arrow:/↳/.test(document.querySelector('#sch .sccards').textContent),nest:document.querySelectorAll('#sch .rsi.nest').length}));ok(!nn.arrow&&nn0>0,'no ↳ repeat rows; items during a longer one are indented ('+nn0+' on Wed 16 Edge)')}
+  await p.click('.scday[data-d="5"]');await p.click('[data-camp=jy]');
   t=await p.$$eval('.scfc>:last-child',x=>x.map(e=>e.textContent).join('|'));ok(/River Safety Team (Breakfast|Lunch|Dinner) \(\d+\)/.test(t)&&!/pax @/.test(t)&&!/Briefing/.test(t),'meals read River Safety team … (headcount), no 7:15 briefing on Thu 17');
   await p.click('.scday[data-d="3"]');await p.click('[data-camp=ed]');
   for(const [d,k] of [[3,'ed'],[4,'jy'],[5,'ed'],[0,'jy']]){await p.click('.scday[data-d="'+d+'"]');await p.click('[data-camp='+k+']');
