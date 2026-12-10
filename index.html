@@ -4420,7 +4420,8 @@ function rsItemHtml(b,d,s0,tag,nest){var grp=RSD[d.date[2]].grp||{},cont=false,w
   if(m){tag=tag||m[1];w=w.slice(m[0].length);w=w.charAt(0).toUpperCase()+w.slice(1)}
   return '<div class="rsi'+(nest?' nest':'')+'"><div class="sch1">'+(grp[b[2]]?'<i class="rsp g">'+esc(grp[b[2]])+'</i>':'')+(tag?'<i class="rsp '+(tag==="Edge"?"n":"m")+'">'+tag+'</i>':'')+'<b>'+(cont?'↳ ':'')+esc(tc(w))+'</b>'+(b[0]!==s0||b[1]>s0+30?'<span class="rst">'+hm(b[0])+'–'+hm(b[1])+'</span>':'')+'</div>'+(b[4]&&!cont?'<div class="scl">'+esc(b[4])+'</div>':'')+'</div>'}
 /* same = every River Safety item in the slot is what the campers are doing (blue, camp wording); otherwise different (yellow, River Safety wording) */
-function sameAs(b,cb){if(b[3]==="=")return true;var x=sum3(b[3]).toLowerCase(),y=sum3(cb[2]).toLowerCase();return x===y}
+var MOVE=/\b(lorry|travel|bus|pick ?-?up|transport)\b|🚚/i;
+function sameAs(b,cb){if(b[3]==="=")return true;if(MOVE.test(b[3])&&MOVE.test(cb[2]))return true;var x=sum3(b[3]).toLowerCase(),y=sum3(cb[2]).toLowerCase();return x===y}
 var RSX='<svg class="rsx" viewBox="0 0 46 46" aria-hidden="true"><title>Campers in the river</title><path class="o" d="M8-8L54 38M23-8L54 23"/><path class="w" d="M8-8L54 38M23-8L54 23"/></svg>';
 var FREE_TASK="Receive tasking from Luke / other departments",CAMPOF={m:"JuYo",n:"Edge"};
 function rsSlot(s0,e0,list,d,cb,oth){var t=now(),s=at(d.date,s0),e=at(d.date,e0),tag="";
@@ -4475,8 +4476,9 @@ function start(el){bar=el;if(bar){bar.onclick=open;subs.push(drawBar);drawBar()}
   setInterval(function(){drawBar();if(root&&!root.hidden)render()},30e3);
   setInterval(function(){if(!document.hidden)load()},5*60e3);
   document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-fetched>60e3)load()})}
-return{open:open,close:close,mount:mount,start:start,parse:parse,events:events,next:nextOf,load:load};
+return{open:open,close:close,mount:mount,start:start,parse:parse,events:events,next:nextOf,load:load,sameAs:sameAs};
 })();
+if(window.__schedNow)window.__sched=sched;
 sched.start($("upnext"));
 if(location.hash==="#schedule")setTimeout(sched.open,600);
 if(location.hash==="#radar")setTimeout(enterRadar,600);
