@@ -18,33 +18,27 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   ok(/Live from/.test(await p.textContent('.scst')),'status says live');
   const cache=await p.evaluate(()=>localStorage.getItem('kestrel-sched'));ok(cache&&JSON.parse(cache).days.length===6,'sheet parsed into 6 camp days and saved on the device');
   ok((await p.$$('[data-tab=load]')).length===0,'no Lorries tab any more');
-  /* Camp schedule / River Safety switch */
+  /* Camp schedule / River Safety switch: a flip card, River Safety on the back, slot for slot */
   await p.click('.scday[data-d="0"]');
-  await p.click('[data-face=rs]');await p.waitForTimeout(80);
-  ok(await p.evaluate(()=>document.querySelector('#sch .scstage').classList.contains('moving')),'River Safety slides in over the camp schedule (animating)');
-  await p.waitForTimeout(900);
-  ok(await p.isVisible('.scpane.rs')&&await p.isHidden('.scpane.camp'),'after the slide only the River Safety plan shows');
-  t=await p.textContent('.scpane.rs');ok(/13 pax/.test(t)&&/Source for tubes/.test(t)&&/Brittany, Janice, Isaac/.test(t),'Sat 12: River Safety plan with the tube-sourcing side group');
-  ok((await p.$$('.rspg.O i')).length===13,'Sat 12: 13 River Safety overnight');
+  await p.click('[data-face=rs]');await p.waitForTimeout(150);
+  const mid=await p.evaluate(()=>getComputedStyle(document.querySelector('#sch .scflip')).transform);ok(mid!=='none'&&await p.evaluate(()=>document.querySelector('#sch .scflip').classList.contains('rs')),'tapping River Safety flips the card ('+mid.slice(0,30)+')');
+  await p.waitForTimeout(800);
+  t=await p.textContent('.scpane.rs');ok(/Source for tubes/.test(t)&&/Brittany, Janice, Isaac/.test(t),'Sat 12: River Safety plan with the tube-sourcing side group');
+  ok(!/overnight|Who’s here|Meals \(RSVP\)/.test(t)&&(await p.$$('.rsppl,.rshd')).length===0,'no attendance strip at the top or bottom');
   await p.click('.scday[data-d="3"]');await p.click('[data-camp=jy]');
-  t=await p.textContent('.scpane.rs');ok(/JuYo Lower River Race/.test(t)&&!/Edge Geruntum River Race/.test(t),'Tue 15 JuYo: River Safety at Murni only, no Edge rows');
-  const slots=await p.$$eval('.scpane.rs .rsr .sct b',x=>x.map(e=>e.textContent));
-  await p.click('[data-camp=ed]');t=await p.textContent('.scpane.rs');ok(/Edge Geruntum River Race/.test(t)&&!/JuYo Lower River Race/.test(t),'Tue 15 Edge: River Safety at Nomad only');
+  t=await p.textContent('.scpane.rs');ok(/Lower River Race/.test(t)&&!/Edge Geruntum River Race/.test(t),'Tue 15 JuYo: River Safety at Murni only, no Edge rows');
+  await p.click('[data-camp=ed]');t=await p.textContent('.scpane.rs');ok(/Geruntum River Race/.test(t)&&!/JuYo Lower River Race/.test(t),'Tue 15 Edge: River Safety at Nomad only');
   ok(/Free/.test(t),'slots with nothing for River Safety say Free');
-  await p.evaluate(()=>{});
-  const sd=await p.$$eval('.scpane.rs .rsr',r=>({same:r.filter(x=>x.classList.contains('same')).map(x=>x.querySelector('.rsi b').textContent),diff:r.filter(x=>x.classList.contains('diff')).length}));
-  const nf=await p.$$eval('.scpane.rs .rsr:not(.free)',x=>x.length);ok(sd.diff>0&&sd.same.length+sd.diff===nf,'same as campers = blue with the camp wording, different = yellow ('+sd.same.length+' blue, '+sd.diff+' yellow)');
-  const cs=await p.$$eval('.scpane.rs .rscamp',x=>x.map(e=>e.textContent));ok(cs.length>5&&cs.every(c=>c.split(' ').length<=3),'each slot shows the camp activity faintly, at most 3 words ('+cs.slice(0,6).join(' / ')+')');
-  await p.click('[data-face=camp]');await p.waitForTimeout(800);const campT=await p.$$eval('.scpane.camp .scrow .sct b',x=>x.map(e=>e.textContent));
-  await p.click('[data-face=rs]');await p.waitForTimeout(900);const rsT=await p.$$eval('.scpane.rs .rsr .sct b',x=>x.map(e=>e.textContent));
-  ok(campT.length>5&&campT.join()===rsT.join(),'River Safety slots line up exactly with the camp schedule ('+rsT.length+' slots)');
-  await p.click('[data-camp=jy]');
-  const heads=[];for(let i=0;i<8;i++){await p.click('.scday[data-d="'+i+'"]');heads.push(await p.$eval('.rsppl',e=>e.querySelectorAll('.rspg i').length))}
-  ok(heads.join(',')==='13,18,18,20,19,16,15,16','headcount per day matches the roster ('+heads.join(',')+')');
-  ok(/Sun 20 Dec/.test(await p.textContent('.scpane.rs'))&&(await p.$$eval('.rsppl:last-child .rspg i',x=>x.length))===17,'Sat 19 also lists the 17 loading / unloading on Sun 20');
+  const sd=await p.$$eval('.scpane.rs .rsr',r=>({same:r.filter(x=>x.classList.contains('same')).length,diff:r.filter(x=>x.classList.contains('diff')).length}));
+  const nf=await p.$$eval('.scpane.rs .rsr:not(.free)',x=>x.length);ok(sd.diff>0&&sd.same+sd.diff===nf,'same as campers = blue, different = yellow ('+sd.same+' blue, '+sd.diff+' yellow)');
+  const cs=await p.$$eval('.scpane.rs .rscamp',x=>x.map(e=>e.textContent));ok(cs.length>3&&cs.every(c=>c.split(' ').length<=3),'yellow slots show the camp activity faintly, at most 3 words ('+cs.slice(0,5).join(' / ')+')');
+  for(const [d,k] of [[3,'ed'],[4,'jy'],[5,'ed'],[0,'jy']]){await p.click('.scday[data-d="'+d+'"]');await p.click('[data-camp='+k+']');
+    const g=await p.evaluate(()=>{const tb=x=>{const b=x.querySelector('.sct b');return b?b.textContent:''};const c=[...document.querySelectorAll('#sch .scpane.camp .scth, #sch .scpane.camp .sclist>.scrow')],r=[...document.querySelectorAll('#sch .scpane.rs .scth, #sch .scpane.rs .rslist>.scrow')];
+      return {n:c.length,same:c.length===r.length&&c.every((x,i)=>x.offsetTop===r[i].offsetTop&&x.offsetHeight===r[i].offsetHeight&&tb(x)===tb(r[i]))}});
+    ok(g.n>3&&g.same,'day '+d+' '+k+': every River Safety slot sits exactly behind its camp slot (same time, place, height; '+g.n+' rows)')}
   ok(await p.evaluate(()=>localStorage.getItem('kestrel-sched-face'))==='rs','remembers the River Safety side');
   await p.click('[data-face=camp]');await p.waitForTimeout(800);
-  ok(await p.isVisible('.scpane.camp')&&await p.isHidden('.scpane.rs')&&(await p.$$('[data-camp]')).length===2,'back to the camp schedule (JuYo / Edge)');
+  ok(!(await p.evaluate(()=>document.querySelector('#sch .scflip').classList.contains('rs')))&&(await p.$$('[data-camp]')).length===2,'flips back to the camp schedule (JuYo / Edge)');
   await p.click('.scclose');ok(!(await p.isVisible('#sch')),'back button closes');
   ok(p.errs.length===0,'no page errors '+p.errs.join('|'));await p.close();
   /* during a race: Now, highlighted row, both camps */

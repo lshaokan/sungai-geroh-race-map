@@ -251,16 +251,14 @@
 #sch .scface button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border:0;background:none;font:700 15px var(--map);letter-spacing:.02em;color:#8d97a5;cursor:pointer;border-radius:9px;transition:color .3s}
 #sch .scface button svg{width:18px;height:18px}
 #sch .scface button[aria-selected="true"]{color:var(--ink)}#sch .scface.rs button[aria-selected="true"]{color:#fff}
-#sch .scstage{position:relative}
-#sch .scstage.moving{overflow:hidden}
-#sch .scpane.over{position:absolute;top:0;left:0;right:0;z-index:3;background:#f2f4f7}
-#sch .scstage.landing .scpane.rs.over::after{content:"";position:absolute;top:0;bottom:0;right:0;width:3px;background:#5b8cff;box-shadow:0 0 16px 3px rgba(91,140,255,.55);animation:rsedge .52s ease-out forwards}
-@keyframes rsedge{0%,65%{opacity:1}100%{opacity:0}}
-#sch .rshd{background:#0d1b33;color:#fff;border-radius:12px;padding:11px 14px 12px;margin-bottom:10px;border-left:5px solid #5b8cff}
-#sch .rsk{display:flex;align-items:center;gap:7px;font:700 12px var(--map);letter-spacing:.12em;text-transform:uppercase;color:#8fb0ff}
-#sch .rsk svg{width:17px;height:17px}#sch .rsk span{margin-left:auto;color:#c9d1dc;letter-spacing:.05em}
-#sch .rssum{font-weight:600;font-size:14.5px;line-height:1.4;margin-top:6px}
-#sch .rsmeal{font-size:12.5px;color:#b9c3d1;margin-top:4px}#sch .rsmeal b{color:#fff;font-weight:700}
+#sch .scstage{perspective:1800px}
+#sch .scflip{display:grid;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.45,.05,.2,1)}
+#sch .scflip.rs{transform:rotateY(180deg)}
+#sch .scpane{grid-area:1/1;min-width:0;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+#sch .scpane.rs{transform:rotateY(180deg)}
+#sch .scflip.rs .scpane.camp,#sch .scflip:not(.rs) .scpane.rs{pointer-events:none}
+#sch .rsth b{color:#1b4fd8}
+@media (prefers-reduced-motion:reduce){#sch .scflip{transition:none}}
 #sch .scrow.rsr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#c9d8f5}
 #sch .scrow.rsr.now::before{width:4px;background:var(--go)}
 #sch .rsp{display:inline-flex;align-items:center;font:700 10.5px/1 var(--map);font-style:normal;letter-spacing:.06em;text-transform:uppercase;border-radius:5px;padding:3px 6px}
@@ -275,12 +273,6 @@
 #sch .scrow.rsr.same{background:#e8f1ff}#sch .scrow.rsr.same::before{width:4px;background:#2a6fdb}
 #sch .scrow.rsr.diff{background:#fff7da}#sch .scrow.rsr.diff::before{width:4px;background:#f2b705}
 #sch .scrow.rsr.now::before{background:var(--go)}
-#sch .rsppl{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px 12px;margin-top:10px}
-#sch .rspph{display:flex;align-items:baseline;gap:8px}#sch .rspph b{font:700 15px var(--map)}#sch .rspph span{font-size:12.5px;color:var(--muted);font-weight:600}
-#sch .rspg{margin-top:8px}#sch .rspg small{display:block;font:700 10.5px var(--map);letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
-#sch .rspg div{display:flex;flex-wrap:wrap;gap:4px}
-#sch .rspg i{font-style:normal;font-size:13px;font-weight:600;background:#e5f4ea;color:#1d5c34;border-radius:6px;padding:3px 8px}
-#sch .rspg.H i,#sch .rspg.A i{background:#fff1dc;color:#8a4b00}
 @media (prefers-reduced-motion:reduce){#sch .scthumb,#sch .scface button{transition:none}}
 #sch .scempty{background:#fff;border:1px dashed var(--line);border-radius:12px;padding:24px;text-align:center;color:var(--muted)}
 @media (max-width:560px){#sch .sckes b,#sch .scsheet{display:none}#sch .sckes{padding-right:8px}#sch h1{font-size:23px}#sch .scup{grid-template-columns:1fr;gap:8px}#sch .sccard>b{font-size:16px}#sch .sctabs button{flex-direction:column;gap:1px;font-size:15px}#sch .sctabs button svg{display:none}#sch .sct{flex-basis:58px}}
@@ -4366,7 +4358,7 @@ function drawBar(){if(!bar)return;var e=nextOf();if(!e){bar.hidden=true;return}b
   bar.title=(live?"Now: ":"Up next: ")+e.what+", "+startTxt(e)+". Tap for the full schedule"}
 
 /* ---- the board ---- */
-var root=null,host=null,camp="jy",face="camp",di=null,anim=false,FKEY="kestrel-sched-face";
+var root=null,host=null,camp="jy",face="camp",di=null,FKEY="kestrel-sched-face";
 try{camp=localStorage.getItem(CKEY)==="ed"?"ed":"jy";face=localStorage.getItem(FKEY)==="rs"?"rs":"camp"}catch(_){}
 function todayIdx(){var t=now(),ds=days();for(var i=0;i<ds.length;i++){var s=dayMs(ds[i].date)+5*3600e3;if(t>=s&&t<s+24*3600e3)return i}
   return null}
@@ -4402,47 +4394,39 @@ function rsSlot(s0,e0,list,d,cb){var t=now(),s=at(d.date,s0),e=at(d.date,e0),sam
   var cls="scrow rsr"+(!list.length?" free":same?" same":cb?" diff":"");if(t>=s&&t<e)cls+=" now";else if(t>=e)cls+=" past";
   var body=!list.length?'<div class="rsfree">Free</div>':same?'<div class="rsi"><div class="sch1"><b>'+esc(cb[2])+'</b></div>'+(cb[3]?'<div class="scl">'+esc(cb[3])+'</div>':'')+'</div>':list.map(function(b){return rsItemHtml(b,d,s0)}).join("");
   return '<div class="'+cls+'"><div class="sct"><b>'+hm(s0)+'</b><span>'+hm(e0)+'</span></div><div class="scm">'+(t>=s&&t<e?'<i class="scn">Now</i>':'')+body+'</div>'+(cb&&!same?'<div class="rscamp" title="'+esc(cb[2])+'">'+esc(sum3(cb[2]))+'</div>':'')+'</div>'}
-function rsPane(d){var R=RSD[d.date[2]],di0=d.date[2]-12;if(!R)return '<div class="scempty">No River Safety plan for this day.</div>';
-  var h='<div class="rshd"><div class="rsk">'+ic(WAVE)+'River Safety<span>'+(d.prep?'Staff day':esc(RSWHERE[camp]))+'</span></div><div class="rssum">'+esc(R.sum)+'</div>'+
-    '<div class="rsmeal"><b>Meals (RSVP)</b> '+esc(R.meals)+(R.note?' · '+esc(R.note):'')+'</div></div>';
+function rsPane(d){var R=RSD[d.date[2]];
+  var h='<div class="scth rsth"><b>River Safety</b><span>'+(d.prep?'Staff day':esc(RSWHERE[camp]))+'</span></div>';
+  if(!R)return h+'<div class="scempty">No River Safety plan for this day.</div>';
   var its=rsItems(d),slots=d.it[camp];
   if(!slots.length)slots=its.map(function(b){return [b[0],b[1]]});
-  h+='<div class="sclist rslist">'+slots.map(function(r){return rsSlot(r[0],r[1],its.filter(function(b){return b[0]<r[1]&&b[1]>r[0]}),d,r[2]?r:null)}).join("")+'</div>';
-  /* who is there: the River Safety roster for this date */
-  function grp(col){var g={};RSR.forEach(function(r){var c=r[1].charAt(col);if(RSRK[c])(g[c]=g[c]||[]).push(r[0].replace(/ \(.*\)$/,""))});return g}
-  function box(g,keys,title,sub){return '<div class="rsppl"><div class="rspph"><b>'+title+'</b><span>'+sub+'</span></div>'+keys.split("").filter(function(k){return g[k]}).map(function(k){return '<div class="rspg '+k+'"><small>'+RSRK[k]+' · '+g[k].length+'</small><div>'+g[k].map(function(x){return '<i>'+esc(x)+'</i>'}).join("")+'</div></div>'}).join("")+'</div>'}
-  var g=grp(di0),n=0;Object.keys(g).forEach(function(k){n+=g[k].length});
-  h+=box(g,"OHPALDU","Who’s here",n+" River Safety");
-  if(d.date[2]===19)h+=box(grp(8),"LDU","Sun 20 Dec","Loading and unloading");
-  return h}
+  return h+'<div class="sclist rslist">'+slots.map(function(r){return rsSlot(r[0],r[1],its.filter(function(b){return b[0]<r[1]&&b[1]>r[0]}),d,r[2]?r:null)}).join("")+'</div>'}
 function campPane(d){var h='<div class="scth"><b>'+esc(d.th[camp]||(d.prep?"":d.tag))+'</b><span>'+(d.prep?"River Safety staff, Junior + Senior":esc(CAMPL[camp]))+'</span></div>';
   var it=d.it[camp];if(!it.length)h+='<div class="scempty">'+(state==="wait"?"Loading…":"Nothing here yet. It shows once the schedule sheet loads.")+'</div>';
   else{h+='<div class="sclist">';it.forEach(function(b,i){h+=rowHtml(b,d,i)});h+='</div>'}
   return h}
-function render(){if(!host||anim)return;var ds=days();if(di==null){var ti=todayIdx();di=ti!=null?ti:now()<dayMs(ds[0].date)?0:ds.length-1}
+function render(){if(!host)return;var ds=days();if(di==null){var ti=todayIdx();di=ti!=null?ti:now()<dayMs(ds[0].date)?0:ds.length-1}
   var d=ds[di],ti2=todayIdx();
   var h='<div class="scup">'+card("river","Next on the river","On the river now")+card("load","Next lorry","Lorry now")+'</div>';
-  /* the switch: camp schedule underneath, the River Safety plan slides over it */
+  /* the switch: the schedule is a card; River Safety is printed on its back, slot for slot */
   h+='<div class="scface'+(face==="rs"?" rs":"")+'" role="tablist" aria-label="Which schedule"><i class="scthumb" aria-hidden="true"></i><button type="button" role="tab" data-face="camp" aria-selected="'+(face==="camp")+'">'+ic(CAL)+'Camp schedule</button><button type="button" role="tab" data-face="rs" aria-selected="'+(face==="rs")+'">'+ic(WAVE)+'River Safety</button></div>';
   h+='<div class="scdays" role="group" aria-label="Day">';ds.forEach(function(x,i){h+='<button type="button" class="scday'+(x.prep?" prep":"")+'" data-d="'+i+'" aria-pressed="'+(i===di)+'"><small>'+esc(x.tag)+'</small><b>'+dlabel(x.date)+'</b>'+(i===ti2?'<i>Today</i>':'')+'</button>'});h+='</div>';
   h+='<div class="sctabs" role="tablist"><button type="button" role="tab" data-camp="jy" aria-selected="'+(camp==="jy")+'">JuYo<small>'+(face==="rs"?"River Safety at Murni":"Junior & Youngies")+'</small></button><button type="button" role="tab" data-camp="ed" aria-selected="'+(camp==="ed")+'">Edge<small>'+(face==="rs"?"River Safety at Nomad":"Seniors")+'</small></button></div>';
-  h+='<div class="scstage"><div class="scpane camp"'+(face==="camp"?'':' hidden')+'>'+campPane(d)+'</div><div class="scpane rs"'+(face==="rs"?'':' hidden')+'>'+rsPane(d)+'</div></div>';
-  host.innerHTML=h;if(root)root.querySelector(".scst").textContent=face==="rs"?"River Safety plan · 9 Dec":stTxt()}
-/* flip between the camp schedule and the River Safety plan: the River Safety sheet comes in from the left and settles
-   over the camp schedule (like a plane touching down), and slides back out to the left */
-function setFace(f){if(f===face||anim)return;face=f;try{localStorage.setItem(FKEY,f)}catch(_){}
-  var st=host.querySelector(".scstage"),sw=host.querySelector(".scface"),cp=st&&st.querySelector(".scpane.camp"),rp=st&&st.querySelector(".scpane.rs");
-  var still=!st||!rp.animate||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
-  if(still){render();return}
-  sw.classList.toggle("rs",f==="rs");sw.querySelectorAll("[data-face]").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.face===f))});
-  if(root)root.querySelector(".scst").textContent=f==="rs"?"River Safety plan · 9 Dec":stTxt();
-  anim=true;cp.hidden=false;rp.hidden=false;st.style.height=Math.max(cp.offsetHeight,rp.offsetHeight)+"px";st.classList.add("moving");rp.classList.add("over");
-  var into=f==="rs",a=rp.animate(into?[{transform:"translateX(-100%)"},{transform:"translateX(0)"}]:[{transform:"translateX(0)"},{transform:"translateX(-100%)"}],
-    {duration:into?520:380,easing:into?"cubic-bezier(.16,.84,.24,1)":"cubic-bezier(.5,0,.75,.4)",fill:"forwards"});
-  if(into)st.classList.add("landing");
-  function done(){anim=false;render()}
-  a.onfinish=done;setTimeout(function(){if(anim)done()},900)}
-function scrollNow(){if(!host)return;var n=host.querySelector(".scpane:not([hidden]) .scrow.now");if(n&&n.scrollIntoView)n.scrollIntoView({block:"center"})}
+  h+='<div class="scstage"><div class="scflip'+(face==="rs"?" rs":"")+'"><div class="scpane camp"'+(face==="rs"?' aria-hidden="true"':'')+'>'+campPane(d)+'</div><div class="scpane rs"'+(face==="rs"?'':' aria-hidden="true"')+'>'+rsPane(d)+'</div></div></div>';
+  host.innerHTML=h;if(root)root.querySelector(".scst").textContent=face==="rs"?"River Safety plan · 9 Dec":stTxt();sync()}
+/* the grid: each River Safety slot gets exactly the height of the camp slot it sits behind (or the other way round),
+   so a slot flips to the same place on the screen */
+function sync(){if(!host)return;var c=host.querySelectorAll(".scpane.camp .scth, .scpane.camp .sclist>.scrow"),r=host.querySelectorAll(".scpane.rs .scth, .scpane.rs .rslist>.scrow");
+  if(c.length!==r.length)return;var i;for(i=0;i<c.length;i++){c[i].style.minHeight="";r[i].style.minHeight=""}
+  var hs=[];for(i=0;i<c.length;i++)hs.push(Math.ceil(Math.max(c[i].getBoundingClientRect().height,r[i].getBoundingClientRect().height)));
+  for(i=0;i<c.length;i++){c[i].style.minHeight=hs[i]+"px";r[i].style.minHeight=hs[i]+"px"}}
+function setFace(f){if(f===face)return;face=f;try{localStorage.setItem(FKEY,f)}catch(_){}
+  var fl=host.querySelector(".scflip"),sw=host.querySelector(".scface");if(!fl){render();return}
+  var sr=fl.parentNode.getBoundingClientRect(),vh=window.innerHeight||800;fl.parentNode.style.perspectiveOrigin="50% "+Math.round(Math.min(Math.max(vh/2-sr.top,0),sr.height))+"px";fl.style.transformOrigin="50% "+Math.round(Math.min(Math.max(vh/2-sr.top,0),sr.height))+"px";fl.classList.toggle("rs",f==="rs");sw.classList.toggle("rs",f==="rs");
+  sw.querySelectorAll("[data-face]").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.face===f))});
+  host.querySelector(".scpane.camp").setAttribute("aria-hidden",String(f==="rs"));host.querySelector(".scpane.rs").setAttribute("aria-hidden",String(f!=="rs"));
+  var sm=host.querySelectorAll(".sctabs small");if(sm.length===2){sm[0].textContent=f==="rs"?"River Safety at Murni":"Junior & Youngies";sm[1].textContent=f==="rs"?"River Safety at Nomad":"Seniors"}
+  if(root)root.querySelector(".scst").textContent=f==="rs"?"River Safety plan · 9 Dec":stTxt()}
+function scrollNow(){if(!host)return;var n=host.querySelector(".scpane."+(face==="rs"?"rs":"camp")+" .scrow.now");if(n&&n.scrollIntoView)n.scrollIntoView({block:"center"})}
 function onClick(e){var b=e.target.closest("button,[data-i]");if(!b||!host.contains(b))return;
   if(b.dataset.face){setFace(b.dataset.face);return}
   if(b.dataset.camp){camp=b.dataset.camp;try{localStorage.setItem(CKEY,camp)}catch(_){}render();return}
@@ -4450,7 +4434,8 @@ function onClick(e){var b=e.target.closest("button,[data-i]");if(!b||!host.conta
   if(b.dataset.go){var t=+b.dataset.go,ds=days();for(var i=0;i<ds.length;i++){var s=dayMs(ds[i].date);if(t>=s&&t<s+30*3600e3){di=i;break}}
     if(b.dataset.k!=="load"){var ev=nextOf("river");if(ev&&ev.camp!=="all"&&ev.camp!=="staff")camp=ev.camp}
     if(face!=="camp"&&b.dataset.k!=="load"){face="camp";try{localStorage.setItem(FKEY,face)}catch(_){}}render();scrollNow();return}
-  if(b.dataset.i!=null&&b.classList.contains("scrow")&&b.querySelector(".scx")){var o=b.classList.toggle("open");b.setAttribute("aria-expanded",String(o))}}
+  if(b.dataset.i!=null&&b.classList.contains("scrow")&&b.querySelector(".scx")){var o=b.classList.toggle("open");b.setAttribute("aria-expanded",String(o));sync()}}
+var rsz=0;window.addEventListener("resize",function(){clearTimeout(rsz);rsz=setTimeout(sync,150)});
 function mount(el){host=el;el.addEventListener("click",onClick);el.addEventListener("keydown",function(e){if((e.key==="Enter"||e.key===" ")&&e.target.matches(".scrow[tabindex]")){e.preventDefault();onClick(e)}});subs.push(render);render()}
 function build(){root=document.createElement("div");root.id="sch";root.hidden=true;root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Schedule");
   root.innerHTML='<div class="scwrap"><div class="schd"><button class="scclose" type="button" aria-label="Back to the map" title="Back to the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sckes" aria-hidden="true"><svg viewBox="1 5 30 23"><polygon points="1,11 12.5,11 16,6.5 19.5,11 31,11 23,17 18.5,17 16,27 13.5,17 9,17" fill="#111418"/><polygon points="16,6.5 19.5,11 12.5,11" fill="#1b4fd8"/></svg><b>KESTREL</b></div><div><h1>Schedule</h1><div class="scst"></div></div><a class="scsheet" href="https://docs.google.com/spreadsheets/d/'+SHEET+'/edit#gid='+GID+'" target="_blank" rel="noopener">Open the sheet</a></div><div class="scbody"></div></div>';
