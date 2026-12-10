@@ -13,6 +13,12 @@ Tap the logo on the home page (or ☰ → About Kestrel) for the About panel; th
 Developed by Marcus Lim, version, internal-use note. Loading screen `#splash` (dark, mark + KESTREL, WWSC logo + "Pure good fun" at the bottom; `pointer-events:none`) shows for 2 seconds
 (Marcus, 5 Dec), then fades out. The login panel starts with a KESTREL strip (`.jbrand`). The Lifesavers board header has the mark + KESTREL too (`.lkes`, word hidden on phones); tapping it opens About above the board.
 
+## Map ☰ menu (10 Dec)
+
+Keeps map tools only: Layers, Latest briefing, Export a briefing, How to use, Clear several things, About Kestrel (`menuSheet`).
+Home, Gallery, Schedule, Recent changes, Access codes and Radar were taken out because the home page reaches them (Marcus).
+The ☰ button no longer carries the red new-changes count.
+
 ## Shape of the app
 
 - Everything is in **`index.html`**: CSS, markup, then one big script (an IIFE). ~2,700 lines;
@@ -40,7 +46,7 @@ Developed by Marcus Lim, version, internal-use note. Loading screen `#splash` (d
 | Admin | a code with role Admin, or the **emergency admin code** in the rules | everything, unlock, logs, admin page, codes |
 
 - **Access codes** live in Firestore `codes/{CODE}` = `{name, dept, role: editor|lead|admin, fams:[race,safety,hazard,logistics,point], off, until, by, at}`.
-  Admins find them under their name button → Access codes, or ☰ → Access codes (`openAdmin("Codes")`). Admins manage them in Admin → Codes (new, copy invite link `#join=CODE`, change, pause/turn on, delete). The rules check
+  Admins find them under their name button → Access codes (`openAdmin("Codes")`), or home → Admin tile → Codes. Admins manage them in Admin → Codes (new, copy invite link `#join=CODE`, change, pause/turn on, delete). The rules check
   on every write that your member doc's `code` still works (exists, not `off`, not past `until`) and that your role and
   department match it, so pausing or deleting a code takes effect straight away. Admin → People → Remove logs a person out everywhere.
   Members with no working code (old logins, paused codes) drop to comments only. Groups: River Safety, H&S, Activities,
@@ -93,12 +99,12 @@ If Marcus makes a new draft tab, change `GID`. `parse()` finds the "Day / Time" 
 "Latest Itinerary" columns (JuYo = Junior & Youngies at Murni, Edge = seniors at Nomad); half-hour rows with the same first line are joined.
 Staff prep days (Sat 12, Sun 13) are typed in `PREP`, lorry times in `LOADS` (from Marcus's screenshots).
 River activities are picked by the `RIVER` keyword test. Lorries tab = `lorries()`: `LOADS` plus the sheet's camp-week lorry rows; rows to do with No. 2 (`N2`) are purple, trips to/from the river (`RIVLORRY`) blue, with All / No. 2 / River filters. Up next strip = `#upnext` inside the header plate (hidden on
-screens under 500 px tall); tap it, ☰ → Schedule, or `#schedule` opens the board `#sch`. `sched.mount(el)` draws the
+screens under 500 px tall); tap it, the home Schedule tile, or `#schedule` opens the board `#sch`. `sched.mount(el)` draws the
 board into any element (for a future dashboard tab). Test: `tests/schedule.js` (no database needed).
 
 ## Radar (live locations)
 
-Header button **Radar** (also ☰ → Radar, or `#radar` in the URL) opens a dark full-screen view (`body.radarmode`, `#radar`,
+Home tile **Radar** (or `#radar` in the URL) opens a dark full-screen view (`body.radarmode`, `#radar`,
 code block `/* ---------- Radar:`): only the rivers and everyone sharing from River mode (`live` collection). Landmarks, icons and the
 map buttons are hidden. Range rings in metres and a faint sweep that turns every 8 s (`rdFrame`, wedge `#rdSweep .rdsw`), both drawn inside the map svg behind the rivers (`#rdRings`; Marcus, 8 Dec: subtle, it took too much attention) and pinned to the middle of both rivers (`rdWC`), so they move with the map, never with the screen or a phone; soft pings as it passes. The list (`#rdList`) folds into a bar: tap its header (`rdHead`, saved as `kestrel-rdlist`) or swipe it down/up on phones; list of people with
 river + section; tap a name to go to them. Dots fade in steps by time since the last update (`liveAge`, classes `a0`..`a4`: under 5 min bright, 5-10 a little dimmer, 10-15 greyer, 15-30 darker, 30+ fully grey); from 5 min (`LIVE_STALE`) they say "last seen X min ago"; dots stay 6 h (`LIVE_MAX`)
@@ -113,7 +119,7 @@ Big **Open map** tile (mini map of both rivers and the entry (blue) and exit (ye
 hazards), then tiles: Lifesavers, Schedule, Radar, Latest briefing (newest `reports` doc), Gallery (`#hgal`: every photo on icons,
 waypoints and marker notes; tap = photo viewer, pin = show on map; type chips All / All hazards / each type, `gallery(filter)`), People (`#hppl`), Recent changes, Admin. Profile button top right.
 Locked tiles are dashed with a lock: People needs a login, Admin needs an admin. `#map` in the URL skips home; the map header's **Home**
-button (`#bHome`, it replaced the Radar button, 8 Dec), the logo and ☰ → Home bring it back. Radar is opened from home or ☰.
+button (`#bHome`, it replaced the Radar button, 8 Dec), and the logo bring it back. Radar is opened from home.
 Theme: home, Gallery and People are light by day and dark after sunset at Gopeng (`sunTimes`, `isDark`); the Auto / Light / Dark button
 (`.hthm`, kept in localStorage `kestrel-theme`) overrides it. The map, boards and Radar keep their own looks. Lifesavers / Schedule / Gallery / People lie on top of home; Radar hides it and comes back to it.
 **River mode is remembered**: left on, Kestrel reopens straight into River mode, skipping home (`geroh-river` timestamp, 12 h; test `tests/river-resume.js`). **Swipe-down** closes the phone item card (`swipeSheet`, test `tests/swipe-drawers.js`). Gallery has one **Filter** button with a menu: sort (newest, oldest, type, department), type, department.
