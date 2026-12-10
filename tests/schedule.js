@@ -20,7 +20,10 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   ok((await p.$$('[data-tab=load]')).length===0,'no Lorries tab any more');
   /* Camp schedule / River Safety switch: a flip card, River Safety on the back, slot for slot */
   await p.click('.scday[data-d="0"]');
+  const legSeen=()=>p.evaluate(()=>{const l=document.querySelector('#sch .rsleg');if(!l)return null;const r=l.getBoundingClientRect(),e=document.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return {seen:!!(e&&l.contains(e)),h:r.height,t:l.textContent,fs:parseFloat(getComputedStyle(l).fontSize),out:r.right>innerWidth+1}});
+  {const g=await legSeen();ok(g&&!g.seen,'colour key is hidden on the camp side')}
   await p.click('[data-face=rs]');await p.waitForTimeout(150);
+  await p.waitForTimeout(900);{const g=await legSeen();ok(g&&g.seen&&/Same as campers/.test(g.t)&&/Different/.test(g.t)&&/Free/.test(g.t)&&g.fs<=11&&g.h<18&&!g.out,'River Safety side: small colour key (blue same, yellow different, grey Free; '+g.fs+' px, one line)')}
   const casc=await p.evaluate(()=>{const c=[...document.querySelectorAll('#sch .scfc')];return {n:c.length,fl:c.every(x=>x.classList.contains('fl')),d:c.map(x=>parseInt(x.style.getPropertyValue('--d'))),mid:getComputedStyle(c[c.length-1].lastElementChild).transform}});
   ok(casc.n>3&&casc.fl&&casc.d.every((v,i)=>i===0||v>casc.d[i-1])&&casc.d[casc.d.length-1]<=600,'cascade flip: every slot flips on its own, one after another top to bottom (last starts at '+casc.d[casc.d.length-1]+' ms)');
   await p.waitForTimeout(800);
@@ -39,6 +42,7 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
     ok(g.n>3&&g.same,'day '+d+' '+k+': every River Safety slot sits exactly behind its camp slot (same time, place, height; '+g.n+' rows)')}
   ok(await p.evaluate(()=>localStorage.getItem('kestrel-sched-face'))==='rs','remembers the River Safety side');
   await p.click('[data-face=camp]');await p.waitForTimeout(800);
+  {const g=await legSeen();ok(g&&!g.seen,'colour key hides again on the camp side')}
   ok(!(await p.evaluate(()=>[...document.querySelectorAll('#sch .scfc')].some(x=>x.classList.contains('fl'))))&&(await p.$$('[data-camp]')).length===2,'flips back to the camp schedule (JuYo / Edge)');
   await p.click('.scclose');ok(!(await p.isVisible('#sch')),'back button closes');
   ok(p.errs.length===0,'no page errors '+p.errs.join('|'));await p.close();

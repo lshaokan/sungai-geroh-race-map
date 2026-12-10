@@ -252,6 +252,9 @@
 #sch .scface button svg{width:18px;height:18px}
 #sch .scface button[aria-selected="true"]{color:var(--ink)}#sch .scface.rs button[aria-selected="true"]{color:#fff}
 #sch .rsth b{color:#1b4fd8}
+#sch .scth .rsleg{margin-left:auto;display:inline-flex;align-items:center;gap:4px;font:600 10.5px var(--map);letter-spacing:.02em;color:var(--muted);white-space:nowrap}
+#sch .rsleg .lg{width:9px;height:9px;border-radius:2px;display:inline-block;margin-left:6px}#sch .rsleg .lg:first-child{margin-left:0}
+#sch .rsleg .lg.same{background:#e8f1ff;box-shadow:inset 3px 0 #2a6fdb}#sch .rsleg .lg.diff{background:#fff7da;box-shadow:inset 3px 0 #f2b705}#sch .rsleg .lg.free{background:#eef1f5;box-shadow:inset 0 0 0 1px #d5dbe3}
 #sch .scfc{display:grid}
 #sch .scfc+.scfc{border-top:1px solid #edf0f4}
 #sch .scfc>*{grid-area:1/1;min-width:0;-webkit-backface-visibility:hidden;backface-visibility:hidden;transform:perspective(1000px) rotateX(0);transition:transform .42s cubic-bezier(.45,.05,.2,1) calc(var(--d,0)*1ms)}
@@ -4394,9 +4397,10 @@ function rsSlot(s0,e0,list,d,cb){var t=now(),s=at(d.date,s0),e=at(d.date,e0),sam
   return '<div class="'+cls+'"><div class="sct"><b>'+hm(s0)+'</b><span>'+hm(e0)+'</span></div><div class="scm">'+(t>=s&&t<e?'<i class="scn">Now</i>':'')+body+'</div>'+(cb&&!same?'<div class="rscamp" title="'+esc(cb[2])+'">'+esc(sum3(cb[2]))+'</div>':'')+'</div>'}
 /* the schedule as a stack of small cards: each slot has the camp row on the front and River Safety on the back,
    so the two always share one slot (same time, same place, same height) and flip one after another */
+var RSLEG='<span class="rsleg" aria-label="Colour key"><i class="lg same"></i>Same as campers<i class="lg diff"></i>Different<i class="lg free"></i>Free</span>';
 function stageHtml(d){var R=RSD[d.date[2]],its=rsItems(d),slots=d.it[camp],fl=face==="rs"?" fl":"",h="";
   var thC='<div class="scth"><b>'+esc(d.th[camp]||(d.prep?"":d.tag))+'</b><span>'+(d.prep?"River Safety staff, Junior + Senior":esc(CAMPL[camp]))+'</span></div>',
-      thR='<div class="scth rsth"><b>River Safety</b><span>'+(d.prep?'Staff day':esc(RSWHERE[camp]))+'</span></div>';
+      thR='<div class="scth rsth"><b>River Safety</b><span>'+(d.prep?'Staff day':esc(RSWHERE[camp]))+'</span>'+RSLEG+'</div>';
   var rows=slots.length?slots:its.map(function(b){return [b[0],b[1]]});
   if(!rows.length)return '<div class="scfc hd'+fl+'">'+thC+thR+'</div><div class="scempty">'+(state==="wait"?"Loading…":"Nothing here yet. It shows once the schedule sheet loads.")+'</div>';
   var n=rows.length+1,step=Math.min(38,560/n);
