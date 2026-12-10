@@ -19,7 +19,7 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:12
   const p=await (await b.newContext({...o,deviceScaleFactor:SHOTS?2:1})).newPage();p.on('pageerror',e=>errs.push(n+': '+e.message));await p.addInitScript(init);
   await p.goto('http://localhost:8765/');await p.waitForTimeout(4500);
   ok(n+': Home button in the header (Radar lives on the home page)',await p.isVisible('#bHome')&&!(await p.$('#bRadar')));
-  await p.click('#bMenu');await p.waitForTimeout(300);await p.locator('.mrow',{hasText:'Radar'}).click();await p.waitForTimeout(2200);
+  await p.click('#bHome');await p.waitForTimeout(400);await p.click('#home [data-go="radar"]');await p.waitForTimeout(2200);
   const st=await p.evaluate(()=>({on:document.body.classList.contains('radarmode'),hud:getComputedStyle(document.getElementById('hud')).display,
     marks:getComputedStyle(document.getElementById('gMarks')).display,items:getComputedStyle(document.getElementById('gItems')).display,river:getComputedStyle(document.getElementById('gRiver')).display,
     dots:[...document.querySelectorAll('#gLive .livedot')].map(e=>({t:e.querySelector('text').textContent,stale:e.classList.contains('stale'),fill:getComputedStyle(e.querySelector('.ldc')).fill})),
@@ -57,7 +57,7 @@ for(const [n,o] of [['phone',devices['iPhone 13']],['laptop',{viewport:{width:12
     ok('phone: someone new turns on River mode and shows up live',await p.evaluate(()=>[...document.querySelectorAll('#rdList .rdrow')].some(e=>/Nora New/.test(e.innerText)&&/live/.test(e.innerText))));
     await rq('DELETE',BASE+'/live/new1');await p.click('#rdList .rdrow');await p.waitForTimeout(600);
     await p.click('#rdExit');await p.waitForTimeout(800);ok('phone: Map button goes back to the normal map',await p.evaluate(()=>!document.body.classList.contains('radarmode')&&getComputedStyle(document.getElementById('hud')).display!=='none'&&location.hash===''));
-    await p.click('#bMenu');await p.waitForTimeout(300);await p.locator('.mrow',{hasText:'Radar'}).click();await p.waitForTimeout(800);ok('phone: ☰ → Radar opens it',await p.evaluate(()=>document.body.classList.contains('radarmode')))}
+    await p.evaluate(()=>{if(document.getElementById('home').hidden)document.getElementById('bHome').click()});await p.waitForTimeout(400);await p.click('#home [data-go="radar"]');await p.waitForTimeout(800);ok('phone: Home → Radar opens it',await p.evaluate(()=>document.body.classList.contains('radarmode')))}
   if(n==='laptop'){await p.keyboard.press('Escape');await p.waitForTimeout(600);ok('laptop: Esc goes back to the map',await p.evaluate(()=>!document.body.classList.contains('radarmode')));
     const dd=await p.evaluate(()=>[...document.querySelectorAll('#gLive .livedot text')].map(e=>e.textContent));ok('laptop: normal map keeps the dots, grey ones say how long ago',dd.length===8&&dd.some(t=>/^Daniel · [78] min$/.test(t)),dd)}
 }

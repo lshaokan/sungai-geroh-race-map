@@ -1,4 +1,4 @@
-// Where admins find Access codes (name button and ☰ menu), and an emergency-admin login whose code was changed in the rules
+// Where admins find Access codes (name button and the home Admin tile), and an emergency-admin login whose code was changed in the rules
 // goes back to view only and asks for the new code. Local emulator only. Optional: SHOTS=<folder> saves phone screenshots.
 // Needs emulator rules made with ADMIN_CODE=ADMINTEST1; the test rewrites tests/emu/firestore.rules to ADMINNEW22 and back.
 const {chromium,devices}=require('playwright');const fs=require('fs'),path=require('path');const SHOTS=process.env.SHOTS;
@@ -25,10 +25,12 @@ const pressed=await p.$$eval('#apanel .atabs button[aria-pressed=true]',x=>x.map
 await shot('3-codes-page.png');
 const nb=p.locator('#apanel button',{hasText:/new code/i});if(await nb.count()){await ring('#apanel button','New code');await shot('3b-new-code.png')}
 await p.locator('#apanel .ib[aria-label=Close]').tap();await p.waitForTimeout(300);
-await p.locator('#bMenu').tap();await p.waitForTimeout(400);check('☰ menu has Access codes',await p.locator('#mpanel .mrow',{hasText:'Access codes'}).count()>0);
-await ring('#mpanel .mrow','Access codes');await shot('4-or-from-the-menu.png');
-await p.locator('#mpanel .mrow',{hasText:'Access codes'}).tap();await p.waitForTimeout(2500);
-check('menu row opens the Codes tab',(await p.$$eval('#apanel .atabs button[aria-pressed=true]',x=>x.map(e=>e.textContent)))[0]==='Codes');
+await p.locator('#bMenu').tap();await p.waitForTimeout(400);check('☰ menu keeps to map tools (no Access codes)',await p.locator('#mpanel .mrow',{hasText:'Access codes'}).count()===0);
+await p.locator('#mpanel .btn.big').tap();await p.waitForTimeout(300);
+await p.locator('#bHome').tap();await p.waitForTimeout(600);check('home Admin tile is open for admins',await p.locator('#home [data-go="admin"]').count()>0);
+await ring('#home [data-go="admin"]');await shot('4-or-from-home-admin.png');
+await p.locator('#home [data-go="admin"]').tap();await p.waitForTimeout(2500);
+await p.locator('#apanel .atabs button',{hasText:'Codes'}).tap();await p.waitForTimeout(800);check('Admin page from home has the Codes tab',(await p.$$eval('#apanel .atabs button[aria-pressed=true]',x=>x.map(e=>e.textContent)))[0]==='Codes');
 await p.locator('#apanel .ib[aria-label=Close]').tap();
 // the emergency code is changed in the rules: this phone's old admin login stops working
 setCode('ADMINNEW22');await new Promise(r=>setTimeout(r,3000));
