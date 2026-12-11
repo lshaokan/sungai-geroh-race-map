@@ -27,7 +27,7 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   const casc=await p.evaluate(()=>{const c=[...document.querySelectorAll('#sch .scfc')];return {n:c.length,fl:c.every(x=>x.classList.contains('fl')),d:c.map(x=>parseInt(x.style.getPropertyValue('--d'))),mid:getComputedStyle(c[c.length-1].lastElementChild).transform}});
   ok(casc.n>3&&casc.fl&&casc.d.every((v,i)=>i===0||v>casc.d[i-1])&&casc.d[casc.d.length-1]<=600,'cascade flip: every slot flips on its own, one after another top to bottom (last starts at '+casc.d[casc.d.length-1]+' ms)');
   await p.waitForTimeout(800);
-  t=await p.$$eval('.scfc>:last-child',x=>x.map(e=>e.textContent).join('|'));ok(/Source for tubes/i.test(t)&&/Brittany, Janice, Isaac/.test(t),'Sat 12: River Safety plan with the tube-sourcing side group');
+  t=await p.$$eval('.scfc>:last-child',x=>x.map(e=>e.textContent).join('|'));ok(!/Source for tubes/i.test(t)&&/Travel to Geruntum \+ Training \(13\)/.test(t),'Sat 12: tube sourcing cancelled, everyone goes down Geruntum (13)');
   ok((await p.$$('#sch .rsx')).length===0,'Sat 12 (prep day): no river stripes');
   ok(!/overnight|Who’s here|Meals \(RSVP\)/.test(t)&&(await p.$$('.rsppl,.rshd')).length===0,'no attendance strip at the top or bottom');
   await p.click('.scday[data-d="3"]');await p.click('[data-camp=jy]');
