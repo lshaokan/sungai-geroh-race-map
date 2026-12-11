@@ -13,7 +13,7 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   let p=await page(b,'2026-12-07T22:40:00+08:00');
   let t=await p.textContent('#upnext');ok(/Loading · X3 lorry/.test(t)&&/2 days 20 h/.test(t),'7 Dec: Up next = Thu 10 Dec loading, in 2 days 20 h ('+t.trim()+')');
   await p.click('#upnext');ok(await p.isVisible('#sch'),'tapping Up next opens the Schedule');
-  {const c=await p.$$eval('.scup .sccard',x=>x.map(e=>e.textContent));ok(c.length===2&&/Next for River Safety/.test(c[0])&&/Clear debris/i.test(c[0])&&/Next for the campers/.test(c[1])&&!/lorry/i.test(c.join('')),'top boxes: next for River Safety (Sat 12 Clear debris) + next for the campers, no lorry box ('+c.join(' / ')+')')}
+  {const c=await p.$$eval('.scup .sccard',x=>x.map(e=>e.textContent));ok(c.length===2&&/Next for River Safety/.test(c[0])&&/Clear Strainers/i.test(c[0])&&/Next for the campers/.test(c[1])&&!/lorry/i.test(c.join('')),'top boxes: next for River Safety (Sat 12 Team 2: Clear Strainers) + next for the campers, no lorry box ('+c.join(' / ')+')')}
   ok((await p.$$eval('.scday i',x=>x.length))===0,'no day marked Today before the trip');
   ok(/Live from/.test(await p.textContent('.scst')),'status says live');
   const cache=await p.evaluate(()=>localStorage.getItem('kestrel-sched'));ok(cache&&JSON.parse(cache).days.length===6,'sheet parsed into 6 camp days and saved on the device');
@@ -27,7 +27,7 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   const casc=await p.evaluate(()=>{const c=[...document.querySelectorAll('#sch .scfc')];return {n:c.length,fl:c.every(x=>x.classList.contains('fl')),d:c.map(x=>parseInt(x.style.getPropertyValue('--d'))),mid:getComputedStyle(c[c.length-1].lastElementChild).transform}});
   ok(casc.n>3&&casc.fl&&casc.d.every((v,i)=>i===0||v>casc.d[i-1])&&casc.d[casc.d.length-1]<=600,'cascade flip: every slot flips on its own, one after another top to bottom (last starts at '+casc.d[casc.d.length-1]+' ms)');
   await p.waitForTimeout(800);
-  t=await p.$$eval('.scfc>:last-child',x=>x.map(e=>e.textContent).join('|'));ok(!/Source for tubes/i.test(t)&&/Travel to Geruntum \+ Training \(13\)/.test(t),'Sat 12: tube sourcing cancelled, everyone goes down Geruntum (13)');
+  t=await p.$$eval('.scfc>:last-child',x=>x.map(e=>e.textContent).join('|'));ok(!/Source for tubes/i.test(t)&&/Geruntum \+ Training \(13\)/.test(t)&&/Team 1/.test(t)&&/Team 2/.test(t)&&/Team 3/.test(t)&&/Clear Strainers/.test(t),'Sat 12: Luke\'s arrival plan (Teams 1 to 3), then everyone to Geruntum (13)');
   ok((await p.$$('#sch .rsx')).length===0,'Sat 12 (prep day): no river stripes');
   ok(!/overnight|Who’s here|Meals \(RSVP\)/.test(t)&&(await p.$$('.rsppl,.rshd')).length===0,'no attendance strip at the top or bottom');
   await p.click('.scday[data-d="3"]');await p.click('[data-camp=jy]');
