@@ -114,16 +114,17 @@ board into any element (for a future dashboard tab). Test: `tests/schedule.js` (
 
 - **GitHub Action** `.github/workflows/sheet-watch.yml` runs `tools/sheet_watch.py` every hour (free, no Claude): reads the
   sheet tab (gid `366734477`, now named "2026 (4th Dra)", which also has a **River Safety** column), keeps the camp columns,
-  the River Safety column, the draft label and the tab list, and compares them with `watch/synced.json` on `main`.
-  It force-pushes `watch/status.json` (`{checked, changed:[...]}`) + `watch/snapshot.json` to the **`sheet-watch`** branch
-  (one commit; Netlify skips it via its own netlify.toml).
-- The app reads `status.json` from raw.githubusercontent.com (`loadWatch`) and the River Safety side of the Schedule
-  shows "River Safety plan · updated `RS_UPD` · sheet checked HH:MM · no changes / changes found, updating soon" (`rsSt`).
-- A Claude scheduled task (hourly) reads `status.json`; if `changed` is empty it stops. Otherwise it compares
-  `snapshot.json` with `watch/synced.json`, updates `RSD` / wording to match (Marcus's conventions win; the sheet's
-  River Safety column was filled from the older 10 Dec plan, so only **new** edits count), sets `RS_UPD`, copies
-  `snapshot.json` to `watch/synced.json`, tests, and puts it live. A camp-side change needs no code unless it breaks
-  blue / yellow matching.
+  the River Safety column, the draft label and the tab list, and compares them with last hour's copy. It force-pushes
+  `watch/status.json` (`{checked, changedAt, rsChangedAt}`), `watch/changes.json` (newest first, with diff lines) and
+  `watch/baseline.json` to the **`sheet-watch`** branch (one commit; its own netlify.toml tells Netlify to skip it).
+- The app reads `status.json` from raw.githubusercontent.com (`loadWatch`); the River Safety side of the Schedule shows
+  "River Safety plan · updated `RS_UPD` · sheet checked HH:MM · no changes", or "changes found, updating soon" when
+  `rsChangedAt` is later than `RS_SYNC` (`rsSt`). Camp-side edits never show there (the camp side is live already).
+- The sheet's River Safety column was filled from the older 10 Dec plan (before the v1.2.5 clean-up: 7:15 briefings,
+  9 @ Murni, "Standby", "help with Electives"...). Kestrel's `RSD` is newer; only **new** edits in that column count.
+- Claude's hourly scheduled task: read `status.json` + `changes.json`; nothing newer than the last review → stop. River Safety
+  changes → update `RSD` in Marcus's wording, bump `RS_UPD` + `RS_SYNC`, test, PR. Camp changes → check blue / yellow
+  matching only. Last review time is kept in project memory (`sheet-watch.md`).
 
 ## Radar (live locations)
 

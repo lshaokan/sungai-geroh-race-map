@@ -4132,9 +4132,10 @@ if(location.hash==="#lifesavers")setTimeout(lsv.open,600);
 var sched=(function(){
 var SHEET="14fxoOIiczZqpHxFqy1uUbXFQefCmScc6Uh_ZZj3J0XE",GID="366734477";
 var URL_CSV="https://docs.google.com/spreadsheets/d/"+SHEET+"/export?format=csv&gid="+GID;
-/* hourly sheet check (GitHub Action tools/sheet_watch.py writes watch/status.json on the sheet-watch branch):
-   RS_UPD = when the River Safety plan below was last brought in line with the sheet (change it with every RSD update) */
-var RS_UPD="11 Dec",URL_WATCH="https://raw.githubusercontent.com/lshaokan/sungai-geroh-race-map/sheet-watch/watch/status.json",watch=null;
+/* hourly sheet check (GitHub Action tools/sheet_watch.py writes watch/status.json on the sheet-watch branch).
+   RS_UPD = date the River Safety plan (RSD) last changed; RS_SYNC = time (UTC) Kestrel was last checked against the sheet's
+   River Safety column / draft / tabs. Bump both whenever RSD is brought in line with the sheet. */
+var RS_UPD="11 Dec",RS_SYNC="2026-12-11T20:30:00Z",URL_WATCH="https://raw.githubusercontent.com/lshaokan/sungai-geroh-race-map/sheet-watch/watch/status.json",watch=null;
 var SKEY="kestrel-sched",CKEY="kestrel-sched-camp";
 var CAMPN={jy:"JuYo",ed:"Edge"},CAMPL={jy:"Junior & Youngies · Murni",ed:"Seniors · Nomad"};
 /* the river: keyword test on the activity name */
@@ -4344,7 +4345,7 @@ function load(){if(busy)return;busy=true;var bS=data?function(){}:boot.hold("sch
 function loadWatch(){fetch(URL_WATCH+"?t="+Math.floor(Date.now()/60e3),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(w){if(w&&w.checked){watch=w;changed()}}).catch(function(){})}
 function dayHm(t){var d=new Date(t+8*3600e3),n=new Date(now()+8*3600e3);return (d.toISOString().slice(0,10)===n.toISOString().slice(0,10)?"":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getUTCDay()]+" ")+hmMs(t)}
 function rsSt(){var s="River Safety plan · updated "+RS_UPD;if(!watch)return s;var t=Date.parse(watch.checked);if(isNaN(t))return s;
-  return s+" · sheet checked "+dayHm(t)+(watch.changed&&watch.changed.length?" · changes found, updating soon":" · no changes")}
+  return s+" · sheet checked "+dayHm(t)+(watch.rsChangedAt&&watch.rsChangedAt>RS_SYNC?" · changes found, updating soon":" · no changes")}
 function changed(){subs.forEach(function(f){try{f()}catch(_){}})}
 /* every day shown on the board: two staff prep days, then camp days 1 to 6 (Mon 14 to Sat 19 Dec) */
 function days(){var out=PREP.map(function(p){return{date:p.date,tag:p.tag,prep:true,th:{jy:p.th,ed:p.th},it:{jy:p.it,ed:p.it}}});

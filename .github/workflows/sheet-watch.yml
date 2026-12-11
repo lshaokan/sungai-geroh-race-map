@@ -1,5 +1,5 @@
 # Hourly check of the WWSC schedule sheet until the camp ends (Sat 19 Dec 2026).
-# Free (GitHub runner, no Claude, no Firebase). Writes watch/status.json + snapshot.json to the
+# Free (GitHub runner, no Claude, no Firebase). Writes watch/status.json, changes.json, baseline.json to the
 # sheet-watch branch (one commit, replaced every hour); the Schedule screen shows "sheet checked HH:MM".
 name: Sheet watch
 on:
@@ -23,8 +23,9 @@ jobs:
       - name: Check the sheet
         if: steps.gate.outputs.off != '1'
         run: |
-          mkdir -p out/watch
-          python3 tools/sheet_watch.py watch/synced.json out/watch
+          mkdir -p out/watch old
+          for f in baseline changes status; do curl -fsSL "https://raw.githubusercontent.com/${{ github.repository }}/sheet-watch/watch/$f.json?t=$(date +%s)" -o old/$f.json || rm -f old/$f.json; done
+          python3 tools/sheet_watch.py old out/watch
           printf '[build]\n  ignore = "exit 0"\n' > out/netlify.toml
       - name: Publish to the sheet-watch branch
         if: steps.gate.outputs.off != '1'

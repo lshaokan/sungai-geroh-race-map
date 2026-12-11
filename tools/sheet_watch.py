@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""Hourly check of the WWSC schedule sheet (run by .github/workflows/sheet-watch.yml).
+"""Hourly check of the WWSC schedule sheet (run by .github/workflows/sheet-watch.yml). Free: no Claude, no Firebase.
 
-Reads the tab Kestrel uses, keeps the parts Kestrel cares about (camp columns + River Safety column, the
-draft label and the list of tabs), and compares them with watch/synced.json on main (what Kestrel was last
-matched to). Writes into OUT_DIR:
-  status.json   - small: {checked, changed: [...], draft, tabs}  (the app shows "sheet checked HH:MM")
-  snapshot.json - the full extracted sheet now (copy it to watch/synced.json after updating Kestrel)
-No Claude, no Firebase: free. Usage: sheet_watch.py SYNCED_JSON OUT_DIR
+Reads the tab Kestrel uses and keeps the parts Kestrel cares about: camp columns (JuYo / Edge), the River Safety
+column, the draft label and the list of tabs. Compares them with the previous hour's copy and writes into OUT_DIR
+(pushed to the sheet-watch branch):
+  status.json   - small, read by the app: {checked, changedAt, rsChangedAt}
+                  rsChangedAt = last time the River Safety column, draft label or tabs changed
+  changes.json  - newest first: [{at, what:[...], diff:[lines]}], last 60 changes
+  baseline.json - the sheet as read now (next hour compares with it)
+Usage: sheet_watch.py OLD_DIR OUT_DIR   (OLD_DIR holds last hour's baseline.json / changes.json / status.json, may be empty)
 """
-import csv, hashlib, io, json, re, sys, urllib.request, datetime
+import csv, datetime, difflib, hashlib, io, json, re, sys, urllib.request
 
 SHEET = "14fxoOIiczZqpHxFqy1uUbXFQefCmScc6Uh_ZZj3J0XE"
 GID = "366734477"
@@ -36,12 +38,11 @@ def extract(text):
         r = r + [""] * (len(head) - len(r))
         if r[0].strip() and not r[1].strip():
             day = clean(r[0])  # day heading row (e.g. Monday)
-        d = clean(r[0]) or day
-        t = clean(r[1])
+        d, t = clean(r[0]) or day, clean(r[1])
         jy = clean(r[it[0]]) if len(it) > 0 else ""
         ed = clean(r[it[1]]) if len(it) > 1 else ""
         if jy or ed:
-            camp.append(f"{d} | {t} | {jy} || {ed}")
+            camp.append(f"{d} | {t} | JuYo: {jy} || Edge: {ed}")
         if rs is not None and clean(r[rs]):
             river.append(f"{d} | {t} | {clean(r[rs])}")
     return {"draft": draft, "camp": camp, "rs": river}
@@ -49,40 +50,48 @@ def extract(text):
 
 def tabs():
     try:
-        h = get(f"https://docs.google.com/spreadsheets/d/{SHEET}/htmlview")
-        return sorted(set(re.findall(r'name: "([^"]+)"', h)))
+        return sorted(set(re.findall(r'name: "([^"]+)"', get(f"https://docs.google.com/spreadsheets/d/{SHEET}/htmlview"))))
     except Exception:
         return None
 
 
-def digest(lines):
-    return hashlib.sha1("\n".join(lines).encode()).hexdigest()[:12]
+def load(path, default):
+    try:
+        return json.load(open(path))
+    except Exception:
+        return default
 
 
-def main(synced_path, out_dir):
+def main(old_dir, out_dir):
     now = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     snap = extract(get(f"https://docs.google.com/spreadsheets/d/{SHEET}/export?format=csv&gid={GID}"))
     snap["tabs"] = tabs()
-    snap["hash"] = {"camp": digest(snap["camp"]), "rs": digest(snap["rs"])}
-    try:
-        old = json.load(open(synced_path))
-    except Exception:
-        old = None
-    changed = []
-    if old is None:
-        changed.append("no baseline yet")
-    else:
-        for k in ("rs", "camp"):
-            if old.get("hash", {}).get(k) != snap["hash"][k]:
-                changed.append({"rs": "River Safety column", "camp": "camp schedule"}[k])
-        if old.get("draft") != snap["draft"]:
-            changed.append("draft label")
-        if snap["tabs"] is not None and old.get("tabs") is not None and snap["tabs"] != old["tabs"]:
-            changed.append("tabs")
-    status = {"checked": now, "changed": changed, "draft": snap["draft"], "tabs": snap["tabs"], "hash": snap["hash"]}
-    json.dump(status, open(f"{out_dir}/status.json", "w"), indent=1, ensure_ascii=False)
-    json.dump(snap, open(f"{out_dir}/snapshot.json", "w"), indent=1, ensure_ascii=False)
-    print(json.dumps(status, ensure_ascii=False))
+    old = load(f"{old_dir}/baseline.json", None) or snap
+    if snap["tabs"] is None:
+        snap["tabs"] = old.get("tabs")
+    log = load(f"{old_dir}/changes.json", [])
+    st = load(f"{old_dir}/status.json", {})
+    what, diff = [], []
+    for k, name in (("rs", "River Safety column"), ("camp", "camp schedule")):
+        d = [l for l in difflib.unified_diff(old.get(k, []), snap[k], lineterm="", n=0) if not l.startswith(("---", "+++", "@@"))]
+        if d:
+            what.append(name)
+            diff += [f"[{name}] {l}" for l in d[:80]]
+    if old.get("draft") != snap["draft"]:
+        what.append("draft label")
+        diff.append(f"[draft] {old.get('draft')} -> {snap['draft']}")
+    if old.get("tabs") and snap["tabs"] and old["tabs"] != snap["tabs"]:
+        what.append("tabs")
+        diff.append(f"[tabs] {old['tabs']} -> {snap['tabs']}")
+    status = {"checked": now, "changedAt": st.get("changedAt"), "rsChangedAt": st.get("rsChangedAt"), "draft": snap["draft"]}
+    if what:
+        log = ([{"at": now, "what": what, "diff": diff}] + log)[:60]
+        status["changedAt"] = now
+        if set(what) - {"camp schedule"}:
+            status["rsChangedAt"] = now
+    for name, obj in (("status", status), ("changes", log), ("baseline", snap)):
+        json.dump(obj, open(f"{out_dir}/{name}.json", "w"), indent=1, ensure_ascii=False)
+    print(json.dumps({**status, "what": what}, ensure_ascii=False))
 
 
 if __name__ == "__main__":
