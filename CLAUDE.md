@@ -110,6 +110,25 @@ River activities are picked by the `RIVER` keyword test. `LOADS` and the sheet's
 screens under 500 px tall); tap it, the home Schedule tile, or `#schedule` opens the board `#sch`. `sched.mount(el)` draws the
 board into any element (for a future dashboard tab). Test: `tests/schedule.js` (no database needed).
 
+## Hourly sheet check (11 Dec, until Sat 19 Dec)
+
+- **GitHub Action** `.github/workflows/sheet-watch.yml` runs `tools/sheet_watch.py` every hour (free, no Claude): reads the
+  sheet tab (gid `366734477`, now named "2026 (4th Dra)", which also has a **River Safety** column), keeps the camp columns,
+  the River Safety column, the draft label and the tab list, and compares them with last hour's copy. It force-pushes
+  `watch/status.json` (`{checked, changedAt, rsChangedAt}`), `watch/changes.json` (newest first, with diff lines) and
+  `watch/baseline.json` to the **`sheet-watch`** branch (one commit; its own netlify.toml tells Netlify to skip it).
+- The app reads `status.json` from raw.githubusercontent.com (`loadWatch`); the River Safety side of the Schedule shows
+  "River Safety plan · updated `RS_UPD` · sheet checked HH:MM · no changes", or "changes found, updating soon" when
+  `rsChangedAt` is later than `RS_SYNC` (`rsSt`). Camp-side edits never show there (the camp side is live already).
+- **Changed recently** (Marcus, 12 Dec): a purple tag (`.scc`, `NEWTAG`) for 24 h after a change. Camp rows: from
+  `changes.json` (`loadChanges`, `CHG`, `campNew`: day + time + JuYo/Edge cell that changed). River Safety items: the
+  optional 6th value of an `RSD` row = ISO time of the sheet change (`rsNew`); set it on every row you add or change.
+- The sheet's River Safety column was filled from the older 10 Dec plan (before the v1.2.5 clean-up: 7:15 briefings,
+  9 @ Murni, "Standby", "help with Electives"...). Kestrel's `RSD` is newer; only **new** edits in that column count.
+- Claude's hourly scheduled task: read `status.json` + `changes.json`; nothing newer than the last review → stop. River Safety
+  changes → update `RSD` in Marcus's wording, bump `RS_UPD` + `RS_SYNC`, test, PR. Camp changes → check blue / yellow
+  matching only. Last review time is kept in project memory (`sheet-watch.md`).
+
 ## Radar (live locations)
 
 Home tile **Radar** (or `#radar` in the URL) opens a dark full-screen view (`body.radarmode`, `#radar`,

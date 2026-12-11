@@ -82,6 +82,27 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
   p=await page(b,'2026-12-16T14:10:00+08:00',{vp:{width:1440,height:900}});
   const r=await p.evaluate(()=>{const a=document.querySelector('.tl').getBoundingClientRect(),u=document.getElementById('upnext').getBoundingClientRect();return u.top>=a.top&&u.bottom<=a.bottom+1&&u.left>=a.left-1&&u.right<=a.right+1});
   ok(r,'laptop: Up next sits inside the header plate');await p.close();
+  /* hourly sheet check: River Safety side shows when the sheet was last checked */
+  {const pg=await b.newPage({viewport:{width:390,height:844}});const W={checked:'2026-12-16T05:07:00Z',changedAt:'2026-12-16T04:07:00Z',rsChangedAt:'2026-12-01T00:00:00Z'};
+   await pg.route(/docs\.google\.com/,r=>r.fulfill({status:200,contentType:'text/csv',body:CSV,headers:{'access-control-allow-origin':'*'}}));
+   const CH=[{at:'2026-12-16T03:00:00Z',what:['camp schedule'],diff:['[camp schedule] -3 | 1:30 PM | JuYo: Middle Geroh Race (old) || Edge: x','[camp schedule] +3 | 1:30 PM | JuYo: Middle Geroh Race || Edge: x']},
+     {at:'2026-12-14T03:00:00Z',what:['camp schedule'],diff:['[camp schedule] +3 | 7:30 AM | JuYo: Breakfast || Edge: Breakfast']}];
+   await pg.route(/raw\.githubusercontent\.com/,r=>r.fulfill({status:200,contentType:'application/json',body:JSON.stringify(/changes/.test(r.request().url())?CH:W),headers:{'access-control-allow-origin':'*'}}));
+   await pg.addInitScript(()=>{window.__schedNow=()=>Date.parse('2026-12-16T14:10:00+08:00');localStorage.setItem('geroh-tour-done-v3','1');localStorage.setItem('kestrel-sched-face','rs')});
+   await pg.goto('http://127.0.0.1:8765/#schedule');await pg.waitForTimeout(3000);
+   const st=await pg.textContent('#sch .scst');ok(/updated \d+ Dec/.test(st)&&/sheet checked 1:07 PM/.test(st)&&/no changes/.test(st),'River Safety side: updated date + sheet checked time ('+st+')');
+   W.checked='2026-12-15T23:07:00Z';W.rsChangedAt='2026-12-15T22:07:00Z';await pg.reload();await pg.waitForTimeout(3000);
+   const s2=await pg.textContent('#sch .scst');ok(/checked 7:07 AM/.test(s2)&&/changes found/.test(s2),'changes found shows ('+s2+')');
+   W.checked='2026-12-15T13:07:00Z';W.rsChangedAt=null;await pg.reload();await pg.waitForTimeout(3000);
+   ok(/checked Tue 9:07 PM/.test(await pg.textContent('#sch .scst')),'a check from another day shows the weekday');
+   await pg.click('[data-face=camp]');await pg.waitForTimeout(800);
+   {const tags=await pg.$$eval('#sch .scfc>.scrow:not(.rsr)',r=>r.filter(x=>x.querySelector('.scc')).map(x=>x.textContent));
+    ok(tags.length===1&&/Changed recently/i.test(tags[0])&&/Middle Geroh Race/.test(tags[0]),'camp row changed in the last 24 h says Changed recently; a 2-day-old change does not ('+tags.join('|')+')');}
+   await pg.evaluate(()=>{const b=document.querySelector('[data-camp=ed]');b&&b.click()});await pg.waitForTimeout(500);
+   ok(await pg.$$eval('#sch .scfc>.scrow:not(.rsr) .scc',x=>x.length)===0,'the other camp is not tagged');
+   await pg.evaluate(()=>{const b=document.querySelector('[data-camp=jy]');b&&b.click()});await pg.waitForTimeout(500);
+   ok(/Live from the WWSC schedule sheet/.test(await pg.textContent('#sch .scst')),'camp side keeps its own live status');
+   await pg.close()}
   /* after the trip: no strip */
   p=await page(b,'2026-12-21T09:00:00+08:00');ok(await p.isHidden('#upnext'),'after Sun 20 Dec the strip hides');await p.close();
   console.log(pass+'/'+(pass+fail)+' passed');await b.close();process.exit(fail?1:0)})();

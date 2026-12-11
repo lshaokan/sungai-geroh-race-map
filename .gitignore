@@ -4,3 +4,4 @@ tests/emu/*.log
 tests/*.png
 tests/*.pdf
 tests/emu/package-lock.json
+__pycache__/
