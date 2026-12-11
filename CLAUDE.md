@@ -110,6 +110,21 @@ River activities are picked by the `RIVER` keyword test. `LOADS` and the sheet's
 screens under 500 px tall); tap it, the home Schedule tile, or `#schedule` opens the board `#sch`. `sched.mount(el)` draws the
 board into any element (for a future dashboard tab). Test: `tests/schedule.js` (no database needed).
 
+## Hourly sheet check (11 Dec, until Sat 19 Dec)
+
+- **GitHub Action** `.github/workflows/sheet-watch.yml` runs `tools/sheet_watch.py` every hour (free, no Claude): reads the
+  sheet tab (gid `366734477`, now named "2026 (4th Dra)", which also has a **River Safety** column), keeps the camp columns,
+  the River Safety column, the draft label and the tab list, and compares them with `watch/synced.json` on `main`.
+  It force-pushes `watch/status.json` (`{checked, changed:[...]}`) + `watch/snapshot.json` to the **`sheet-watch`** branch
+  (one commit; Netlify skips it via its own netlify.toml).
+- The app reads `status.json` from raw.githubusercontent.com (`loadWatch`) and the River Safety side of the Schedule
+  shows "River Safety plan · updated `RS_UPD` · sheet checked HH:MM · no changes / changes found, updating soon" (`rsSt`).
+- A Claude scheduled task (hourly) reads `status.json`; if `changed` is empty it stops. Otherwise it compares
+  `snapshot.json` with `watch/synced.json`, updates `RSD` / wording to match (Marcus's conventions win; the sheet's
+  River Safety column was filled from the older 10 Dec plan, so only **new** edits count), sets `RS_UPD`, copies
+  `snapshot.json` to `watch/synced.json`, tests, and puts it live. A camp-side change needs no code unless it breaks
+  blue / yellow matching.
+
 ## Radar (live locations)
 
 Home tile **Radar** (or `#radar` in the URL) opens a dark full-screen view (`body.radarmode`, `#radar`,

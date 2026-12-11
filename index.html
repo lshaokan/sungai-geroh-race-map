@@ -4132,6 +4132,9 @@ if(location.hash==="#lifesavers")setTimeout(lsv.open,600);
 var sched=(function(){
 var SHEET="14fxoOIiczZqpHxFqy1uUbXFQefCmScc6Uh_ZZj3J0XE",GID="366734477";
 var URL_CSV="https://docs.google.com/spreadsheets/d/"+SHEET+"/export?format=csv&gid="+GID;
+/* hourly sheet check (GitHub Action tools/sheet_watch.py writes watch/status.json on the sheet-watch branch):
+   RS_UPD = when the River Safety plan below was last brought in line with the sheet (change it with every RSD update) */
+var RS_UPD="11 Dec",URL_WATCH="https://raw.githubusercontent.com/lshaokan/sungai-geroh-race-map/sheet-watch/watch/status.json",watch=null;
 var SKEY="kestrel-sched",CKEY="kestrel-sched-camp";
 var CAMPN={jy:"JuYo",ed:"Edge"},CAMPL={jy:"Junior & Youngies · Murni",ed:"Seniors · Nomad"};
 /* the river: keyword test on the activity name */
@@ -4338,6 +4341,10 @@ function load(){if(busy)return;busy=true;var bS=data?function(){}:boot.hold("sch
   fetch(URL_CSV,{cache:"no-store"}).then(function(r){if(!r.ok)throw new Error("HTTP "+r.status);return r.text()}).then(function(t){
     var days=parse(t);data={days:days,at:Date.now()};state="live";fetched=Date.now();try{localStorage.setItem(SKEY,JSON.stringify(data))}catch(_){}
   }).catch(function(){state=data?"saved":"none"}).then(function(){busy=false;changed();bS()})}
+function loadWatch(){fetch(URL_WATCH+"?t="+Math.floor(Date.now()/60e3),{cache:"no-store"}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(w){if(w&&w.checked){watch=w;changed()}}).catch(function(){})}
+function dayHm(t){var d=new Date(t+8*3600e3),n=new Date(now()+8*3600e3);return (d.toISOString().slice(0,10)===n.toISOString().slice(0,10)?"":["Sun","Mon","Tue","Wed","Thu","Fri","Sat"][d.getUTCDay()]+" ")+hmMs(t)}
+function rsSt(){var s="River Safety plan · updated "+RS_UPD;if(!watch)return s;var t=Date.parse(watch.checked);if(isNaN(t))return s;
+  return s+" · sheet checked "+dayHm(t)+(watch.changed&&watch.changed.length?" · changes found, updating soon":" · no changes")}
 function changed(){subs.forEach(function(f){try{f()}catch(_){}})}
 /* every day shown on the board: two staff prep days, then camp days 1 to 6 (Mon 14 to Sat 19 Dec) */
 function days(){var out=PREP.map(function(p){return{date:p.date,tag:p.tag,prep:true,th:{jy:p.th,ed:p.th},it:{jy:p.it,ed:p.it}}});
@@ -4468,13 +4475,13 @@ function render(){if(!host)return;var ds=days();if(di==null){var ti=todayIdx();d
   h+='<div class="scdays" role="group" aria-label="Day">';ds.forEach(function(x,i){h+='<button type="button" class="scday'+(x.prep?" prep":"")+'" data-d="'+i+'" aria-pressed="'+(i===di)+'"><small>'+esc(x.tag)+'</small><b>'+dlabel(x.date)+'</b>'+(i===ti2?'<i>Today</i>':'')+'</button>'});h+='</div>';
   h+='<div class="sctabs" role="tablist"><button type="button" role="tab" data-camp="jy" aria-selected="'+(camp==="jy")+'">JuYo<small>'+(face==="rs"?"River Safety at Murni":"Junior & Youngies")+'</small></button><button type="button" role="tab" data-camp="ed" aria-selected="'+(camp==="ed")+'">Edge<small>'+(face==="rs"?"River Safety at Nomad":"Seniors")+'</small></button></div>';
   h+='<div class="scstage">'+stageHtml(d)+'</div>';
-  host.innerHTML=h;if(root)root.querySelector(".scst").textContent=face==="rs"?"River Safety plan · 9 Dec":stTxt()}
+  host.innerHTML=h;if(root)root.querySelector(".scst").textContent=face==="rs"?rsSt():stTxt()}
 function setFace(f){if(f===face)return;face=f;try{localStorage.setItem(FKEY,f)}catch(_){}
   var cs=host.querySelectorAll(".scfc"),sw=host.querySelector(".scface");if(!cs.length){render();return}
   cs.forEach(function(c){c.classList.toggle("fl",f==="rs")});
   sw.classList.toggle("rs",f==="rs");sw.querySelectorAll("[data-face]").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.face===f))});
   var sm=host.querySelectorAll(".sctabs small");if(sm.length===2){sm[0].textContent=f==="rs"?"River Safety at Murni":"Junior & Youngies";sm[1].textContent=f==="rs"?"River Safety at Nomad":"Seniors"}
-  if(root)root.querySelector(".scst").textContent=f==="rs"?"River Safety plan · 9 Dec":stTxt()}
+  if(root)root.querySelector(".scst").textContent=f==="rs"?rsSt():stTxt()}
 function scrollNow(){if(!host)return;var n=host.querySelector(".sccards .scrow.now");if(n&&n.scrollIntoView)n.scrollIntoView({block:"center"})}
 function onClick(e){var b=e.target.closest("button,[data-i]");if(!b||!host.contains(b))return;
   if(b.dataset.face){setFace(b.dataset.face);return}
@@ -4488,12 +4495,12 @@ function mount(el){host=el;el.addEventListener("click",onClick);el.addEventListe
 function build(){root=document.createElement("div");root.id="sch";root.hidden=true;root.setAttribute("role","dialog");root.setAttribute("aria-modal","true");root.setAttribute("aria-label","Schedule");
   root.innerHTML='<div class="scwrap"><div class="schd"><button class="scclose" type="button" aria-label="Back to the map" title="Back to the map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="sckes" aria-hidden="true"><svg viewBox="1 5 30 23"><polygon points="1,11 12.5,11 16,6.5 19.5,11 31,11 23,17 18.5,17 16,27 13.5,17 9,17" fill="#111418"/><polygon points="16,6.5 19.5,11 12.5,11" fill="#1b4fd8"/></svg><b>KESTREL</b></div><div><h1>Schedule</h1><div class="scst"></div></div><a class="scsheet" href="https://docs.google.com/spreadsheets/d/'+SHEET+'/edit#gid='+GID+'" target="_blank" rel="noopener">Open the sheet</a></div><div class="scbody"></div></div>';
   document.body.appendChild(root);root.querySelector(".scclose").onclick=close;root.addEventListener("keydown",function(e){if(e.key==="Escape")close()});mount(root.querySelector(".scbody"))}
-function open(){if(!root)build();di=null;root.hidden=false;load();render();scrollNow();try{root.querySelector(".scclose").focus({preventScroll:true})}catch(_){}}
+function open(){if(!root)build();di=null;root.hidden=false;load();loadWatch();render();scrollNow();try{root.querySelector(".scclose").focus({preventScroll:true})}catch(_){}}
 function close(){if(root)root.hidden=true;if(location.hash==="#schedule")try{history.replaceState(null,"",location.pathname+location.search)}catch(_){}}
-function start(el){bar=el;if(bar){bar.onclick=open;subs.push(drawBar);drawBar()}load();
+function start(el){bar=el;if(bar){bar.onclick=open;subs.push(drawBar);drawBar()}load();loadWatch();
   setInterval(function(){drawBar();if(root&&!root.hidden)render()},30e3);
-  setInterval(function(){if(!document.hidden)load()},5*60e3);
-  document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-fetched>60e3)load()})}
+  setInterval(function(){if(!document.hidden){load();loadWatch()}},5*60e3);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden&&Date.now()-fetched>60e3){load();loadWatch()}})}
 return{open:open,close:close,mount:mount,start:start,parse:parse,events:events,next:nextOf,load:load,sameAs:sameAs,isRiver:isRiver,on:function(f){subs.push(f)}};
 })();
 if(window.__schedNow)window.__sched=sched;

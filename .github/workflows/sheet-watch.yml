@@ -1,0 +1,38 @@
+# Hourly check of the WWSC schedule sheet until the camp ends (Sat 19 Dec 2026).
+# Free (GitHub runner, no Claude, no Firebase). Writes watch/status.json + snapshot.json to the
+# sheet-watch branch (one commit, replaced every hour); the Schedule screen shows "sheet checked HH:MM".
+name: Sheet watch
+on:
+  schedule:
+    - cron: "7 * * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: sheet-watch
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Stop after camp
+        id: gate
+        run: |
+          if [ "$(date -u +%Y%m%d)" -gt 20261219 ] && [ "${{ github.event_name }}" = "schedule" ]; then echo "off=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.off != '1'
+      - name: Check the sheet
+        if: steps.gate.outputs.off != '1'
+        run: |
+          mkdir -p out/watch
+          python3 tools/sheet_watch.py watch/synced.json out/watch
+          printf '[build]\n  ignore = "exit 0"\n' > out/netlify.toml
+      - name: Publish to the sheet-watch branch
+        if: steps.gate.outputs.off != '1'
+        run: |
+          cd out
+          git init -q -b sheet-watch
+          git config user.name "kestrel-sheet-watch"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Sheet checked $(date -u +%FT%TZ)"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" sheet-watch
