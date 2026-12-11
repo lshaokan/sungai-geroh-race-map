@@ -120,6 +120,9 @@ board into any element (for a future dashboard tab). Test: `tests/schedule.js` (
 - The app reads `status.json` from raw.githubusercontent.com (`loadWatch`); the River Safety side of the Schedule shows
   "River Safety plan · updated `RS_UPD` · sheet checked HH:MM · no changes", or "changes found, updating soon" when
   `rsChangedAt` is later than `RS_SYNC` (`rsSt`). Camp-side edits never show there (the camp side is live already).
+- **Changed recently** (Marcus, 12 Dec): a purple tag (`.scc`, `NEWTAG`) for 24 h after a change. Camp rows: from
+  `changes.json` (`loadChanges`, `CHG`, `campNew`: day + time + JuYo/Edge cell that changed). River Safety items: the
+  optional 6th value of an `RSD` row = ISO time of the sheet change (`rsNew`); set it on every row you add or change.
 - The sheet's River Safety column was filled from the older 10 Dec plan (before the v1.2.5 clean-up: 7:15 briefings,
   9 @ Murni, "Standby", "help with Electives"...). Kestrel's `RSD` is newer; only **new** edits in that column count.
 - Claude's hourly scheduled task: read `status.json` + `changes.json`; nothing newer than the last review → stop. River Safety
