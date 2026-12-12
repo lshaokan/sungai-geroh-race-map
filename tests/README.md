@@ -79,6 +79,7 @@ Screenshots and PDFs the tests write land in `tests/` and are git-ignored.
 | admin-codes-path.js | Where admins find Access codes (name button and ☰ menu); an emergency-admin login whose code was changed goes back to view only and asks for the new code. SHOTS=<folder> saves phone screenshots |
 | boot-splash.js | The loading screen stays until the plan and schedule are in (slow first visit), still ~2 s when fast, and gives up at 8 s if the database never answers |
 | radar.js | Radar: opens from the header, ☰ and `#radar`; landmarks hidden; live dots orange, dots not updated for 3 min grey with "last seen"; list with river and section; sweep turns and pings; someone new shows up; Esc and Map go back; empty state. SHOTS=<folder> saves screenshots |
+| river-mode-buttons.js | River mode buttons are Hazard, River Safety, Activities, Waypoint (no Transport / lorry); each picker lists the right icons and places them; SHOTS=<folder> saves phone screenshots |
 | tour.js | Guided tour: the same 5 steps for everyone (log in, drag icons, River mode, live GPS, briefing), on phone and laptop, card on screen; first visit only; screenshots of every step |
 | river-share-default.js | River mode shares location by default; Off sticks through a reload; re-entering turns it on; viewers aren't asked to log in |
 | v11-ui.js | 1.1 layout: viewers get one Log in button and no dock, team tabs filter icons (hazards always show), sections fold away |

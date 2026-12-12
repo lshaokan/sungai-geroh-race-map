@@ -129,6 +129,12 @@ board into any element (for a future dashboard tab). Test: `tests/schedule.js` (
   changes → update `RSD` in Marcus's wording, bump `RS_UPD` + `RS_SYNC`, test, PR. Camp changes → check blue / yellow
   matching only. Last review time is kept in project memory (`sheet-watch.md`).
 
+## River mode buttons (12 Dec)
+
+Four big buttons (`RV_BTNS`): Hazard (`HAZ_TYPES`), River Safety (`RS_TYPES`: stop, throw rope, lifeguard, entry, exit),
+Activities (`ACT_TYPES`: game station, tribe flag, start, finish), Waypoint. No Transport / lorry / H&S in River mode (Marcus).
+Pickers still only show what the person's code may place. Test: `tests/river-mode-buttons.js`.
+
 ## Radar (live locations)
 
 Home tile **Radar** (or `#radar` in the URL) opens a dark full-screen view (`body.radarmode`, `#radar`,
