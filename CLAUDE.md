@@ -137,6 +137,12 @@ board into any element (for a future dashboard tab). Test: `tests/schedule.js` (
   changes → update `RSD` in Marcus's wording, bump `RS_UPD` + `RS_SYNC`, test, PR. Camp changes → check blue / yellow
   matching only. Last review time is kept in project memory (`sheet-watch.md`).
 
+## Usage counter (12 Dec)
+
+Firestore free-plan limits are per day (50k reads, 20k writes; midnight to midnight Pacific = 4 PM to 4 PM MYT); Marcus has no console login here and the plan (Spark/Blaze) is unknown.
+Each logged-in device counts its own reads (server snapshot doc changes, gets) and writes (`useHook` patches the compat Query/DocumentReference/CollectionReference prototypes) and adds them every 10 min and when hidden to `ccount/use-YYYY-MM-DD` (Pacific date) = `{r, w, d, at}` (`useFlush`). No rules change (ccount is already writable by members). Viewers aren't counted, so it's a floor.
+`python3 tools/usage_check.py [day]` signs in anonymously and prints the totals and % of the limits. Test: `tests/usage-counter.js`.
+
 ## River mode buttons (12 Dec)
 
 Four big buttons (`RV_BTNS`): Hazard (`HAZ_TYPES`), River Safety (`RS_TYPES`: stop, throw rope, lifeguard, entry, exit),
