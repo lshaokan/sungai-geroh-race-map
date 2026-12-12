@@ -198,3 +198,13 @@ with the same tools: sections, section strip, icons, comments, photos, River mod
 - Sections: no points given yet. Split into equal sections that Marcus can rename.
 - Keep everything already placed on Geroh untouched. Things on the new map need to know which
   map they belong to.
+
+## Geruntum rapid stars (12 Dec)
+
+Isaac Ret walked Geruntum on 12 Dec and dropped GPS waypoints with photos (his notes: Rapid #1 .. 6.2).
+They are now 7 landmarks "Geruntum Rapid 1, 2, 2.1, 2.2, 3, 4, 5" (orange stars, tags R1..R5), numbered upwards from the river mouth (Marcus),
+at the end of the `upper` layer (`upper:16`..`upper:22`; append new ones at the end, markx is keyed by index). Every star sits IN the river (Marcus):
+each GPS spot snapped to the nearest point on the Sg Geruntum line (R1 at its own height, to keep the order). Isaac's labels -> stars:
+1->1, 2->2, 3->2.1, 4->2.2, 5->3, 6->4, 6.2->5. His "Rapid 2.2" pin (GPS ~600 m off) is left as a waypoint. The first time an admin opens the app, `gruMove()`
+moves each waypoint's photos onto its star (markx) and sends those 7 waypoints and 3 blank pins (`GRX`) to Recently deleted; then it does nothing.
+Originals also backed up in project files `geruntum-waypoints/backup/`. Test: `tests/geruntum-rapids.js` (needs `ADMIN_CODE`).
