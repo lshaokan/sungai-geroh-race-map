@@ -3603,7 +3603,7 @@ var fbUid=null,fbFs=null;
 function loadJs(src){return new Promise(function(res,rej){var sc=document.createElement("script");sc.async=false;sc.src=src;sc.onload=function(){res()};sc.onerror=function(){rej(new Error("Could not load "+src))};document.head.appendChild(sc)})}
 async function startFirebase(){var B="https://www.gstatic.com/firebasejs/10.12.2/";setStatus("Connecting…","");var bootFb=boot.hold("firebase");
   try{await Promise.all([loadJs(B+"firebase-app-compat.js"),loadJs(B+"firebase-auth-compat.js"),loadJs(B+"firebase-firestore-compat.js")]);/* downloaded side by side, run in this order (async=false) */
-    firebase.initializeApp(FB_CONFIG);fbFs=firebase.firestore();
+    firebase.initializeApp(FB_CONFIG);fbFs=firebase.firestore();useHook();
     if(window.__EMU){firebase.auth().useEmulator(window.__EMU.auth);fbFs.useEmulator("127.0.0.1",window.__EMU.fs)}
     try{await fbFs.enablePersistence({synchronizeTabs:true})}catch(_){}
     var cred=await firebase.auth().signInAnonymously();fbUid=cred.user.uid;
@@ -3615,6 +3615,29 @@ async function startFirebase(){var B="https://www.gstatic.com/firebasejs/10.12.2
     setWrite(myRole!=="viewer"&&myRole!=="guest");startShared(fbFs);startComments();startFeed();startLive();watchLead();watchCode();
     if(needCode)setTimeout(function(){codeHint(needCode)},1200);if(myRole==="admin")setTimeout(backfillDept,6000);if(myRole==="admin"&&myRescue)checkRescue();logVisit();handleInvite();bootFb();
   }catch(e){setStatus("Offline · on this device","warn");bootFb()}}
+/* ---------- Usage counter (12 Dec): Firebase's free plan allows 50k reads and 20k writes a day (the day runs midnight to midnight
+   Pacific time, 4 PM to 4 PM in Malaysia). Each device counts its own reads (documents it gets from the server) and writes, and every
+   10 minutes (and when the app goes to the background) adds them to ccount/use-YYYY-MM-DD = {r, w, d (devices), at}. Logged-in
+   people only (viewers can't write); a scheduled check reads it. ccount is already writable by anyone logged in: no rules change. */
+var useR=0,useW=0;
+function useDay(){return new Date(Date.now()-8*3600e3).toISOString().slice(0,10)}
+function useSnap(sn){try{if(!sn||!sn.metadata||sn.metadata.fromCache||sn.metadata.hasPendingWrites)return;
+  useR+=typeof sn.docChanges==="function"?Math.max(1,sn.docChanges().length):1}catch(_){}}
+function useHook(){try{var F=firebase.firestore,Q=F.Query.prototype,D=F.DocumentReference.prototype,C=F.CollectionReference.prototype;if(Q.__use)return;Q.__use=1;
+  function wrapSnap(P){var o=P.onSnapshot;P.onSnapshot=function(){var a=[].slice.call(arguments);for(var i=0;i<a.length;i++){
+      if(typeof a[i]==="function"){(function(f){a[i]=function(sn){useSnap(sn);return f.apply(this,arguments)}})(a[i]);break}
+      if(a[i]&&typeof a[i].next==="function"){(function(ob){a[i]=Object.assign({},ob,{next:function(sn){useSnap(sn);return ob.next.apply(ob,arguments)}})})(a[i]);break}}
+    return o.apply(this,a)}}
+  wrapSnap(Q);if(D.onSnapshot!==Q.onSnapshot)wrapSnap(D);
+  var qg=Q.get;Q.get=function(){return qg.apply(this,arguments).then(function(sn){try{if(!sn.metadata.fromCache)useR+=Math.max(1,sn.size)}catch(_){}return sn})};
+  var dg=D.get;D.get=function(){return dg.apply(this,arguments).then(function(sn){try{if(!sn.metadata.fromCache)useR++}catch(_){}return sn})};
+  ["set","update","delete"].forEach(function(k){var f=D[k];D[k]=function(){useW++;return f.apply(this,arguments)}});
+  var ad=C.add;C.add=function(){useW++;return ad.apply(this,arguments)};
+  setInterval(useFlush,10*60e3);document.addEventListener("visibilitychange",function(){if(document.hidden)useFlush()})}catch(_){}}
+function useFlush(){if(!fbFs||!fbUid||myRole==="viewer"||(!useR&&!useW))return;var r=useR,w=useW,day=useDay(),nd=0;useR=0;useW=0;
+  try{if(localStorage.getItem("kestrel-use-day")!==day){nd=1;localStorage.setItem("kestrel-use-day",day)}}catch(_){}
+  var inc=firebase.firestore.FieldValue.increment;
+  fbFs.doc("ccount/use-"+day).set({r:inc(r),w:inc(w),d:inc(nd),at:Date.now()},{merge:true}).catch(function(){useR+=r;useW+=w;if(nd)try{localStorage.removeItem("kestrel-use-day")}catch(_){}})}
 /* an emergency-admin login stops working when the code in the rules is changed: a harmless write tells us, and the device goes back to view only */
 function checkRescue(){fbFs.doc("members/"+fbUid).update({chk:Date.now()}).catch(function(e){if(e&&e.code==="permission-denied"&&myRole==="admin"&&myRescue)rescueGone()})}
 function rescueGone(){myRole="viewer";myRescue=false;myCode="";myFams=null;heldRole="";watchCode();setWrite(false);
