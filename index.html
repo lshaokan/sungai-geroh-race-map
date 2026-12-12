@@ -4149,7 +4149,7 @@ var URL_CSV="https://docs.google.com/spreadsheets/d/"+SHEET+"/export?format=csv&
 /* hourly sheet check (GitHub Action tools/sheet_watch.py writes watch/status.json on the sheet-watch branch).
    RS_UPD = date the River Safety plan (RSD) last changed; RS_SYNC = time (UTC) Kestrel was last checked against the sheet's
    River Safety column / draft / tabs. Bump both whenever RSD is brought in line with the sheet. */
-var RS_UPD="11 Dec",RS_SYNC="2026-12-11T20:30:00Z",URL_WATCH="https://raw.githubusercontent.com/lshaokan/sungai-geroh-race-map/sheet-watch/watch/status.json",watch=null,
+var RS_UPD="12 Dec",RS_SYNC="2026-12-12T14:55:00Z",URL_WATCH="https://raw.githubusercontent.com/lshaokan/sungai-geroh-race-map/sheet-watch/watch/status.json",watch=null,
   URL_CHG="https://raw.githubusercontent.com/lshaokan/sungai-geroh-race-map/sheet-watch/watch/changes.json",CHG=[],DAY_MS=864e5;
 /* "Changed recently" (Marcus, 12 Dec): camp rows whose sheet cells changed in the last 24 h (from changes.json),
    River Safety items whose 6th value (time of the sheet change, set by whoever updates RSD) is under 24 h old */
@@ -4165,7 +4165,7 @@ var PREP=[{date:[2026,11,12],tag:"D-1",th:"Staff prep: clear debris, train on Ge
   [660,690,"Lunch","Nomad","All teams"],
   [690,930,"Travel to Geruntum + training","Sg Geruntum","11:30 AM: all board the lorry, suited up and fed · 13 pax (everyone) · no tube sourcing"],
   [945,990,"Wash-up",""],[990,1020,"Travel to Ipoh for church",""],[1020,1140,"Church","Ipoh"],[1140,1230,"Dinner","Ipoh"],
-  [1260,1290,"Travel back to Murni",""],[1290,1410,"Packing PFDs, helmets + tubes","Murni"],[1410,1440,"Rest",""]]},
+  [1260,1290,"Travel back to Murni",""],[1290,1410,"Orientation discussion","","Led by Marcus · no PFD packing tonight"],[1410,1440,"Rest",""]]},
  {date:[2026,11,13],tag:"D0",th:"Staff prep: clear Lower Geroh, pack at Murni, river run on Middle Geroh",it:[
   [450,510,"Breakfast + suit up","Nomad","13 pax","Khai's group: church in Ipoh"],[510,540,"Transport to Murni","","13 pax"],
   [540,720,"Clear Lower Geroh + pack at Murni","Lower Geroh / Murni","Strainer team: Luke, Barnabas, Glenn · test the exit points","Packing team (10): PFDs, helmets + tubes, discuss orientation · fetched to Nomad at 11:30"],
@@ -4193,19 +4193,19 @@ var RSD={
   [690,930,"b","Board the lorry to Geruntum + training (13)","11:30 AM · all teams, suited up and fed · no tube sourcing (enough tubes)"],
   [945,990,"b","Wash-up",""],[990,1020,"b","Travel to Ipoh for church","13 pax"],[1020,1140,"b","Church","Ipoh"],
   [1140,1230,"b","Dinner · 13 pax @ Ipoh",""],[1260,1290,"b","Travel back to Murni","13 pax"],
-  [1290,1410,"b","Packing PFDs, helmets + tubes","Murni"],[1410,1440,"b","Rest",""]]},
+  [1290,1410,"b","Orientation discussion","Led by Marcus · no PFD packing tonight","2026-12-12T14:30:00Z"],[1410,1440,"b","Rest",""]]},
  13:{sum:"18 pax · 17 overnight · Arriving: Emil, Katya, Kok Khai, Muna, Yennie · Going home: Tory",meals:"B 12 · L 13 Nomad + 5 Ipoh · D 17",note:"",grp:{s:"Strainer team",p:"Packing team",k:"Khai's group"},it:[
-  [450,510,"b","River Safety team breakfast + suit up (13)","Nomad"],
-  [450,810,"k","Church @ Ipoh","Kok Khai, Emil, Katya, Muna · join at 1:30 PM"],
-  [510,540,"b","Transport to Murni (13)",""],
-  [540,720,"s","Clear Lower Geroh + test the exit points (3)","Luke, Barnabas, Glenn"],
-  [540,690,"p","Pack PFDs, helmets + tubes @ Murni, discuss orientation (10)","Brittany, Edenius, Isaac, Janice, Joo Xian, Julius, Kianna, Marcus, Rainier, Tory"],
-  [690,720,"p","Fetch to Nomad (10)","11:30 AM"],
-  [720,780,"b","River Safety team lunch (13)","Nomad"],
-  [810,840,"b","Suit up","Nomad · Kok Khai, Emil, Katya + Muna join · about 5 Tlauncles travel Murni → Nomad"],
-  [840,1080,"b","River run: Nomad → Middle Geroh + training (~22)","Then down to Murni or Nomad"],
-  [1140,1200,"b","River Safety team dinner","Nomad · Tory goes home"],
-  [1200,1380,"b","Orientation rehearsal","Led by Marcus · Barnabas + Julius at KFL · Yennie arrives · no packing"]]},
+  [450,510,"b","River Safety team breakfast + suit up (13)","Nomad","2026-12-12T14:30:00Z"],
+  [450,810,"k","Church @ Ipoh","Kok Khai, Emil, Katya, Muna · join at 1:30 PM","2026-12-12T14:30:00Z"],
+  [510,540,"b","Transport to Murni (13)","","2026-12-12T14:30:00Z"],
+  [540,720,"s","Clear Lower Geroh + test the exit points (3)","Luke, Barnabas, Glenn","2026-12-12T14:30:00Z"],
+  [540,690,"p","Pack PFDs, helmets + tubes @ Murni, discuss orientation (10)","Brittany, Edenius, Isaac, Janice, Joo Xian, Julius, Kianna, Marcus, Rainier, Tory","2026-12-12T14:30:00Z"],
+  [690,720,"p","Fetch to Nomad (10)","11:30 AM","2026-12-12T14:30:00Z"],
+  [720,780,"b","River Safety team lunch (13)","Nomad","2026-12-12T14:30:00Z"],
+  [810,840,"b","Suit up","Nomad · Kok Khai, Emil, Katya + Muna join · about 5 Tlauncles travel Murni → Nomad","2026-12-12T14:30:00Z"],
+  [840,1080,"b","River run: Nomad → Middle Geroh + training (~22)","Then down to Murni or Nomad","2026-12-12T14:30:00Z"],
+  [1140,1200,"b","River Safety team dinner","Nomad · Tory goes home","2026-12-12T14:30:00Z"],
+  [1200,1380,"b","Orientation rehearsal","Led by Marcus · Barnabas + Julius at KFL · Yennie arrives · no packing","2026-12-12T14:30:00Z"]]},
  14:{sum:"18 pax · 18 overnight · Arriving: Joshua (in time for dinner)",meals:"B 17 · L 17 · D 18",note:"",it:[
   [420,600,"b","River Safety team breakfast (17)","Nomad · 7:30 AM · plan dept orientation 8:30–10:00 AM (2 groups: Murni + Nomad)"],
   [600,630,"m","Split travel (7 @ Murni)","Transport: 2 cars Nomad → Murni (Logistics)"],
