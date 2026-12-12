@@ -201,8 +201,10 @@ with the same tools: sections, section strip, icons, comments, photos, River mod
 
 ## Geruntum rapid stars (12 Dec)
 
-Isaac Ret walked Geruntum on 12 Dec and dropped GPS waypoints with photos, numbered in the notes (Rapid #1 near the mouth up to 6.2 below Lunch Spot 1).
-They are now landmarks "Geruntum Rapid 1, 2, 2.2, 3, 4, 5, 6, 6.2" (orange stars, tags R1..R6.2) at the end of the `upper` layer (`upper:16`..`upper:23`; append new ones at the end, markx is keyed by index).
-Rapid 2.2's GPS was ~600 m off, so its star is on the river halfway between 2 and 3 (a guess). The first time an admin opens the app, `gruMove()` moves each waypoint's
-photos onto its star (markx) and sends the 8 rapid waypoints and 3 blank pins (`GRX`) to Recently deleted; then it does nothing. Originals also backed up in project files `geruntum-waypoints/backup/`.
-Test: `tests/geruntum-rapids.js` (needs `ADMIN_CODE`).
+Isaac Ret walked Geruntum on 12 Dec and dropped GPS waypoints with photos (his notes: Rapid #1 .. 6.2).
+They are now 7 landmarks "Geruntum Rapid 1, 2, 2.1, 2.2, 3, 4, 5" (orange stars, tags R1..R5), numbered upwards from the river mouth (Marcus),
+at the end of the `upper` layer (`upper:16`..`upper:22`; append new ones at the end, markx is keyed by index). Every star sits IN the river (Marcus):
+each GPS spot snapped to the nearest point on the Sg Geruntum line (R1 at its own height, to keep the order). Isaac's labels -> stars:
+1->1, 2->2, 3->2.1, 4->2.2, 5->3, 6->4, 6.2->5. His "Rapid 2.2" pin (GPS ~600 m off) is left as a waypoint. The first time an admin opens the app, `gruMove()`
+moves each waypoint's photos onto its star (markx) and sends those 7 waypoints and 3 blank pins (`GRX`) to Recently deleted; then it does nothing.
+Originals also backed up in project files `geruntum-waypoints/backup/`. Test: `tests/geruntum-rapids.js` (needs `ADMIN_CODE`).

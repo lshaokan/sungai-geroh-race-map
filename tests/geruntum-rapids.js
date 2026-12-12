@@ -13,7 +13,7 @@ const WP={wmxjzccxrtnjqu:[1971.7,-193.8,'Rapid #1',['pwmxjzccxrtnjqumxjzctqg','p
   wmxk1657y0blbo:[1961,-291.2,'Rapid 5',['pwmxk1657y0blbomxk16ip8']],wmxk19vynqwjm7:[1948.9,-307.1,'Rapid 6',['pwmxk19vynqwjm7mxk1akj1']],wmxk2yryepu6m4:[1953.8,-323.6,'Rapid 6.2',['pwmxk2yryepu6m4mxk2zok3']],
   wmxjwvowyi2d7q:[32,926,'',[]],wmxk14w4c1c9jy:[1954,-273,'',[]],wmxk15rggs7rmn:[1950,-288,'',[]],wmwq22dvjvrxwz:[903,77,'Stop 3 note',[]],wkeepblank1:[1960,-280,'',[]]};
 (async()=>{let bad=0;const ok=(c,m)=>{console.log((c?'ok  ':'FAIL')+' '+m);if(!c)bad++};
-await rq('DELETE','');await require('./emu/seed-codes.js').seed();
+await new Promise(r=>{const q=http.request({host:'127.0.0.1',port:8081,method:'DELETE',path:'/emulator'+FS.replace(/\/$/,'')},x=>{x.resume();x.on('end',r)});q.end()});await require('./emu/seed-codes.js').seed();
 for(const [id,[x,y,n,ph]] of Object.entries(WP))await rq('PATCH','waypoints/'+id,pc(x,y,n,ph));
 const b=await chromium.launch();const errs=[];
 const mk=async()=>{const ctx=await b.newContext({viewport:{width:1100,height:850}});await ctx.route(/^https:\/\/(firestore|identitytoolkit|securetoken)\.googleapis\.com/,r=>{errs.push('real FB');r.abort()});
@@ -21,8 +21,8 @@ const mk=async()=>{const ctx=await b.newContext({viewport:{width:1100,height:850
   await p.addInitScript(()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__noHome=true;try{localStorage.setItem('geroh-tour-done-v3','1');localStorage.setItem('geroh-active-river','geruntum')}catch(_){}});
   await p.goto('http://localhost:8765/#map');await p.waitForTimeout(4000);return p};
 const V=await mk();
-const stars=await V.evaluate(()=>[16,17,18,19,20,21,22,23].map(i=>{const g=document.querySelector('[data-mark="upper:'+i+'"]');return g?g.textContent:'-'}).join('|'));
-ok(/^R1.*\|R2\|R2\.2\|R3\|R4\|R5\|R6\|R6\.2/.test(stars),'viewer sees the Geruntum rapid stars: '+stars);
+const stars=await V.evaluate(()=>[16,17,18,19,20,21,22].map(i=>{const g=document.querySelector('[data-mark="upper:'+i+'"]');return g?g.textContent:'-'}).join('|'));
+ok(/^R1.*\|R2\|R2\.1\|R2\.2\|R3\|R4\|R5$/.test(stars),'viewer sees the Geruntum rapid stars: '+stars);
 await V.screenshot({path:'/tmp/gru-viewer.png'});
 let w=await rq('GET','waypoints?pageSize=100');ok((w.documents||[]).length===13,'viewer changes nothing ('+(w.documents||[]).length+' waypoints)');
 // admin logs in
@@ -30,12 +30,12 @@ const A=await mk();await A.locator('#bJoin').click();await A.waitForTimeout(300)
 await A.evaluate(()=>{if(!document.getElementById('jCode')){const l=document.querySelector('#jpanel .jhave');if(l)l.click()}});await A.fill('#jCode',AC);await A.locator('#jpanel .btn.primary').click();await A.waitForTimeout(5000);
 ok(/admin/.test(await A.evaluate(()=>document.getElementById('bMe').title)),'logged in as admin');
 w=await rq('GET','waypoints?pageSize=100');const left=(w.documents||[]).map(d=>d.name.split('/').pop()).sort();
-ok(JSON.stringify(left)===JSON.stringify(['wkeepblank1','wmwq22dvjvrxwz']),'only the other waypoints are left: '+left);
+ok(JSON.stringify(left)===JSON.stringify(['wkeepblank1','wmwq22dvjvrxwz','wmxk0c2mur220c']),'only the other waypoints (and Isaac\'s off-river 2.2) are left: '+left);
 const mx=await rq('GET','markx?pageSize=100');const M={};(mx.documents||[]).forEach(d=>M[d.name.split('/').pop()]=(d.fields.photos&&d.fields.photos.arrayValue.values||[]).map(v=>v.stringValue));
-const ix={R1:'upper:16',R2:'upper:17','R2.2':'upper:18',R3:'upper:19',R4:'upper:20',R5:'upper:21',R6:'upper:22','R6.2':'upper:23'};
-ok(M[ix.R1]&&M[ix.R1].length===2,'Rapid 1 star has both photos '+JSON.stringify([ix.R1,M[ix.R1],ix]));ok(M[ix['R2.2']]&&M[ix['R2.2']][0]==='pwmxk0c2mur220cmxk0d1cw','Rapid 2.2 star has its photo');
-ok(['R2','R3','R4','R5','R6','R6.2'].every(k=>M[ix[k]]&&M[ix[k]].length===1),'every other star has its photo');
-const bin=await rq('GET','bin?pageSize=100');ok((bin.documents||[]).length===11,'11 waypoints in Recently deleted ('+(bin.documents||[]).length+')');
-await A.reload();await A.waitForTimeout(4000);w=await rq('GET','waypoints?pageSize=100');ok((w.documents||[]).length===2,'nothing more happens on reload');
+const ix={R1:'upper:16',R2:'upper:17','R2.1':'upper:18','R2.2':'upper:19',R3:'upper:20',R4:'upper:21',R5:'upper:22'};
+ok(M[ix.R1]&&M[ix.R1].length===2,'Rapid 1 star has both photos');ok(M[ix['R2.1']]&&M[ix['R2.1']][0]==='pwmxk0ehi5y7rnumxk0ffb6','Rapid 2.1 star has the photo of Isaac\'s Rapid 3');
+ok(['R2','R2.2','R3','R4','R5'].every(k=>M[ix[k]]&&M[ix[k]].length===1),'every other star has its photo');
+const bin=await rq('GET','bin?pageSize=100');ok((bin.documents||[]).length===10,'10 waypoints in Recently deleted ('+(bin.documents||[]).length+')');
+await A.reload();await A.waitForTimeout(4000);w=await rq('GET','waypoints?pageSize=100');ok((w.documents||[]).length===3,'nothing more happens on reload');
 await A.screenshot({path:'/tmp/gru-admin.png'});
 ok(!errs.length,'no page errors '+errs.slice(0,3));await b.close();process.exit(bad?1:0)})();
