@@ -2048,6 +2048,14 @@ function btn(icon,text,fn,cls){var b=h("button",{type:"button",className:"btn"+(
 function fact(icon,val,cap){return h("div",{className:"fact",html:ico(icon)},[h("span",{text:val}),h("small",{text:cap})])}
 function where(x,y){var r=onRiver(x,y),s=secOfIdx(r.i);return{r:r,s:s,txt:"Section "+s.n+" · km "+(r.s*MPU/1000).toFixed(2)}}
 var noteT=0;
+/* free-text notes on any placed icon (hazards, River Safety kit, H&S, race kit, logistics): same people who can edit the icon */
+function itemNoteBox(it,wy,rv){var id=it.id;if(wy&&!it.notes)return[];
+  var ta=h("textarea",{className:"inp"+(rv?" rv-notes":""),id:"item-note",placeholder:TYPE[it.type]&&TYPE[it.type].fam==="hazard"?"Notes: how bad, which side, how to get past…":"Notes for the team…",maxLength:2000,"aria-label":"Notes"});
+  ta.value=it.notes||"";ro(ta,wy);var saved=it.notes||"";
+  function save(){var cur=items.get(id);if(!cur||wy)return;var v=ta.value.replace(/\s+$/,"");if(saved===v)return;saved=v;if(v)cur.notes=v;else delete cur.notes;store("items",id,body(cur))}
+  ta.addEventListener("input",function(){var cur=items.get(id);if(cur)cur.notes=ta.value;clearTimeout(noteT);noteT=setTimeout(save,800)});
+  ta.addEventListener("blur",function(){clearTimeout(noteT);save()});
+  return[h("div",{className:"lbl-s",text:"Notes"}),ta]}
 function pinEditor(tg,o,isMark){var frag=[],wy=isMark?whyNot():whyNot(o);
   var sw=h("div",{className:"swatches",role:"group","aria-label":"Colour"});
   (isMark?[""].concat(PINC):PINC).forEach(function(c){var b=h("button",{type:"button",className:"swc","aria-pressed":String((o?o.color||"":"")===c),"aria-label":c?"Colour":"No colour",title:c?"Colour":"No colour"});ro(b,wy);
@@ -2114,7 +2122,7 @@ function renderCard0(){
       b.onclick=function(){it.color=c;putItem(it)};sw.appendChild(b)});card.appendChild(sw)}
     card.appendChild(h("div",{className:"actions"},[canPlace(it.type)===false&&canWrite?null:ro(btn("copy","Duplicate",function(){var n={id:newId(),type:it.type,x:r1(it.x+18/view.k),y:r1(it.y+18/view.k),side:"",label:it.label,color:it.color,cr:mkCr()};if(it.tm)n.tm=it.tm;putItem(n);pushUndo(function(){delItem(n.id,true)});select({kind:"item",id:n.id})}),whyNot()),
       it.locked?h("span",{className:"lockedtxt",html:ico("lock")+"<span>Locked: unlock to move or remove</span>"}):ro(btn("swap","Change",function(){changePicker("item",it.id)}),wy),it.locked?null:ro(btn("trash","Remove",function(){delItem(it.id)},"danger"),wy)].filter(Boolean)));
-    if(it.notes){card.appendChild(h("div",{className:"lbl-s",text:"Notes"}));card.appendChild(h("div",{className:"quote",text:it.notes}))}
+    itemNoteBox(it,wy).forEach(function(n){card.appendChild(n)});
     var cb=cmBlock(it.ck||"item:"+it.id,thingName("items",it.id,it),it.x,it.y);if(cb)card.appendChild(cb);
     var cf=crFoot(it);if(cf)card.appendChild(cf);return}
   if(sel.kind==="wp"){var o=wps.get(sel.id);if(!o){sel=null;card.hidden=true;return}var ww=where(o.x,o.y),tgw={kind:"wp",id:sel.id},wyw=whyNot(o);
@@ -2747,8 +2755,11 @@ function viewPhoto(pid,caption,ctx){var v=$("pview"),pk=photoKind(pid);closePhot
       function(){panView(st,d,"360° viewer needs signal. Showing it flat: drag to look around")})})}
 function photoAsk(kind,id){var o=kind==="item"?items.get(id):wps.get(id);if(!o)return;
   var tb=h("button",{type:"button",className:"rv-btn cam",html:svgI(IC.camera)+"<span>Take photo</span>"}),sk=h("button",{type:"button",className:"rv-btn",html:svgI(IC.close)+"<span>Skip</span>"});
-  tb.onclick=function(){rvEl("rvSheet").hidden=true;takePhoto(true,function(d){attachPhoto(kind,id,d)})};sk.onclick=function(){rvEl("rvSheet").hidden=true};
-  sheet("Add a photo?",[h("p",{text:"A quick photo helps the team see exactly what's there."}),h("div",{className:"rv-grid two"},[tb,sk])],false,true)}
+  var ta=h("textarea",{className:"inp rv-notes",id:"rvNotes",maxLength:2000,placeholder:"Note (optional): how bad, which side…","aria-label":"Note"});
+  function keep(){var v=ta.value.trim();if(!v)return;var c=kind==="item"?items.get(id):wps.get(id);if(!c)return;c.notes=v;if(kind==="item")store("items",id,body(c));else putWp(c)}
+  tb.onclick=function(){keep();rvEl("rvSheet").hidden=true;takePhoto(true,function(d){attachPhoto(kind,id,d)})};sk.onclick=function(){keep();rvEl("rvSheet").hidden=true};
+  sk.lastChild.textContent="Done";
+  sheet("Add a photo or note?",[h("p",{text:"A quick photo or note helps the team see exactly what's there."}),ta,h("div",{className:"rv-grid two"},[tb,sk])],false,true)}
 function camBadge(x,y,pid,n){var cnt=n>1?'<g transform="translate('+(x+7)+','+(y-7)+')"><circle r="5.6" fill="#d7263d" stroke="#fff" stroke-width="1.2"/><text y="2.3" text-anchor="middle" fill="#fff" style="font:800 6.6px var(--map)">'+n+'</text></g>':"";return camBadge0(x,y,pid)+cnt}
 function camBadge0(x,y,pid){if(photoKind(pid)==="360")return '<g transform="translate('+x+','+y+')"><circle r="8.5" fill="#111418" stroke="#fff" stroke-width="1.5"/><text y="2.3" text-anchor="middle" fill="#fff" style="font:800 6.4px var(--map)">360</text></g>';return '<g transform="translate('+x+','+y+')"><circle r="7.5" fill="#111418" stroke="#fff" stroke-width="1.5"/><rect x="-4.2" y="-2.6" width="8.4" height="6" rx="1.3" fill="#fff"/><rect x="-1.6" y="-4.2" width="3.2" height="2" rx=".6" fill="#fff"/><circle cy=".4" r="1.7" fill="#111418"/></g>'}
 function renderPhotoBadges(){renderItems();renderWps()}
@@ -2918,7 +2929,8 @@ function rvItemSheet(kind,id){var o=kind==="item"?items.get(id):wps.get(id);if(!
   var del=h("button",{type:"button",className:"rv-btn gone",html:svgI(IC.trash)+"<span>Remove</span>"});
   del.onclick=function(){rvEl("rvSheet").hidden=true;if(kind==="item")delItem(id);else delWp(id);rvToast("Removed",true)};
   var head=h("div",{className:"rv-ihead",html:tokSvg(t,o.color,44)},[h("div",{},[h("b",{text:kind==="item"?(o.label||t.name):(o.name||t.name)}),h("small",{text:o.rep?repLine(o.rep):"Placed during planning"})])]);
-  var kids=[head];if(pics(o).length)kids.push(photoGrid(pics(o),(kind==="item"?t.name:"Waypoint")+(o.rep?" · "+repLine(o.rep):""),{kind:kind,id:id}));if(kind==="wp"&&o.notes)kids.push(h("div",{className:"quote",text:o.notes}));var rwy=whyNot(o);if(canWrite)kids.push(ro(rvCamBtn(kind,id,o),rwy));
+  var kids=[head];if(pics(o).length)kids.push(photoGrid(pics(o),(kind==="item"?t.name:"Waypoint")+(o.rep?" · "+repLine(o.rep):""),{kind:kind,id:id}));var rwy=whyNot(o);if(kind==="item"){if(canWrite||o.notes)itemNoteBox(o,canWrite?rwy:"Log in to edit",true).forEach(function(n){kids.push(n)})}else if(canWrite&&!rwy){var wta=h("textarea",{className:"inp rv-notes",id:"pin-note",maxLength:2000,placeholder:"Notes for the team…","aria-label":"Notes"});wta.value=o.notes||"";
+    wta.addEventListener("input",function(){(wps.get(id)||o).notes=wta.value;clearTimeout(noteT);noteT=setTimeout(function(){savePin({kind:"wp",id:id})},800)});wta.addEventListener("blur",function(){clearTimeout(noteT);savePin({kind:"wp",id:id})});kids.push(h("div",{className:"lbl-s",text:"Notes"}));kids.push(wta)}else if(o.notes)kids.push(h("div",{className:"quote",text:o.notes}));if(canWrite)kids.push(ro(rvCamBtn(kind,id,o),rwy));
   if(canWrite)kids.push(o.locked?h("div",{className:"lockedtxt big",html:ico("lock")+"<span>Locked: unlock it on the planning map to remove it</span>"}):ro(del,rwy));
   sheet(kind==="item"?(o.label||t.name):(o.name||t.name),kids)}
 
@@ -3104,7 +3116,7 @@ function sectionFacts(s){var o={rapids:[],exits:[],marks:[],counts:{},wps:[]};
   LAYERS.forEach(function(L){if(!layerOn[L.id])return;L.pts.forEach(function(m){if(!markShown(L,m))return;var r=onRiver(m.x,m.y);if(r.d>150||secOfIdx(r.i)!==s)return;var x=mo[L.id+":"+m.ix];if(r.d<=40){
     if(m.k==="rapid")o.rapids.push(m.n.replace(" (2024)","")+(gNote(m)?": "+gNote(m):""));else if(m.k==="extract")o.exits.push(m.n+(m.place?" ("+m.place+")":""));
     }if(x&&(x.icons.length||x.notes))o.marks.push({n:m.base||m.n,icons:x.icons,notes:x.notes})})});
-  items.forEach(function(it){var t=TYPE[it.type];if(!t||!layerOn[t.fam])return;var r=onRiver(it.x,it.y);if(r.d>300||secOfIdx(r.i)!==s)return;o.counts[it.type]=(o.counts[it.type]||0)+1});
+  items.forEach(function(it){var t=TYPE[it.type];if(!t||!layerOn[t.fam])return;var r=onRiver(it.x,it.y);if(r.d>300||secOfIdx(r.i)!==s)return;o.counts[it.type]=(o.counts[it.type]||0)+1;if(it.notes)o.marks.push({n:it.label||t.name,icons:[],notes:it.notes})});
   if(layerOn.wp)wps.forEach(function(w){var r=onRiver(w.x,w.y);if(r.d>300||secOfIdx(r.i)!==s)return;o.wps.push(w)});return o}
 function iconPng(t){return new Promise(function(res){var str='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-17 -17 34 34" width="96" height="96">'+token(t)+'</svg>',
   url=URL.createObjectURL(new Blob([str],{type:"image/svg+xml;charset=utf-8"})),im=new Image();
@@ -3567,8 +3579,8 @@ function startShared(store_){db=store_;items=new Map();notes={};ink=new Map();wp
   var bI=boot.hold("items"),bW=boot.hold("waypoints"),bM=boot.hold("markx"),bR=boot.hold("reports"),bK=boot.hold("ink");
   var timer=setTimeout(function(){setStatus("Plan not reached yet","warn")},10000);
   db.collection("notes").onSnapshot(function(snap){snap.docs.forEach(function(d){lastBody["notes/"+d.id]=d.data()})},function(){});
-  var _ic=db.collection("items"),_ion=function(f,e){return db===fbFs?_ic.onSnapshot({includeMetadataChanges:true},f,e):_ic.onSnapshot(f,e)};_ion(function(snap){bI();var next=new Map();snap.docs.forEach(function(d){lastBody["items/"+d.id]=d.data();var cur=items.get(d.id);if(drag===d.id&&cur){next.set(d.id,cur);return}var v=cleanItem(d.id,d.data());if(v)next.set(d.id,v)});
-    items=next;if(sel&&sel.kind==="item"&&!items.has(sel.id))sel=null;renderItems();var ae=document.activeElement;if(!(ae&&ae.id==="item-label"))renderCard();
+  var _ic=db.collection("items"),_ion=function(f,e){return db===fbFs?_ic.onSnapshot({includeMetadataChanges:true},f,e):_ic.onSnapshot(f,e)};_ion(function(snap){bI();var next=new Map();snap.docs.forEach(function(d){lastBody["items/"+d.id]=d.data();var cur=items.get(d.id);if(drag===d.id&&cur){next.set(d.id,cur);return}var v=cleanItem(d.id,d.data());if(v&&cur&&sel&&sel.id===d.id&&document.activeElement&&document.activeElement.id==="item-note"){if(cur.notes)v.notes=cur.notes;else delete v.notes}if(v)next.set(d.id,v)});
+    items=next;if(sel&&sel.kind==="item"&&!items.has(sel.id))sel=null;renderItems();var ae=document.activeElement;if(!(ae&&(ae.id==="item-label"||ae.id==="item-note")))renderCard();
     if(!snap.metadata.fromCache){clearTimeout(timer);setStatus(canWrite?"Live":"View only",canWrite?"ok":"warn")}},function(){bI();clearTimeout(timer);setStatus("Plan unavailable","warn")});
   db.collection("notes").onSnapshot(function(snap){var n={};snap.docs.forEach(function(d){var v=d.data()||{};if(typeof v.text==="string")n[d.id]=v.text});
     var ae=document.activeElement;if(ae&&ae.id==="sec-note"&&sel&&sel.kind==="sec")n[sel.id]=notes[sel.id];notes=n;if(!(ae&&(ae.id==="sec-note"||ae.id==="item-label")))renderCard()},function(){});

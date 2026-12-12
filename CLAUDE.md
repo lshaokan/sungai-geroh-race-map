@@ -82,6 +82,10 @@ See `tests/README.md`. Always run the relevant tests plus `layout-audit.js` befo
 - Short plain-English summaries; no jargon. Phone, iPad (mostly portrait) and laptop all matter.
 - Commit messages end with the Co-Authored-By / Claude-Session lines the session gives you.
 
+## Notes on map items (12 Dec)
+
+Every placed icon (hazards, River Safety kit, H&S, race kit, logistics) has a Notes box on its card (`itemNoteBox`, saved as `notes` on the `items` doc), same as waypoints, landmarks and Google markers already had. Same people who can edit the icon can edit the note; others see it read-only. River mode: the tap card has the note (editable), and a new hazard asks "Add a photo or note?" (`photoAsk`). Item notes go in the PDF's Team notes column. No rules change. Test: `tests/item-notes.js`.
+
 ## Lifesavers board (River Safety)
 
 Red **Lifesavers** button in the header opens a full-screen board (`#lsv`, code block `var lsv=(function(){...`).

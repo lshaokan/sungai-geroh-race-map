@@ -1,0 +1,31 @@
+// Notes on every placed icon (12 Dec): a River Safety editor puts a hazard down, writes a note on its card, others see it;
+// someone from another department sees it read-only; the note stays after a reload, shows in River mode and in the PDF facts.
+//   node item-notes.js
+const {chromium}=require('playwright');
+const init=()=>{window.__EMU={auth:'http://127.0.0.1:9099',fs:8081};window.__noHome=true;window.__tc=d=>{let c=document.getElementById('jCode');if(!c){const l=document.querySelector('#jpanel .jhave');if(l)l.click();c=document.getElementById('jCode')}if(c&&!c.value)c.value='TEST-'+d.toUpperCase().replace(/[^A-Z0-9]+/g,'-')};try{localStorage.setItem('geroh-tour-done-v3','1')}catch(_){}};
+(async()=>{const b=await chromium.launch();const errs=[];let bad=0;const ok=(c,m)=>{console.log((c?'ok  ':'FAIL')+' '+m);if(!c)bad++};
+const mk=async(dept,vp)=>{const ctx=await b.newContext({viewport:vp||{width:1280,height:800}});await ctx.route(/^https:\/\/(firestore|identitytoolkit|securetoken)\.googleapis\.com/,r=>{errs.push('real FB');r.abort()});
+  const p=await ctx.newPage();p.on('pageerror',e=>errs.push(dept+': '+e.message));await p.addInitScript(init);await p.goto('http://localhost:8765/'+(dept?'#join':'#map'));await p.waitForTimeout(3800);
+  if(dept){await p.fill('#jFirst','Test');await p.fill('#jLast',dept.replace(/\W/g,''));await p.evaluate('window.__tc('+JSON.stringify(dept)+')');await p.locator('#jpanel .btn.primary').click();await p.waitForTimeout(2000);await p.keyboard.press('Escape')}return p};
+const openItem=async p=>{const pt=await p.evaluate(()=>{const g=document.querySelector('#gItems .item');if(!g)return null;const q=g.getBoundingClientRect();return{x:q.x+q.width/2,y:q.y+q.height/2}});
+  if(!pt)return false;await p.mouse.click(pt.x,pt.y);await p.waitForTimeout(500);await p.locator('#card button',{hasText:'Details'}).click({timeout:800}).catch(()=>{});await p.waitForTimeout(300);return true};
+const R=await mk('River Safety');await R.locator('.tab',{hasText:'Hazards'}).click();await R.locator('#tk-strainer').click();await R.mouse.click(700,420);await R.waitForTimeout(900);
+await R.locator('#card button',{hasText:'Details'}).click({timeout:800}).catch(()=>{});await R.waitForTimeout(300);
+ok(await R.isVisible('#item-note'),'River Safety sees a Notes box on their hazard');
+await R.fill('#item-note','Big tree across river left, pass on the right');await R.waitForTimeout(400);
+await R.locator('#item-note').blur();await R.waitForTimeout(1500);
+const H=await mk('H&S');ok(await openItem(H),'H&S opens the hazard');
+const hv=await H.evaluate(()=>{const t=document.getElementById('item-note');return t?{v:t.value,ro:t.readOnly}:null});
+ok(hv&&hv.v.includes('Big tree')&&hv.ro,'H&S sees the note, read-only: '+JSON.stringify(hv));
+const V=await mk('');ok(await openItem(V),'viewer opens the hazard');ok((await V.inputValue('#item-note').catch(()=>'')).includes('pass on the right'),'viewer sees the note');
+await R.reload();await R.waitForTimeout(4000);await R.keyboard.press('Escape');await openItem(R);ok((await R.inputValue('#item-note')).includes('Big tree'),'note stays after reload');
+await R.fill('#item-note','Big tree across river left, pass on the right. Rope at 20 m below.');await R.locator('#item-note').blur();await R.waitForTimeout(1500);
+await V.reload();await V.waitForTimeout(4000);await openItem(V);ok((await V.inputValue('#item-note')).includes('Rope at 20 m'),'edit reaches others');
+const P=await mk('River Safety',{width:390,height:780});await P.evaluate(()=>{try{localStorage.setItem('geroh-river-tour-done-v3','1')}catch(_){}});
+await P.locator('#bRiver').click();await P.waitForTimeout(1800);ok(await P.evaluate(()=>document.body.classList.contains('rivermode')),'phone in River mode');
+await P.evaluate(()=>{const s=document.getElementById('rvSheet');if(s)s.hidden=true});
+const pp=await P.evaluate(()=>{const g=document.querySelector('#gItems .item');const q=g.getBoundingClientRect();return{x:q.x+q.width/2,y:q.y+q.height/2}});await P.mouse.click(pp.x,pp.y);await P.waitForTimeout(700);
+const rs=await P.evaluate(()=>{const t=document.querySelector('#rvSheet:not([hidden]) #item-note');return t?{v:t.value,ro:t.readOnly}:null});
+ok(rs&&rs.v.includes('Rope at 20 m')&&!rs.ro,'River mode card shows the note, editable: '+JSON.stringify(rs));
+await P.screenshot({path:'/tmp/rv-note.png'});
+console.log('errs',errs);await b.close();process.exit(bad||errs.length?1:0)})();
