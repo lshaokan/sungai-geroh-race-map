@@ -4166,12 +4166,12 @@ var PREP=[{date:[2026,11,12],tag:"D-1",th:"Staff prep: clear debris, train on Ge
   [690,930,"Travel to Geruntum + training","Sg Geruntum","11:30 AM: all board the lorry, suited up and fed · 13 pax (everyone) · no tube sourcing"],
   [945,990,"Wash-up",""],[990,1020,"Travel to Ipoh for church",""],[1020,1140,"Church","Ipoh"],[1140,1230,"Dinner","Ipoh"],
   [1260,1290,"Travel back to Murni",""],[1290,1410,"Packing PFDs, helmets + tubes","Murni"],[1410,1440,"Rest",""]]},
- {date:[2026,11,13],tag:"D0",th:"Staff prep: scout Lower Geroh, train on Middle Geroh",it:[
-  [450,510,"Wake up, breakfast and suit up","Nomad","","Khai and gang: travel to Ipoh church"],[510,540,"River Safety transported to Murni",""],
-  [540,720,"Scout Lower Geroh + clear debris","Lower Geroh","8 pax · test the Geroh free-play exit points","Brittany + packing team: pack PFDs, helmets + tubes @ Murni\nKhai and gang: church in Ipoh"],
-  [720,780,"Lunch","Nomad","","Khai and gang: lunch at Ipoh"],[780,810,"Rest","","","Khai and gang: Ipoh to Gopeng"],[810,840,"Suit up",""],
-  [840,1080,"Travel to Middle Geroh + training","Middle Geroh","18 pax · end at Nomad","Brittany + packing team: planning for packing @ Nomad"],
-  [1080,1110,"Wash-up and rest",""],[1140,1200,"Dinner","Nomad"],[1200,1380,"Packing","Nomad"],[1380,1440,"Rest",""]]}];
+ {date:[2026,11,13],tag:"D0",th:"Staff prep: clear Lower Geroh, pack at Murni, river run on Middle Geroh",it:[
+  [450,510,"Breakfast + suit up","Nomad","13 pax","Khai's group: church in Ipoh"],[510,540,"Transport to Murni","","13 pax"],
+  [540,720,"Clear Lower Geroh + pack at Murni","Lower Geroh / Murni","Strainer team: Luke, Barnabas, Glenn · test the exit points","Packing team (10): PFDs, helmets + tubes, discuss orientation · fetched to Nomad at 11:30"],
+  [720,780,"Lunch","Nomad"],[810,840,"Suit up","Nomad","Kok Khai, Emil, Katya + Muna join · about 5 Tlauncles Murni → Nomad"],
+  [840,1080,"River run: Nomad → Middle Geroh + training","Middle Geroh","About 22 pax · then down to Murni or Nomad"],
+  [1140,1200,"Dinner","Nomad","Tory goes home"],[1200,1380,"Orientation rehearsal","","Led by Marcus · Barnabas + Julius at KFL · Yennie arrives · no packing"]]}];
 /* lorries ("Key Loading/Unloading Times"): [date, minute, Loading|Unloading, where, lorries, departments] */
 var DA="Activities, Site, Décor, Sherpa, Merchandise, TuckShop, T&H, H&S, Outdoors, QM",DK="Kitchen, Site: TSS, Site",DM="Mix (unused items for Day 6 & 7): racks, stage, décor etc.";
 var LOADS=[[[2026,11,10],1140,"Loading","WWSC Shed Northwest","X3",DA],[[2026,11,11],600,"Unloading","Murni & Nomad","X3",DA],
@@ -4194,20 +4194,18 @@ var RSD={
   [945,990,"b","Wash-up",""],[990,1020,"b","Travel to Ipoh for church","13 pax"],[1020,1140,"b","Church","Ipoh"],
   [1140,1230,"b","Dinner · 13 pax @ Ipoh",""],[1260,1290,"b","Travel back to Murni","13 pax"],
   [1290,1410,"b","Packing PFDs, helmets + tubes","Murni"],[1410,1440,"b","Rest",""]]},
- 13:{sum:"18 pax · 17 overnight · Arriving: Emil, Katya, Kok Khai, Muna, Yennie · Going home: Tory",meals:"B 12 · L 13 Nomad + 5 Ipoh · D 17",note:"",grp:{p:"Brittany + packing team",k:"Khai and gang"},it:[
-  [450,510,"b","Wake up, breakfast and suit up","Breakfast · 12 pax @ Nomad"],
-  [450,510,"k","Travel to Ipoh church","5 pax"],
-  [510,540,"b","River Safety transported to Murni","13 pax, packing team too"],
-  [540,720,"b","Scout Lower Geroh + clear debris","8 pax · test the Geroh free-play exit points"],
-  [540,720,"p","Pack PFDs, helmets + tubes @ Murni","5 pax: Brittany, Janice, Tory, Marcus, Julius · 9:00–11:15 AM · fetch all 5 to Nomad at 11:30 AM"],
-  [540,720,"k","Church","Ipoh"],
-  [720,780,"b","Lunch · 13 pax @ Nomad",""],[720,780,"k","Lunch · 5 pax @ Ipoh",""],
-  [780,810,"b","Rest",""],[780,810,"k","Travel Ipoh to Gopeng","5 pax"],
-  [810,840,"b","Suit up","Khai and gang too"],
-  [840,1080,"b","Travel to Middle Geroh + training","18 pax · end at Nomad"],
-  [840,1080,"p","Planning for packing @ Nomad",""],
-  [1080,1110,"b","Wash-up and rest",""],[1140,1200,"b","Dinner · 17 pax @ Nomad","Tory not eating (going home)"],
-  [1200,1380,"b","Packing @ Nomad","17 pax"],[1380,1440,"b","Rest",""]]},
+ 13:{sum:"18 pax · 17 overnight · Arriving: Emil, Katya, Kok Khai, Muna, Yennie · Going home: Tory",meals:"B 12 · L 13 Nomad + 5 Ipoh · D 17",note:"",grp:{s:"Strainer team",p:"Packing team",k:"Khai's group"},it:[
+  [450,510,"b","River Safety team breakfast + suit up (13)","Nomad"],
+  [450,810,"k","Church @ Ipoh","Kok Khai, Emil, Katya, Muna · join at 1:30 PM"],
+  [510,540,"b","Transport to Murni (13)",""],
+  [540,720,"s","Clear Lower Geroh + test the exit points (3)","Luke, Barnabas, Glenn"],
+  [540,690,"p","Pack PFDs, helmets + tubes @ Murni, discuss orientation (10)","Brittany, Edenius, Isaac, Janice, Joo Xian, Julius, Kianna, Marcus, Rainier, Tory"],
+  [690,720,"p","Fetch to Nomad (10)","11:30 AM"],
+  [720,780,"b","River Safety team lunch (13)","Nomad"],
+  [810,840,"b","Suit up","Nomad · Kok Khai, Emil, Katya + Muna join · about 5 Tlauncles travel Murni → Nomad"],
+  [840,1080,"b","River run: Nomad → Middle Geroh + training (~22)","Then down to Murni or Nomad"],
+  [1140,1200,"b","River Safety team dinner","Nomad · Tory goes home"],
+  [1200,1380,"b","Orientation rehearsal","Led by Marcus · Barnabas + Julius at KFL · Yennie arrives · no packing"]]},
  14:{sum:"18 pax · 18 overnight · Arriving: Joshua (in time for dinner)",meals:"B 17 · L 17 · D 18",note:"",it:[
   [420,600,"b","River Safety team breakfast (17)","Nomad · 7:30 AM · plan dept orientation 8:30–10:00 AM (2 groups: Murni + Nomad)"],
   [600,630,"m","Split travel (7 @ Murni)","Transport: 2 cars Nomad → Murni (Logistics)"],
@@ -4480,7 +4478,7 @@ var RSX='<svg class="rsx" viewBox="0 0 46 46" aria-hidden="true"><title>Campers 
 var FREE_TASK="Receive tasking from Luke / other departments",CAMPOF={m:"JuYo",n:"Edge"};
 function rsSlot(s0,e0,list,d,cb,oth){var t=now(),s=at(d.date,s0),e=at(d.date,e0),tag="";
   if(!list.length&&oth&&oth.length){list=oth;tag=CAMPOF[oth[0][2]]||""}
-  var same=!!(!tag&&cb&&list.length&&list.every(function(b){return sameAs(b,cb)})),own=same&&list.some(function(b){return b[3]!=="="&&/\(\d+/.test(b[3])});
+  var shown=list.filter(function(b){return !(b[0]<s0&&rsSeen.indexOf(b)>=0)}),same=!!(!tag&&cb&&list.length&&(shown.length?shown:list).every(function(b){return sameAs(b,cb)})),own=same&&list.some(function(b){return b[3]!=="="&&/\(\d+/.test(b[3])});
   var cls="scrow rsr"+(!list.length?" free":same?" same":cb?" diff":"")+(cb&&isRiver(cb)&&!d.prep?" cr":"");if(t>=s&&t<e)cls+=" now";else if(t>=e)cls+=" past";
   var body=!list.length?(cb?'<div class="rsfree">Free Time</div><div class="scl rstask">'+FREE_TASK+'</div>':'<div class="rsfree">Free</div>'):tag?rsList(list,d,s0,tag):own?rsList(list,d,s0):same?'<div class="rsi"><div class="sch1">'+(campNew(d,camp,cb)||list.some(rsNew)?NEWTAG:'')+'<b>'+esc(tc(cb[2]))+'</b></div>'+(cb[3]?'<div class="scl">'+esc(cb[3])+'</div>':'')+'</div>':rsList(list,d,s0);
   return '<div class="'+cls+'"><div class="sct"><b>'+hm(s0)+'</b><span>'+hm(e0)+'</span></div><div class="scm">'+(t>=s&&t<e?'<i class="scn">Now</i>':'')+body+'</div>'+(cb&&!same?'<div class="rscamp" title="'+esc(cb[2])+'">'+esc(tc(sum3(cb[2])))+'</div>':'')+(cb&&isRiver(cb)&&!d.prep?RSX:'')+'</div>'}
