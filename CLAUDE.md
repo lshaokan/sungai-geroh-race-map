@@ -3,6 +3,8 @@
 Planning map for the WWSC tube race on Sungai Geroh (River Safety team, owner: Marcus).
 Live at https://wwsc-river-map.netlify.app. Netlify deploys `main` automatically (~30 s);
 pushing to `main` goes straight to the live site.
+Each production deploy costs Netlify credits (Marcus paid for more on 12 Dec, after deploys were skipped), so
+`netlify.toml` skips deploys unless `index.html` or `img/` changed: batch site changes where you can.
 
 ## Name and logo
 
@@ -123,7 +125,9 @@ board into any element (for a future dashboard tab). Test: `tests/schedule.js` (
   `watch/baseline.json` to the **`sheet-watch`** branch (one commit; its own netlify.toml tells Netlify to skip it).
 - The app reads `status.json` from raw.githubusercontent.com (`loadWatch`); the River Safety side of the Schedule shows
   "River Safety plan · updated `RS_UPD` · sheet checked HH:MM · no changes", or "changes found, updating soon" when
-  `rsChangedAt` is later than `RS_SYNC` (`rsSt`). Camp-side edits never show there (the camp side is live already).
+  `rsChangedAt` (last River Safety column edit) is later than `RS_SYNC` (`rsSt`). Camp edits, draft date and tab names never show there.
+- GitHub's hourly cron never fired (12 Dec), so the Claude scheduled runs start the check themselves
+  (`POST .../actions/workflows/sheet-watch.yml/dispatches` with `ref=main`, wait ~60 s, then read status).
 - **Changed recently** (Marcus, 12 Dec): a purple tag (`.scc`, `NEWTAG`) for 24 h after a change. Camp rows: from
   `changes.json` (`loadChanges`, `CHG`, `campNew`: day + time + JuYo/Edge cell that changed). River Safety items: the
   optional 6th value of an `RSD` row = ISO time of the sheet change (`rsNew`); set it on every row you add or change.

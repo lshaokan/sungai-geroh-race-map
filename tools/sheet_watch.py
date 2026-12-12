@@ -5,7 +5,7 @@ Reads the tab Kestrel uses and keeps the parts Kestrel cares about: camp columns
 column, the draft label and the list of tabs. Compares them with the previous hour's copy and writes into OUT_DIR
 (pushed to the sheet-watch branch):
   status.json   - small, read by the app: {checked, changedAt, rsChangedAt}
-                  rsChangedAt = last time the River Safety column, draft label or tabs changed
+                  rsChangedAt = last time the River Safety column changed
   changes.json  - newest first: [{at, what:[...], diff:[lines]}], last 60 changes
   baseline.json - the sheet as read now (next hour compares with it)
 Usage: sheet_watch.py OLD_DIR OUT_DIR   (OLD_DIR holds last hour's baseline.json / changes.json / status.json, may be empty)
@@ -87,8 +87,8 @@ def main(old_dir, out_dir):
     if what:
         log = ([{"at": now, "what": what, "diff": diff}] + log)[:60]
         status["changedAt"] = now
-        if set(what) - {"camp schedule"}:
-            status["rsChangedAt"] = now
+    # only edits to the River Safety column need Kestrel's River Safety plan updated (draft date / tab names don't)
+    status["rsChangedAt"] = next((c["at"] for c in log if "River Safety column" in c.get("what", [])), None)
     for name, obj in (("status", status), ("changes", log), ("baseline", snap)):
         json.dump(obj, open(f"{out_dir}/{name}.json", "w"), indent=1, ensure_ascii=False)
     print(json.dumps({**status, "what": what}, ensure_ascii=False))
