@@ -2527,7 +2527,7 @@ function rvMock(o){o=o||{};var a='<rect width="320" height="220" rx="12" fill="#
   a+='<g id="'+(o.mapId||"")+'">'+(o.mapAnim||"")+'<path d="'+RVM_RIVER+'" fill="none" stroke="#2a6fdb" stroke-width="12" stroke-linecap="round"/><path d="'+RVM_RIVER+'" fill="none" stroke="#92cdf3" stroke-width="8" stroke-linecap="round"/>'+(o.onMap||"")+'</g>';
   a+='<rect x="8" y="8" width="24" height="24" rx="7" fill="#111418"/><path d="M15 15l10 10M25 15l-10 10" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>'+
      '<rect x="60" y="8" width="252" height="24" rx="7" fill="#fff" stroke="#d6dce5"/><circle cx="72" cy="20" r="4" fill="#1a9a4b"/>'+txt(81,24,o.gpsText||"GPS ±8 m · section 7 · km 3.51",10,600);
-  var B=[["hazard","Hazard","#ffc300"],["truck","Transport","#fff"],["waypoint","Waypoint","#fff"],["station","Station","#fff"]];
+  var B=[["hazard","Hazard","#ffc300"],["marshal","River Safety","#fff"],["station","Activities","#fff"],["waypoint","Waypoint","#fff"]];
   B.forEach(function(b,ix){var x=8+ix*77;a+='<g><rect x="'+x+'" y="160" width="72" height="52" rx="10" fill="'+b[2]+'" stroke="#111418" stroke-width="2">'+(o.press===ix?AN("stroke-width","2;2;5;2;2","0;"+o.pt+";"+(o.pt+.03).toFixed(2)+";"+(o.pt+.06).toFixed(2)+";1",o.dur):"")+'</rect>'+at(x+36,180,tk(b[0],.62))+txt(x+36,205,b[1],10,700,"#111418","middle")+'</g>'});
   return a}
 function meDot(x,y){return '<g transform="translate('+x+','+y+')"><circle r="14" fill="rgba(27,79,216,.15)" stroke="rgba(27,79,216,.4)"/><circle r="6.5" fill="#fff"/><circle r="4.6" fill="#1b4fd8"/></g>'}
@@ -2648,7 +2648,7 @@ function tourArt(i){if(ART2[i])return ART2[i]();var a=ABG,D="5s";
   case 99:a+=rv(9,' opacity=".6"')+
       '<g transform="translate(150,58)"><circle r="16" fill="rgba(27,79,216,.15)">'+AN("r","10;20;10",null,"2s")+'</circle><circle r="7" fill="#fff"/><circle r="5" fill="#1b4fd8"/></g>'+
       '<g opacity="0" transform="translate(150,46)">'+AN("opacity","0;0;1;1;0","0;.45;.5;.92;1","5s")+tk("strainer",.6)+'</g>'+
-      [["hazard","#ffc300"],["truck","#fff"],["waypoint","#fff"]].map(function(b2,ix){var x=40+ix*84;return '<g><rect x="'+x+'" y="88" width="76" height="26" rx="8" fill="'+b2[1]+'" stroke="#111418" stroke-width="2">'+(ix===0?AN("stroke-width","2;2;4;2;2","0;.35;.42;.5;1","5s"):"")+'</rect>'+at(x+16,101,tk(b2[0],.42))+txt(x+30,105,["Hazard","Transport","Waypoint"][ix],9.5,700,"#111418")+'</g>'}).join("")+
+      [["hazard","#ffc300"],["marshal","#fff"],["waypoint","#fff"]].map(function(b2,ix){var x=40+ix*84;return '<g><rect x="'+x+'" y="88" width="76" height="26" rx="8" fill="'+b2[1]+'" stroke="#111418" stroke-width="2">'+(ix===0?AN("stroke-width","2;2;4;2;2","0;.35;.42;.5;1","5s"):"")+'</rect>'+at(x+12,101,tk(b2[0],.38))+txt(x+23,104.5,["Hazard","River Safety","Waypoint"][ix],8,700,"#111418")+'</g>'}).join("")+
       '<rect x="230" y="10" width="80" height="22" rx="7" fill="#fff"/><circle cx="241" cy="21" r="4" fill="#1a9a4b"/>'+txt(250,25,"GPS ±8 m",9.5,600);break;
   case 15:a+=rv(9)+at(304,40,tk("finish",.6))+'<g>'+tk("tube",.6)+'<animateMotion dur="5s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;.7;1" calcMode="linear" path="'+RV+'"/></g>'+
       '<g transform="translate(304,40)" opacity="0">'+AN("opacity","0;0;1;0","0;.7;.75;1","5s")+[0,45,90,135,180,225,270,315].map(function(d){return '<path d="M0-16V-24" stroke="#ffc300" stroke-width="3" stroke-linecap="round" transform="rotate('+d+')"/>'}).join("")+'</g>';break;
@@ -2827,8 +2827,9 @@ function deny(why,el,pt){if(why==="locked"&&isAdminMe())why="lockedA";if(why==="
 document.addEventListener("pointerdown",function(e){lastPt={x:e.clientX,y:e.clientY};var g=e.target&&e.target.closest&&e.target.closest("[data-deny]");if(!g)return;e.preventDefault();e.stopPropagation();deny(g.getAttribute("data-deny"),g)},true);
 document.addEventListener("click",function(e){var g=e.target&&e.target.closest&&e.target.closest("[data-deny]");if(!g)return;e.preventDefault();e.stopPropagation();if(e.detail===0)deny(g.getAttribute("data-deny"),g)},true);
 try{myName=localStorage.getItem("geroh-name")||""}catch(_){}
-var RV_BTNS=[["hazard","Hazard","haz"],["truck","Transport",""],["waypoint","Waypoint",""],["station","Station",""]];
-var HAZ_TYPES=["strainer","debris","rocks","wires","hazard"],EXT_TYPES=["ambulance","truck","tube"];
+/* River mode only places River Safety kit, Activities, Hazards and Waypoints (Marcus, 12 Dec: no lorry / H&S) */
+var RV_BTNS=[["hazard","Hazard","haz"],["marshal","River Safety",""],["station","Activities",""],["waypoint","Waypoint",""]];
+var HAZ_TYPES=["strainer","debris","rocks","wires","hazard"],RS_TYPES=["stop","rope","marshal","entry","exit"],ACT_TYPES=["station","flag","start","finish"];
 function ll2w(lat,lon){return{x:(lon-SAT_LON0)*SAT_S,y:(SAT_LAT0-lat)*SAT_S}}
 function rvEl(id){return document.getElementById(id)}
 function buildRiver(){var r=rvEl("river");r.innerHTML=
@@ -2842,7 +2843,7 @@ function buildRiver(){var r=rvEl("river");r.innerHTML=
   '<div class="rv-grid" id="rvGrid"></div>'+
   '<div class="rv-sheet" id="rvSheet" hidden></div>';
   var g=rvEl("rvGrid");RV_BTNS.forEach(function(bt){var b=h("button",{type:"button",className:"rv-btn "+bt[2],html:tokSvg(TYPE[bt[0]],null,48)+"<span></span>"});b.querySelector("span").textContent=bt[1];
-    b.onclick=function(){if(bt[1]==="Hazard")pickTypes("What's the hazard?",HAZ_TYPES,"haz");else if(bt[1]==="Transport")pickTypes("Transport",EXT_TYPES,"");else if(bt[1]==="Waypoint")rvWaypoint();else rvPlace(bt[0])};g.appendChild(b)});
+    b.onclick=function(){if(bt[1]==="Hazard")pickTypes("What's the hazard?",HAZ_TYPES,"haz");else if(bt[1]==="River Safety")pickTypes("River Safety",RS_TYPES,"");else if(bt[1]==="Activities")pickTypes("Activities",ACT_TYPES,"");else rvWaypoint()};g.appendChild(b)});
   rvEl("rvExit").onclick=exitRiver;rvEl("rvShare").onclick=function(){var on=!sharing;try{if(on)localStorage.removeItem("geroh-share-off");else localStorage.setItem("geroh-share-off","1")}catch(_){}setShare(on)};rvEl("rvHelp").onclick=function(){rvEl("rvSheet").hidden=true;riverTour()};rvEl("rvRec").onclick=function(){following=true;rvEl("rvRec").hidden=true;rvEl("rvCross").hidden=true;if(gps)rvFollow(true)}}
 function rvFree(){var r=svg.getBoundingClientRect(),t=rvEl("river").querySelector(".rv-top").getBoundingClientRect(),g=rvEl("rvGrid").getBoundingClientRect();
   return{t:t.bottom-r.top+8,b:r.bottom-g.top+8,l:12,r:12,w:r.width,h:r.height}}
