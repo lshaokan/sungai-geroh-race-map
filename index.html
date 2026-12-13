@@ -114,6 +114,15 @@
 #lsv .list{display:flex;flex-wrap:wrap;gap:5px;min-width:0}
 #lsv .none{color:var(--safety);font-size:13px;font-weight:600;border:1.5px dashed var(--safety);border-radius:8px;padding:6px 8px;text-align:center;opacity:.85;width:100%}
 #lsv .camps{display:grid;gap:16px}
+#lsv .lcamp{border:2px solid var(--cc);border-radius:12px;padding:8px 10px 10px;margin:0 0 10px;background:var(--l-panel);display:flex;flex-direction:column;gap:7px;min-width:0}
+#lsv .lcamp.empty{border-style:dashed}
+#lsv .lcamp .hd{display:flex;align-items:center;gap:9px}
+#lsv .lcamp .cbg{background:var(--cc);color:#fff;font:700 14px var(--map);letter-spacing:.04em;border-radius:8px;min-width:38px;height:30px;display:grid;place-items:center;flex:0 0 auto}
+#lsv .lcamp .hd>div{flex:1;min-width:0}
+#lsv .lcamp .nm{font:700 18px var(--map);line-height:1.05}
+#lsv .lcamp .ds{font-size:12px;color:var(--muted)}
+#lsv .lcamp .ct{font-size:13px;font-weight:700;color:var(--cc)}
+#lsv .lcamp .none{color:var(--muted);border-color:var(--line);opacity:1;font-weight:500}
 #lsv .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
 #lsv .tribe{background:var(--l-panel);border:1px solid var(--line);border-radius:12px;padding:9px 10px 10px;min-height:100px;display:flex;flex-direction:column;gap:7px;min-width:0}
 #lsv .crest{width:30px;height:34px;flex:0 0 auto}
@@ -3908,10 +3917,12 @@ var RUNS=[[],
  [["10:00","Final Day Race","Edge from 10:00, JuYo from 10:30","all","till 12:30"]]];
 var CAMPS=[{k:"jr",name:"Junior",tribes:["Athens","Sparta","Sioux","Mongols","Amazon","Cheyenne","Celts","Aizu"]},
   {k:"yg",name:"Youngies",tribes:["Vikings (M)","Vikings (F)","Anglo","Gauls","Romans","Scots","Han","Korean"]},
-  {k:"od",name:"Oldies",tribes:["Guardian","Consular","Sentinel","Bounty Hunter","Or-tel-quessir","High Elves","Dark Elves"]}];
+  {k:"od",name:"Senior",tribes:["Guardian","Consular","Sentinel","Bounty Hunter","Or-tel-quessir","High Elves","Dark Elves"]}];
 var CAMPCOL={jr:"#0f8a83",yg:"#1b4fd8",od:"#7a3fc4"};
+/* camp-level buckets (Marcus, 13 Dec): put a lifesaver on a camp before their tribe is known, stored as "camp:jr" etc. */
+var CAMPB={jr:["Juniors","JR"],yg:["Youngies","YG"],od:["Seniors","SR"]};
 var POS=[["pos:up","Upstream","Top of the run, watches who goes in","up"],["pos:last","Last man","Goes down behind the last tuber","last"],["pos:down","Downstream","Waits at the bottom, ready to catch","down"]];
-var POSNAME={};POS.forEach(function(p){POSNAME[p[0]]=p[1]});
+var POSNAME={};POS.forEach(function(p){POSNAME[p[0]]=p[1]});CAMPS.forEach(function(c){POSNAME["camp:"+c.k]=CAMPB[c.k][0]+" camp"});
 var GEAR=[];for(var gi=1;gi<=9;gi++)GEAR.push({id:"TB"+gi,kind:"bag",label:"Throw bag "+gi,short:String(gi)});
 GEAR.push({id:"K1",kind:"kly",label:"Klymit 1",short:"K1"},{id:"K2",kind:"kly",label:"Klymit 2",short:"K2"});
 /* River Safety people from the All Staff RSVP (camp sheet). away = camp days they said No (1 = Day 1). */
@@ -3934,7 +3945,7 @@ var root=null,day=0,tab="people",selected=null,off=null,status=["",""],extra=[],
 var A=DAYS.map(function(){return{}}),G=DAYS.map(function(){return{}}),LOG=DAYS.map(function(){return[]});
 function staff(){var out=BASE.map(function(r){return{n:r[0],g:r[1],away:r[2],t:r[3]||""}});
   extra.forEach(function(x){if(x&&x.n&&!out.some(function(s){return s.n.toLowerCase()===String(x.n).toLowerCase()}))out.push({n:String(x.n).slice(0,40),g:x.g==="M"||x.g==="F"?x.g:"",away:[],t:"added"})});return out}
-function canEdit(){if(!fbFs)return true;if(!canWrite||!fbUid)return false;return myRole==="admin"||myLead==="River Safety"}
+function canEdit(){if(!fbFs)return true;if(!canWrite||!fbUid)return false;return myRole==="admin"||myLead==="River Safety"||(myRole==="editor"||myRole==="lead")&&String(myDept||"").toLowerCase()==="river safety"}
 function E(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function svgE(vb,inner,cls){var s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("viewBox",vb);s.setAttribute("aria-hidden","true");if(cls)s.setAttribute("class",cls);s.innerHTML=inner;return s}
 function hue(s){var x=0;for(var i=0;i<s.length;i++)x=(x*31+s.charCodeAt(i))>>>0;return PAL[x%PAL.length]}
@@ -3979,13 +3990,13 @@ function renderTop(){var days=el2("days");days.textContent="";
   root.querySelectorAll(".ltab").forEach(function(b){b.setAttribute("aria-selected",String(b.dataset.tab===tab))});
   var st=el2("st");st.textContent=status[0];st.className="lst "+(status[1]||"");
   var ro=el2("ro");ro.textContent="";root.classList.toggle("lview",!canEdit());
-  if(!canEdit()){var bx=E("div","lro");bx.appendChild(E("span","",fbFs&&canWrite&&fbUid?"View only. River Safety leads and admins can change this board.":"View only. Log in as a River Safety lead or an admin to change this board."));
+  if(!canEdit()){var bx=E("div","lro");bx.appendChild(E("span","",fbFs&&canWrite&&fbUid?"View only. River Safety and admins can change this board.":"View only. Log in with a River Safety code to change this board."));
     if(fbFs&&(!canWrite||myRole==="viewer")){var lb=E("button","lbtn2 pri","Log in");lb.type="button";lb.dataset.act="login";bx.appendChild(lb)}ro.appendChild(bx)}
   el2("rt").textContent="On the river · "+DAYS[day][0];
   var r=el2("runs");r.textContent="";var list=RUNS[day];
   if(!list.length)r.appendChild(E("div","lnorun","No river runs on "+DAYS[day][0]+"."));
   list.forEach(function(x){var d=E("div","lrun"+(x[5]?" maybe":""));d.appendChild(E("time","",x[0]));var w=E("div");var nm=E("div","rn",x[1]);
-    nm.appendChild(E("span","ltag "+x[3],x[3]==="jy"?"JuYO":x[3]==="ol"?"Oldies":"All"));w.appendChild(nm);w.appendChild(E("div","rp",x[2]+(x[4]?" · "+x[4]:"")+(x[5]?" · river optional":"")));d.appendChild(w);r.appendChild(d)})}
+    nm.appendChild(E("span","ltag "+x[3],x[3]==="jy"?"JuYO":x[3]==="ol"?"Seniors":"All"));w.appendChild(nm);w.appendChild(E("div","rp",x[2]+(x[4]?" · "+x[4]:"")+(x[5]?" · river optional":"")));d.appendChild(w);r.appendChild(d)})}
 function tools(clearLabel){var t=E("div","ltools");if(!canEdit())return t;
   var c=E("button","lbtn2","Copy yesterday");c.type="button";c.dataset.act="copy";c.disabled=!day;var x=E("button","lbtn2",clearLabel);x.type="button";x.dataset.act="clear";t.appendChild(c);t.appendChild(x);return t}
 function renderPeople(){var a=A[day],S=staff(),tray=el2("tray"),main=el2("main");tray.textContent="";main.textContent="";
@@ -4004,7 +4015,11 @@ function renderPeople(){var a=A[day],S=staff(),tray=el2("tray"),main=el2("main")
   pb.appendChild(pg);main.appendChild(pb);
   var camps=E("div","camps"),cov=0,tot=0;
   CAMPS.forEach(function(c){var sec=E("section"),per=c.tribes.map(function(t){return S.filter(function(s){return a[s.n]===t})});var done=per.filter(function(x){return x.length}).length;
-    sec.appendChild(sh(c.name+" tribes",done+" of "+c.tribes.length+" covered"));var g=E("div","grid");
+    sec.appendChild(sh(c.name+" tribes",done+" of "+c.tribes.length+" covered"));
+    var inC=S.filter(function(s){return a[s.n]==="camp:"+c.k}),cb=E("div","lcamp"+(inC.length?"":" empty"));cb.dataset.drop="staff:camp:"+c.k;cb.style.setProperty("--cc",CAMPCOL[c.k]);
+    var ch=E("div","hd");ch.appendChild(E("span","cbg",CAMPB[c.k][1]));var ctx=E("div");ctx.appendChild(E("div","nm",CAMPB[c.k][0]+" camp"));ctx.appendChild(E("div","ds","Tribe not set yet"));ch.appendChild(ctx);ch.appendChild(E("span","ct",inC.length?inC.length+" waiting":""));cb.appendChild(ch);
+    var cl=E("div","list");if(inC.length)inC.forEach(function(s){cl.appendChild(lchip(s,true))});else cl.appendChild(E("div","none","Drop here when you know the camp but not the tribe"));cb.appendChild(cl);sec.appendChild(cb);
+    var g=E("div","grid");
     c.tribes.forEach(function(t,i){tot++;if(per[i].length)cov++;var box=E("div","tribe"+(per[i].length?"":" empty"));box.dataset.drop="staff:"+t;
       var hd=E("div","hd");hd.appendChild(crest(c.k,t));hd.appendChild(E("span","nm",t));hd.appendChild(E("span","ct",per[i].length?per[i].length+" on":"0"));box.appendChild(hd);
       var l=E("div","list");if(per[i].length)per[i].forEach(function(s){l.appendChild(lchip(s,true))});else l.appendChild(E("div","none","No lifesaver yet"));box.appendChild(l);g.appendChild(box)});
@@ -4013,6 +4028,7 @@ function renderPeople(){var a=A[day],S=staff(),tray=el2("tray"),main=el2("main")
   var pm=POS.filter(function(p){return !S.some(function(s){return a[s.n]===p[0]})}).length,sm=el2("sum");sm.textContent="";
   sm.appendChild(E("span","lpill "+(cov===tot?"ok":"bad"),cov+" of "+tot+" tribes covered"));
   sm.appendChild(E("span","lpill "+(pm?"bad":"ok"),pm?pm+" position"+(pm>1?"s":"")+" empty":"All positions filled"));
+  var wc=S.filter(function(s){return /^camp:/.test(a[s.n]||"")}).length;if(wc)sm.appendChild(E("span","lpill",wc+" waiting for a tribe"));
   sm.appendChild(E("span","lpill",free.length+" free"));sm.appendChild(E("span","lpill",aw.length+" not at camp"));sm.appendChild(tools("Clear day"))}
 function renderGear(){var g=G[day],S=staff(),tray=el2("tray"),main=el2("main");tray.textContent="";main.textContent="";
   var bags=GEAR.filter(function(x){return x.kind==="bag"}),kl=GEAR.filter(function(x){return x.kind==="kly"});
@@ -4054,7 +4070,7 @@ function render(){if(!root||root.hidden)return;if(drag&&drag.on){pending=true;re
   var lg=el2("log");lg.textContent="";LOG[day].slice(-40).reverse().forEach(function(x){var li=E("li");li.appendChild(E("time","",hm(x.t)));li.appendChild(document.createTextNode(" "+x.m));lg.appendChild(li)});
   if(!LOG[day].length)lg.appendChild(E("li","","No changes yet for "+DAYS[day][0]+"."));
   if(selected&&canEdit()){var pre=selected.kind+":";root.querySelectorAll("[data-drop]").forEach(function(d){if(d.dataset.drop.indexOf(pre)===0)d.classList.add("target")})}
-  var hint=el2("hint");if(selected&&canEdit()){var nm=selected.kind==="staff"?selected.id:GEAR.filter(function(g){return g.id===selected.id})[0].label;hint.hidden=false;hint.textContent=(selected.kind==="staff"?"Tap a position or tribe for ":"Tap a lifesaver for ")+nm}else hint.hidden=true}
+  var hint=el2("hint");if(selected&&canEdit()){var nm=selected.kind==="staff"?selected.id:GEAR.filter(function(g){return g.id===selected.id})[0].label;hint.hidden=false;hint.textContent=(selected.kind==="staff"?"Tap a position, camp or tribe for ":"Tap a lifesaver for ")+nm}else hint.hidden=true}
 
 /* ---- saving ---- */
 function setSt(t,c){status=[t,c||""];var st=root&&el2("st");if(st){st.textContent=t;st.className="lst "+(c||"")}}
@@ -4062,7 +4078,7 @@ function dref(d){return fbFs.collection("lifesavers").doc("d"+(d+1))}
 function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify({A:A,G:G,LOG:LOG,extra:extra}))}catch(_){}}
 function loadLocal(){try{var o=JSON.parse(localStorage.getItem(LKEY)||"null");if(o&&o.A){A=o.A;G=o.G||G;LOG=o.LOG||LOG;extra=o.extra||[]}}catch(_){}}
 function adminLog(m){if(!fbFs||!fbUid)return;fbFs.collection("log").add({uid:fbUid,name:myName||"Someone",dept:myDept||"",role:myRole,at:Date.now(),act:"lifesavers",what:m.slice(0,90),where:DAYS[day][0]}).catch(function(){})}
-function failed(e){setSt(e&&e.code==="permission-denied"?"Not saved: only River Safety leads and admins can change this":"Not saved · check signal","warn")}
+function failed(e){setSt(e&&e.code==="permission-denied"?"Not saved: only River Safety and admins can change this":"Not saved · check signal","warn")}
 function who(){return (myName||"Someone").split(/\s+/)[0]}
 /* one field change: kind "a" (people) or "g" (gear); val null = take off */
 function save(kind,key,val,msg){var now=Date.now(),ent={t:now,m:who()+" "+msg};
@@ -4145,7 +4161,7 @@ function wire(){
 /* iPad and bigger: a finger drags names and kit straight away (like the map's dock); phones hold briefly first so the lists still scroll */
 function bigTouch(){return Math.min(innerWidth,innerHeight)>=600}
 /* tapping while view only: say why instead of doing nothing */
-var roT=0;function roNote(){var hn=el2("hint");hn.hidden=false;hn.textContent=fbFs&&canWrite&&fbUid?"View only: River Safety leads and admins can change this":"View only: log in as a River Safety lead or admin to change this";
+var roT=0;function roNote(){var hn=el2("hint");hn.hidden=false;hn.textContent=fbFs&&canWrite&&fbUid?"View only: River Safety and admins can change this":"View only: log in with a River Safety code to change this";
   clearTimeout(roT);roT=setTimeout(function(){if(!selected)hn.hidden=true},2600);try{if(navigator.vibrate)navigator.vibrate([30,40,30])}catch(_){}}
 function todayIdx(){var i=Math.floor((Date.now()-DAY0)/864e5);return i>=0&&i<6?i:null}
 var opened=false;

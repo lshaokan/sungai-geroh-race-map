@@ -228,7 +228,7 @@ check("removed person adds an item", setd("items/c5", {"type": "ambulance", "x":
 # Lifesavers board: only River Safety leads and admins
 seed("TEST-LEAD-RIVER-SAFETY", "River Safety", "lead", ["rs", "hazard", "point"])
 lr, lru = user(); setd(f"members/{lru}", {"name": "Lia Rs", "dept": "River Safety", "role": "lead", "code": "TEST-LEAD-RIVER-SAFETY", "pk": "lia_rs_river-safety"}, lr)
-check("River Safety editor writes the lifesavers board", setd("lifesavers/day1", {"x": 1}, dR), False)
+check("River Safety editor writes the lifesavers board (allowed since 14 Dec)", setd("lifesavers/day1", {"x": 1}, dR), True)
 check("River Safety lead writes the lifesavers board", setd("lifesavers/day1", {"x": 1}, lr), True)
 check("Logistics lead writes the lifesavers board", setd("lifesavers/day1", {"x": 2}, lc), False)
 check("admin writes the lifesavers board", setd("lifesavers/day1", {"x": 3}, ad), True)
