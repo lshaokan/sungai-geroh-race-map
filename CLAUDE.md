@@ -98,7 +98,8 @@ Also opens from `#lifesavers` in the URL.
 - Equipment tab: 9 throw bags (TB1..TB9) and 2 Klymits (K1, K2, `img/klymit.png`) dragged onto lifesavers.
 - River runs strip = the blue rows of the Google Sheet "2026 WWSC Schedule", Draft 3 (hard-coded in `RUNS`).
 - Staff list hard-coded from the All Staff RSVP (`BASE`, with days each person said No). Hand-added names go in `lifesavers/roster`.
-- Only River Safety leads and admins can change it (`canEdit()` in the app, `rsBoard()` in the rules). Changes go to the
+- Camp-level boxes (Marcus, 14 Dec): Juniors / Youngies / Seniors camp above each camp's tribes, for people whose camp is known but not their tribe yet (`CAMPB`, stored as `camp:jr|yg|od`, `.lcamp`). Oldies is shown as Senior/Seniors.
+- Anyone with a River Safety code (editor or lead) and admins can change it (Marcus, 14 Dec; guests who typed River Safety can't) (`canEdit()` in the app, `rsBoard()` in the rules). Changes go to the
   board's own log and the admin log (`act: "lifesavers"`), not to Recent changes.
 - CSS classes are prefixed (`lchip`, `lsub`...) because the app already uses `.chip`, `.sub`, `.ro`.
 - Test: `tests/lifesavers.js`.

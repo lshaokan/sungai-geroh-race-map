@@ -67,8 +67,9 @@ service cloud.firestore {
     function liveOk(col, doc) { return col != 'live' || doc == request.auth.uid; }
     // Comments: only the writer or an admin can change or delete one.
     function commentOk(col) { return col != 'comments' || isAdmin() || mine(); }
-    // Lifesavers board (River Safety's daily people and equipment): only River Safety leads and admins can change it.
-    function rsBoard(col) { return col != 'lifesavers' || isAdmin() || leadOf('River Safety'); }
+    // Lifesavers board (River Safety's daily people and equipment): anyone logged in with a River Safety code (Marcus, 14 Dec), leads and admins.
+    function rsBoard(col) { return col != 'lifesavers' || isAdmin() || leadOf('River Safety')
+        || (get(me()).data.get('dept', '') is string && get(me()).data.get('dept', '').lower() == 'river safety'); }
     // Guests (logged in without a code) may add comments, bump the comment counts, add to recent changes
     // and share their own live location.
     function guestOk(col) { return col in ['comments', 'ccount', 'feed', 'live']; }

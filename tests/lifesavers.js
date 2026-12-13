@@ -26,9 +26,16 @@ ok('3 positions',(await V.locator('#lsv .pos').count())===3);
 
 // 2 River Safety editor (not a lead): view only, and the database refuses a direct write
 const E=await mk('editor');await login(E,'Edd','Woo','TEST-RIVER-SAFETY');await openB(E);
-ok('RS editor is view only',(await E.locator('#lsv .lro').count())===1);
+ok('RS editor can edit (14 Dec)',(await E.locator('#lsv .lro').count())===0);
 const denied=await E.evaluate(()=>firebase.firestore().collection('lifesavers').doc('d2').set({a:{"Emil Kong":"Athens"}},{merge:true}).then(()=>'saved',e=>e.code));
-ok('rules refuse RS editor',denied==='permission-denied',denied);
+ok('rules let RS editor save',denied==='saved',denied);
+await E.evaluate(()=>firebase.firestore().collection('lifesavers').doc('d2').set({a:{"Emil Kong":firebase.firestore.FieldValue.delete()}},{merge:true}));
+// a guest who typed River Safety as their department stays view only
+const Gu=await mk('guest');await Gu.locator('#bMe:visible, #bJoin:visible').first().click();await Gu.waitForTimeout(300);await Gu.fill('#jFirst','Gus');await Gu.fill('#jLast','Tee');
+await Gu.selectOption('#jDept','River Safety');await Gu.locator('#jpanel .btn.primary').click();await Gu.waitForTimeout(2500);await openB(Gu);
+ok('RS guest is view only',(await Gu.locator('#lsv .lro').count())===1);
+const denied3=await Gu.evaluate(()=>firebase.firestore().collection('lifesavers').doc('d2').set({a:{"Emil Kong":"Athens"}},{merge:true}).then(()=>'saved',e=>e.code));
+ok('rules refuse RS guest',denied3==='permission-denied',denied3);
 // someone from another department, same
 const K=await mk('kitchen');await login(K,'Kim','Lo','TEST-KITCHEN');
 const denied2=await K.evaluate(()=>firebase.firestore().collection('lifesavers').doc('d2').set({a:{"Emil Kong":"Athens"}},{merge:true}).then(()=>'saved',e=>e.code));
@@ -53,6 +60,16 @@ await dragTo(L,'#lsv .tribe[data-drop="staff:Athens"] .lchip','#lsv .tribe[data-
 ok('move Athens -> Sparta',(await where(L,'Emil Kong'))==='staff:Sparta');
 await L.locator('#lsv .tribe[data-drop="staff:Sparta"] .lchip .x').click();await L.waitForTimeout(900);
 ok('take off back to free',(await where(L,'Emil Kong'))==='staff:pool');
+// camp-level bucket (13 Dec): camp first, tribe later
+ok('3 camp buckets',(await L.locator('#lsv .lcamp').count())===3);
+await dragTo(L,'#lsv .lpool .lchip[data-id="Emil Kong"]','#lsv .lcamp[data-drop="staff:camp:jr"]');
+ok('drag to Juniors camp',(await where(L,'Emil Kong'))==='staff:camp:jr');
+ok('admin sees camp live',(await where(A,'Emil Kong'))==='staff:camp:jr');
+ok('waiting pill',/1 waiting for a tribe/.test(await L.textContent('#lsv .lsum')));
+await dragTo(L,'#lsv .lcamp[data-drop="staff:camp:jr"] .lchip','#lsv .tribe[data-drop="staff:Celts"]');
+ok('camp -> Celts',(await where(L,'Emil Kong'))==='staff:Celts');
+ok('log says camp',/Juniors camp/.test(await L.textContent('#lsv .llog')));
+await L.locator('#lsv .tribe[data-drop="staff:Celts"] .lchip .x').click();await L.waitForTimeout(900);
 // away people are greyed and not draggable (Tory Yew is away on Day 2)
 ok('away person disabled',await L.locator('#lsv .laway .lchip[data-id="Tory Yew"]').getAttribute("aria-disabled")==="true");
 // equipment
