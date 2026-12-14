@@ -4188,7 +4188,7 @@ var URL_CSV="https://docs.google.com/spreadsheets/d/"+SHEET+"/export?format=csv&
 /* hourly sheet check (GitHub Action tools/sheet_watch.py writes watch/status.json on the sheet-watch branch).
    RS_UPD = date the River Safety plan (RSD) last changed; RS_SYNC = time (UTC) Kestrel was last checked against the sheet's
    River Safety column / draft / tabs. Bump both whenever RSD is brought in line with the sheet. */
-var RS_UPD="13 Dec",RS_SYNC="2026-12-13T02:30:00Z",URL_WATCH="https://raw.githubusercontent.com/lshaokan/sungai-geroh-race-map/sheet-watch/watch/status.json",watch=null,
+var RS_UPD="14 Dec",RS_SYNC="2026-12-14T00:05:00Z",URL_WATCH="https://raw.githubusercontent.com/lshaokan/sungai-geroh-race-map/sheet-watch/watch/status.json",watch=null,
   URL_CHG="https://raw.githubusercontent.com/lshaokan/sungai-geroh-race-map/sheet-watch/watch/changes.json",CHG=[],DAY_MS=864e5;
 /* "Changed recently" (Marcus, 12 Dec): camp rows whose sheet cells changed in the last 24 h (from changes.json),
    River Safety items whose 6th value (time of the sheet change, set by whoever updates RSD) is under 24 h old */
@@ -4247,23 +4247,28 @@ var RSD={
   [1200,1380,"b","Orientation rehearsal","Led by Marcus · 2 groups below · Barnabas + Julius at KFL · Yennie arrives · no packing","2026-12-13T02:30:00Z"],
   [1200,1380,"on","Nomad Department Orientation (7)","Luke, Brittany, Emil, Glenn, Janice, Joo Xian, Kok Khai","2026-12-13T02:30:00Z"],
   [1200,1380,"om","Murni Department Orientation (7)","Isaac, Julius, Katya, Kianna, Marcus, Muna, Yennie","2026-12-13T02:30:00Z"]]},
- 14:{sum:"18 pax · 18 overnight · Arriving: Joshua (in time for dinner)",meals:"B 17 · L 17 · D 18",note:"",it:[
-  [420,600,"b","River Safety team breakfast (17)","Nomad · 7:30 AM · plan dept orientation 8:30–10:00 AM (2 groups: Murni + Nomad)"],
-  [600,630,"m","Split travel (7 @ Murni)","Transport: 2 cars Nomad → Murni (Logistics)"],
-  [600,630,"n","Split travel (8 @ Nomad)","Joshua joins later"],
-  [630,660,"m","Opening ceremony rehearsal (for those involved)",""],[630,660,"n","Opening ceremony rehearsal (for those involved)",""],
-  [690,750,"m","River Safety team lunch (8)","Murni · with JuYo from 11:30 AM"],
-  [690,720,"n","Welcome orientation","Edge @ The Sacred Place"],
-  [720,750,"n","River Safety team lunch (8)","Nomad · Joshua not eating lunch"],
-  [930,1050,"m","Opening Ceremony rehearsal",""],
-  [930,1020,"n","Opening Ceremony rehearsal",""],
-  [1020,1050,"n","Travel to Murni (9)","Lorry with Edge campers"],
-  [1050,1170,"b","Opening Ceremony","Murni Half Circle"],
-  [1170,1230,"b","River Safety team dinner (18)","Murni · incl. Joshua (arriving)"],
-  [1230,1320,"b","Barn Night","Murni Half Circle"],
-  [1320,1350,"m","Travel to Nomad (9)","2 cars"],
-  [1320,1350,"n","Travel to Nomad (9)","Lorry with Edge campers"],
-  [1380,1440,"b","River Safety Debrief + Planning Meeting","11:00 PM onwards"]]},
+ 14:{sum:"17 pax · 17 overnight · Arriving: Joshua (in time for dinner)",meals:"B 16 · L 14 Murni + 2 Nomad · D 17",note:"",it:[
+  [420,450,"m","Travel to Murni for KFL (1)","Barnabas, own car · 7:00 AM","2026-12-14T00:05:00Z"],
+  [450,690,"m","KFL (1)","Barnabas","2026-12-14T00:05:00Z"],
+  [540,570,"b","River Safety team breakfast (16)","Nomad · 9:00 AM · Barnabas at KFL","2026-12-14T00:05:00Z"],
+  [570,600,"m","Travel to Murni (8)","9:30 AM · River Safety Car 1, self-drive (5, names TBC) + Logistics car (3, names TBC) · Brittany, Edenius, Isaac, Julius, Katya, Kianna, Muna, Yennie","2026-12-14T00:05:00Z"],
+  [570,660,"n","Department orientation skit (7)","Marcus, Emil, Glenn, Janice, Kok Khai, with Luke + Joo Xian","2026-12-14T00:05:00Z"],
+  [600,690,"m","Tube pumping + skit (8)","Brittany, Edenius, Isaac, Julius, Katya, Kianna, Muna, Yennie","2026-12-14T00:05:00Z"],
+  [660,690,"n","Travel to Murni (5)","River Safety Car 2 · by ~11:00 AM · Marcus, Emil, Glenn, Janice, Kok Khai","2026-12-14T00:05:00Z"],
+  [690,750,"m","Department orientation (14)","During the campers' welcome lunch · River Safety doesn't eat yet","2026-12-14T00:05:00Z"],
+  [750,780,"m","River Safety team lunch (14)","Murni","2026-12-14T00:05:00Z"],
+  [750,780,"n","River Safety team lunch (2)","Nomad · Luke + Joo Xian, after SR's lunch","2026-12-14T00:05:00Z"],
+  [780,810,"n","Travel to Nomad (4)","River Safety Car 1 · Brittany, Edenius, Isaac, Kianna","2026-12-14T00:05:00Z"],
+  [780,900,"m","Afternoon tasks @ Murni (10)","KFL + OC rehearsal: Barnabas, Glenn, Kok Khai · KFL: Muna, Janice, Yennie · Wood elf: Emil · Opening Ceremony help: Marcus · Outdoors: Katya · Preaching trials / Sherpa: Julius","2026-12-14T00:05:00Z"],
+  [900,1050,"m","Decor for Opening Ceremony + Barn Night (3)","Muna, Janice, Yennie · until 5:30 PM","2026-12-14T00:05:00Z"],
+  [930,1050,"m","Opening Ceremony rehearsal (7)","Julius, Katya, Marcus, Barnabas, Emil, Glenn, Kok Khai","2026-12-14T00:05:00Z"],
+  [930,1020,"n","Opening Ceremony rehearsal (6)","Luke, Joo Xian, Brittany, Edenius, Isaac, Kianna","2026-12-14T00:05:00Z"],
+  [1020,1050,"n","Travel to Murni (6)","5:00 PM · lorry with SR campers","2026-12-14T00:05:00Z"],
+  [1050,1320,"b","Opening Ceremony, then Barn Night","Murni Half Circle · 5:30–10:00 PM","2026-12-14T00:05:00Z"],
+  [1170,1200,"b","River Safety team dinner (17)","Murni · 7:30 PM · incl. Joshua","2026-12-14T00:05:00Z"],
+  [1320,1350,"m","Travel to Nomad (10)","5 in Barnabas's car + 5 in River Safety Car 2","2026-12-14T00:05:00Z"],
+  [1320,1350,"n","Travel to Nomad (7)","Lorry with SR campers · the Nomad 6 + Joshua","2026-12-14T00:05:00Z"],
+  [1380,1440,"b","River Safety Debrief + Planning Meeting","11:00 PM · plan for Tuesday","2026-12-14T00:05:00Z"]]},
  15:{sum:"20 pax · 19 overnight · Arriving: Jeremiah, Yong Shiuan · Going home: Yennie",meals:"B 20 · L 20 · D 19",note:"",it:[
   [390,450,"m","Split travel (10 to Murni)","2 cars Nomad → Murni · at Murni by 7:30 AM for the JuYo Polar Bear Dip"],
   [450,480,"m","All River Safety suit up",""],
@@ -4484,6 +4489,7 @@ function topCards(){var r=pick(rsTimeline()),c=pick(campTimeline()),t=now(),cs=c
 var TCSMALL=/^(a|an|and|at|as|by|for|from|in|incl\.?|into|of|on|or|the|to|vs\.?|via|with|w\/)$/i;
 function tc(x){var first=true;return String(x||"").replace(/[A-Za-z\u00c0-\u024f][\w\u00c0-\u024f'’.\/-]*/g,function(w,i,all){var pre=all.slice(0,i),start=first||/[:·(→\-–—]\s*$/.test(pre);first=false;
   if(/[A-Z0-9]/.test(w.slice(1))||/^[A-Z]{2,}$/.test(w))return w;if(!start&&TCSMALL.test(w))return w.toLowerCase();return w.charAt(0).toUpperCase()+w.slice(1)})}
+function xRow(r,d){var t=now(),st=at(d.date,r[0]),en=at(d.date,r[1]);return '<div class="scrow'+(t>=st&&t<en?" now":t>=en?" past":"")+'"><div class="sct"><b>'+hm(r[0])+'</b><span>'+hm(r[1])+'</span></div><div class="scm"><div class="rsfree">Not on the camp schedule</div></div></div>'}
 function rowHtml(b,d,i){var t=now(),s=at(d.date,b[0]),e=at(d.date,b[1]),cls="scrow",riv=isRiver(b);if(riv)cls+=" riv"+(d.prep?"":" cr");if(t>=s&&t<e)cls+=" now";else if(t>=e)cls+=" past";
   var more=(b[4]||"")+(b[5]?(b[4]?"\n":"")+b[5]:"");
   return '<div class="'+cls+'" data-i="'+i+'"'+(more?' tabindex="0" role="button" aria-expanded="false"':'')+'><div class="sct"><b>'+hm(b[0])+'</b><span>'+hm(b[1])+'</span></div><div class="scm"><div class="sch1">'+(riv?'<i class="scr">'+ic(WAVE)+'River</i>':'')+(t>=s&&t<e?'<i class="scn">Now</i>':'')+(campNew(d,camp,b)?NEWTAG:'')+'<b>'+esc(tc(b[2]))+'</b>'+(more?'<em class="scplus" aria-hidden="true">+</em>':'')+'</div>'+(b[3]?'<div class="scl">'+esc(b[3])+'</div>':'')+(more?'<div class="scx">'+esc(more).replace(/\n/g,"<br>")+'</div>':'')+'</div>'+(riv&&!d.prep?RSX:'')+'</div>'}
@@ -4519,10 +4525,10 @@ function isSplit(b,list,d){var g=RSD[d.date[2]]&&RSD[d.date[2]].grp;return !!(g&
 function sameAs(b,cb){if(b[3]==="=")return true;if(MOVE.test(b[3])&&MOVE.test(cb[2]))return true;var x=sum3(b[3]).toLowerCase(),y=sum3(cb[2]).toLowerCase();return x===y}
 var RSX='<svg class="rsx" viewBox="0 0 46 46" aria-hidden="true"><title>Campers in the river</title><path class="o" d="M8-8L54 38M23-8L54 23"/><path class="w" d="M8-8L54 38M23-8L54 23"/></svg>';
 var FREE_TASK="Receive tasking from Luke / other departments",CAMPOF={m:"JuYo",n:"Edge"};
-function rsSlot(s0,e0,list,d,cb,oth){var t=now(),s=at(d.date,s0),e=at(d.date,e0),tag="";
+function rsSlot(s0,e0,list,d,cb,oth,xr){var t=now(),s=at(d.date,s0),e=at(d.date,e0),tag="";
   if(!list.length&&oth&&oth.length){list=oth;tag=CAMPOF[oth[0][2]]||""}
   var shown=list.filter(function(b){return !(b[0]<s0&&rsSeen.indexOf(b)>=0)}),same=!!(!tag&&cb&&list.length&&(shown.length?shown:list).filter(function(b){return !isSplit(b,list,d)}).every(function(b){return sameAs(b,cb)})),own=same&&list.some(function(b){return b[3]!=="="&&/\(\d+/.test(b[3])});
-  var cls="scrow rsr"+(!list.length?" free":same?" same":cb?" diff":"")+(cb&&isRiver(cb)&&!d.prep?" cr":"");if(t>=s&&t<e)cls+=" now";else if(t>=e)cls+=" past";
+  var cls="scrow rsr"+(!list.length?" free":same?" same":cb||xr?" diff":"")+(cb&&isRiver(cb)&&!d.prep?" cr":"");if(t>=s&&t<e)cls+=" now";else if(t>=e)cls+=" past";
   var body=!list.length?(cb?'<div class="rsfree">Free Time</div><div class="scl rstask">'+FREE_TASK+'</div>':'<div class="rsfree">Free</div>'):tag?rsList(list,d,s0,tag):own?rsList(list,d,s0):same?'<div class="rsi"><div class="sch1">'+(campNew(d,camp,cb)||list.some(rsNew)?NEWTAG:'')+'<b>'+esc(tc(cb[2]))+'</b></div>'+(cb[3]?'<div class="scl">'+esc(cb[3])+'</div>':'')+'</div>':rsList(list,d,s0);
   return '<div class="'+cls+'"><div class="sct"><b>'+hm(s0)+'</b><span>'+hm(e0)+'</span></div><div class="scm">'+(t>=s&&t<e?'<i class="scn">Now</i>':'')+body+'</div>'+(cb&&!same?'<div class="rscamp" title="'+esc(cb[2])+'">'+esc(tc(sum3(cb[2])))+'</div>':'')+(cb&&isRiver(cb)&&!d.prep?RSX:'')+'</div>'}
 /* the schedule as a stack of small cards: each slot has the camp row on the front and River Safety on the back,
@@ -4531,12 +4537,15 @@ var RSLEG='<span class="rsleg" aria-label="Colour key"><i class="lg same"></i>Sa
 function stageHtml(d){rsSeen=[];var R=RSD[d.date[2]],its=rsItems(d),ok=RSAT[camp==="jy"?"ed":"jy"],oth=R&&!d.prep?R.it.filter(function(b){return b[2]===ok}):[],slots=d.it[camp],fl=face==="rs"?" fl":"",h="";
   var thC='<div class="scth"><b>'+esc(d.th[camp]||(d.prep?"":d.tag))+'</b><span>'+(d.prep?"River Safety staff, Junior + Senior":esc(CAMPL[camp]))+'</span></div>',
       thR='<div class="scth rsth"><b>River Safety</b><span>'+(d.prep?'Staff day':esc(RSWHERE[camp]))+'</span>'+RSLEG+'</div>';
-  var rows=slots.length?slots:its.map(function(b){return [b[0],b[1]]});
+  var rows=slots.length?slots.slice():its.map(function(b){return [b[0],b[1]]});
+  /* River Safety items outside every camp slot (e.g. before the campers arrive) get their own rows, so nothing is dropped (14 Dec) */
+  if(slots.length){var ex=[];its.filter(function(b){return !slots.some(function(r){return b[0]>=r[0]&&b[0]<r[1]})}).map(function(b){var nx=slots.filter(function(r){return r[0]>b[0]}).map(function(r){return r[0]});return [b[0],Math.min.apply(null,[b[1]].concat(nx))]}).sort(function(x,y){return x[0]-y[0]}).forEach(function(b){var l=ex[ex.length-1];if(l&&b[0]<l[1])l[1]=Math.max(l[1],b[1]);else ex.push(b)});
+    if(ex.length){ex.forEach(function(r){r.x=1});rows=rows.concat(ex).sort(function(x,y){return x[0]-y[0]||(x.x?-1:1)})}}
   if(!rows.length)return '<div class="scfc hd'+fl+'">'+thC+thR+'</div><div class="scempty">'+(state==="wait"?"Loading…":"Nothing here yet. It shows once the schedule sheet loads.")+'</div>';
   var n=rows.length+1,step=Math.min(38,560/n);
   h+='<div class="scfc hd'+fl+'" style="--d:0">'+thC+thR+'</div><div class="sclist sccards">';
-  rows.forEach(function(r,i){h+='<div class="scfc'+fl+'" style="--d:'+Math.round((i+1)*step)+'">'+(slots.length?rowHtml(r,d,i):'<div class="scrow"></div>')+
-    (R?rsSlot(r[0],r[1],its.filter(function(b){return b[0]<r[1]&&b[1]>r[0]}),d,r[2]?r:null,oth.filter(function(b){return b[0]<r[1]&&b[1]>r[0]})):'<div class="scrow rsr free"><div class="sct"><b>'+hm(r[0])+'</b><span>'+hm(r[1])+'</span></div><div class="scm"><div class="rsfree">No River Safety plan</div></div></div>')+'</div>'});
+  rows.forEach(function(r,i){h+='<div class="scfc'+fl+'" style="--d:'+Math.round((i+1)*step)+'">'+(r.x?xRow(r,d):slots.length?rowHtml(r,d,slots.indexOf(r)):'<div class="scrow"></div>')+
+    (R?rsSlot(r[0],r[1],its.filter(function(b){return b[0]<r[1]&&b[1]>r[0]}),d,r[2]?r:null,oth.filter(function(b){return b[0]<r[1]&&b[1]>r[0]}),r.x):'<div class="scrow rsr free"><div class="sct"><b>'+hm(r[0])+'</b><span>'+hm(r[1])+'</span></div><div class="scm"><div class="rsfree">No River Safety plan</div></div></div>')+'</div>'});
   return h+'</div>'}
 function render(){if(!host)return;var ds=days();if(di==null){var ti=todayIdx();di=ti!=null?ti:now()<dayMs(ds[0].date)?0:ds.length-1}
   var d=ds[di],ti2=todayIdx();
