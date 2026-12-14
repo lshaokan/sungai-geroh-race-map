@@ -88,6 +88,13 @@ See `tests/README.md`. Always run the relevant tests plus `layout-audit.js` befo
 
 Every placed icon (hazards, River Safety kit, H&S, race kit, logistics) has a Notes box on its card (`itemNoteBox`, saved as `notes` on the `items` doc), same as waypoints, landmarks and Google markers already had. Same people who can edit the icon can edit the note; others see it read-only. River mode: the tap card has the note (editable), and a new hazard asks "Add a photo or note?" (`photoAsk`). Item notes go in the PDF's Team notes column. No rules change. Test: `tests/item-notes.js`.
 
+## Date and time on every map icon (14 Dec)
+
+Every placed icon (not only H&S / race kit / logistics) and every waypoint has **Date and time** on its card (`tmEditor`): a camp-day
+picker (`DT_DAYS`, Sat 12 to Sat 19 Dec, saved as `dt` "YYYY-MM-DD", `cleanDt`) above the time (`tm`). Picking a time fills in today's date
+when today is a camp day; an empty date is highlighted (`.tmdate.need`). Map pill = "Mon 14 · 09:30" (`whenTxtIt`, `tmPill` widens).
+`timed(t)` replaced the old `TIMED` list (all item types now). No rules change. Test: `tests/item-dates.js`.
+
 ## Lifesavers board (River Safety)
 
 Red **Lifesavers** button in the header opens a full-screen board (`#lsv`, code block `var lsv=(function(){...`).
