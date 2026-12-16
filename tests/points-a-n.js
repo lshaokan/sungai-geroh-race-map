@@ -14,6 +14,7 @@ for(const vp of [{width:1280,height:800},{width:390,height:780}]){
   ok(info.letters==='ABCDEFGHIJKLMN',vp.width+': letters A to N in order ('+info.letters+')');
   ok(info.labels[0]==='Point A'&&info.labels[13]==='Point N',vp.width+': labelled Point A .. Point N');
   ok(info.shown===14,vp.width+': all shown at the whole-river zoom ('+info.shown+')');
+  ok(await p.evaluate(()=>{const g=document.querySelectorAll('#gMarks .lay-points .mark');return g[10].style.opacity==='0.35'&&g[9].style.opacity===''}),vp.width+': Point K is faded, the others are not');
   if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/points-'+vp.width+'.png'});
   // tap Point C -> card names it
   const c=await p.evaluate(()=>{const g=document.querySelectorAll('#gMarks .lay-points .mark')[2];const q=g.getBoundingClientRect();return{x:q.x+q.width/2,y:q.y+q.height/2}});
