@@ -95,6 +95,13 @@ picker (`DT_DAYS`, Sat 12 to Sat 19 Dec, saved as `dt` "YYYY-MM-DD", `cleanDt`) 
 when today is a camp day; an empty date is highlighted (`.tmdate.need`). Map pill = "Mon 14 · 09:30" (`whenTxtIt`, `tmPill` widens).
 `timed(t)` replaced the old `TIMED` list (all item types now). No rules change. Test: `tests/item-dates.js`.
 
+## Points A to N (16 Dec)
+
+Marcus's lettered points from two marked Google Maps printouts are landmarks in their own layer `points` ("Points A to N", last in `LAYERS`),
+kind `letter` (red circle with the letter `ltr`, label "Point X", always shown, `lv:1`). A to F around Rock Garden, G to J down the
+Geroh past Murni, K below the expressway, L to N by Nomad / Jln Hussin. Placed by lining the photos up with the river line
+(A to J within ~20 m, K to N ~50 m). Test: `tests/points-a-n.js`.
+
 ## Lifesavers board (River Safety)
 
 Red **Lifesavers** button in the header opens a full-screen board (`#lsv`, code block `var lsv=(function(){...`).
