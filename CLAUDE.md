@@ -99,7 +99,7 @@ when today is a camp day; an empty date is highlighted (`.tmdate.need`). Map pil
 
 Marcus's lettered points from two marked Google Maps printouts are landmarks in their own layer `points` ("Points A to N", last in `LAYERS`),
 kind `letter` (red circle with the letter `ltr`, label "Point X", always shown, `lv:1`). All sit on the river line `P` (Marcus, 16 Dec: "shift them to the river"):
-A to F Rapid 0 to below Rapid 4, G to J past Murni, K below the expressway (faded, `fade:true`), L, M, N bunched at Nomad camp
+A to F from just below Rapid 0 to Extraction 2 (spaced along the river the same way as on his close-up photo, 16 Dec), G to J past Murni, K below the expressway (faded, `fade:true`), L, M, N bunched at Nomad camp
 (river distance 2015 / 2045 / 2075 units). First placed from photos of his printouts, then snapped to the nearest river point. Test: `tests/points-a-n.js`.
 
 ## Lifesavers board (River Safety)

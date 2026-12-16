@@ -16,14 +16,14 @@ for(const vp of [{width:1280,height:800},{width:390,height:780}]){
   ok(info.shown===14,vp.width+': all shown at the whole-river zoom ('+info.shown+')');
   ok(await p.evaluate(()=>{const g=document.querySelectorAll('#gMarks .lay-points .mark');return g[10].style.opacity==='0.35'&&g[9].style.opacity===''}),vp.width+': Point K is faded, the others are not');
   if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/points-'+vp.width+'.png'});
-  // tap Point C -> card names it
-  const c=await p.evaluate(()=>{const g=document.querySelectorAll('#gMarks .lay-points .mark')[2];const q=g.getBoundingClientRect();return{x:q.x+q.width/2,y:q.y+q.height/2}});
-  for(let i=0;i<5;i++){await p.mouse.move(c.x,c.y);await p.mouse.wheel(0,-300);await p.waitForTimeout(250)}
+  // tap the point nearest the middle of the screen -> its name shows
+  const c=await p.evaluate(()=>{const W=innerWidth/2,H=innerHeight*0.6;let best=null;document.querySelectorAll('#gMarks .lay-points .mark').forEach((g,i)=>{const q=g.getBoundingClientRect(),x=q.x+q.width/2,y=q.y+q.height/2,d=Math.hypot(x-W,y-H);if(!best||d<best.d)best={i,x,y,d,n:g.querySelector('.lbl').textContent}});window.__pi=best.i;return best});
+  if(vp.width>500)for(let i=0;i<5;i++){await p.mouse.move(c.x,c.y);await p.mouse.wheel(0,-300);await p.waitForTimeout(250)}
   await p.waitForTimeout(600);
-  const c2=await p.evaluate(()=>{const g=document.querySelectorAll('#gMarks .lay-points .mark')[2];const q=g.querySelector('circle:not(.ring)').getBoundingClientRect();return{x:q.x+q.width/2,y:q.y+q.height/2}});
+  const c2=await p.evaluate(()=>{const g=document.querySelectorAll('#gMarks .lay-points .mark')[window.__pi];const q=g.querySelector('circle:not(.ring)').getBoundingClientRect();return{x:q.x+q.width/2,y:q.y+q.height/2}});
   if(process.env.SHOTS)await p.screenshot({path:process.env.SHOTS+'/points-zoom-'+vp.width+'.png'});
   await p.mouse.click(c2.x,c2.y);await p.waitForTimeout(700);
   const txt=await p.evaluate(()=>{const t=document.querySelector('#card');const tip=document.querySelector('#mtip');return ((t&&t.innerText)||'')+' | '+((tip&&tip.innerText)||'')});
-  ok(/Point C/.test(txt),vp.width+': tapping it names Point C');
+  ok(txt.includes(c.n),vp.width+': tapping '+c.n+' names it');
   await ctx.close()}
 console.log('errs',errs);await b.close();process.exit(bad||errs.length?1:0)})();
