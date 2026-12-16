@@ -104,5 +104,11 @@ async function page(b,when,opt={}){const p=await b.newPage({viewport:opt.vp||{wi
    ok(/Live from the WWSC schedule sheet/.test(await pg.textContent('#sch .scst')),'camp side keeps its own live status');
    await pg.close()}
   /* after the trip: no strip */
+  /* Sun 13 orientation rehearsal: Nomad + Murni groups listed, slot stays blue (groups are a split of the whole-team item) */
+  p=await page(b,'2026-12-13T19:10:00+08:00',{hash:'#schedule'});await p.click('[data-face=rs]');await p.waitForTimeout(1200);
+  {const r=await p.evaluate(()=>{const c=[...document.querySelectorAll('#sch .scfc')].find(x=>/Orientation Rehearsal/i.test(x.textContent));const k=c.lastElementChild;return {t:k.innerText,cls:k.className+' '+(k.firstElementChild||{}).className}});
+   ok(/Nomad Department Orientation \(7\)/.test(r.t)&&/Luke, Brittany, Emil, Glenn, Janice, Joo Xian, Kok Khai/.test(r.t)&&/Murni Department Orientation \(7\)/.test(r.t)&&/Isaac, Julius, Katya, Kianna, Marcus, Muna, Yennie/.test(r.t),'Sun 13 orientation rehearsal lists the Nomad + Murni groups');
+   ok(/\bsame\b/.test(r.cls),'and the slot stays blue (same as campers)')}
+  await p.close();
   p=await page(b,'2026-12-21T09:00:00+08:00');ok(await p.isHidden('#upnext'),'after Sun 20 Dec the strip hides');await p.close();
   console.log(pass+'/'+(pass+fail)+' passed');await b.close();process.exit(fail?1:0)})();
