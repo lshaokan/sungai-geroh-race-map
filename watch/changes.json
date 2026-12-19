@@ -1,0 +1,376 @@
+[
+ {
+  "at": "2026-12-17T15:36:35Z",
+  "what": [
+   "tabs"
+  ],
+  "diff": [
+   "[tabs] ['2026 (4th Dra)', 'D4\\\\x265 Schedule Update', 'Historical', 'Map', 'Overview'] -> ['2026 (4th Dra)', 'Edge D4-6 Schedule Update', 'Historical', 'Map', 'Overview']"
+  ]
+ },
+ {
+  "at": "2026-12-17T08:36:45Z",
+  "what": [
+   "tabs"
+  ],
+  "diff": [
+   "[tabs] ['2026 (4th Dra)', 'D4 Schedule Update', 'Historical', 'Map', 'Overview'] -> ['2026 (4th Dra)', 'D4\\\\x265 Schedule Update', 'Historical', 'Map', 'Overview']"
+  ]
+ },
+ {
+  "at": "2026-12-17T04:36:46Z",
+  "what": [
+   "camp schedule"
+  ],
+  "diff": [
+   "[camp schedule] -3 | #REF! | JuYo: KFL 5: Mark 4-6 (Lucas, Vania, Yi Jia) || Edge: KFL 4: Col 1:13-14 (Domain of Dark --> Kingdom of light) (Adrian Miller)",
+   "[camp schedule] +3 | #REF! | JuYo: KFL 5: Mark 4-6 (Lucas, Vania, Yi Jia) || Edge: "
+  ]
+ },
+ {
+  "at": "2026-12-16T18:36:39Z",
+  "what": [
+   "River Safety column",
+   "camp schedule"
+  ],
+  "diff": [
+   "[River Safety column] -3 |  | Breakfast · 19 pax @ Nomad (Incl. Middle Geroh recce team (7:00–10:30am))",
+   "[River Safety column] +3 | 12:00 AM | Breakfast · 19 pax @ Nomad (Incl. Middle Geroh recce team (7:00–10:30am))",
+   "[camp schedule] -3 |  | JuYo: ☀️ Wake up in Whacky || Edge: 🍳 Breakfast in Whacky 60s - Bread Spread, Breakfast sausages, Boiled Eggs Cereal \n& KFL Talk by Jerome",
+   "[camp schedule] +3 | 12:00 AM | JuYo: ☀️ Wake up in Whacky || Edge: 🍳 Breakfast in Whacky 60s - Bread Spread, Breakfast sausages, Boiled Eggs Cereal \n& KFL Talk by Jerome",
+   "[camp schedule] -4 | 9:00 AM | JuYo: 🍳 Breakfast by the River - Pratha w/ curry || Edge: 🍳 Breakfast - Pratha w/ curry\n- Kampingpong Final Round @ Kampingpong",
+   "[camp schedule] +4 | 9:00 AM | JuYo: 🍳 Breakfast - Pratha w/ curry || Edge: 🍳 Breakfast - Pratha w/ curry\n- Kampingpong Final Round @ Kampingpong",
+   "[camp schedule] -4 | 7:00 PM | JuYo: 🚿 Shower || Edge: 🍽️ Dinner - Grilled Chicken",
+   "[camp schedule] -4 | 7:30 PM | JuYo: 🚿 Shower || Edge: Planning For Performance Night",
+   "[camp schedule] -4 | 8:00 PM | JuYo: 🍽️ Dinner - Grilled Chicken || Edge: Planning For Performance Night",
+   "[camp schedule] -4 | 8:30 PM | JuYo: 🍽️ Dinner - Grilled Chicken\n- Madminton Round 5 (Finals) || Edge: Performance Night @ NOMAD 🍿🎥",
+   "[camp schedule] +4 | 7:00 PM | JuYo: 🍽️ Dinner - Grilled Chicken || Edge: 🍽️ Dinner - Grilled Chicken",
+   "[camp schedule] +4 | 7:30 PM | JuYo: 🍽️ Dinner - Grilled Chicken\n- Madminton Round 5 (Finals) || Edge: Planning For Performance Night",
+   "[camp schedule] +4 | 8:00 PM | JuYo: 🚿 Shower || Edge: Planning For Performance Night",
+   "[camp schedule] +4 | 8:30 PM | JuYo: 🚿 Shower || Edge: Performance Night @ NOMAD 🍿🎥",
+   "[camp schedule] -4 | 10:30 PM | JuYo: 🔥 Tribal Huddle\nBravery Challenge 3 || Edge: Performance Night @ NOMAD 🍿🎥",
+   "[camp schedule] +4 | 10:30 PM | JuYo: 🔥 Tribal Huddle (in respective cabins)\nBravery Challenge 3 || Edge: Performance Night @ NOMAD 🍿🎥"
+  ]
+ },
+ {
+  "at": "2026-12-16T16:36:45Z",
+  "what": [
+   "River Safety column",
+   "camp schedule",
+   "tabs"
+  ],
+  "diff": [
+   "[River Safety column] -3 | 7:30 AM | Breakfast · 19 pax @ Nomad (Incl. Middle Geroh recce team (7:00–10:30am))",
+   "[River Safety column] -3 | 8:30 AM | MURNI: Middle Geroh recce (with Activities)\n NOMAD: Standby: SR Sports with a Twist (Riverside / river)",
+   "[River Safety column] -3 | 9:00 AM | Middle Geroh recce (with Activities) (Until 10:30am)",
+   "[River Safety column] -3 | 11:30 AM | MURNI: JR suit up",
+   "[River Safety column] -3 | 12:00 PM | Lunch · 19 pax @ Nomad (12:00–1:00pm)",
+   "[River Safety column] -3 | 1:00 PM | MURNI: Lorry to Rock Garden (Middle Geroh · 19 RS pax + TBC)",
+   "[River Safety column] -3 | 1:30 PM | MURNI: JR Middle Geroh Race (1:30–5:00pm)",
+   "[River Safety column] -3 | 5:00 PM | Shower + rest (5:00–6:30pm)",
+   "[River Safety column] -3 | 7:30 PM | Dinner · 18 pax @ Nomad (River Staff dinner, 7:30pm · Janice not eating (going home) · Jeremiah + Joshua eat, then go home)",
+   "[River Safety column] -3 | 8:30 PM | River Staff debrief + planning for next day (8:30pm onwards)",
+   "[River Safety column] +3 |  | Breakfast · 19 pax @ Nomad (Incl. Middle Geroh recce team (7:00–10:30am))",
+   "[River Safety column] +3 | 7:30 AM | MURNI: Middle Geroh recce (with Activities)\n NOMAD: Standby: SR Sports with a Twist (Riverside / river)",
+   "[River Safety column] +3 | #REF! | Middle Geroh recce (with Activities) (Until 10:30am)",
+   "[River Safety column] +3 | #REF! | MURNI: JR suit up",
+   "[River Safety column] +3 | #REF! | Lunch · 19 pax @ Nomad (12:00–1:00pm)",
+   "[River Safety column] +3 | #REF! | MURNI: Lorry to Rock Garden (Middle Geroh · 19 RS pax + TBC)",
+   "[River Safety column] +3 | #REF! | MURNI: JR Middle Geroh Race (1:30–5:00pm)",
+   "[River Safety column] +3 | #REF! | Shower + rest (5:00–6:30pm)",
+   "[River Safety column] +3 | #REF! | Dinner · 18 pax @ Nomad (River Staff dinner, 7:30pm · Janice not eating (going home) · Jeremiah + Joshua eat, then go home)",
+   "[River Safety column] +3 | #REF! | River Staff debrief + planning for next day (8:30pm onwards)",
+   "[camp schedule] -3 | 7:30 AM | JuYo: ☀️ Wake up in Whacky || Edge: 🍳 Breakfast in Whacky 60s - Bread Spread, Breakfast sausages, Boiled Eggs Cereal \n& KFL Talk by Jerome",
+   "[camp schedule] +3 |  | JuYo: ☀️ Wake up in Whacky || Edge: 🍳 Breakfast in Whacky 60s - Bread Spread, Breakfast sausages, Boiled Eggs Cereal \n& KFL Talk by Jerome",
+   "[camp schedule] -3 | 8:30 AM | JuYo: 🍳 Breakfast in Whacky - Bread Spread, Breakfast sausages, Boiled Eggs\nCereal\n- Madminton Round 2 (20 min) || Edge: Sports with a twist\n(Crazy Football + slippery football)",
+   "[camp schedule] -3 | 9:00 AM | JuYo: Sports with a twist\n(Airball + Cyclops + Frobie) || Edge: Sports with a twist\n(Crazy Football + slippery football)",
+   "[camp schedule] -3 | 9:30 AM | JuYo: Sports with a twist\n(Airball + Cyclops + Frobie) || Edge: Sports with a twist\n(Crazy Football + slippery football)",
+   "[camp schedule] -3 | 10:00 AM | JuYo: Sports with a twist\n(Airball + Cyclops + Frobie) || Edge: Sports with a twist\n(Crazy Football + slippery football)",
+   "[camp schedule] -3 | 10:30 AM | JuYo: Sports with a twist\n(Airball + Cyclops + Frobie) || Edge: Sports with a twist\n(Crazy Football + slippery football)",
+   "[camp schedule] -3 | 11:00 AM | JuYo: Sports with a twist\n(Airball + Cyclops + Frobie) || Edge: Sports with a twist\n(Crazy Football + slippery football)",
+   "[camp schedule] -3 | 11:30 AM | JuYo: Suit Up (45 min) 🩱 || Edge: Elective 1 / Siesta 💤",
+   "[camp schedule] -3 | 12:00 PM | JuYo: 🍱 Lunch - Banger & Mash\n- Announce: about Whacky Costume\n- Guess the spicy/sour meal game || Edge: Elective 1 / Siesta 💤",
+   "[camp schedule] -3 | 12:30 PM | JuYo: 🍱 Lunch - Banger & Mash || Edge: 🍱 Lunch - Banger & Mash",
+   "[camp schedule] -3 | 1:00 PM | JuYo: 🚚 Lorry to Rock Garden || Edge: 🍱 Lunch - Banger & Mash",
+   "[camp schedule] -3 | 1:30 PM | JuYo: Middle Geroh Race || Edge: War Games 🛡️ Mudball",
+   "[camp schedule] -3 | 2:00 PM | JuYo: Middle Geroh Race 🏁 || Edge: War Games 🛡️ Mudball",
+   "[camp schedule] -3 | 2:30 PM | JuYo: Middle Geroh Race 🏁 || Edge: War Games 🛡️ Paintball",
+   "[camp schedule] -3 | 3:00 PM | JuYo: Middle Geroh Race 🏁 || Edge: War Games 🛡️ Paintball",
+   "[camp schedule] -3 | 3:30 PM | JuYo: Middle Geroh Race 🏁 || Edge: War Games 🛡️ Paintball",
+   "[camp schedule] -3 | 4:00 PM | JuYo: Middle Geroh Race 🏁 || Edge: War Games 🛡️Tug-of-War",
+   "[camp schedule] -3 | 4:30 PM | JuYo: Middle Geroh Race 🏁\n\nSTAFF ZOMBIES\n(first tribe to arrive 4.15pm) || Edge: War Games 🛡️Tug-of-War",
+   "[camp schedule] -3 | 5:00 PM | JuYo: 🚿 Shower || Edge: War Games 🛡️Tug-of-War",
+   "[camp schedule] -3 | 5:30 PM | JuYo: 🚿 Shower || Edge: 🚿 Shower",
+   "[camp schedule] -3 | 6:00 PM | JuYo: Siesta zzz || Edge: 🚿 Shower",
+   "[camp schedule] -3 | 6:30 PM | JuYo: KFL 4: Mark 3-4 (Win Sheng, Christabelle, Qian Hoong, Ian Chung) || Edge: 🍽️ Dinner - Nasi Lemak",
+   "[camp schedule] -3 | 7:00 PM | JuYo: KFL 4: Mark 3-4 (Win Sheng, Christabelle, Qian Hoong, Ian Chung) || Edge: 🍽️ Dinner - Nasi Lemak\n- Announcement Winners\n- Kampingpong Finals (20 min)",
+   "[camp schedule] -3 | 7:30 PM | JuYo: 🍽️ Dinner - Nasi Lemak\n- Madminton 3 (20 min) \n- Announcement Winners || Edge: KFL 3: BS - Col 1:15-20",
+   "[camp schedule] -3 | 8:00 PM | JuYo: 🍽️ Dinner - Nasi Lemak\n- Madminton 3 (20 min) \n- Announcement Winners || Edge: KFL 3: BS - Col 1:15-20",
+   "[camp schedule] -3 | 8:30 PM | JuYo: KFL 5: Mark 4-6 (Lucas, Vania, Yi Jia) || Edge: KFL 4: Col 1:13-14 (Domain of Dark --> Kingdom of light) (Adrian Miller)",
+   "[camp schedule] -3 | 9:00 PM | JuYo: KFL 5: Mark 4-6 (Lucas, Vania, Yi Jia) || Edge: KFL 4: Col 1:13-14 (Domain of Dark --> Kingdom of light)",
+   "[camp schedule] -3 | 9:30 PM | JuYo: Theatresports || Edge: Plan for Performance Night",
+   "[camp schedule] -3 | 10:00 PM | JuYo: Theatresports || Edge: Plan for Performance Night",
+   "[camp schedule] -3 | 10:30 PM | JuYo: 🔥 Tribal Huddle || Edge: Supper Challenge🍜\nRamen / Instant Noodle",
+   "[camp schedule] -3 | 11:00 PM | JuYo: 💡💤 Lights Out\nOvernight Camping for Winner Tribe || Edge: Supper Challenge🍜",
+   "[camp schedule] -3 | 11:30 PM | JuYo:  || Edge: 💡💤 Lights Out\nOvernight Camping for Winner Tribe",
+   "[camp schedule] -3 | 12:00 AM | JuYo: Logistics x QM Meeting: Plan for D6 Packing || Edge: Logistics x QM Meeting: Plan for D6 Packing",
+   "[camp schedule] +3 | 7:30 AM | JuYo: 🍳 Breakfast in Whacky - Bread Spread, Breakfast sausages, Boiled Eggs\nCereal\n- Madminton Round 2 (20 min) || Edge: Sports with a twist\n(Crazy Football + slippery football)",
+   "[camp schedule] +3 | #REF! | JuYo: Sports with a twist\n(Airball + Cyclops + Frobie) || Edge: Sports with a twist\n(Crazy Football + slippery football)",
+   "[camp schedule] +3 | #REF! | JuYo: Sports with a twist\n(Airball + Cyclops + Frobie) || Edge: Sports with a twist\n(Crazy Football + slippery football)",
+   "[camp schedule] +3 | #REF! | JuYo: Sports with a twist\n(Airball + Cyclops + Frobie) || Edge: Sports with a twist\n(Crazy Football + slippery football)",
+   "[camp schedule] +3 | #REF! | JuYo: Sports with a twist\n(Airball + Cyclops + Frobie) || Edge: Sports with a twist\n(Crazy Football + slippery football)",
+   "[camp schedule] +3 | #REF! | JuYo: Sports with a twist\n(Airball + Cyclops + Frobie) || Edge: Sports with a twist\n(Crazy Football + slippery football)",
+   "[camp schedule] +3 | #REF! | JuYo: Suit Up (45 min) 🩱 || Edge: Elective 1 / Siesta 💤",
+   "[camp schedule] +3 | #REF! | JuYo: 🍱 Lunch - Banger & Mash\n- Announce: about Whacky Costume\n- Guess the spicy/sour meal game || Edge: Elective 1 / Siesta 💤",
+   "[camp schedule] +3 | #REF! | JuYo: 🍱 Lunch - Banger & Mash || Edge: 🍱 Lunch - Banger & Mash",
+   "[camp schedule] +3 | #REF! | JuYo: 🚚 Lorry to Rock Garden || Edge: 🍱 Lunch - Banger & Mash",
+   "[camp schedule] +3 | #REF! | JuYo: Middle Geroh Race || Edge: War Games 🛡️ Mudball",
+   "[camp schedule] +3 | #REF! | JuYo: Middle Geroh Race 🏁 || Edge: War Games 🛡️ Mudball",
+   "[camp schedule] +3 | #REF! | JuYo: Middle Geroh Race 🏁 || Edge: War Games 🛡️ Paintball",
+   "[camp schedule] +3 | #REF! | JuYo: Middle Geroh Race 🏁 || Edge: War Games 🛡️ Paintball",
+   "[camp schedule] +3 | #REF! | JuYo: Middle Geroh Race 🏁 || Edge: War Games 🛡️ Paintball",
+   "[camp schedule] +3 | #REF! | JuYo: Middle Geroh Race 🏁 || Edge: War Games 🛡️Tug-of-War",
+   "[camp schedule] +3 | #REF! | JuYo: Middle Geroh Race 🏁\n\nSTAFF ZOMBIES\n(first tribe to arrive 4.15pm) || Edge: War Games 🛡️Tug-of-War",
+   "[camp schedule] +3 | #REF! | JuYo: 🚿 Shower || Edge: War Games 🛡️Tug-of-War",
+   "[camp schedule] +3 | #REF! | JuYo: 🚿 Shower || Edge: 🚿 Shower",
+   "[camp schedule] +3 | #REF! | JuYo: Siesta zzz || Edge: 🚿 Shower",
+   "[camp schedule] +3 | #REF! | JuYo: KFL 4: Mark 3-4 (Win Sheng, Christabelle, Qian Hoong, Ian Chung) || Edge: 🍽️ Dinner - Nasi Lemak",
+   "[camp schedule] +3 | #REF! | JuYo: KFL 4: Mark 3-4 (Win Sheng, Christabelle, Qian Hoong, Ian Chung) || Edge: 🍽️ Dinner - Nasi Lemak\n- Announcement Winners\n- Kampingpong Finals (20 min)",
+   "[camp schedule] +3 | #REF! | JuYo: 🍽️ Dinner - Nasi Lemak\n- Madminton 3 (20 min) \n- Announcement Winners || Edge: KFL 3: BS - Col 1:15-20",
+   "[camp schedule] +3 | #REF! | JuYo: 🍽️ Dinner - Nasi Lemak\n- Madminton 3 (20 min) \n- Announcement Winners || Edge: KFL 3: BS - Col 1:15-20",
+   "[camp schedule] +3 | #REF! | JuYo: KFL 5: Mark 4-6 (Lucas, Vania, Yi Jia) || Edge: KFL 4: Col 1:13-14 (Domain of Dark --> Kingdom of light) (Adrian Miller)",
+   "[camp schedule] +3 | #REF! | JuYo: KFL 5: Mark 4-6 (Lucas, Vania, Yi Jia) || Edge: KFL 4: Col 1:13-14 (Domain of Dark --> Kingdom of light)",
+   "[camp schedule] +3 | #REF! | JuYo: Theatresports || Edge: Plan for Performance Night",
+   "[camp schedule] +3 | #REF! | JuYo: Theatresports || Edge: Plan for Performance Night",
+   "[camp schedule] +3 | #REF! | JuYo: 🔥 Tribal Huddle || Edge: Supper Challenge🍜\nRamen / Instant Noodle",
+   "[camp schedule] +3 | #REF! | JuYo: 💡💤 Lights Out\nOvernight Camping for Winner Tribe || Edge: Supper Challenge🍜",
+   "[camp schedule] +3 | #REF! | JuYo:  || Edge: 💡💤 Lights Out\nOvernight Camping for Winner Tribe",
+   "[camp schedule] +3 | #REF! | JuYo: Logistics x QM Meeting: Plan for D6 Packing || Edge: Logistics x QM Meeting: Plan for D6 Packing",
+   "[tabs] ['2026 (4th Dra)', 'Historical', 'Map', 'Overview'] -> ['2026 (4th Dra)', 'D4 Schedule Update', 'Historical', 'Map', 'Overview']"
+  ]
+ },
+ {
+  "at": "2026-12-16T15:18:52Z",
+  "what": [
+   "camp schedule"
+  ],
+  "diff": [
+   "[camp schedule] -2 | 8:00 PM | JuYo: KFL 2: Mark 1 || Edge: Prom Night Dinner 💟- Grilled Chicken w/ tomato, olives and cheese",
+   "[camp schedule] -2 | 8:30 PM | JuYo: KFL 2: Mark 1 || Edge: Prom Night Dinner 💟",
+   "[camp schedule] +2 | 8:00 PM | JuYo: KFL 2: Mark 1 (Jon Chin, Soung, Li Qi, Jia Ying) || Edge: Prom Night Dinner 💟- Grilled Chicken w/ tomato, olives and cheese",
+   "[camp schedule] +2 | 8:30 PM | JuYo: KFL 2: Mark 1 (Jon Chin, Soung, Li Qi, Jia Ying) || Edge: Prom Night Dinner 💟",
+   "[camp schedule] -2 | 10:00 PM | JuYo: KFL 3: Mark 2 || Edge: Travel to NOMAD",
+   "[camp schedule] -2 | 10:30 PM | JuYo: KFL 3: Mark 2 || Edge: 🔥 Tribal Huddle (Discuss whacky)",
+   "[camp schedule] +2 | 10:00 PM | JuYo: KFL 3: Mark 2 (DBK, Ilona, Yi Heng) || Edge: Travel to NOMAD",
+   "[camp schedule] +2 | 10:30 PM | JuYo: KFL 3: Mark 2 (DBK, Ilona, Yi Heng) || Edge: 🔥 Tribal Huddle (Discuss whacky)",
+   "[camp schedule] -3 | 6:30 PM | JuYo: KFL 4: Mark 3-4 || Edge: 🍽️ Dinner - Nasi Lemak",
+   "[camp schedule] -3 | 7:00 PM | JuYo: KFL 4: Mark 3-4 || Edge: 🍽️ Dinner - Nasi Lemak\n- Announcement Winners\n- Kampingpong Finals (20 min)",
+   "[camp schedule] +3 | 6:30 PM | JuYo: KFL 4: Mark 3-4 (Win Sheng, Christabelle, Qian Hoong, Ian Chung) || Edge: 🍽️ Dinner - Nasi Lemak",
+   "[camp schedule] +3 | 7:00 PM | JuYo: KFL 4: Mark 3-4 (Win Sheng, Christabelle, Qian Hoong, Ian Chung) || Edge: 🍽️ Dinner - Nasi Lemak\n- Announcement Winners\n- Kampingpong Finals (20 min)",
+   "[camp schedule] -3 | 8:30 PM | JuYo: KFL 5: Mark 4-6 || Edge: KFL 4: Col 1:13-14 (Domain of Dark --> Kingdom of light) (Adrian Miller)",
+   "[camp schedule] -3 | 9:00 PM | JuYo: KFL 5: Mark 4-6 || Edge: KFL 4: Col 1:13-14 (Domain of Dark --> Kingdom of light)",
+   "[camp schedule] +3 | 8:30 PM | JuYo: KFL 5: Mark 4-6 (Lucas, Vania, Yi Jia) || Edge: KFL 4: Col 1:13-14 (Domain of Dark --> Kingdom of light) (Adrian Miller)",
+   "[camp schedule] +3 | 9:00 PM | JuYo: KFL 5: Mark 4-6 (Lucas, Vania, Yi Jia) || Edge: KFL 4: Col 1:13-14 (Domain of Dark --> Kingdom of light)"
+  ]
+ },
+ {
+  "at": "2026-12-16T13:36:53Z",
+  "what": [
+   "camp schedule"
+  ],
+  "diff": [
+   "[camp schedule] -4 | 10:00 AM | JuYo: Whole campsite || Edge: KFL 5: Col 1:21-22 (Reconciliation)",
+   "[camp schedule] +4 | 10:00 AM | JuYo: War Games 🛡️ || Edge: KFL 5: Col 1:21-22 (Reconciliation)"
+  ]
+ },
+ {
+  "at": "2026-12-15T18:36:41Z",
+  "what": [
+   "camp schedule"
+  ],
+  "diff": [
+   "[camp schedule] -3 | 7:00 AM | JuYo: ☀️ Wake up in Whacky || Edge: ☀️ Wake up in 60s",
+   "[camp schedule] -3 | 7:30 AM | JuYo: 🍳 Breakfast in Whacky - Bread Spread, Breakfast sausages, Boiled Eggs\nCereal || Edge: 🍳 Breakfast in Whacky 60s - Bread Spread, Breakfast sausages, Boiled Eggs Cereal \n& KFL Talk by Jerome",
+   "[camp schedule] -3 | 8:00 AM | JuYo: 🍳 Breakfast in Whacky - Bread Spread, Breakfast sausages, Boiled Eggs\nCereal\n- Madminton Round 2 (20 min) || Edge: 🍳 Breakfast in Whacky 60s - Bread Spread, Breakfast sausages, Boiled Eggs Cereal\n- Activities: Sell Electives \n- Kampingpong Match Round 2 (20 min)",
+   "[camp schedule] -3 | 8:30 AM | JuYo: Sports with a twist\n(Airball + Cyclops + Frobie) || Edge: Sports with a twist\n(Crazy Football + slippery football)",
+   "[camp schedule] +3 | 7:00 AM | JuYo:  || Edge: ☀️ Wake up in 60s",
+   "[camp schedule] +3 | 7:30 AM | JuYo: ☀️ Wake up in Whacky || Edge: 🍳 Breakfast in Whacky 60s - Bread Spread, Breakfast sausages, Boiled Eggs Cereal \n& KFL Talk by Jerome",
+   "[camp schedule] +3 | 8:00 AM | JuYo: 🍳 Breakfast in Whacky - Bread Spread, Breakfast sausages, Boiled Eggs\nCereal || Edge: 🍳 Breakfast in Whacky 60s - Bread Spread, Breakfast sausages, Boiled Eggs Cereal\n- Activities: Sell Electives \n- Kampingpong Match Round 2 (20 min)",
+   "[camp schedule] +3 | 8:30 AM | JuYo: 🍳 Breakfast in Whacky - Bread Spread, Breakfast sausages, Boiled Eggs\nCereal\n- Madminton Round 2 (20 min) || Edge: Sports with a twist\n(Crazy Football + slippery football)",
+   "[camp schedule] -3 | 12:00 PM | JuYo: 🍱 Lunch - Banger & Mash\n- Announce: about Whacky Costume || Edge: Elective 1 / Siesta 💤",
+   "[camp schedule] +3 | 12:00 PM | JuYo: 🍱 Lunch - Banger & Mash\n- Announce: about Whacky Costume\n- Guess the spicy/sour meal game || Edge: Elective 1 / Siesta 💤",
+   "[camp schedule] -3 | 4:30 PM | JuYo: Middle Geroh Race 🏁 || Edge: War Games 🛡️Tug-of-War",
+   "[camp schedule] +3 | 4:30 PM | JuYo: Middle Geroh Race 🏁\n\nSTAFF ZOMBIES\n(first tribe to arrive 4.15pm) || Edge: War Games 🛡️Tug-of-War",
+   "[camp schedule] -3 | 10:30 PM | JuYo: 🔥 Tribal Huddle\nBravery Challenge 2 || Edge: Supper Challenge🍜\nRamen / Instant Noodle",
+   "[camp schedule] +3 | 10:30 PM | JuYo: 🔥 Tribal Huddle || Edge: Supper Challenge🍜\nRamen / Instant Noodle"
+  ]
+ },
+ {
+  "at": "2026-12-15T07:35:18Z",
+  "what": [
+   "camp schedule"
+  ],
+  "diff": [
+   "[camp schedule] -5 | 9:30 AM | JuYo: Kampunglympics 🐓\n(Anak Ayam + Catch the Goat + a combo of chapteh, \"football\" and slip the bucket) || Edge: KFL 7 (Talk) (Jerome)",
+   "[camp schedule] +5 | 9:30 AM | JuYo: Kampunglympics 🐓\n(Anak Ayam + Catch the Goat + a combo of chapteh, \"football\" and slip the bucket) || Edge: KFL 7 (Talk) David Kuok, Amelia Lai",
+   "[camp schedule] -5 | 8:00 PM | JuYo: Planning For Performance Night || Edge: KFL 8 - Col 3:1-11 (David K)",
+   "[camp schedule] -5 | 8:30 PM | JuYo: Performance Night @ Murni 🍿🎥 || Edge: KFL 8 - Col 3:1-11",
+   "[camp schedule] +5 | 8:00 PM | JuYo: Planning For Performance Night || Edge: KFL 8 - Col 3:12-17 (Adrian Lam, Sam Rob)",
+   "[camp schedule] +5 | 8:30 PM | JuYo: Performance Night @ Murni 🍿🎥 || Edge: KFL 8 - Col 3:12-17 (Adrian Lam, Sam Rob)",
+   "[camp schedule] -6 | 7:30 AM | JuYo: 🍳 Breakfast at the River - Porridge + Oats || Edge: KFL 9 - Col 3:12-17 (Adrian Lam, Sam Rob)",
+   "[camp schedule] -6 | 8:00 AM | JuYo: 🍳 Breakfast at the River - Porridge + Oats || Edge: KFL 9 - Col 3:12-17",
+   "[camp schedule] +6 | 7:30 AM | JuYo: 🍳 Breakfast at the River - Porridge + Oats || Edge: KFL 9 (BS)",
+   "[camp schedule] +6 | 8:00 AM | JuYo: 🍳 Breakfast at the River - Porridge + Oats || Edge: KFL 9 (BS)"
+  ]
+ },
+ {
+  "at": "2026-12-15T02:36:46Z",
+  "what": [
+   "camp schedule"
+  ],
+  "diff": [
+   "[camp schedule] -2 | 10:00 PM | JuYo: Elective 1 || Edge: Travel to NOMAD",
+   "[camp schedule] +2 | 10:00 PM | JuYo: KFL 3: Mark 2 || Edge: Travel to NOMAD",
+   "[camp schedule] -2 | 11:00 PM | JuYo: KFL 3: Mark 2 || Edge: 🔥 Tribal Huddle",
+   "[camp schedule] -2 | 11:30 PM | JuYo: 🔥 Tribal Huddle (discuss whacky)\nBravery Challenge 1 || Edge: 💡💤 Lights Out in Whacky\nOvernight Camping for Winner Tribe",
+   "[camp schedule] -2 | 12:00 AM | JuYo: 💡💤 Lights Out in Whacky\nOvernight Camping for Winner Tribe || Edge: ",
+   "[camp schedule] -2 | 12:30 AM | JuYo: 🍽️ Dinner (Start discussing whacky) - Grilled Chicken w/ tomato, olives and cheese || Edge: ",
+   "[camp schedule] -2 | 1:00 AM | JuYo: 🍽️ Dinner - Grilled Chicken w/ tomato, olives and cheese\n- Madminton Round 1 (20 min) || Edge: ",
+   "[camp schedule] +2 | 11:00 PM | JuYo: 🔥 Tribal Huddle (discuss whacky)\nBravery Challenge 1 || Edge: 🔥 Tribal Huddle",
+   "[camp schedule] +2 | 11:30 PM | JuYo: 💡💤 Lights Out in Whacky\nOvernight Camping for Winner Tribe || Edge: 💡💤 Lights Out in Whacky\nOvernight Camping for Winner Tribe"
+  ]
+ },
+ {
+  "at": "2026-12-15T01:36:35Z",
+  "what": [
+   "camp schedule"
+  ],
+  "diff": [
+   "[camp schedule] -2 | 8:00 PM | JuYo: KFL 2: Mark 1 (Jon, Soung, Li Qi) || Edge: Prom Night Dinner 💟- Grilled Chicken w/ tomato, olives and cheese",
+   "[camp schedule] +2 | 8:00 PM | JuYo: KFL 2: Mark 1 || Edge: Prom Night Dinner 💟- Grilled Chicken w/ tomato, olives and cheese",
+   "[camp schedule] -2 | 11:00 PM | JuYo: KFL 3: Mark 2 + Badge Briefing by Robin || Edge: 🔥 Tribal Huddle",
+   "[camp schedule] +2 | 11:00 PM | JuYo: KFL 3: Mark 2 || Edge: 🔥 Tribal Huddle"
+  ]
+ },
+ {
+  "at": "2026-12-14T23:36:33Z",
+  "what": [
+   "camp schedule"
+  ],
+  "diff": [
+   "[camp schedule] +2 | 4:30 PM | JuYo:  || Edge: 🚚 Lorry to campsite"
+  ]
+ },
+ {
+  "at": "2026-12-14T18:36:58Z",
+  "what": [
+   "camp schedule"
+  ],
+  "diff": [
+   "[camp schedule] -2 | 4:30 PM | JuYo: Lower River Race 🏊🏻‍♂️\nEating fruit off the bridge to finish || Edge: 🚚 Lorry to campsite",
+   "[camp schedule] -2 | 7:00 PM | JuYo: KFL 2: Mark 1 (Jon, Soung, Li Qi) || Edge: Travel to Rivora",
+   "[camp schedule] -2 | 7:30 PM | JuYo: KFL 2: Mark 1 || Edge: Prom Night Dinner 💟- Grilled Chicken w/ tomato, olives and cheese",
+   "[camp schedule] -2 | 8:00 PM | JuYo: 🍽️ Dinner (Start discussing whacky) - Grilled Chicken w/ tomato, olives and cheese || Edge: Prom Night Dinner 💟- Grilled Chicken w/ tomato, olives and cheese",
+   "[camp schedule] -2 | 8:30 PM | JuYo: 🍽️ Dinner - Grilled Chicken w/ tomato, olives and cheese\n- Madminton Round 1 (20 min) || Edge: Prom Night Dinner 💟",
+   "[camp schedule] +2 | 7:00 PM | JuYo: 🍽️ Dinner (Start discussing whacky) - Grilled Chicken w/ tomato, olives and cheese || Edge: Travel to Rivora",
+   "[camp schedule] +2 | 7:30 PM | JuYo: 🍽️ Dinner - Grilled Chicken w/ tomato, olives and cheese\n- Madminton Round 1 (20 min) || Edge: Prom Night Dinner 💟- Grilled Chicken w/ tomato, olives and cheese",
+   "[camp schedule] +2 | 8:00 PM | JuYo: KFL 2: Mark 1 (Jon, Soung, Li Qi) || Edge: Prom Night Dinner 💟- Grilled Chicken w/ tomato, olives and cheese",
+   "[camp schedule] +2 | 8:30 PM | JuYo: KFL 2: Mark 1 || Edge: Prom Night Dinner 💟",
+   "[camp schedule] -2 | 11:00 PM | JuYo: KFL 3: Mark 2 || Edge: 🔥 Tribal Huddle",
+   "[camp schedule] +2 | 11:00 PM | JuYo: KFL 3: Mark 2 + Badge Briefing by Robin || Edge: 🔥 Tribal Huddle",
+   "[camp schedule] +2 | 12:30 AM | JuYo: 🍽️ Dinner (Start discussing whacky) - Grilled Chicken w/ tomato, olives and cheese || Edge: ",
+   "[camp schedule] +2 | 1:00 AM | JuYo: 🍽️ Dinner - Grilled Chicken w/ tomato, olives and cheese\n- Madminton Round 1 (20 min) || Edge: "
+  ]
+ },
+ {
+  "at": "2026-12-14T18:13:13Z",
+  "what": [
+   "camp schedule"
+  ],
+  "diff": [
+   "[camp schedule] -2 | 5:00 PM | JuYo: 🚚 Lorry to campsite || Edge: 🚿 Shower & Dress up",
+   "[camp schedule] -2 | 5:30 PM | JuYo: 🚿 Shower || Edge: 🚿 Shower & Dress up",
+   "[camp schedule] +2 | 5:00 PM | JuYo: Lower River Race 🏊🏻‍♂️\nEating fruit off the bridge to finish || Edge: 🚿 Shower & Dress up",
+   "[camp schedule] +2 | 5:30 PM | JuYo: 🚚 Lorry to campsite || Edge: 🚿 Shower & Dress up",
+   "[camp schedule] -2 | 6:30 PM | JuYo: KFL 2: Mark 1 (Jon, Soung, Li Qi) || Edge: KFL 2: Col 1:18-20 Supremacy of Christ",
+   "[camp schedule] -2 | 7:00 PM | JuYo: KFL 2: Mark 1 || Edge: Travel to Rivora",
+   "[camp schedule] -2 | 7:30 PM | JuYo: 🍽️ Dinner (Start discussing whacky) - Grilled Chicken w/ tomato, olives and cheese || Edge: Prom Night Dinner 💟- Grilled Chicken w/ tomato, olives and cheese",
+   "[camp schedule] -2 | 8:00 PM | JuYo: 🍽️ Dinner - Grilled Chicken w/ tomato, olives and cheese\n- Madminton Round 1 (20 min) || Edge: Prom Night Dinner 💟- Grilled Chicken w/ tomato, olives and cheese",
+   "[camp schedule] -2 | 8:30 PM | JuYo: Elective 1 || Edge: Prom Night Dinner 💟",
+   "[camp schedule] +2 | 6:30 PM | JuYo: 🚿 Shower || Edge: KFL 2: Col 1:18-20 Supremacy of Christ",
+   "[camp schedule] +2 | 7:00 PM | JuYo: KFL 2: Mark 1 (Jon, Soung, Li Qi) || Edge: Travel to Rivora",
+   "[camp schedule] +2 | 7:30 PM | JuYo: KFL 2: Mark 1 || Edge: Prom Night Dinner 💟- Grilled Chicken w/ tomato, olives and cheese",
+   "[camp schedule] +2 | 8:00 PM | JuYo: 🍽️ Dinner (Start discussing whacky) - Grilled Chicken w/ tomato, olives and cheese || Edge: Prom Night Dinner 💟- Grilled Chicken w/ tomato, olives and cheese",
+   "[camp schedule] +2 | 8:30 PM | JuYo: 🍽️ Dinner - Grilled Chicken w/ tomato, olives and cheese\n- Madminton Round 1 (20 min) || Edge: Prom Night Dinner 💟",
+   "[camp schedule] -2 | 10:00 PM | JuYo: KFL 3: Mark 2 || Edge: Travel to NOMAD",
+   "[camp schedule] +2 | 10:00 PM | JuYo: Elective 1 || Edge: Travel to NOMAD",
+   "[camp schedule] -2 | 11:00 PM | JuYo: 🔥 Tribal Huddle (discuss whacky)\nBravery Challenge 1 || Edge: 🔥 Tribal Huddle",
+   "[camp schedule] -2 | 11:30 PM | JuYo: 💡💤 Lights Out in Whacky\nOvernight Camping for Winner Tribe || Edge: 💡💤 Lights Out in Whacky\nOvernight Camping for Winner Tribe",
+   "[camp schedule] +2 | 11:00 PM | JuYo: KFL 3: Mark 2 || Edge: 🔥 Tribal Huddle",
+   "[camp schedule] +2 | 11:30 PM | JuYo: 🔥 Tribal Huddle (discuss whacky)\nBravery Challenge 1 || Edge: 💡💤 Lights Out in Whacky\nOvernight Camping for Winner Tribe",
+   "[camp schedule] +2 | 12:00 AM | JuYo: 💡💤 Lights Out in Whacky\nOvernight Camping for Winner Tribe || Edge: "
+  ]
+ },
+ {
+  "at": "2026-12-13T14:36:34Z",
+  "what": [
+   "tabs"
+  ],
+  "diff": [
+   "[tabs] ['2026 (4th Dra)', 'Historical', 'Map', 'Overview', 'Print Schedule'] -> ['2026 (4th Dra)', 'Historical', 'Map', 'Overview']"
+  ]
+ },
+ {
+  "at": "2026-12-13T05:36:42Z",
+  "what": [
+   "tabs"
+  ],
+  "diff": [
+   "[tabs] ['2026 (4th Dra)', 'Historical', 'Map', 'Overview'] -> ['2026 (4th Dra)', 'Historical', 'Map', 'Overview', 'Print Schedule']"
+  ]
+ },
+ {
+  "at": "2026-12-13T02:36:35Z",
+  "what": [
+   "camp schedule"
+  ],
+  "diff": [
+   "[camp schedule] -2 | 6:00 PM | JuYo: 🚿 Shower || Edge: KFL 2: Col 1:18-20 Supremacy of Christ",
+   "[camp schedule] -2 | 6:30 PM | JuYo: KFL 2: Mark 1 || Edge: KFL 2: Col 1:18-20 Supremacy of Christ",
+   "[camp schedule] +2 | 6:00 PM | JuYo: 🚿 Shower || Edge: KFL 2: Col 1:18-20 Supremacy of Christ (Wei Kin, Mercy)",
+   "[camp schedule] +2 | 6:30 PM | JuYo: KFL 2: Mark 1 (Jon, Soung, Li Qi) || Edge: KFL 2: Col 1:18-20 Supremacy of Christ",
+   "[camp schedule] -3 | 8:30 PM | JuYo: KFL 5: Mark 4-6 || Edge: KFL 4: Col 1:13-14 (Domain of Dark --> Kingdom of light)",
+   "[camp schedule] +3 | 8:30 PM | JuYo: KFL 5: Mark 4-6 || Edge: KFL 4: Col 1:13-14 (Domain of Dark --> Kingdom of light) (Adrian Miller)",
+   "[camp schedule] -4 | 9:30 AM | JuYo: War Games 🛡️\n(Tug-of-War + Lavaball + Pirate Wars) || Edge: KFL 5: Col 1:21-22 (Reconciliation)",
+   "[camp schedule] +4 | 9:30 AM | JuYo: War Games 🛡️\n(Tug-of-War + Lavaball + Pirate Wars) || Edge: KFL 5: Col 1:21-22 (Reconciliation) (Marc, Yu Xuan)",
+   "[camp schedule] -4 | 5:30 PM | JuYo: War Games 🛡️ || Edge: KFL 6: Col 2:13-15 Made Alive",
+   "[camp schedule] +4 | 5:30 PM | JuYo: War Games 🛡️ || Edge: KFL 6: Col 2:13-15 Made Alive (Andrew Chan)",
+   "[camp schedule] -4 | 9:00 PM | JuYo: KFL 7: Mark 7 || Edge: Performance Night @ NOMAD 🍿🎥",
+   "[camp schedule] +4 | 9:00 PM | JuYo: KFL 7: Mark 7 (Yu Cheng / Zack, Kaylee) || Edge: Performance Night @ NOMAD 🍿🎥",
+   "[camp schedule] -5 | 9:30 AM | JuYo: Kampunglympics 🐓\n(Anak Ayam + Catch the Goat + a combo of chapteh, \"football\" and slip the bucket) || Edge: KFL 7 (Talk)",
+   "[camp schedule] +5 | 9:30 AM | JuYo: Kampunglympics 🐓\n(Anak Ayam + Catch the Goat + a combo of chapteh, \"football\" and slip the bucket) || Edge: KFL 7 (Talk) (Jerome)",
+   "[camp schedule] -5 | 2:00 PM | JuYo: KFL 8: Mark 8-9 || Edge: Championship Activities (River & Quest available)",
+   "[camp schedule] +5 | 2:00 PM | JuYo: KFL 8: Mark 8-9 (Victor / Jack Heng, Jolene, PC / YJ) || Edge: Championship Activities (River & Quest available)",
+   "[camp schedule] -5 | 5:30 PM | JuYo: KFL 9: Mark 11-14 || Edge: Elective 3/ Siesta 💤",
+   "[camp schedule] +5 | 5:30 PM | JuYo: KFL 9: Mark 11-14 (SAT, Joyce, Bryan) || Edge: Elective 3/ Siesta 💤",
+   "[camp schedule] -5 | 8:00 PM | JuYo: Planning For Performance Night || Edge: KFL 8 - Col 3:1-11",
+   "[camp schedule] +5 | 8:00 PM | JuYo: Planning For Performance Night || Edge: KFL 8 - Col 3:1-11 (David K)",
+   "[camp schedule] -6 | 7:30 AM | JuYo: 🍳 Breakfast at the River - Porridge + Oats || Edge: KFL 9 - Col 3:12-17",
+   "[camp schedule] +6 | 7:30 AM | JuYo: 🍳 Breakfast at the River - Porridge + Oats || Edge: KFL 9 - Col 3:12-17 (Adrian Lam, Sam Rob)"
+  ]
+ },
+ {
+  "at": "2026-12-12T14:30:31Z",
+  "what": [
+   "camp schedule",
+   "draft label",
+   "tabs"
+  ],
+  "diff": [
+   "[camp schedule] -2 | 10:00 PM | JuYo: Badge Briefing by Robin\nKFL 3: Mark 2 || Edge: Travel to NOMAD",
+   "[camp schedule] +2 | 10:00 PM | JuYo: KFL 3: Mark 2 || Edge: Travel to NOMAD",
+   "[draft] Draft 4: 8 Dec 2026 -> Draft 4: 11 Dec 2026",
+   "[tabs] ['2026 (4th Dra)', 'Historical', 'Overview', 'Sheet3'] -> ['2026 (4th Dra)', 'Historical', 'Map', 'Overview']"
+  ]
+ }
+]
